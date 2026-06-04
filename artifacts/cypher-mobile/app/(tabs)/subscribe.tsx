@@ -23,6 +23,7 @@ import {
   type PlanTier,
   type CurrentMethod,
 } from "@/constants/plans";
+import ShareROIButton from "@/components/ROIShareCard";
 
 function Stepper({
   value,
@@ -411,6 +412,21 @@ export default function SubscribeScreen() {
             </Text>
           </View>
         </View>
+
+        {/* Share results */}
+        <ShareROIButton
+          data={{
+            monthlySavings,
+            annualSavings: monthlySavings * 12,
+            currentMonthlyCost,
+            subscriptionCost,
+            drinksPerDay,
+            method,
+            planLabel: PLAN_TIERS.find((p) => p.id === planTier)!.label,
+            machineName: machine.name,
+            breakEvenMonths,
+          }}
+        />
 
         {/* CTA */}
         <Pressable onPress={handleSubscribe} style={styles.ctaWrapper}>
