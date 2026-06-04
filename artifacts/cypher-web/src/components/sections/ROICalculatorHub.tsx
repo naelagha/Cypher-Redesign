@@ -14,8 +14,6 @@ import { useCountUp } from '@/hooks/useCountUp';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const CAFE_ESPRESSO = 18;
-const CAFE_CAPPUCCINO = 25;
 const CAPSULE_PER_CUP = 3.7;
 const BEANS_PER_CUP = 3.25;
 // Marginal bean cost per kg in a Cypher subscription
@@ -40,19 +38,7 @@ const SUBSCRIPTION_PLANS = [
   { id: 'jl10-3kg', label: 'JL10 · 3 kg/mo', price: 1241, machine: 'JL10', kg: 3 },
 ];
 
-const METHODS = [
-  { id: 'cafe', label: 'Café', hint: `Espresso AED ${CAFE_ESPRESSO} · Cappuccino AED ${CAFE_CAPPUCCINO} per cup` },
-  { id: 'capsules', label: 'Capsules', hint: 'AED 3.70 per capsule' },
-  { id: 'beans', label: 'Beans at Home', hint: 'AED 3.25 per cup (AED 65 / 250g)' },
-];
-
 const KG_OPTIONS = [1, 2, 3];
-
-function costPerCup(method: string, type: 'espresso' | 'cappuccino') {
-  if (method === 'cafe') return type === 'espresso' ? CAFE_ESPRESSO : CAFE_CAPPUCCINO;
-  if (method === 'capsules') return CAPSULE_PER_CUP;
-  return BEANS_PER_CUP;
-}
 
 const fmt = (n: number, decimals = 0) =>
   `AED ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
@@ -169,33 +155,103 @@ function DurationSlider({ value, onChange }: DurationSliderProps) {
 
 // ─── Tab 1: Coffee Savings Calculator ─────────────────────────────────────
 
+interface ComparisonPanelProps {
+  label: string;
+  icon: string;
+  theirMonthly: number;
+  cypherMonthly: number;
+  monthlySaving: number;
+  annualSaving: number;
+  perCupHint: string;
+}
+
+function ComparisonPanel({ label, icon, theirMonthly, cypherMonthly, monthlySaving, annualSaving, perCupHint }: ComparisonPanelProps) {
+  const animAnnual = useCountUp(annualSaving);
+  const animMonthly = useCountUp(monthlySaving);
+  const animTheir = useCountUp(theirMonthly);
+  const animCypher = useCountUp(cypherMonthly);
+  const isPositive = monthlySaving > 0;
+
+  return (
+    <div className={`rounded-2xl p-6 border flex flex-col gap-4 transition-all duration-300 ${
+      isPositive
+        ? 'bg-gradient-to-br from-[#C8A96E]/8 to-transparent border-[#C8A96E]/25'
+        : 'bg-white/[0.03] border-white/[0.07]'
+    }`}>
+      {/* Header */}
+      <div className="flex items-center gap-2">
+        <span className="text-[20px]">{icon}</span>
+        <p className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-[#888]">
+          vs {label}
+        </p>
+      </div>
+
+      {/* Annual saving — hero number */}
+      <div>
+        <p className="font-space text-[10px] font-semibold tracking-[.1em] uppercase text-[#555] mb-1">
+          Annual Saving
+        </p>
+        <p className={`font-serif font-semibold leading-none text-[48px] tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#666]'}`}>
+          {isPositive ? '+' : ''}{fmt(animAnnual)}
+        </p>
+      </div>
+
+      <div className="border-t border-white/[0.06]" />
+
+      {/* Monthly breakdown */}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <span className="font-space text-[11px] text-[#555]">{label}</span>
+          <span className="font-space text-[13px] font-semibold text-[#aaa] tabular-nums">{fmt(animTheir)}<span className="text-[10px] text-[#555] ml-1">/mo</span></span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="font-space text-[11px] text-[#00B18F]">Cypher Beans</span>
+          <span className="font-space text-[13px] font-semibold text-[#00B18F] tabular-nums">{fmt(animCypher)}<span className="text-[10px] text-[#00B18F]/60 ml-1">/mo</span></span>
+        </div>
+        <div className="h-px bg-white/[0.06] my-0.5" />
+        <div className="flex items-center justify-between">
+          <span className="font-space text-[11px] font-semibold text-[#777]">Monthly saving</span>
+          <span className={`font-space text-[14px] font-bold tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#555]'}`}>
+            {isPositive ? '+' : ''}{fmt(animMonthly)}
+          </span>
+        </div>
+      </div>
+
+      <p className="font-space text-[10px] text-[#444] leading-[1.6]">{perCupHint}</p>
+    </div>
+  );
+}
+
 function CoffeeSavingsTab() {
   const [espressos, setEspressos] = useState(2);
   const [cappuccinos, setCappuccinos] = useState(1);
-  const [method, setMethod] = useState('cafe');
   const [kg, setKg] = useState(2);
 
   const calc = useMemo(() => {
-    const dailyCost =
-      espressos * costPerCup(method, 'espresso') +
-      cappuccinos * costPerCup(method, 'cappuccino');
-    const currentMonthly = dailyCost * 30;
+    const cupsPerDay = espressos + cappuccinos;
+    const cupsPerMonth = cupsPerDay * 30;
 
-    // Cypher bean cost for the selected kg/month tier
+    const capsuleMonthly = cupsPerMonth * CAPSULE_PER_CUP;
+    const beansMonthly = cupsPerMonth * BEANS_PER_CUP;
     const cypherBeansMonthly = kg * CYPHER_BEAN_COST_PER_KG;
 
-    const monthlySaving = currentMonthly - cypherBeansMonthly;
-    const annualSaving = monthlySaving * 12;
-    return { currentMonthly, cypherBeansMonthly, monthlySaving, annualSaving };
-  }, [espressos, cappuccinos, method, kg]);
+    const savingVsCapsules = capsuleMonthly - cypherBeansMonthly;
+    const savingVsBeans = beansMonthly - cypherBeansMonthly;
 
-  const animMonthly = useCountUp(calc.monthlySaving);
-  const animAnnual = useCountUp(calc.annualSaving);
-  const animCurrent = useCountUp(calc.currentMonthly);
-  const animCypher = useCountUp(calc.cypherBeansMonthly);
+    return {
+      cupsPerDay,
+      cupsPerMonth,
+      capsuleMonthly,
+      beansMonthly,
+      cypherBeansMonthly,
+      savingVsCapsules,
+      annualVsCapsules: savingVsCapsules * 12,
+      savingVsBeans,
+      annualVsBeans: savingVsBeans * 12,
+    };
+  }, [espressos, cappuccinos, kg]);
 
-  const isPositive = calc.monthlySaving > 0;
-  const methodInfo = METHODS.find(m => m.id === method)!;
+  const cypherPerCup = CYPHER_BEAN_COST_PER_KG / CUPS_PER_KG;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -204,30 +260,6 @@ function CoffeeSavingsTab() {
         <div className="flex flex-col gap-7">
           <DrinkSlider label="Espressos" emoji="☕" value={espressos} min={0} max={5} onChange={setEspressos} />
           <DrinkSlider label="Cappuccinos / Lattes" emoji="🥛" value={cappuccinos} min={0} max={5} onChange={setCappuccinos} />
-        </div>
-
-        <div className="border-t border-white/[0.06]" />
-
-        <div>
-          <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#666] mb-3">
-            I currently get my coffee from
-          </p>
-          <div className="flex gap-2 flex-wrap">
-            {METHODS.map(m => (
-              <button
-                key={m.id}
-                onClick={() => setMethod(m.id)}
-                className={`font-space text-[12px] font-semibold tracking-[.05em] uppercase px-4 py-2.5 rounded-full border transition-all ${
-                  method === m.id
-                    ? 'bg-[#00B18F] border-[#00B18F] text-white'
-                    : 'border-white/[0.12] text-[#888] hover:border-[#00B18F]/50 hover:text-[#00B18F]'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-          <p className="font-space text-[11px] text-[#555] mt-2">{methodInfo.hint}</p>
         </div>
 
         <div className="border-t border-white/[0.06]" />
@@ -258,61 +290,52 @@ function CoffeeSavingsTab() {
             ))}
           </div>
           <p className="font-space text-[11px] text-[#555] mt-2">
-            {kg} kg ≈ {(kg * CUPS_PER_KG).toLocaleString()} cups · beans only, no machine cost
+            {kg} kg ≈ {(kg * CUPS_PER_KG).toLocaleString()} cups · AED {cypherPerCup.toFixed(2)}/cup · beans only, machine not included
           </p>
+        </div>
+
+        <div className="border-t border-white/[0.06]" />
+
+        {/* Summary row */}
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <span className="font-space text-[11px] text-[#555]">Cups per day</span>
+            <span className="font-serif text-[22px] font-semibold text-white">{calc.cupsPerDay}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="font-space text-[11px] text-[#555]">Cups per month</span>
+            <span className="font-space text-[13px] font-semibold text-[#aaa]">{calc.cupsPerMonth}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="font-space text-[11px] text-[#555]">Cypher cost / month</span>
+            <span className="font-space text-[13px] font-semibold text-[#00B18F]">AED {calc.cypherBeansMonthly.toLocaleString()}</span>
+          </div>
         </div>
       </div>
 
-      {/* Outputs */}
+      {/* Dual comparison panels */}
       <div className="flex flex-col gap-4">
-        {/* Hero annual saving */}
-        <div className={`rounded-3xl p-8 relative overflow-hidden transition-all duration-300 ${
-          isPositive
-            ? 'bg-gradient-to-br from-[#C8A96E]/10 to-[#C8A96E]/5 border border-[#C8A96E]/30'
-            : 'bg-white/[0.04] border border-white/10'
-        }`}>
-          {isPositive && (
-            <div className="absolute top-0 right-0 w-[200px] h-[200px] rounded-full opacity-10 pointer-events-none"
-              style={{ background: 'radial-gradient(ellipse, #C8A96E 0%, transparent 70%)' }} />
-          )}
-          <p className="font-space text-[11px] font-bold tracking-[.12em] uppercase text-[#C8A96E] mb-2">
-            Annual Coffee Saving
-          </p>
-          <p className={`font-serif font-semibold leading-none text-[60px] tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#888]'}`}>
-            {isPositive ? '+' : ''}{fmt(animAnnual)}
-          </p>
-          <p className="font-space text-[13px] text-[#888] mt-3 leading-[1.5]">
-            {isPositive
-              ? `That's ${fmt(animMonthly)} saved on coffee alone every month.`
-              : `Your current method costs less than Cypher beans at this tier — try a lower kg tier.`}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <StatCard
-            label="Current Monthly Cost"
-            value={fmt(animCurrent)}
-            sub={`${espressos + cappuccinos} cups/day · 30 days`}
-            accent="none"
-          />
-          <StatCard
-            label="Cypher Beans / Month"
-            value={fmt(animCypher)}
-            sub={`${kg} kg · beans only`}
-            accent="teal"
-          />
-        </div>
-
-        <StatCard
-          label="Monthly Coffee Saving"
-          value={isPositive ? `+${fmt(animMonthly)}` : `-${fmt(Math.abs(calc.monthlySaving))}`}
-          sub={isPositive ? 'Pure coffee delta — machine cost not included' : 'Increase cups or try Café comparison'}
-          accent={isPositive ? 'teal' : 'none'}
+        <ComparisonPanel
+          label="Capsules"
+          icon="💊"
+          theirMonthly={calc.capsuleMonthly}
+          cypherMonthly={calc.cypherBeansMonthly}
+          monthlySaving={calc.savingVsCapsules}
+          annualSaving={calc.annualVsCapsules}
+          perCupHint={`Capsules: AED ${CAPSULE_PER_CUP}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
         />
-
+        <ComparisonPanel
+          label="Regular Beans"
+          icon="☕"
+          theirMonthly={calc.beansMonthly}
+          cypherMonthly={calc.cypherBeansMonthly}
+          monthlySaving={calc.savingVsBeans}
+          annualSaving={calc.annualVsBeans}
+          perCupHint={`Regular beans: AED ${BEANS_PER_CUP}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
+        />
         <div className="bg-white/[0.03] border border-white/[0.07] rounded-2xl px-6 py-4">
           <p className="font-space text-[11px] text-[#555] leading-[1.7]">
-            💡 This calculator shows <span className="text-white font-semibold">coffee-only savings</span>. Your Cypher subscription also includes a world-class espresso machine and full maintenance — see the <em>Machine Advantage</em> tab to value that.
+            💡 These figures show <span className="text-white font-semibold">coffee-only savings</span> — no machine cost included. Your Cypher subscription also covers a world-class espresso machine and full maintenance. See the <em>Machine Advantage</em> tab to put a number on that too.
           </p>
         </div>
       </div>
