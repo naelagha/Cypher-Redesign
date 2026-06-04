@@ -32,15 +32,20 @@ const MACHINES = [
 ];
 
 const SUBSCRIPTION_PLANS = [
-  { id: 'jl05-1kg', label: 'JL05 · 1 kg/mo', price: 506, machine: 'JL05', kg: 1 },
-  { id: 'jl05-2kg', label: 'JL05 · 2 kg/mo', price: 786, machine: 'JL05', kg: 2 },
-  { id: 'jl05-3kg', label: 'JL05 · 3 kg/mo', price: 1066, machine: 'JL05', kg: 3 },
-  { id: 'jl10-1kg', label: 'JL10 · 1 kg/mo', price: 681, machine: 'JL10', kg: 1 },
-  { id: 'jl10-2kg', label: 'JL10 · 2 kg/mo', price: 961, machine: 'JL10', kg: 2 },
-  { id: 'jl10-3kg', label: 'JL10 · 3 kg/mo', price: 1241, machine: 'JL10', kg: 3 },
+  { id: 'jl05-1kg', label: 'Everyday Specialist · 1 kg/mo', price: 506, machine: 'JL05', kg: 1 },
+  { id: 'jl05-2kg', label: 'Everyday Specialist · 2 kg/mo', price: 786, machine: 'JL05', kg: 2 },
+  { id: 'jl05-3kg', label: 'Everyday Specialist · 3 kg/mo', price: 1066, machine: 'JL05', kg: 3 },
+  { id: 'jl10-1kg', label: "Connoisseur's Choice · 1 kg/mo", price: 681, machine: 'JL10', kg: 1 },
+  { id: 'jl10-2kg', label: "Connoisseur's Choice · 2 kg/mo", price: 961, machine: 'JL10', kg: 2 },
+  { id: 'jl10-3kg', label: "Connoisseur's Choice · 3 kg/mo", price: 1241, machine: 'JL10', kg: 3 },
 ];
 
 const KG_OPTIONS = [1, 2, 3];
+
+const MACHINE_SHORT_NAMES: Record<string, string> = {
+  JL05: 'Everyday',
+  JL10: 'Connoisseur',
+};
 
 const fmt = (n: number, decimals = 0) =>
   `AED ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
@@ -67,6 +72,7 @@ const LS_KEYS = {
   coffee: 'cypher_roi_coffee',
   machine: 'cypher_roi_machine',
   value: 'cypher_roi_value',
+  shared: 'cypher_roi_shared',
 } as const;
 
 function lsGet<T>(key: string): T | null {
@@ -403,7 +409,7 @@ const DEFAULT_DRINKS: DrinkEntry[] = [
   { id: 'cap', name: 'Cappuccino / Latte', emoji: '🥛', cupsPerDay: 1, capsulePrice: 3.70, beanPrice: 3.25 },
 ];
 
-function CoffeeSavingsTab() {
+function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChange: (kg: number) => void }) {
   const [drinks, setDrinks] = useState<DrinkEntry[]>(() => {
     // 1. URL params (shared link takes priority)
     const raw = getSearchParams().get('drinks');
@@ -428,28 +434,17 @@ function CoffeeSavingsTab() {
     // 3. defaults
     return DEFAULT_DRINKS;
   });
-  const [kg, setKg] = useState<number>(() => {
-    // 1. URL params
-    const urlKg = Number(getSearchParams().get('kg'));
-    if (KG_OPTIONS.includes(urlKg)) return urlKg;
-    // 2. localStorage
-    const saved = lsGet<{ kg: number }>(LS_KEYS.coffee);
-    if (saved?.kg != null && KG_OPTIONS.includes(saved.kg)) return saved.kg;
-    // 3. default
-    return 2;
-  });
-
   const skipPersistRef = useRef(false);
   useEffect(() => {
     if (skipPersistRef.current) { skipPersistRef.current = false; return; }
-    lsSet(LS_KEYS.coffee, { drinks, kg });
-  }, [drinks, kg]);
+    lsSet(LS_KEYS.coffee, { drinks, kg: sharedKg });
+  }, [drinks, sharedKg]);
 
   const handleReset = () => {
     lsDel(LS_KEYS.coffee);
     skipPersistRef.current = true;
     setDrinks(DEFAULT_DRINKS);
-    setKg(2);
+    onKgChange(2);
   };
 
   const updateDrink = (id: string, updates: Partial<DrinkEntry>) =>
@@ -472,7 +467,7 @@ function CoffeeSavingsTab() {
     const totalCupsPerDay = drinks.reduce((s, d) => s + d.cupsPerDay, 0);
     const capsuleMonthly = drinks.reduce((s, d) => s + d.cupsPerDay * 30 * d.capsulePrice, 0);
     const beansMonthly = drinks.reduce((s, d) => s + d.cupsPerDay * 30 * d.beanPrice, 0);
-    const cypherBeansMonthly = kg * CYPHER_BEAN_COST_PER_KG;
+    const cypherBeansMonthly = sharedKg * CYPHER_BEAN_COST_PER_KG;
     const savingVsCapsules = capsuleMonthly - cypherBeansMonthly;
     const savingVsBeans = beansMonthly - cypherBeansMonthly;
     return {
@@ -486,7 +481,7 @@ function CoffeeSavingsTab() {
       savingVsBeans,
       annualVsBeans: savingVsBeans * 12,
     };
-  }, [drinks, kg]);
+  }, [drinks, sharedKg]);
 
   const cypherPerCup = CYPHER_BEAN_COST_PER_KG / CUPS_PER_KG;
 
@@ -506,13 +501,13 @@ function CoffeeSavingsTab() {
     cypherMonthly: calc.cypherBeansMonthly,
     cupsPerDay: calc.totalCupsPerDay,
     method: 'Capsules',
-    kgPerMonth: kg,
+    kgPerMonth: sharedKg,
   };
 
   const getCoffeeUrl = useCallback(() => {
     const compact = drinks.map(d => ({ n: d.name, e: d.emoji, c: d.cupsPerDay, cp: d.capsulePrice, bp: d.beanPrice }));
-    return buildShareUrl({ tab: 'coffee', kg: String(kg), drinks: encodeURIComponent(JSON.stringify(compact)) });
-  }, [drinks, kg]);
+    return buildShareUrl({ tab: 'coffee', kg: String(sharedKg), drinks: encodeURIComponent(JSON.stringify(compact)) });
+  }, [drinks, sharedKg]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -553,25 +548,25 @@ function CoffeeSavingsTab() {
             {KG_OPTIONS.map(k => (
               <button
                 key={k}
-                onClick={() => setKg(k)}
+                onClick={() => onKgChange(k)}
                 className={`flex-1 font-space text-[12px] font-semibold tracking-[.04em] px-3 py-3 rounded-xl border transition-all text-center ${
-                  kg === k
+                  sharedKg === k
                     ? 'bg-[#00B18F]/10 border-[#00B18F] text-white'
                     : 'border-white/[0.1] text-[#777] hover:border-white/20'
                 }`}
               >
-                <div className={`text-[10px] font-bold tracking-[.08em] uppercase mb-0.5 ${kg === k ? 'text-[#00B18F]' : 'text-[#555]'}`}>
+                <div className={`text-[10px] font-bold tracking-[.08em] uppercase mb-0.5 ${sharedKg === k ? 'text-[#00B18F]' : 'text-[#555]'}`}>
                   Beans
                 </div>
                 <div>{k} kg/mo</div>
-                <div className={`text-[13px] mt-0.5 ${kg === k ? 'text-white' : 'text-[#999]'}`}>
+                <div className={`text-[13px] mt-0.5 ${sharedKg === k ? 'text-white' : 'text-[#999]'}`}>
                   AED {(k * CYPHER_BEAN_COST_PER_KG).toLocaleString()}/mo
                 </div>
               </button>
             ))}
           </div>
           <p className="font-space text-[11px] text-[#555] mt-2">
-            {kg} kg ≈ {(kg * CUPS_PER_KG).toLocaleString()} cups · AED {cypherPerCup.toFixed(2)}/cup · beans only, machine not included
+            {sharedKg} kg ≈ {(sharedKg * CUPS_PER_KG).toLocaleString()} cups · AED {cypherPerCup.toFixed(2)}/cup · beans only, machine not included
           </p>
         </div>
 
@@ -640,17 +635,7 @@ function CoffeeSavingsTab() {
 
 // ─── Tab 2: Machine Leasing Advantage ──────────────────────────────────────
 
-function MachineLeasingTab() {
-  const [machineId, setMachineId] = useState<'JL05' | 'JL10'>(() => {
-    // 1. URL params
-    const urlMachine = getSearchParams().get('machine');
-    if (urlMachine === 'JL05' || urlMachine === 'JL10') return urlMachine;
-    // 2. localStorage
-    const saved = lsGet<{ machineId: string }>(LS_KEYS.machine);
-    if (saved?.machineId === 'JL05' || saved?.machineId === 'JL10') return saved.machineId;
-    // 3. default
-    return 'JL05';
-  });
+function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachineId: 'JL05' | 'JL10'; onMachineChange: (id: 'JL05' | 'JL10') => void }) {
   const [months, setMonths] = useState(() => {
     // 1. URL params
     const urlMonths = Number(getSearchParams().get('months'));
@@ -665,17 +650,17 @@ function MachineLeasingTab() {
   const skipPersistRef = useRef(false);
   useEffect(() => {
     if (skipPersistRef.current) { skipPersistRef.current = false; return; }
-    lsSet(LS_KEYS.machine, { machineId, months });
-  }, [machineId, months]);
+    lsSet(LS_KEYS.machine, { machineId: sharedMachineId, months });
+  }, [sharedMachineId, months]);
 
   const handleReset = () => {
     lsDel(LS_KEYS.machine);
     skipPersistRef.current = true;
-    setMachineId('JL05');
+    onMachineChange('JL05');
     setMonths(24);
   };
 
-  const machine = MACHINES.find(m => m.id === machineId)!;
+  const machine = MACHINES.find(m => m.id === sharedMachineId)!;
 
   const calc = useMemo(() => {
     const capitalFree = machine.retail;
@@ -701,8 +686,8 @@ function MachineLeasingTab() {
   };
 
   const getMachineUrl = useCallback(
-    () => buildShareUrl({ tab: 'machine', machine: machineId, months: String(months) }),
-    [machineId, months],
+    () => buildShareUrl({ tab: 'machine', machine: sharedMachineId, months: String(months) }),
+    [sharedMachineId, months],
   );
 
   return (
@@ -717,21 +702,21 @@ function MachineLeasingTab() {
             {MACHINES.map(m => (
               <button
                 key={m.id}
-                onClick={() => setMachineId(m.id as 'JL05' | 'JL10')}
+                onClick={() => onMachineChange(m.id as 'JL05' | 'JL10')}
                 className={`flex items-center justify-between w-full px-5 py-4 rounded-2xl border transition-all text-left ${
-                  machineId === m.id
+                  sharedMachineId === m.id
                     ? 'bg-[#00B18F]/10 border-[#00B18F]'
                     : 'border-white/[0.1] hover:border-white/20'
                 }`}
               >
                 <div>
-                  <div className={`font-space text-[13px] font-bold tracking-[.04em] ${machineId === m.id ? 'text-white' : 'text-[#aaa]'}`}>
+                  <div className={`font-space text-[13px] font-bold tracking-[.04em] ${sharedMachineId === m.id ? 'text-white' : 'text-[#aaa]'}`}>
                     {m.id}
                   </div>
                   <div className="font-space text-[11px] text-[#666] mt-0.5">{m.label.split('—')[1].trim()}</div>
                 </div>
                 <div className="text-right">
-                  <div className={`font-serif text-[20px] font-semibold ${machineId === m.id ? 'text-[#00B18F]' : 'text-[#777]'}`}>
+                  <div className={`font-serif text-[20px] font-semibold ${sharedMachineId === m.id ? 'text-[#00B18F]' : 'text-[#777]'}`}>
                     AED {m.retail.toLocaleString()}
                   </div>
                   <div className="font-space text-[10px] text-[#555] mt-0.5">retail value</div>
@@ -871,17 +856,17 @@ function ChartTooltip({ active, payload, label, crossoverMonth }: ChartTooltipPr
   );
 }
 
-function Year1ValueTab() {
-  const [planId, setPlanId] = useState(() => {
-    // 1. URL params
-    const urlPlan = getSearchParams().get('plan') ?? '';
-    if (SUBSCRIPTION_PLANS.some(p => p.id === urlPlan)) return urlPlan;
-    // 2. localStorage
-    const saved = lsGet<{ planId: string }>(LS_KEYS.value);
-    if (saved?.planId && SUBSCRIPTION_PLANS.some(p => p.id === saved.planId)) return saved.planId;
-    // 3. default
-    return 'jl05-2kg';
-  });
+function Year1ValueTab({
+  sharedKg,
+  sharedMachineId,
+  onPlanChange,
+}: {
+  sharedKg: number;
+  sharedMachineId: 'JL05' | 'JL10';
+  onPlanChange: (kg: number, machineId: 'JL05' | 'JL10') => void;
+}) {
+  const planId = `${sharedMachineId.toLowerCase()}-${sharedKg}kg`;
+
   const [viewMonths, setViewMonths] = useState<12 | 24 | 36>(() => {
     // 1. URL params
     const urlView = Number(getSearchParams().get('view'));
@@ -902,7 +887,7 @@ function Year1ValueTab() {
   const handleReset = () => {
     lsDel(LS_KEYS.value);
     skipPersistRef.current = true;
-    setPlanId('jl05-2kg');
+    onPlanChange(2, 'JL05');
     setViewMonths(36);
   };
 
@@ -971,7 +956,7 @@ function Year1ValueTab() {
             {SUBSCRIPTION_PLANS.map(p => (
               <button
                 key={p.id}
-                onClick={() => setPlanId(p.id)}
+                onClick={() => onPlanChange(p.kg, p.machine as 'JL05' | 'JL10')}
                 className={`font-space text-[11px] font-semibold tracking-[.04em] px-3 py-3 rounded-xl border transition-all text-left ${
                   planId === p.id
                     ? 'bg-[#00B18F]/10 border-[#00B18F] text-white'
@@ -979,7 +964,7 @@ function Year1ValueTab() {
                 }`}
               >
                 <div className={`text-[10px] font-bold tracking-[.08em] uppercase mb-0.5 ${planId === p.id ? 'text-[#00B18F]' : 'text-[#555]'}`}>
-                  {p.machine}
+                  {MACHINE_SHORT_NAMES[p.machine] ?? p.machine}
                 </div>
                 <div>{p.kg} kg/mo</div>
                 <div className={`text-[13px] mt-0.5 ${planId === p.id ? 'text-white' : 'text-[#999]'}`}>
@@ -1156,6 +1141,29 @@ export default function ROICalculatorHub() {
     return (TABS.some(tab => tab.id === t) ? t : 'coffee') as TabId;
   });
 
+  // ── Shared cross-tab state: kg tier & machine model ──────────────────────
+  const [sharedKg, setSharedKg] = useState<number>(() => {
+    const v = Number(getSearchParams().get('kg'));
+    if (KG_OPTIONS.includes(v)) return v;
+    const shared = lsGet<{ kg?: number }>(LS_KEYS.shared);
+    if (shared?.kg != null && KG_OPTIONS.includes(shared.kg)) return shared.kg;
+    const coffee = lsGet<{ kg?: number }>(LS_KEYS.coffee);
+    if (coffee?.kg != null && KG_OPTIONS.includes(coffee.kg)) return coffee.kg;
+    return 2;
+  });
+  const [sharedMachineId, setSharedMachineId] = useState<'JL05' | 'JL10'>(() => {
+    const v = getSearchParams().get('machine');
+    if (v === 'JL05' || v === 'JL10') return v;
+    const shared = lsGet<{ machineId?: string }>(LS_KEYS.shared);
+    if (shared?.machineId === 'JL05' || shared?.machineId === 'JL10') return shared.machineId;
+    const machine = lsGet<{ machineId?: string }>(LS_KEYS.machine);
+    if (machine?.machineId === 'JL05' || machine?.machineId === 'JL10') return machine.machineId;
+    return 'JL05';
+  });
+  useEffect(() => {
+    lsSet(LS_KEYS.shared, { kg: sharedKg, machineId: sharedMachineId });
+  }, [sharedKg, sharedMachineId]);
+
   const handleTabChange = useCallback((tab: TabId) => {
     setActiveTab(tab);
     if (typeof window !== 'undefined') {
@@ -1212,9 +1220,19 @@ export default function ROICalculatorHub() {
 
         {/* Tab content */}
         <div className="transition-all duration-300">
-          {activeTab === 'coffee' && <CoffeeSavingsTab />}
-          {activeTab === 'machine' && <MachineLeasingTab />}
-          {activeTab === 'value' && <Year1ValueTab />}
+          {activeTab === 'coffee' && (
+            <CoffeeSavingsTab sharedKg={sharedKg} onKgChange={setSharedKg} />
+          )}
+          {activeTab === 'machine' && (
+            <MachineLeasingTab sharedMachineId={sharedMachineId} onMachineChange={setSharedMachineId} />
+          )}
+          {activeTab === 'value' && (
+            <Year1ValueTab
+              sharedKg={sharedKg}
+              sharedMachineId={sharedMachineId}
+              onPlanChange={(kg, mid) => { setSharedKg(kg); setSharedMachineId(mid); }}
+            />
+          )}
         </div>
 
         {/* CTA */}

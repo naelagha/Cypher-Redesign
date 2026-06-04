@@ -21,6 +21,7 @@ export default function HeroSlider() {
 
   return (
     <section className="relative h-[640px] overflow-hidden bg-[#0D0D0D]">
+      <h1 className="sr-only">Cypher Urban Roastery — Specialty Coffee &amp; Espresso Subscriptions in Dubai</h1>
       {slides.map((src, idx) => (
         <div 
           key={idx} 
