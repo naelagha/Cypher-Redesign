@@ -286,6 +286,15 @@ function PreviewModal({
 }: PreviewModalProps) {
   const insets = useSafeAreaInsets();
 
+  // ── Increment animKey each time the modal opens so ROIBrandedCard remounts
+  // with fresh useSharedValue(0) state, guaranteeing the count-up replays.
+  const [animKey, setAnimKey] = useState(0);
+  useEffect(() => {
+    if (visible) {
+      setAnimKey((k) => k + 1);
+    }
+  }, [visible]);
+
   // ── Card spring-in animation ──────────────────────────────────────────────
   const cardScale = useSharedValue(0.88);
   const cardOpacity = useSharedValue(0);
@@ -358,7 +367,7 @@ function PreviewModal({
             scrollEnabled={false}
           >
             <Animated.View style={cardAnimStyle}>
-              <ROIBrandedCard data={data} shouldAnimate={visible} />
+              <ROIBrandedCard key={animKey} data={data} shouldAnimate={visible} />
             </Animated.View>
           </ScrollView>
 
