@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback } from "react";
+import React, { useRef, useState, useCallback, useEffect } from "react";
 import {
   View,
   Text,
@@ -14,6 +14,13 @@ import * as Sharing from "expo-sharing";
 import * as Haptics from "expo-haptics";
 import * as MediaLibrary from "expo-media-library";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withSpring,
+  withTiming,
+  withDelay,
+} from "react-native-reanimated";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -232,6 +239,28 @@ function PreviewModal({
 }: PreviewModalProps) {
   const insets = useSafeAreaInsets();
 
+  // ── Card spring-in animation ──────────────────────────────────────────────
+  const cardScale = useSharedValue(0.88);
+  const cardOpacity = useSharedValue(0);
+
+  const cardAnimStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: cardScale.value }],
+    opacity: cardOpacity.value,
+  }));
+
+  useEffect(() => {
+    if (visible) {
+      cardScale.value = 0.88;
+      cardOpacity.value = 0;
+      // Slight delay lets the bottom sheet complete its slide before the card pops in
+      cardScale.value = withDelay(80, withSpring(1, { damping: 14, stiffness: 220 }));
+      cardOpacity.value = withDelay(80, withTiming(1, { duration: 200 }));
+    } else {
+      cardScale.value = 0.88;
+      cardOpacity.value = 0;
+    }
+  }, [visible]);
+
   const shareLabel =
     shareStatus === "capturing"
       ? "Generating…"
@@ -281,7 +310,9 @@ function PreviewModal({
             contentContainerStyle={modal.cardScroll}
             scrollEnabled={false}
           >
-            <ROIBrandedCard data={data} />
+            <Animated.View style={cardAnimStyle}>
+              <ROIBrandedCard data={data} />
+            </Animated.View>
           </ScrollView>
 
           {/* Primary actions: Save to Photos + Share (native only) */}
