@@ -1,16 +1,18 @@
 import * as Haptics from "expo-haptics";
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withSequence,
   withSpring,
 } from "react-native-reanimated";
 
 import { useColors } from "@/hooks/useColors";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const AnimatedText = Animated.createAnimatedComponent(Text);
 
 interface StepperProps {
   value: number;
@@ -67,6 +69,27 @@ export default function Stepper({
 }: StepperProps) {
   const colors = useColors();
   const sm = size === "sm";
+  const reducedMotion = useReducedMotion();
+
+  const valueScale = useSharedValue(1);
+  const isFirst = useRef(true);
+
+  useEffect(() => {
+    if (isFirst.current) {
+      isFirst.current = false;
+      return;
+    }
+    if (!reducedMotion) {
+      valueScale.value = withSequence(
+        withSpring(1.25, { damping: 8, stiffness: 500 }),
+        withSpring(1, { damping: 10, stiffness: 300 }),
+      );
+    }
+  }, [value]);
+
+  const valueAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: valueScale.value }],
+  }));
 
   const decDisabled = value <= min;
   const incDisabled = value >= max;
@@ -108,7 +131,7 @@ export default function Stepper({
         <Text style={[styles.btnText, { color: colors.foreground, fontSize: btnFontSize }]}>−</Text>
       </AnimatedPressable>
 
-      <Text style={[styles.value, { color: colors.foreground, fontSize: valueFontSize, minWidth: valueMinWidth }]}>{value}</Text>
+      <AnimatedText style={[styles.value, { color: colors.foreground, fontSize: valueFontSize, minWidth: valueMinWidth }, valueAnimatedStyle]}>{value}</AnimatedText>
 
       <AnimatedPressable
         style={[
