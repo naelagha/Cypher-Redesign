@@ -73,44 +73,148 @@ function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) 
   );
 }
 
-interface DrinkSliderProps {
-  label: string;
+// ─── Drink row (used by Coffee Savings tab) ────────────────────────────────
+
+interface DrinkEntry {
+  id: string;
+  name: string;
   emoji: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (v: number) => void;
+  cupsPerDay: number;
+  capsulePrice: number;
+  beanPrice: number;
 }
 
-function DrinkSlider({ label, emoji, value, min, max, onChange }: DrinkSliderProps) {
+const EMOJI_OPTIONS = ['☕', '🥛', '🍵', '🧋', '🫖', '🍶'];
+
+interface DrinkRowProps {
+  drink: DrinkEntry;
+  onUpdate: (id: string, updates: Partial<DrinkEntry>) => void;
+  onRemove: (id: string) => void;
+  canRemove: boolean;
+}
+
+function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
+  const [showPrices, setShowPrices] = useState(false);
+  const [emojiOpen, setEmojiOpen] = useState(false);
+
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="font-space text-[13px] font-medium text-[#ccc] tracking-[.03em]">
-          {emoji} {label}
-        </span>
-        <span className="font-serif text-[26px] font-semibold text-white leading-none">
-          {value}
-          <span className="font-space text-[11px] font-normal text-[#888] ml-1">/day</span>
-        </span>
-      </div>
-      <div className="relative">
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={value}
-          onChange={e => onChange(Number(e.target.value))}
-          className="cypher-range w-full"
-        />
-        <div className="flex justify-between mt-1">
-          {Array.from({ length: max - min + 1 }, (_, i) => (
-            <span key={i} className={`font-space text-[10px] ${i === value - min ? 'text-[#00B18F]' : 'text-[#444]'}`}>
-              {i + min}
-            </span>
-          ))}
+    <div className="flex flex-col gap-2">
+      {/* Top row: emoji picker + name input + cups count + remove */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 flex-1 min-w-0">
+          {/* Emoji picker */}
+          <div className="relative">
+            <button
+              onClick={() => setEmojiOpen(o => !o)}
+              className="text-[20px] leading-none hover:opacity-70 transition-opacity"
+              title="Change icon"
+            >
+              {drink.emoji}
+            </button>
+            {emojiOpen && (
+              <div className="absolute top-full left-0 mt-1 z-20 flex gap-1 bg-[#1a1a1a] border border-white/10 rounded-xl p-2 shadow-xl">
+                {EMOJI_OPTIONS.map(e => (
+                  <button
+                    key={e}
+                    onClick={() => { onUpdate(drink.id, { emoji: e }); setEmojiOpen(false); }}
+                    className="text-[18px] hover:scale-125 transition-transform px-1"
+                  >
+                    {e}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {/* Editable name */}
+          <input
+            value={drink.name}
+            onChange={e => onUpdate(drink.id, { name: e.target.value })}
+            className="bg-transparent font-space text-[13px] font-medium text-[#ccc] tracking-[.03em] flex-1 min-w-0 outline-none border-b border-transparent focus:border-white/20 transition-colors"
+            placeholder="Drink name"
+          />
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="font-serif text-[26px] font-semibold text-white leading-none">
+            {drink.cupsPerDay}
+            <span className="font-space text-[11px] font-normal text-[#888] ml-1">/day</span>
+          </span>
+          {canRemove && (
+            <button
+              onClick={() => onRemove(drink.id)}
+              className="text-[#333] hover:text-[#888] text-[14px] w-5 h-5 flex items-center justify-center transition-colors"
+              title="Remove drink"
+            >
+              ✕
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Slider */}
+      <input
+        type="range"
+        min={0}
+        max={8}
+        value={drink.cupsPerDay}
+        onChange={e => onUpdate(drink.id, { cupsPerDay: Number(e.target.value) })}
+        className="cypher-range w-full"
+      />
+      <div className="flex justify-between mb-0.5">
+        {[0,1,2,3,4,5,6,7,8].map(i => (
+          <span key={i} className={`font-space text-[10px] ${i === drink.cupsPerDay ? 'text-[#00B18F]' : 'text-[#444]'}`}>{i}</span>
+        ))}
+      </div>
+
+      {/* Custom price toggle */}
+      <button
+        onClick={() => setShowPrices(s => !s)}
+        className="self-start font-space text-[10px] text-[#444] hover:text-[#666] transition-colors"
+      >
+        {showPrices
+          ? '▲ hide prices'
+          : `▼ set prices · capsule AED ${drink.capsulePrice.toFixed(2)} · beans AED ${drink.beanPrice.toFixed(2)} per cup`}
+      </button>
+
+      {showPrices && (
+        <div className="flex gap-3 pt-1">
+          <label className="flex flex-col gap-1.5 flex-1">
+            <span className="font-space text-[10px] font-semibold tracking-[.08em] uppercase text-[#555]">
+              💊 Capsule / pod
+            </span>
+            <div className="flex items-center gap-1.5 bg-white/[0.05] border border-white/[0.1] rounded-lg px-3 py-2 focus-within:border-[#00B18F]/50 transition-colors">
+              <span className="font-space text-[11px] text-[#555]">AED</span>
+              <input
+                type="number"
+                step="0.10"
+                min="0.10"
+                max="100"
+                value={drink.capsulePrice}
+                onChange={e => onUpdate(drink.id, { capsulePrice: Math.max(0.1, Number(e.target.value)) })}
+                className="bg-transparent font-space text-[13px] text-white w-full outline-none"
+              />
+              <span className="font-space text-[10px] text-[#444]">/cup</span>
+            </div>
+          </label>
+          <label className="flex flex-col gap-1.5 flex-1">
+            <span className="font-space text-[10px] font-semibold tracking-[.08em] uppercase text-[#555]">
+              ☕ Home beans
+            </span>
+            <div className="flex items-center gap-1.5 bg-white/[0.05] border border-white/[0.1] rounded-lg px-3 py-2 focus-within:border-[#00B18F]/50 transition-colors">
+              <span className="font-space text-[11px] text-[#555]">AED</span>
+              <input
+                type="number"
+                step="0.10"
+                min="0.10"
+                max="100"
+                value={drink.beanPrice}
+                onChange={e => onUpdate(drink.id, { beanPrice: Math.max(0.1, Number(e.target.value)) })}
+                className="bg-transparent font-space text-[13px] text-white w-full outline-none"
+              />
+              <span className="font-space text-[10px] text-[#444]">/cup</span>
+            </div>
+          </label>
+        </div>
+      )}
     </div>
   );
 }
@@ -222,25 +326,41 @@ function ComparisonPanel({ label, icon, theirMonthly, cypherMonthly, monthlySavi
   );
 }
 
+const DEFAULT_DRINKS: DrinkEntry[] = [
+  { id: 'esp', name: 'Espresso', emoji: '☕', cupsPerDay: 2, capsulePrice: 3.70, beanPrice: 3.25 },
+  { id: 'cap', name: 'Cappuccino / Latte', emoji: '🥛', cupsPerDay: 1, capsulePrice: 3.70, beanPrice: 3.25 },
+];
+
 function CoffeeSavingsTab() {
-  const [espressos, setEspressos] = useState(2);
-  const [cappuccinos, setCappuccinos] = useState(1);
+  const [drinks, setDrinks] = useState<DrinkEntry[]>(DEFAULT_DRINKS);
   const [kg, setKg] = useState(2);
 
+  const updateDrink = (id: string, updates: Partial<DrinkEntry>) =>
+    setDrinks(ds => ds.map(d => d.id === id ? { ...d, ...updates } : d));
+
+  const removeDrink = (id: string) =>
+    setDrinks(ds => ds.filter(d => d.id !== id));
+
+  const addDrink = () =>
+    setDrinks(ds => [...ds, {
+      id: `${Date.now()}`,
+      name: 'Custom Drink',
+      emoji: '🍵',
+      cupsPerDay: 1,
+      capsulePrice: CAPSULE_PER_CUP,
+      beanPrice: BEANS_PER_CUP,
+    }]);
+
   const calc = useMemo(() => {
-    const cupsPerDay = espressos + cappuccinos;
-    const cupsPerMonth = cupsPerDay * 30;
-
-    const capsuleMonthly = cupsPerMonth * CAPSULE_PER_CUP;
-    const beansMonthly = cupsPerMonth * BEANS_PER_CUP;
+    const totalCupsPerDay = drinks.reduce((s, d) => s + d.cupsPerDay, 0);
+    const capsuleMonthly = drinks.reduce((s, d) => s + d.cupsPerDay * 30 * d.capsulePrice, 0);
+    const beansMonthly = drinks.reduce((s, d) => s + d.cupsPerDay * 30 * d.beanPrice, 0);
     const cypherBeansMonthly = kg * CYPHER_BEAN_COST_PER_KG;
-
     const savingVsCapsules = capsuleMonthly - cypherBeansMonthly;
     const savingVsBeans = beansMonthly - cypherBeansMonthly;
-
     return {
-      cupsPerDay,
-      cupsPerMonth,
+      totalCupsPerDay,
+      cupsPerMonth: totalCupsPerDay * 30,
       capsuleMonthly,
       beansMonthly,
       cypherBeansMonthly,
@@ -249,21 +369,49 @@ function CoffeeSavingsTab() {
       savingVsBeans,
       annualVsBeans: savingVsBeans * 12,
     };
-  }, [espressos, cappuccinos, kg]);
+  }, [drinks, kg]);
 
   const cypherPerCup = CYPHER_BEAN_COST_PER_KG / CUPS_PER_KG;
+
+  // Weighted average prices for the hint labels
+  const avgCapsulePerCup = calc.totalCupsPerDay > 0
+    ? drinks.reduce((s, d) => s + d.cupsPerDay * d.capsulePrice, 0) / calc.totalCupsPerDay
+    : CAPSULE_PER_CUP;
+  const avgBeanPerCup = calc.totalCupsPerDay > 0
+    ? drinks.reduce((s, d) => s + d.cupsPerDay * d.beanPrice, 0) / calc.totalCupsPerDay
+    : BEANS_PER_CUP;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
       {/* Controls */}
       <div className="bg-white/[0.03] border border-white/[0.07] rounded-3xl p-8 flex flex-col gap-8">
-        <div className="flex flex-col gap-7">
-          <DrinkSlider label="Espressos" emoji="☕" value={espressos} min={0} max={5} onChange={setEspressos} />
-          <DrinkSlider label="Cappuccinos / Lattes" emoji="🥛" value={cappuccinos} min={0} max={5} onChange={setCappuccinos} />
+
+        {/* Drink rows */}
+        <div className="flex flex-col gap-6">
+          {drinks.map((drink, i) => (
+            <div key={drink.id}>
+              {i > 0 && <div className="border-t border-white/[0.05] mb-6" />}
+              <DrinkRow
+                drink={drink}
+                onUpdate={updateDrink}
+                onRemove={removeDrink}
+                canRemove={drinks.length > 1}
+              />
+            </div>
+          ))}
+
+          {/* Add drink */}
+          <button
+            onClick={addDrink}
+            className="flex items-center justify-center gap-2 font-space text-[11px] font-semibold tracking-[.06em] uppercase text-[#444] hover:text-[#00B18F] border border-dashed border-white/[0.08] hover:border-[#00B18F]/30 rounded-xl py-3 transition-all"
+          >
+            <span className="text-[16px] leading-none">+</span> Add another drink
+          </button>
         </div>
 
         <div className="border-t border-white/[0.06]" />
 
+        {/* Cypher bean tier */}
         <div>
           <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#666] mb-3">
             Cypher bean tier
@@ -296,14 +444,14 @@ function CoffeeSavingsTab() {
 
         <div className="border-t border-white/[0.06]" />
 
-        {/* Summary row */}
+        {/* Live summary */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="font-space text-[11px] text-[#555]">Cups per day</span>
-            <span className="font-serif text-[22px] font-semibold text-white">{calc.cupsPerDay}</span>
+            <span className="font-space text-[11px] text-[#555]">Total cups / day</span>
+            <span className="font-serif text-[22px] font-semibold text-white leading-none">{calc.totalCupsPerDay}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="font-space text-[11px] text-[#555]">Cups per month</span>
+            <span className="font-space text-[11px] text-[#555]">Total cups / month</span>
             <span className="font-space text-[13px] font-semibold text-[#aaa]">{calc.cupsPerMonth}</span>
           </div>
           <div className="flex items-center justify-between">
@@ -322,7 +470,7 @@ function CoffeeSavingsTab() {
           cypherMonthly={calc.cypherBeansMonthly}
           monthlySaving={calc.savingVsCapsules}
           annualSaving={calc.annualVsCapsules}
-          perCupHint={`Capsules: AED ${CAPSULE_PER_CUP}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
+          perCupHint={`Avg capsule price: AED ${avgCapsulePerCup.toFixed(2)}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
         />
         <ComparisonPanel
           label="Regular Beans"
@@ -331,7 +479,7 @@ function CoffeeSavingsTab() {
           cypherMonthly={calc.cypherBeansMonthly}
           monthlySaving={calc.savingVsBeans}
           annualSaving={calc.annualVsBeans}
-          perCupHint={`Regular beans: AED ${BEANS_PER_CUP}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
+          perCupHint={`Avg bean price: AED ${avgBeanPerCup.toFixed(2)}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
         />
         <div className="bg-white/[0.03] border border-white/[0.07] rounded-2xl px-6 py-4">
           <p className="font-space text-[11px] text-[#555] leading-[1.7]">
