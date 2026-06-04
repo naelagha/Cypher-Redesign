@@ -1,0 +1,46 @@
+You got it — design eyes, not code. And you're right to call out contrast; let me not just eyeball it, let me actually measure it so the audit gives you hard numbers to throw at Replit, not opinions. Back to the homepage first.Identified carousel hero slides, flagged contrast issues and weak CTAsIdentified carousel hero slides, flagged contrast issues and weak CTAsThe hero is actually a 5-slide carousel — this load surfaced the machine subscription slide (green, with the JL10/JL05 machines), not the olive-oil one I saw first. So the subscription is in the hero rotation. Good to know — though rotating heroes have their own problems I'll get to.
+Now let me measure the contrast properly across the page rather than guess.Measured contrast failures and synthesized visual design auditMeasured contrast failures and synthesized visual design auditMeasured it. You were right — and now it's not a feeling, it's numbers you can hand to Replit. Here's the audit, design-and-visual focused.
+The contrast problem has one root cause
+Your brand green (#00B18F) with white text on top scores 2.73:1. The accessibility minimum for normal text is 4.5:1. It fails — and it fails on your most important elements, because that green-with-white combo is everywhere:
+
+Hero "SHOP COFFEE BEANS" button — 2.73:1, FAIL. Your primary call-to-action is the hardest thing on the page to read.
+Trust badges ("Never Pre-Packaged," "Free over AED 150…") — 2.73:1, FAIL.
+By extension: every white-on-green element inherits this — the "ADD TO CART" buttons, the green "SUBSCRIBE" button, the active filter tab, the calculator's CTAs.
+
+The fix is one decision, applied globally: either (a) make buttons solid espresso/black with white text (your dark color already scores 19:1), or (b) keep the green but put dark text on it, or (c) darken the green by ~25% specifically for button backgrounds. Option (a) is cleanest and most premium. That single change fixes the bulk of the site's contrast at once.
+Other measured failures
+
+Product subtext "Washed · Light" — light grey (#999) on white = 2.85:1, FAIL. Darken it to roughly #6b6b6b or your espresso tone.
+Flavour chips ("Black Tea," etc.) — 5.23:1 passes, but they're 10px. Too small to be comfortable; bump to 12–13px.
+Ticker bar (white on near-black) — 19.4:1, PASS. Leave it.
+Dark subscription/calculator section — the small grey supporting text and the dimmed plan tiles on near-black read as very low-contrast by eye; bump the muted grey lighter so it clears 4.5:1. (Your big teal numbers there are fine — it's the small print that disappears.)
+
+Visual polish — what needs tightening
+Hero
+
+It's a 5-slide carousel, and that's a problem in itself: each message gets ~20% of attention, and the slides compete (machine subscription vs. the Nabtih political slide vs. others). Cut it to one strong static hero, or two at most. Rotating heroes are proven to dilute conversion.
+The CTA is far too weak for a hero this loud — a thin outline button, tiny text, low contrast, parked in the corner under a giant headline. The headline shouts; the button whispers. Make it a solid, high-contrast button sized to match the energy.
+"JL10 / JL05 — Special Coffee Subscription" labels on the machines: the descriptor text is small and low-contrast, and the codes mean nothing to a customer. Name them in plain language.
+
+Trust badges — good idea, but small (11px) and low-contrast. Bigger, darker text; let them breathe.
+Product grid — this is your strongest section: clean, good rhythm, real artwork. Only nits are the grey subtext (failing, above) and the 10px chips. The roast badges (LIGHT/SPECIALTY/PREMIUM) — check the tan/beige ones for contrast on the light card background; the green "LIGHT" badge has the same white-on-green issue.
+Typography — characterful and on-brand (chunky display, the serif product names). Two issues: metadata is consistently too small (10–12px labels everywhere), and there's a lot of ALL-CAPS tracked text stacked up, which gets noisy. Establish a clearer size hierarchy and let the small stuff grow a step.
+CTA consistency — you've got outline "ghost" buttons in some places and solid in others, with no clear rule for which is primary. Pick one solid style for primary actions (Add to Cart, Subscribe, Shop) and reserve outline for secondary. Right now nothing visually wins.
+And the thing that's actually broken
+The /subscription page renders blank — it's crashing. Not a contrast issue, but it's the page behind your "Subscription" nav link and the future home of The Cypher Club, so it has to be on the fix list. Replit will know what to do if you tell it "the /subscription page renders a blank screen and throws a console error on load."
+
+Prioritized fix list for Replit
+High impact / low effort:
+
+Recolor all primary buttons to solid espresso/black (or dark-on-green) — fixes contrast sitewide in one move.
+Darken product subtext grey (#999 → ~#6b6b6b).
+Strengthen the hero CTA — solid, larger, high-contrast.
+Cut the hero from 5 slides to 1–2.
+Bump metadata/chip font sizes up one step.
+
+High impact / medium effort:
+6. Fix the blank /subscription page.
+7. Lighten the muted text in the dark subscription section to pass 4.5:1.
+8. Standardize one primary button style across the site.
+9. Rename JL05/JL10 to plain-language plan names (hero + grid).
+This is the audit grounded in real measurement. When you're ready, we take #6 + #9 and turn the subscription page into The Cypher Club — that's the build we've been setting up.
