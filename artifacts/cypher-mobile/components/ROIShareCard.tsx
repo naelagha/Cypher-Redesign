@@ -305,14 +305,17 @@ function PreviewModal({
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   }, [reduceMotion]);
 
-  // ── Increment animKey each time the modal opens so ROIBrandedCard remounts
-  // with fresh useSharedValue(0) state, guaranteeing the count-up replays.
+  // ── Increment animKey each time the modal opens OR when data changes while
+  // the modal is already open, so ROIBrandedCard remounts with fresh
+  // useSharedValue(0) state and the count-up replays with the new values.
   const [animKey, setAnimKey] = useState(0);
+  const serializedData = JSON.stringify(data);
   useEffect(() => {
     if (visible) {
       setAnimKey((k) => k + 1);
     }
-  }, [visible]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, serializedData]);
 
   // ── Card spring-in animation ──────────────────────────────────────────────
   const cardScale = useSharedValue(0.88);
