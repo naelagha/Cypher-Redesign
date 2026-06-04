@@ -774,8 +774,14 @@ function ChartTooltip({ active, payload, label, crossoverMonth }: ChartTooltipPr
 }
 
 function Year1ValueTab() {
-  const [planId, setPlanId] = useState('jl05-2kg');
-  const [viewMonths, setViewMonths] = useState<12 | 24 | 36>(36);
+  const [planId, setPlanId] = useState(() => {
+    const v = getSearchParams().get('plan') ?? '';
+    return SUBSCRIPTION_PLANS.some(p => p.id === v) ? v : 'jl05-2kg';
+  });
+  const [viewMonths, setViewMonths] = useState<12 | 24 | 36>(() => {
+    const v = Number(getSearchParams().get('view'));
+    return ([12, 24, 36] as number[]).includes(v) ? (v as 12 | 24 | 36) : 36;
+  });
 
   const plan = SUBSCRIPTION_PLANS.find(p => p.id === planId)!;
   const machine = MACHINES.find(m => m.id === plan.machine)!;
@@ -823,6 +829,11 @@ function Year1ValueTab() {
     netAt24: milestones[1]?.net ?? 0,
     netAt36: milestones[2]?.net ?? 0,
   };
+
+  const getValueUrl = useCallback(
+    () => buildShareUrl({ tab: 'value', plan: planId, view: String(viewMonths) }),
+    [planId, viewMonths],
+  );
 
   return (
     <div className="flex flex-col gap-8">
@@ -989,7 +1000,8 @@ function Year1ValueTab() {
         ))}
       </div>
 
-      <div className="flex justify-end">
+      <div className="flex justify-end gap-3">
+        <CopyLinkButton getUrl={getValueUrl} />
         <ShareROIButton result={shareResult} />
       </div>
     </div>
@@ -1007,7 +1019,19 @@ const TABS = [
 type TabId = typeof TABS[number]['id'];
 
 export default function ROICalculatorHub() {
-  const [activeTab, setActiveTab] = useState<TabId>('coffee');
+  const [activeTab, setActiveTab] = useState<TabId>(() => {
+    const t = getSearchParams().get('tab');
+    return (TABS.some(tab => tab.id === t) ? t : 'coffee') as TabId;
+  });
+
+  const handleTabChange = useCallback((tab: TabId) => {
+    setActiveTab(tab);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', tab);
+      window.history.replaceState(null, '', url.toString());
+    }
+  }, []);
 
   return (
     <section id="roi-calculator" className="py-24 px-6 md:px-12 bg-[#0D0D0D] relative overflow-hidden">
@@ -1036,7 +1060,7 @@ export default function ROICalculatorHub() {
           {TABS.map(tab => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleTabChange(tab.id)}
               className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-space text-[12px] font-semibold tracking-[.04em] transition-all duration-200 ${
                 activeTab === tab.id
                   ? 'bg-[#00B18F] text-white shadow-lg'
