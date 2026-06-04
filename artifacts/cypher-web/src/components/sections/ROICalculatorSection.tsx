@@ -40,10 +40,10 @@ function Slider({ label, value, min, max, onChange, emoji }: SliderProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="font-space text-[13px] font-medium text-[#ccc] tracking-[.03em]">
+        <span className="font-space text-[13px] font-medium text-[#3D3830] tracking-[.03em]">
           {emoji} {label}
         </span>
-        <span className="font-serif text-[28px] font-semibold text-white leading-none">
+        <span className="font-serif text-[28px] font-semibold text-[#0D0D0D] leading-none">
           {value}
           <span className="font-space text-[12px] font-normal text-[#888] ml-1">/day</span>
         </span>
@@ -59,7 +59,7 @@ function Slider({ label, value, min, max, onChange, emoji }: SliderProps) {
         />
         <div className="flex justify-between mt-1">
           {Array.from({ length: max - min + 1 }, (_, i) => (
-            <span key={i} className={`font-space text-[10px] ${i === value - min ? 'text-[#00B18F]' : 'text-[#444]'}`}>
+            <span key={i} className={`font-space text-[10px] ${i === value - min ? 'text-[#00B18F]' : 'text-[#C0B4A8]'}`}>
               {i + min}
             </span>
           ))}
@@ -81,19 +81,19 @@ function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) 
   const borderColor =
     accent === 'teal' ? 'border-[#00B18F]/40' :
     accent === 'gold' ? 'border-[#C8A96E]/40' :
-    'border-white/10';
+    'border-[#0D0D0D]/[0.08]';
   const valueColor =
     accent === 'teal' ? 'text-[#00B18F]' :
     accent === 'gold' ? 'text-[#C8A96E]' :
-    'text-white';
+    'text-[#0D0D0D]';
 
   return (
-    <div className={`bg-white/[0.04] border ${borderColor} rounded-2xl p-6 flex flex-col gap-2 transition-all duration-300`}>
-      <p className="font-space text-[11px] font-semibold tracking-[.1em] uppercase text-[#666]">{label}</p>
+    <div className={`bg-white border ${borderColor} rounded-2xl p-6 flex flex-col gap-2 transition-all duration-300 shadow-sm`}>
+      <p className="font-space text-[11px] font-semibold tracking-[.1em] uppercase text-[#888]">{label}</p>
       <p className={`font-serif font-semibold leading-none transition-all duration-500 ${large ? 'text-[52px]' : 'text-[36px]'} ${valueColor}`}>
         {value}
       </p>
-      {sub && <p className="font-space text-[12px] text-[#555]">{sub}</p>}
+      {sub && <p className="font-space text-[12px] text-[#888]">{sub}</p>}
     </div>
   );
 }
@@ -124,7 +124,6 @@ export default function ROICalculatorSection() {
     return { currentMonthly, subMonthly, monthlySavings, annualSavings, cupsPerDay, breakEvenMonths, machinePrice, extraPerMonth };
   }, [espressos, cappuccinos, method, plan]);
 
-  // Animated values — count up/down smoothly on every change.
   const animatedAnnual = useCountUp(calc.annualSavings);
   const animatedMonthly = useCountUp(calc.monthlySavings);
 
@@ -132,9 +131,8 @@ export default function ROICalculatorSection() {
   const isPositive = calc.monthlySavings > 0;
 
   return (
-    <section id="roi-calculator" className="py-24 px-6 md:px-12 bg-[#0D0D0D] relative overflow-hidden">
-      {/* Decorative background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full opacity-10 pointer-events-none"
+    <section id="roi-calculator" className="py-24 px-6 md:px-12 bg-[#F7F4EF] relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full opacity-[0.07] pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, #00B18F 0%, transparent 70%)' }} />
 
       <div className="max-w-[1200px] mx-auto relative z-10">
@@ -144,10 +142,10 @@ export default function ROICalculatorSection() {
           <p className="font-space text-[11px] font-bold tracking-[.14em] uppercase text-[#00B18F] mb-4">
             Your Coffee. Your Savings.
           </p>
-          <h2 className="font-serif text-[44px] md:text-[56px] font-semibold text-white leading-tight mb-4">
+          <h2 className="font-serif text-[44px] md:text-[56px] font-semibold text-[#0D0D0D] leading-tight mb-4">
             Calculate Your <em className="text-[#C8A96E] italic">ROI</em>
           </h2>
-          <p className="font-sans text-[16px] text-[#888] max-w-[520px] mx-auto leading-[1.7]">
+          <p className="font-sans text-[16px] text-[#6B6860] max-w-[520px] mx-auto leading-[1.7]">
             See exactly how much you save each month when you ditch the café queue and brew specialty coffee at home.
           </p>
         </div>
@@ -155,33 +153,19 @@ export default function ROICalculatorSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
 
           {/* Left — Controls */}
-          <div className="bg-white/[0.03] border border-white/[0.07] rounded-3xl p-8 flex flex-col gap-8">
+          <div className="bg-white border border-[#0D0D0D]/[0.08] rounded-3xl p-8 flex flex-col gap-8 shadow-sm">
 
             {/* Drink sliders */}
             <div className="flex flex-col gap-7">
-              <Slider
-                label="Espressos"
-                value={espressos}
-                min={0}
-                max={5}
-                onChange={setEspressos}
-                emoji="☕"
-              />
-              <Slider
-                label="Cappuccinos / Lattes"
-                value={cappuccinos}
-                min={0}
-                max={5}
-                onChange={setCappuccinos}
-                emoji="🥛"
-              />
+              <Slider label="Espressos" value={espressos} min={0} max={5} onChange={setEspressos} emoji="☕" />
+              <Slider label="Cappuccinos / Lattes" value={cappuccinos} min={0} max={5} onChange={setCappuccinos} emoji="🥛" />
             </div>
 
-            <div className="border-t border-white/[0.06]" />
+            <div className="border-t border-[#0D0D0D]/[0.08]" />
 
             {/* Current method */}
             <div>
-              <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#666] mb-3">
+              <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#888] mb-3">
                 I currently get my coffee from
               </p>
               <div className="flex gap-2 flex-wrap">
@@ -192,26 +176,25 @@ export default function ROICalculatorSection() {
                     className={`font-space text-[12px] font-semibold tracking-[.05em] uppercase px-4 py-2.5 rounded-full border transition-all ${
                       method === m.id
                         ? 'bg-[#00B18F] border-[#00B18F] text-white'
-                        : 'border-white/[0.12] text-[#888] hover:border-[#00B18F]/50 hover:text-[#00B18F]'
+                        : 'border-[#0D0D0D]/20 text-[#6B6860] hover:border-[#00B18F]/50 hover:text-[#00B18F]'
                     }`}
                   >
                     {m.label}
                   </button>
                 ))}
               </div>
-              {/* Cost hint */}
-              <p className="font-space text-[11px] text-[#555] mt-2.5">
+              <p className="font-space text-[11px] text-[#888] mt-2.5">
                 {method === 'cafe' && `Espresso AED ${CAFE_ESPRESSO} · Cappuccino AED ${CAFE_CAPPUCCINO} per cup`}
                 {method === 'capsules' && `AED 3.70 per capsule (AED 37 box of 10)`}
                 {method === 'beans' && `AED 3.25 per cup (AED 65 / 250g · ~20 shots)`}
               </p>
             </div>
 
-            <div className="border-t border-white/[0.06]" />
+            <div className="border-t border-[#0D0D0D]/[0.08]" />
 
             {/* Subscription plan selector */}
             <div>
-              <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#666] mb-3">
+              <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#888] mb-3">
                 Cypher subscription plan
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -221,21 +204,21 @@ export default function ROICalculatorSection() {
                     onClick={() => setPlanId(p.id)}
                     className={`font-space text-[11px] font-semibold tracking-[.04em] px-3 py-3 rounded-xl border transition-all text-left ${
                       planId === p.id
-                        ? 'bg-[#00B18F]/10 border-[#00B18F] text-white'
-                        : 'border-white/[0.1] text-[#777] hover:border-white/20'
+                        ? 'bg-[#00B18F]/10 border-[#00B18F] text-[#0D0D0D]'
+                        : 'border-[#0D0D0D]/15 text-[#6B6860] hover:border-[#0D0D0D]/30'
                     }`}
                   >
-                    <div className={`text-[10px] font-bold tracking-[.08em] uppercase mb-0.5 ${planId === p.id ? 'text-[#00B18F]' : 'text-[#555]'}`}>
+                    <div className={`text-[10px] font-bold tracking-[.08em] uppercase mb-0.5 ${planId === p.id ? 'text-[#00B18F]' : 'text-[#888]'}`}>
                       {p.machine}
                     </div>
                     <div>{p.label.split('·')[1].trim()}</div>
-                    <div className={`text-[13px] mt-0.5 ${planId === p.id ? 'text-white' : 'text-[#999]'}`}>
+                    <div className={`text-[13px] mt-0.5 ${planId === p.id ? 'text-[#0D0D0D]' : 'text-[#888]'}`}>
                       AED {p.price.toLocaleString()}/mo
                     </div>
                   </button>
                 ))}
               </div>
-              <p className="font-space text-[11px] text-[#555] mt-2">
+              <p className="font-space text-[11px] text-[#888] mt-2">
                 Machine + fresh specialty coffee included monthly
               </p>
             </div>
@@ -244,47 +227,36 @@ export default function ROICalculatorSection() {
           {/* Right — Output */}
           <div className="flex flex-col gap-4">
 
-            {/* Hero savings number — animates via useCountUp */}
-            <div className={`rounded-3xl p-8 relative overflow-hidden transition-all duration-300 ${
+            {/* Hero savings */}
+            <div className={`rounded-3xl p-8 relative overflow-hidden transition-all duration-300 border shadow-sm ${
               isPositive
-                ? 'bg-gradient-to-br from-[#C8A96E]/10 to-[#C8A96E]/5 border border-[#C8A96E]/30'
-                : 'bg-white/[0.04] border border-white/10'
+                ? 'bg-gradient-to-br from-[#FBF6EC] to-white border-[#C8A96E]/30'
+                : 'bg-white border-[#0D0D0D]/[0.08]'
             }`}>
               {isPositive && (
-                <div className="absolute top-0 right-0 w-[200px] h-[200px] rounded-full opacity-10 pointer-events-none"
+                <div className="absolute top-0 right-0 w-[200px] h-[200px] rounded-full opacity-20 pointer-events-none"
                   style={{ background: 'radial-gradient(ellipse, #C8A96E 0%, transparent 70%)' }} />
               )}
               <p className="font-space text-[11px] font-bold tracking-[.12em] uppercase text-[#C8A96E] mb-2">
                 {isPositive ? '12-Month Savings' : '12-Month Difference'}
               </p>
-              <p className={`font-serif font-semibold leading-none text-[64px] tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#888]'}`}>
+              <p className={`font-serif font-semibold leading-none text-[64px] tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#0D0D0D]'}`}>
                 {isPositive ? '+' : ''}{fmt(animatedAnnual)}
               </p>
-              <p className="font-space text-[13px] text-[#888] mt-3 leading-[1.5]">
+              <p className="font-space text-[13px] text-[#6B6860] mt-3 leading-[1.5]">
                 {isPositive
                   ? `That's ${fmt(animatedMonthly)} back in your pocket every single month.`
-                  : `Switch from ${METHODS.find(m=>m.id===method)?.label.toLowerCase()} to café pricing to see larger savings.`
+                  : `Switch from ${METHODS.find(m => m.id === method)?.label.toLowerCase()} to café pricing to see larger savings.`
                 }
               </p>
             </div>
 
             {/* Stat cards */}
             <div className="grid grid-cols-2 gap-4">
-              <StatCard
-                label="What You Pay Now"
-                value={fmt(calc.currentMonthly)}
-                sub={`${calc.cupsPerDay} cups/day · 30 days`}
-                accent="none"
-              />
-              <StatCard
-                label="Cypher Subscription"
-                value={fmt(calc.subMonthly)}
-                sub="Machine + beans included"
-                accent="teal"
-              />
+              <StatCard label="What You Pay Now" value={fmt(calc.currentMonthly)} sub={`${calc.cupsPerDay} cups/day · 30 days`} accent="none" />
+              <StatCard label="Cypher Subscription" value={fmt(calc.subMonthly)} sub="Machine + beans included" accent="teal" />
             </div>
 
-            {/* Monthly savings — also animates */}
             <StatCard
               label="Monthly Savings"
               value={isPositive ? `+${fmt(animatedMonthly)}` : fmt(animatedMonthly)}
@@ -292,21 +264,21 @@ export default function ROICalculatorSection() {
               accent={isPositive ? 'teal' : 'none'}
             />
 
-            {/* Break-even indicator */}
+            {/* Break-even */}
             {isPositive ? (
-              <div className="bg-[#00B18F]/5 border border-[#00B18F]/20 rounded-2xl px-6 py-4 flex items-center gap-3 transition-all duration-300">
+              <div className="bg-[#00B18F]/[0.07] border border-[#00B18F]/25 rounded-2xl px-6 py-4 flex items-center gap-3 transition-all duration-300">
                 <span className="text-[28px]">🏆</span>
                 <div>
                   <p className="font-space text-[12px] font-semibold text-[#00B18F] tracking-[.05em]">
                     Saving from month 1 — no break-even wait
                   </p>
-                  <p className="font-space text-[11px] text-[#666] mt-0.5">
+                  <p className="font-space text-[11px] text-[#6B6860] mt-0.5">
                     At {calc.cupsPerDay} cups/day from {METHODS.find(m => m.id === method)?.label}, the subscription is cheaper immediately.
                   </p>
                 </div>
               </div>
             ) : calc.breakEvenMonths !== null ? (
-              <div className="bg-white/[0.04] border border-[#C8A96E]/25 rounded-2xl px-6 py-4 transition-all duration-300">
+              <div className="bg-white border border-[#C8A96E]/30 rounded-2xl px-6 py-4 shadow-sm transition-all duration-300">
                 <div className="flex items-center justify-between mb-2">
                   <p className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-[#C8A96E]">
                     Break-Even Point
@@ -316,20 +288,19 @@ export default function ROICalculatorSection() {
                     <span className="font-space text-[13px] font-normal text-[#888] ml-1">months</span>
                   </span>
                 </div>
-                {/* Progress bar */}
-                <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                <div className="h-1.5 bg-[#0D0D0D]/[0.08] rounded-full overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-[#C8A96E] to-[#e8c98e] rounded-full transition-all duration-700"
                     style={{ width: `${Math.min(100, (1 / calc.breakEvenMonths) * 100 * 3)}%` }}
                   />
                 </div>
-                <p className="font-space text-[11px] text-[#666] mt-2">
+                <p className="font-space text-[11px] text-[#888] mt-2">
                   After {calc.breakEvenMonths} months the {plan.machine} (AED {calc.machinePrice.toLocaleString()}) is effectively paid for — then your coffee is cheaper than {METHODS.find(m => m.id === method)?.label.toLowerCase()} forever.
                 </p>
               </div>
             ) : (
-              <div className="bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4">
-                <p className="font-space text-[12px] text-[#666]">
+              <div className="bg-white border border-[#0D0D0D]/[0.08] rounded-2xl px-6 py-4 shadow-sm">
+                <p className="font-space text-[12px] text-[#6B6860]">
                   💡 Try the Café comparison — most café drinkers save <span className="text-[#00B18F] font-semibold">AED 1,000+</span> per year with a Cypher subscription.
                 </p>
               </div>
@@ -347,8 +318,7 @@ export default function ROICalculatorSection() {
           </div>
         </div>
 
-        {/* Bottom footnote */}
-        <p className="text-center font-space text-[11px] text-[#444] mt-10">
+        <p className="text-center font-space text-[11px] text-[#999] mt-10">
           Estimates based on 30 days/month. Café prices: espresso AED 18, cappuccino AED 25. Capsule AED 3.70/cup. Home beans AED 3.25/cup. Subscription includes machine + fresh specialty coffee beans.
         </p>
       </div>

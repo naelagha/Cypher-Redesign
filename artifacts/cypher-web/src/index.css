@@ -167,7 +167,7 @@
   width: 100%;
   height: 4px;
   border-radius: 2px;
-  background: #222;
+  background: #DDD8D0;
   outline: none;
   cursor: pointer;
 }
@@ -190,7 +190,7 @@
 .cypher-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(to right, #00B18F var(--range-progress, 0%), #222 var(--range-progress, 0%));
+  background: linear-gradient(to right, #00B18F var(--range-progress, 0%), #DDD8D0 var(--range-progress, 0%));
 }
 .cypher-range::-moz-range-thumb {
   width: 20px;
@@ -204,5 +204,5 @@
 .cypher-range::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: #222;
+  background: #DDD8D0;
 }
