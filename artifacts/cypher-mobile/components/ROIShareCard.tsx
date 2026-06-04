@@ -592,6 +592,7 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [shareStatus, setShareStatus] = useState<"idle" | "capturing" | "done" | "error">("idle");
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const reduceMotion = useReducedMotion();
 
   const openPreview = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -644,6 +645,9 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
         UTI: "public.png",
       });
 
+      if (!reduceMotion) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      }
       setShareStatus("done");
       setTimeout(() => {
         setPreviewOpen(false);
@@ -652,7 +656,7 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
     } catch {
       setShareStatus("error");
     }
-  }, [shareStatus, captureImage]);
+  }, [shareStatus, captureImage, reduceMotion]);
 
   const handleSaveToPhotos = useCallback(async () => {
     if (saveStatus === "saving") return;
@@ -665,7 +669,9 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
       const { status } = await MediaLibrary.requestPermissionsAsync();
       if (status !== "granted") {
         setSaveStatus("denied");
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        if (!reduceMotion) {
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        }
         setTimeout(() => setSaveStatus("idle"), 2500);
         return;
       }
@@ -673,17 +679,21 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
       await MediaLibrary.saveToLibraryAsync(uri);
 
       setSaveStatus("saved");
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      if (!reduceMotion) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      }
       setTimeout(() => {
         setSaveStatus("idle");
         setPreviewOpen(false);
       }, 1500);
     } catch {
       setSaveStatus("error");
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      if (!reduceMotion) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      }
       setTimeout(() => setSaveStatus("idle"), 2000);
     }
-  }, [saveStatus, captureImage]);
+  }, [saveStatus, captureImage, reduceMotion]);
 
   return (
     <>
