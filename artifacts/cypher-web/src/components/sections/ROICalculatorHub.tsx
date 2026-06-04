@@ -405,10 +405,7 @@ const DEFAULT_DRINKS: DrinkEntry[] = [
 
 function CoffeeSavingsTab() {
   const [drinks, setDrinks] = useState<DrinkEntry[]>(() => {
-    // 1. localStorage
-    const saved = lsGet<{ drinks: DrinkEntry[] }>(LS_KEYS.coffee);
-    if (saved?.drinks && Array.isArray(saved.drinks) && saved.drinks.length > 0) return saved.drinks;
-    // 2. URL params
+    // 1. URL params (shared link takes priority)
     const raw = getSearchParams().get('drinks');
     if (raw) {
       try {
@@ -425,14 +422,21 @@ function CoffeeSavingsTab() {
         }
       } catch { /* ignore malformed params */ }
     }
+    // 2. localStorage
+    const saved = lsGet<{ drinks: DrinkEntry[] }>(LS_KEYS.coffee);
+    if (saved?.drinks && Array.isArray(saved.drinks) && saved.drinks.length > 0) return saved.drinks;
     // 3. defaults
     return DEFAULT_DRINKS;
   });
   const [kg, setKg] = useState<number>(() => {
+    // 1. URL params
+    const urlKg = Number(getSearchParams().get('kg'));
+    if (KG_OPTIONS.includes(urlKg)) return urlKg;
+    // 2. localStorage
     const saved = lsGet<{ kg: number }>(LS_KEYS.coffee);
     if (saved?.kg != null && KG_OPTIONS.includes(saved.kg)) return saved.kg;
-    const v = Number(getSearchParams().get('kg'));
-    return KG_OPTIONS.includes(v) ? v : 2;
+    // 3. default
+    return 2;
   });
 
   const skipPersistRef = useRef(false);
@@ -638,15 +642,24 @@ function CoffeeSavingsTab() {
 
 function MachineLeasingTab() {
   const [machineId, setMachineId] = useState<'JL05' | 'JL10'>(() => {
+    // 1. URL params
+    const urlMachine = getSearchParams().get('machine');
+    if (urlMachine === 'JL05' || urlMachine === 'JL10') return urlMachine;
+    // 2. localStorage
     const saved = lsGet<{ machineId: string }>(LS_KEYS.machine);
     if (saved?.machineId === 'JL05' || saved?.machineId === 'JL10') return saved.machineId;
-    return getSearchParams().get('machine') === 'JL10' ? 'JL10' : 'JL05';
+    // 3. default
+    return 'JL05';
   });
   const [months, setMonths] = useState(() => {
+    // 1. URL params
+    const urlMonths = Number(getSearchParams().get('months'));
+    if ([6, 12, 18, 24, 30, 36].includes(urlMonths)) return urlMonths;
+    // 2. localStorage
     const saved = lsGet<{ months: number }>(LS_KEYS.machine);
     if (saved?.months != null && [6, 12, 18, 24, 30, 36].includes(saved.months)) return saved.months;
-    const v = Number(getSearchParams().get('months'));
-    return [6, 12, 18, 24, 30, 36].includes(v) ? v : 24;
+    // 3. default
+    return 24;
   });
 
   const skipPersistRef = useRef(false);
@@ -860,16 +873,24 @@ function ChartTooltip({ active, payload, label, crossoverMonth }: ChartTooltipPr
 
 function Year1ValueTab() {
   const [planId, setPlanId] = useState(() => {
+    // 1. URL params
+    const urlPlan = getSearchParams().get('plan') ?? '';
+    if (SUBSCRIPTION_PLANS.some(p => p.id === urlPlan)) return urlPlan;
+    // 2. localStorage
     const saved = lsGet<{ planId: string }>(LS_KEYS.value);
     if (saved?.planId && SUBSCRIPTION_PLANS.some(p => p.id === saved.planId)) return saved.planId;
-    const v = getSearchParams().get('plan') ?? '';
-    return SUBSCRIPTION_PLANS.some(p => p.id === v) ? v : 'jl05-2kg';
+    // 3. default
+    return 'jl05-2kg';
   });
   const [viewMonths, setViewMonths] = useState<12 | 24 | 36>(() => {
+    // 1. URL params
+    const urlView = Number(getSearchParams().get('view'));
+    if (([12, 24, 36] as number[]).includes(urlView)) return urlView as 12 | 24 | 36;
+    // 2. localStorage
     const saved = lsGet<{ viewMonths: number }>(LS_KEYS.value);
     if (saved?.viewMonths != null && ([12, 24, 36] as number[]).includes(saved.viewMonths)) return saved.viewMonths as 12 | 24 | 36;
-    const v = Number(getSearchParams().get('view'));
-    return ([12, 24, 36] as number[]).includes(v) ? (v as 12 | 24 | 36) : 36;
+    // 3. default
+    return 36;
   });
 
   const skipPersistRef = useRef(false);
