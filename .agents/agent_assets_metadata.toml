@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Ul-EPE6pHwdSGBesI7rWo"
+uri = "file://artifacts/cypher-mobile/assets/images/hero-coffee.png"
+type = "image"
+title = "espresso extraction hero dark"
+
+[[generated]]
+id = "s9G6hLFwZw5l3xrHrUpYw"
+uri = "file://artifacts/cypher-mobile/assets/images/beans-hero.png"
+type = "image"
+title = "premium coffee beans overhead"
+
+[[generated]]
+id = "L3YpJB0YyAT44ijv3vxUY"
+uri = "file://artifacts/cypher-mobile/assets/images/icon.png"
+type = "image"
+title = "cypher coffee app icon teal"
