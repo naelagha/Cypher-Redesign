@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cypher Urban Roastery — Redesign v6b</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#00B18F;--gold:#C8A96E;--black:#0D0D0D;--cream:#F7F4EF}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:#0D0D0D;overflow-x:hidden}
+.announce-bar{background:#0D0D0D;color:#fff;padding:10px 0;overflow:hidden;white-space:nowrap}
+.announce-track{display:inline-flex;animation:marquee 30s linear infinite}
+.announce-track span{padding:0 40px;font-size:12px;letter-spacing:.08em;opacity:.9}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.site-header{background:#fff;border-bottom:1px solid #e8e4de;position:sticky;top:0;z-index:1000;padding:0 48px}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;height:72px;gap:32px}
+.header-logo img{height:52px;width:auto}
+nav{flex:1;display:flex;justify-content:center;gap:8px}
+.nav-item{position:relative}
+.nav-link{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#0D0D0D;text-decoration:none;padding:8px 16px;border-radius:4px;transition:.2s}
+.nav-link:hover,.nav-link.active{color:#00B18F}
+.mega-menu{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e8e4de;border-top:3px solid #00B18F;box-shadow:0 20px 60px rgba(0,0,0,.12);min-width:780px;padding:32px;display:none;gap:32px}
+.nav-item:hover .mega-menu{display:flex}
+.mega-cats{display:flex;flex-direction:column;gap:4px;min-width:160px;border-right:1px solid #f0ede8;padding-right:24px}
+.mega-cat-link{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555;text-decoration:none;padding:8px 12px;border-radius:4px;transition:.2s;white-space:nowrap}
+.mega-cat-link:hover{background:#f7f4ef;color:#00B18F}
+.mega-products{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mega-product{text-align:center;padding:8px;border-radius:8px;cursor:pointer;transition:.2s;border:1px solid transparent}
+.mega-product:hover{border-color:#e8e4de;background:#fafaf8}
+.mega-product img{width:64px;height:64px;object-fit:contain;margin-bottom:6px}
+.mega-product-name{font-size:11px;font-weight:600;color:#0D0D0D;margin-bottom:2px}
+.mega-product-price{font-size:11px;color:#00B18F;font-weight:700;margin-bottom:6px}
+.mega-product-btn{background:#00B18F;color:#fff;border:none;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:.04em;padding:4px 10px;cursor:pointer;transition:.2s;width:100%}
+.mega-product-btn:hover{background:#009478}
+.mega-footer{margin-top:16px;padding-top:16px;border-top:1px solid #f0ede8;display:flex;gap:16px}
+.mega-footer a{font-size:12px;font-weight:600;color:#00B18F;text-decoration:none;letter-spacing:.04em}
+.header-actions{display:flex;align-items:center;gap:16px;margin-left:auto}
+.btn-subscribe{background:#00B18F;color:#fff;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;padding:10px 20px;cursor:pointer;transition:.2s;text-transform:uppercase}
+.btn-subscribe:hover{background:#009478}
+.header-icon{background:none;border:none;cursor:pointer;color:#0D0D0D;padding:6px;font-size:18px}
+.hero-slider{position:relative;height:640px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-nav{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.slide-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s}
+.slide-dot.active{background:#fff;width:24px;border-radius:3px}
+.hero-cta{position:absolute;bottom:48px;left:64px;z-index:10}
+.hero-cta a{background:#00B18F;color:#fff;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;padding:14px 32px;border-radius:6px;text-transform:uppercase;transition:.2s;display:inline-block}
+.hero-cta a:hover{background:#009478;transform:translateY(-1px)}
+.roast-strip{background:#00B18F;padding:18px 48px}
+.roast-strip-inner{max-width:1400px;margin:0 auto;display:flex;justify-content:space-around;align-items:center}
+.roast-item{text-align:center;color:#fff}
+.roast-item-icon{font-size:20px;margin-bottom:4px}
+.roast-item-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.roast-item-sub{font-size:11px;opacity:.8;white-space:nowrap}
+.products-section{padding:80px 48px;background:#fff}
+.products-inner{max-width:1400px;margin:0 auto}
+.products-header{display:flex;align-items:center;margin-bottom:32px}
+.products-header h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600}
+.products-header h2 em{color:#C8A96E;font-style:italic}
+.products-header a{font-size:12px;font-weight:600;letter-spacing:.06em;color:#00B18F;text-decoration:none;text-transform:uppercase;margin-left:auto}
+.filter-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.filter-tab{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;padding:8px 18px;border-radius:20px;border:1.5px solid #e8e4de;background:#fff;color:#555;cursor:pointer;transition:.2s;text-transform:uppercase}
+.filter-tab:hover{border-color:#00B18F;color:#00B18F}
+.filter-tab.active{background:#00B18F;border-color:#00B18F;color:#fff}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.product-card{background:#fff;border:1px solid #f0ede8;border-radius:12px;overflow:hidden;transition:.3s;position:relative}
+.product-card:hover{box-shadow:0 12px 40px rgba(0,0,0,.1);transform:translateY(-3px)}
+.card-badge{position:absolute;top:12px;left:12px;z-index:2;background:#00B18F;color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:10px;text-transform:uppercase}
+.card-badge.gold{background:#C8A96E}
+.card-badge.dark{background:#0D0D0D}
+.card-img{height:200px;background:#f7f4ef;display:flex;align-items:center;justify-content:center;padding:16px}
+.card-img img{width:100%;height:100%;object-fit:contain}
+.card-body{padding:16px}
+.card-origin{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:4px}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#0D0D0D;margin-bottom:2px}
+.card-country{font-size:12px;color:#999;margin-bottom:10px}
+.card-notes{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.note-pill{font-size:10px;color:#666;background:#f7f4ef;border:1px solid #e8e4de;padding:2px 8px;border-radius:10px}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-price{font-size:18px;font-weight:700;color:#0D0D0D}
+.card-atc{background:#00B18F;color:#fff;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;padding:8px 14px;cursor:pointer;transition:.2s;text-transform:uppercase}
+.card-atc:hover{background:#009478}
+.flavour-section{background:#0D0D0D;padding:80px 48px}
+.flavour-inner{max-width:1400px;margin:0 auto}
+.flavour-header{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
+.flavour-header h2{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600;color:#fff}
+.flavour-header h2 em{color:#C8A96E;font-style:italic}
+.flavour-header a{font-size:12px;font-weight:600;letter-spacing:.06em;color:#00B18F;text-decoration:none;text-transform:uppercase;margin-left:auto}
+.flavour-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.flavour-panel{position:relative;overflow:hidden;min-height:400px;cursor:pointer}
+.flavour-panel:hover .flavour-overlay{background:rgba(0,0,0,.65)}
+.flavour-panel img{width:100%;height:100%;object-fit:contain;background:#111}
+.flavour-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);padding:32px;display:flex;flex-direction:column;justify-content:flex-end;transition:.3s}
+.flavour-roast-badge{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00B18F;margin-bottom:8px}
+.flavour-name{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:#fff;margin-bottom:4px}
+.flavour-origin{font-size:13px;color:#aaa;margin-bottom:12px}
+.flavour-notes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.flavour-note{font-size:11px;color:#ddd;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:3px 10px;border-radius:12px}
+.flavour-row{display:flex;align-items:center;gap:12px}
+.flavour-price{font-size:22px;font-weight:700;color:#fff}
+.flavour-btn{background:#00B18F;color:#fff;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;padding:10px 18px;cursor:pointer;transition:.2s;text-transform:uppercase}
+.flavour-btn:hover{background:#009478}
+.collections-section{padding:80px 48px;background:#fff}
+.collections-inner{max-width:1400px;margin:0 auto}
+.collections-header{display:flex;align-items:center;margin-bottom:32px}
+.collections-header h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600}
+.collections-header h2 em{color:#C8A96E;font-style:italic}
+.collections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.collection-tile{position:relative;border-radius:12px;overflow:hidden;height:300px;cursor:pointer}
+.collection-tile:hover .collection-overlay{background:rgba(0,0,0,.5)}
+.collection-tile img{width:100%;height:100%;object-fit:contain;background:#f7f4ef}
+.collection-overlay{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.3s}
+.collection-label{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#fff;margin-bottom:8px}
+.collection-sub{font-size:12px;color:rgba(255,255,255,.8);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.collection-btn{background:rgba(255,255,255,.2);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 20px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.academy-section{background:#0a0a0a}
+.academy-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr}
+.academy-img{position:relative;overflow:hidden;min-height:520px}
+.academy-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.academy-content{background:#0a0a0a;padding:72px 64px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow-teal{color:#00B18F}
+.academy-title{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;color:#fff;line-height:1.1;margin-bottom:20px}
+.academy-title em{color:#C8A96E;font-style:italic}
+.academy-desc{font-size:15px;color:#aaa;line-height:1.7;margin-bottom:32px}
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
+.course-card{background:#111;border:1px solid #222;border-radius:8px;padding:16px;display:flex;align-items:center;gap:10px;transition:.2s}
+.course-card:hover{border-color:#00B18F}
+.course-icon{width:28px;height:28px;flex-shrink:0;color:#00B18F}.course-icon svg{width:100%;height:100%;display:block}
+.course-label{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ccc}
+.academy-cta{background:#00B18F;color:#fff;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;padding:16px 32px;cursor:pointer;transition:.2s;text-transform:uppercase;text-align:center;display:block;text-decoration:none;width:100%}
+.academy-cta:hover{background:#009478}
+.nabtih-section{padding:80px 48px;background:#F7F4EF}
+.nabtih-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.nabtih-media{border-radius:12px;overflow:hidden}
+.nabtih-media img{width:100%;height:500px;object-fit:cover}
+.nabtih-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C8A96E;margin-bottom:16px}
+.nabtih-title{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;color:#0D0D0D;line-height:1.1;margin-bottom:20px}
+.nabtih-title em{color:#C8A96E;font-style:italic}
+.nabtih-desc{font-size:15px;color:#666;line-height:1.7;margin-bottom:32px}
+.nabtih-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.nabtih-tag{font-size:12px;font-weight:600;background:#fff;border:1.5px solid #e8e4de;color:#555;padding:6px 14px;border-radius:20px}
+.nabtih-cta{background:#0D0D0D;color:#fff;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;padding:16px 32px;cursor:pointer;transition:.2s;text-transform:uppercase}
+.nabtih-cta:hover{background:#00B18F}
+.merch-section{padding:72px 48px;background:#0D0D0D}
+.merch-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:64px}
+.merch-content{flex:1}
+.merch-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C8A96E;margin-bottom:16px}
+.merch-title{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;color:#fff;line-height:1.1;margin-bottom:20px}
+.merch-title em{color:#C8A96E;font-style:italic}
+.merch-desc{font-size:15px;color:#888;line-height:1.7;margin-bottom:32px}
+.merch-cta{background:#fff;color:#0D0D0D;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;padding:16px 32px;cursor:pointer;transition:.2s;text-transform:uppercase}
+.merch-cta:hover{background:#C8A96E}
+.merch-images{display:flex;gap:16px}
+.merch-img-wrap{width:180px;height:220px;background:#1a1a1a;border-radius:8px;overflow:hidden;flex-shrink:0}
+.merch-img-wrap img{width:100%;height:100%;object-fit:contain;padding:16px}
+.about-section{padding:80px 48px;background:#fff}
+.about-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-media{border-radius:12px;overflow:hidden}
+.about-media img{width:100%;height:460px;object-fit:cover}
+.about-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#00B18F;margin-bottom:16px}
+.about-title{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;color:#0D0D0D;line-height:1.1;margin-bottom:20px}
+.about-title em{color:#C8A96E;font-style:italic}
+.about-desc{font-size:15px;color:#666;line-height:1.7;margin-bottom:32px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.about-stat-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:#00B18F;margin-bottom:4px}
+.about-stat-label{font-size:13px;color:#888}
+.about-cta{background:#0D0D0D;color:#fff;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;padding:16px 32px;cursor:pointer;transition:.2s;text-transform:uppercase}
+.about-cta:hover{background:#00B18F}
+.subscription-section{background:linear-gradient(135deg,#0D0D0D 0%,#0f2520 100%);padding:80px 48px}
+.subscription-inner{max-width:900px;margin:0 auto;text-align:center}
+.sub-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#00B18F;margin-bottom:16px}
+.sub-title{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;color:#fff;margin-bottom:16px}
+.sub-title em{color:#C8A96E;font-style:italic}
+.sub-desc{font-size:16px;color:#aaa;line-height:1.6;margin-bottom:16px}
+.sub-value{font-size:14px;font-weight:600;color:#C8A96E;letter-spacing:.04em;margin-bottom:40px}
+.sub-form{display:flex;gap:12px;max-width:500px;margin:0 auto 24px}
+.sub-input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:14px 18px;color:#fff;font-size:14px;outline:none}
+.sub-input::placeholder{color:rgba(255,255,255,.4)}
+.sub-btn{background:#00B18F;color:#fff;border:none;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;padding:14px 24px;cursor:pointer;transition:.2s;text-transform:uppercase;white-space:nowrap}
+.sub-btn:hover{background:#009478}
+.sub-note{font-size:12px;color:#666}
+.site-footer{background:#0a0a0a;padding:64px 48px 32px;border-top:1px solid #1a1a1a}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand-logo img{height:52px;width:auto;margin-bottom:16px;opacity:.9}
+.footer-tagline{font-size:14px;color:#888;line-height:1.6;margin-bottom:20px}
+.footer-socials{display:flex;gap:12px}
+.footer-social{width:36px;height:36px;border-radius:50%;border:1px solid #333;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px;text-decoration:none;transition:.2s}
+.footer-social:hover{border-color:#00B18F;color:#00B18F}
+.footer-col h4{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:#888;text-decoration:none;margin-bottom:8px;transition:.2s}
+.footer-col a:hover{color:#00B18F}
+.footer-bottom{border-top:1px solid #1a1a1a;padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:12px;color:#555}
+.footer-payments{display:flex;gap:8px}
+.payment-badge{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:4px;padding:3px 8px;font-size:11px;color:#666;font-weight:600}
+.v-badge{position:fixed;bottom:20px;right:20px;background:#C8A96E;color:#0D0D0D;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;z-index:9999}
+
+</style>
+<style id="cypher-artwork-fix">
+/* Tee images in merch section */
+img[src*="RESILIENCE-BACK"], img[src*="THECYPHER-BACK"], img[src*="THECODE-BACK"] {
+  width: 100% !important; height: 100% !important;
+  min-height: 340px !important; object-fit: cover !important;
+  object-position: center top !important; display: block !important;
+  max-height: none !important;
+}
+/* Nabtih banner */
+img[src*="NABTIH"], img[src*="nabtih"], img[alt*="Nabtih"] {
+  width: 100% !important; height: auto !important;
+  object-fit: cover !important; display: block !important;
+}
+</style>
+</head>
+<body>
+
+<div class="announce-bar"><div class="announce-track"><span>☕ FRESHLY ROASTED WEEKLY &nbsp;·&nbsp; SPECIALTY GRADE ARABICA &nbsp;·&nbsp; SHIPS WORLDWIDE &nbsp;·&nbsp; FREE SHIPPING OVER AED 150 &nbsp;·&nbsp; DIRECT TRADE · ETHICALLY SOURCED &nbsp;·&nbsp; ROASTING SINCE 2017 &nbsp;·&nbsp; UAE'S #1 SPECIALTY ROASTERY</span><span>☕ FRESHLY ROASTED WEEKLY &nbsp;·&nbsp; SPECIALTY GRADE ARABICA &nbsp;·&nbsp; SHIPS WORLDWIDE &nbsp;·&nbsp; FREE SHIPPING OVER AED 150 &nbsp;·&nbsp; DIRECT TRADE · ETHICALLY SOURCED &nbsp;·&nbsp; ROASTING SINCE 2017 &nbsp;·&nbsp; UAE'S #1 SPECIALTY ROASTERY</span></div></div>
+<header class="site-header"><div class="header-inner">
+  <a href="#" class="header-logo"><img src="https://www.bycypher.com/cdn/shop/files/CYP_new_Logo_2022_1_170x.png?v=1645780332" alt="Cypher Urban Roastery"></a>
+  <nav>
+    <div class="nav-item"><a href="#" class="nav-link active">SHOP</a>
+      <div class="mega-menu">
+        <div class="mega-cats"><a href="#" class="mega-cat-link">Single Origins</a><a href="#" class="mega-cat-link">Blends</a><a href="#" class="mega-cat-link">Capsules</a><a href="#" class="mega-cat-link">Drip Box</a><a href="#" class="mega-cat-link">Cold Brew</a><a href="#" class="mega-cat-link">Bundles</a><a href="#" class="mega-cat-link">Accessories</a></div>
+        <div style="flex:1">
+          <div class="mega-products">
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png" alt="Chanzo"><div class="mega-product-name">Chanzo</div><div class="mega-product-price">AED 65</div><button class="mega-product-btn">ADD TO CART</button></div>
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/GUJI2026.png" alt="Guji"><div class="mega-product-name">Guji Ethiopia</div><div class="mega-product-price">AED 65</div><button class="mega-product-btn">ADD TO CART</button></div>
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/MESELE.png" alt="Mesele"><div class="mega-product-name">Mesele</div><div class="mega-product-price">AED 80</div><button class="mega-product-btn">ADD TO CART</button></div>
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/HOUSEBLEND-3BROZ.png" alt="3BRoz"><div class="mega-product-name">3BRoz Blend</div><div class="mega-product-price">AED 58</div><button class="mega-product-btn">ADD TO CART</button></div>
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/BRAZIL-ILFENOMENO.png" alt="Il Fenomeno"><div class="mega-product-name">Il Fenomeno</div><div class="mega-product-price">AED 65</div><button class="mega-product-btn">ADD TO CART</button></div>
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/SAMYO2024-2.png" alt="Samyo"><div class="mega-product-name">Samyo</div><div class="mega-product-price">AED 65</div><button class="mega-product-btn">ADD TO CART</button></div>
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/WEBSITETEMPLATE_KIEF.png" alt="Kief"><div class="mega-product-name">Kief Burundi</div><div class="mega-product-price">AED 65</div><button class="mega-product-btn">ADD TO CART</button></div>
+            <div class="mega-product"><img src="https://www.bycypher.com/cdn/shop/files/HOUSEBLEND-NURBLEND.png" alt="Nur"><div class="mega-product-name">Nur Blend</div><div class="mega-product-price">AED 65</div><button class="mega-product-btn">ADD TO CART</button></div>
+          </div>
+          <div class="mega-footer"><a href="#">View All Coffees ↗</a><a href="#">Coffee Quiz — Find Your Roast ↗</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item"><a href="#" class="nav-link">ACADEMY</a></div>
+    <div class="nav-item"><a href="#" class="nav-link">SUBSCRIPTION</a></div>
+    <div class="nav-item"><a href="#" class="nav-link">ABOUT US</a></div>
+    <div class="nav-item"><a href="#" class="nav-link">COFFEE QUIZ</a></div>
+  </nav>
+  <div class="header-actions"><button class="btn-subscribe">SUBSCRIBE</button><button class="header-icon">🔍</button><button class="header-icon">👤</button><button class="header-icon">🛒</button></div>
+</div></header>
+
+<section class="hero-slider" id="hero">
+  <div class="slide active"><img src="https://www.bycypher.com/cdn/shop/files/CYPHER_JETTINO_WEBSITE_BANNER_V4-01.png" alt="Hero 1"></div>
+  <div class="slide"><img src="https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png" alt="Hero 2"></div>
+  <div class="slide"><img src="https://www.bycypher.com/cdn/shop/files/REUSEABLE_CUP_WEBSITE_BANNER_FINAL_1.png" alt="Hero 3"></div>
+  <div class="slide"><img src="https://www.bycypher.com/cdn/shop/files/DRIP_BOX_WEBSITE_BANNER_JULY.png" alt="Hero 4"></div>
+  <div class="slide"><img src="https://www.bycypher.com/cdn/shop/files/JUNE_WEB_BANNER-01_NEW_1.jpg" alt="Hero 5"></div>
+  <div class="slide-nav" id="dots">
+    <div class="slide-dot active" onclick="goSlide(0)"></div>
+    <div class="slide-dot" onclick="goSlide(1)"></div>
+    <div class="slide-dot" onclick="goSlide(2)"></div>
+    <div class="slide-dot" onclick="goSlide(3)"></div>
+    <div class="slide-dot" onclick="goSlide(4)"></div>
+  </div>
+  <div class="hero-cta"><a href="#">SHOP COFFEE BEANS →</a></div>
+</section>
+
+<div class="roast-strip"><div class="roast-strip-inner">
+  <div class="roast-item"><div class="roast-item-icon">☕</div><div class="roast-item-title">Freshly Roasted</div><div class="roast-item-sub">Never Pre-Packaged</div></div>
+  <div class="roast-item"><div class="roast-item-icon">🌍</div><div class="roast-item-title">Ships Worldwide</div><div class="roast-item-sub">Free over AED 150</div></div>
+  <div class="roast-item"><div class="roast-item-icon">⭐</div><div class="roast-item-title">4.8/5 Stars</div><div class="roast-item-sub">3,200+ Reviews</div></div>
+  <div class="roast-item"><div class="roast-item-icon">🌱</div><div class="roast-item-title">Ethically Sourced</div><div class="roast-item-sub">Direct Trade</div></div>
+  <div class="roast-item"><div class="roast-item-icon">🏆</div><div class="roast-item-title">Specialty Grade</div><div class="roast-item-sub">Roasting Since 2017</div></div>
+</div></div>
+
+<section class="products-section"><div class="products-inner">
+  <div class="products-header"><h2>Shop <em>Coffee Beans</em></h2><a href="#">VIEW ALL →</a></div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterProducts('all',this)">ALL</button>
+    <button class="filter-tab" onclick="filterProducts('single',this)">SINGLE ORIGIN</button>
+    <button class="filter-tab" onclick="filterProducts('blend',this)">BLENDS</button>
+    <button class="filter-tab" onclick="filterProducts('light',this)">LIGHT ROAST</button>
+    <button class="filter-tab" onclick="filterProducts('medium',this)">MEDIUM ROAST</button>
+    <button class="filter-tab" onclick="filterProducts('specialty',this)">SPECIALTY</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <div class="product-card" data-type="single light"><div class="card-badge">LIGHT</div><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png" alt="Chanzo"></div><div class="card-body"><div class="card-origin">Single Origin · Uganda</div><div class="card-name">Chanzo</div><div class="card-country">Washed · Light Roast</div><div class="card-notes"><span class="note-pill">Black Tea</span><span class="note-pill">Bergamot</span><span class="note-pill">Lemon</span></div><div class="card-footer"><span class="card-price">AED 65</span><button class="card-atc">ADD TO CART</button></div></div></div>
+    <div class="product-card" data-type="single light specialty"><div class="card-badge" style="background:#C8A96E">SPECIALTY</div><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/GUJI2026.png" alt="Guji"></div><div class="card-body"><div class="card-origin">Single Origin · Ethiopia</div><div class="card-name">Guji</div><div class="card-country">Natural · Light-Medium</div><div class="card-notes"><span class="note-pill">Blueberry</span><span class="note-pill">Jasmine</span><span class="note-pill">Dark Chocolate</span></div><div class="card-footer"><span class="card-price">AED 65</span><button class="card-atc">ADD TO CART</button></div></div></div>
+    <div class="product-card" data-type="single light specialty"><div class="card-badge gold">PREMIUM</div><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/MESELE.png" alt="Mesele"></div><div class="card-body"><div class="card-origin">Single Origin · Ethiopia</div><div class="card-name">Mesele</div><div class="card-country">Natural · Light</div><div class="card-notes"><span class="note-pill">Raspberry</span><span class="note-pill">Rose</span><span class="note-pill">Caramel</span></div><div class="card-footer"><span class="card-price">AED 80</span><button class="card-atc">ADD TO CART</button></div></div></div>
+    <div class="product-card" data-type="single medium"><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/BRAZIL-ILFENOMENO.png" alt="Il Fenomeno"></div><div class="card-body"><div class="card-origin">Single Origin · Brazil</div><div class="card-name">Il Fenomeno</div><div class="card-country">Natural · Medium</div><div class="card-notes"><span class="note-pill">Hazelnut</span><span class="note-pill">Milk Chocolate</span><span class="note-pill">Brown Sugar</span></div><div class="card-footer"><span class="card-price">AED 65</span><button class="card-atc">ADD TO CART</button></div></div></div>
+    <div class="product-card" data-type="single medium"><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/MAGNIFICO.png" alt="Magnifico"></div><div class="card-body"><div class="card-origin">Single Origin · Brazil</div><div class="card-name">Magnifico</div><div class="card-country">Natural · Medium</div><div class="card-notes"><span class="note-pill">Almond</span><span class="note-pill">Toffee</span><span class="note-pill">Dark Cherry</span></div><div class="card-footer"><span class="card-price">AED 65</span><button class="card-atc">ADD TO CART</button></div></div></div>
+    <div class="product-card" data-type="single medium specialty"><div class="card-badge dark">LIMITED</div><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/WEBSITETEMPLATE_KIEF.png" alt="Kief"></div><div class="card-body"><div class="card-origin">Single Origin · Burundi</div><div class="card-name">Kief</div><div class="card-country">Washed · Medium</div><div class="card-notes"><span class="note-pill">Plum</span><span class="note-pill">Red Apple</span><span class="note-pill">Brown Sugar</span></div><div class="card-footer"><span class="card-price">AED 65</span><button class="card-atc">ADD TO CART</button></div></div></div>
+    <div class="product-card" data-type="blend medium"><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/HOUSEBLEND-3BROZ.png" alt="3BRoz"></div><div class="card-body"><div class="card-origin">Signature Blend</div><div class="card-name">3BRoz</div><div class="card-country">Espresso Blend · Medium</div><div class="card-notes"><span class="note-pill">Dark Chocolate</span><span class="note-pill">Caramel</span><span class="note-pill">Nuts</span></div><div class="card-footer"><span class="card-price">AED 58</span><button class="card-atc">ADD TO CART</button></div></div></div>
+    <div class="product-card" data-type="blend light specialty"><div class="card-img"><img src="https://www.bycypher.com/cdn/shop/files/HOUSEBLEND-NURBLEND.png" alt="Nur Blend"></div><div class="card-body"><div class="card-origin">House Blend</div><div class="card-name">Nur Blend</div><div class="card-country">Omni Blend · Light-Med</div><div class="card-notes"><span class="note-pill">Honey</span><span class="note-pill">Citrus</span><span class="note-pill">Milk Chocolate</span></div><div class="card-footer"><span class="card-price">AED 65</span><button class="card-atc">ADD TO CART</button></div></div></div>
+  </div>
+</div></section>
+
+<section class="flavour-section"><div class="flavour-inner">
+  <div class="flavour-header"><h2>Know Your <em>Flavour</em></h2><a href="#">TAKE THE COFFEE QUIZ ↗</a></div>
+  <div class="flavour-grid">
+    <div class="flavour-panel"><img src="https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png" alt="Chanzo"><div class="flavour-overlay"><div class="flavour-roast-badge">SINGLE ORIGIN · LIGHT</div><div class="flavour-name">Chanzo</div><div class="flavour-origin">Uganda · Washed</div><div class="flavour-notes"><span class="flavour-note">Black Tea</span><span class="flavour-note">Bergamot</span><span class="flavour-note">Lemon</span></div><div class="flavour-row"><span class="flavour-price">AED 65</span><button class="flavour-btn">ADD TO CART</button></div></div></div>
+    <div class="flavour-panel"><img src="https://www.bycypher.com/cdn/shop/files/GUJI2026.png" alt="Guji"><div class="flavour-overlay"><div class="flavour-roast-badge">SINGLE ORIGIN · LIGHT-MEDIUM</div><div class="flavour-name">Guji</div><div class="flavour-origin">Ethiopia · Natural</div><div class="flavour-notes"><span class="flavour-note">Blueberry</span><span class="flavour-note">Jasmine</span><span class="flavour-note">Dark Chocolate</span></div><div class="flavour-row"><span class="flavour-price">AED 65</span><button class="flavour-btn">ADD TO CART</button></div></div></div>
+    <div class="flavour-panel"><img src="https://www.bycypher.com/cdn/shop/files/MESELE.png" alt="Mesele"><div class="flavour-overlay"><div class="flavour-roast-badge">PREMIUM · LIGHT</div><div class="flavour-name">Mesele</div><div class="flavour-origin">Ethiopia · Natural</div><div class="flavour-notes"><span class="flavour-note">Raspberry</span><span class="flavour-note">Rose</span><span class="flavour-note">Caramel</span></div><div class="flavour-row"><span class="flavour-price">AED 80</span><button class="flavour-btn">ADD TO CART</button></div></div></div>
+    <div class="flavour-panel"><img src="https://www.bycypher.com/cdn/shop/files/BRAZIL-ILFENOMENO.png" alt="Il Fenomeno"><div class="flavour-overlay"><div class="flavour-roast-badge">SINGLE ORIGIN · MEDIUM</div><div class="flavour-name">Il Fenomeno</div><div class="flavour-origin">Brazil · Natural</div><div class="flavour-notes"><span class="flavour-note">Hazelnut</span><span class="flavour-note">Milk Chocolate</span><span class="flavour-note">Brown Sugar</span></div><div class="flavour-row"><span class="flavour-price">AED 65</span><button class="flavour-btn">ADD TO CART</button></div></div></div>
+  </div>
+</div></section>
+
+<section class="collections-section"><div class="collections-inner">
+  <div class="collections-header"><h2>Shop by <em>Collection</em></h2></div>
+  <div class="collections-grid">
+    <div class="collection-tile"><img src="https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png" alt="Single Origins"><div class="collection-overlay"><div class="collection-label">Single Origins</div><div class="collection-sub">Traceable · Terroir-Driven</div><button class="collection-btn">EXPLORE</button></div></div>
+    <div class="collection-tile"><img src="https://www.bycypher.com/cdn/shop/files/HOUSEBLEND-3BROZ.png" alt="Blends"><div class="collection-overlay"><div class="collection-label">Blends</div><div class="collection-sub">Balanced · Everyday Favourites</div><button class="collection-btn">EXPLORE</button></div></div>
+    <div class="collection-tile"><img src="https://www.bycypher.com/cdn/shop/files/CYPHERDRIPCOFFEEBOX.png" alt="Drip Box"><div class="collection-overlay"><div class="collection-label">Drip Box</div><div class="collection-sub">Brew Anywhere · No Equipment</div><button class="collection-btn">EXPLORE</button></div></div>
+  </div>
+</div></section>
+
+<section class="academy-section"><div class="academy-inner">
+  <div class="academy-img"><img src="https://www.bycypher.com/cdn/shop/files/Untitled-1-01_934fb07e-d20e-4f74-ae60-133d7410dc0d.png?v=1629291791" alt="Cypher Academy — Classes &amp; Training Lab"></div>
+  <div class="academy-content">
+    <p class="eyebrow eyebrow-teal" style="margin-bottom:16px">Cypher Academy</p>
+    <h2 class="academy-title" style="margin-bottom:20px">Master<br>the <em>Craft</em></h2>
+    <p class="academy-desc">From your first pour-over to advanced barista techniques — hands-on workshops and courses designed for every level of coffee lover, at home or in person.</p>
+    <div class="course-grid">
+      <div class="course-card"><span class="course-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 6h12l-4 10H12L8 6z"/>
+  <path d="M12 16v3"/>
+  <path d="M16 16v3"/>
+  <rect x="9" y="19" width="10" height="4" rx="1.5"/>
+  <path d="M10 9h8M9.5 11.5h9"/>
+</svg></span><span class="course-label">Brew &amp; You at Home</span></div>
+      <div class="course-card"><span class="course-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 8h16v3a8 8 0 01-16 0V8z"/>
+  <path d="M10 11v4M14 11v4M18 11v4"/>
+  <path d="M14 19l-5 5M14 19l5 5"/>
+  <circle cx="14" cy="8" r="1"/>
+</svg></span><span class="course-label">Brew School Solo</span></div>
+      <div class="course-card"><span class="course-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="4" width="22" height="15" rx="1.5"/>
+  <path d="M10 23l4-4 4 4"/>
+  <path d="M9 10c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4"/>
+  <path d="M14 10c0 2-1 3-1 3"/>
+</svg></span><span class="course-label">Group In-House Training</span></div>
+      <div class="course-card"><span class="course-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="14" cy="17" r="7"/>
+  <path d="M10 4l2.5 5H14h1.5L18 4l-3 3.5h-2L10 4z"/>
+  <path d="M11 17h6M14 14v6"/>
+</svg></span><span class="course-label">Private Sessions</span></div>
+    </div>
+    <a href="https://www.bycypher.com/pages/classes-training" class="academy-cta">EXPLORE COURSES ↗</a>
+  </div>
+</div></section>
+
+<section class="nabtih-section"><div class="nabtih-inner">
+  <div class="nabtih-media"><img src="https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png" alt="Nabtih by Cypher"></div>
+  <div class="nabtih-content">
+    <p class="nabtih-eyebrow">Nabtih by Cypher</p>
+    <h2 class="nabtih-title">From Farm<br>to <em>Your Table</em></h2>
+    <p class="nabtih-desc">Nabtih sources premium artisan food directly from Palestinian farms — olive oils, spices, ceramics and heritage goods that tell a story. Every purchase supports the farmers who grow it.</p>
+    <div class="nabtih-tags"><span class="nabtih-tag">🫒 Premium Olive Oil</span><span class="nabtih-tag">🌿 Zaatar &amp; Spices</span><span class="nabtih-tag">🎁 Gift Hampers</span><span class="nabtih-tag">🏺 Ceramics</span></div>
+    <button class="nabtih-cta">EXPLORE NABTIH</button>
+  </div>
+</div></section>
+
+<section class="merch-section"><div class="merch-inner">
+  <div class="merch-content">
+    <p class="merch-eyebrow">Cypher Merch</p>
+    <h2 class="merch-title">Wear the<br><em>Culture</em></h2>
+    <p class="merch-desc">Limited-run Cypher apparel for those who live the craft. T-shirts, totes, and accessories made for the specialty coffee community.</p>
+    <button class="merch-cta">SHOP MERCH</button>
+  </div>
+  <div class="merch-images">
+    <div class="merch-img-wrap"><img src="https://www.bycypher.com/cdn/shop/files/THECYPHER-BACK.png" alt="The Cypher Tee"></div>
+    <div class="merch-img-wrap"><img src="https://www.bycypher.com/cdn/shop/files/THECODE-BACK.png" alt="The Code Tee"></div>
+    <div class="merch-img-wrap"><img src="https://www.bycypher.com/cdn/shop/files/Artboard_11_copy_ae1e54b6-df2b-4457-abc9-b869e2ec8e7f.png" alt="Cypher Tee 3"></div>
+  </div>
+</div></section>
+
+<section class="about-section"><div class="about-inner">
+  <div class="about-media"><img src="https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?v=1690180642" alt="About Cypher Urban Roastery"></div>
+  <div class="about-content">
+    <p class="about-eyebrow">Our Story</p>
+    <h2 class="about-title">Rooted in<br><em>Craft &amp; Culture</em></h2>
+    <p class="about-desc">Born in the UAE, Cypher Urban Roastery is a specialty coffee roastery dedicated to sourcing, roasting, and sharing exceptional coffees from farms around the world. From single origins to signature blends, every bag is roasted fresh and packed with intention.</p>
+    <div class="about-stats">
+      <div><div class="about-stat-num">2017</div><div class="about-stat-label">Founded in the UAE</div></div>
+      <div><div class="about-stat-num">12+</div><div class="about-stat-label">Origins Sourced</div></div>
+      <div><div class="about-stat-num">3,200+</div><div class="about-stat-label">Happy Customers</div></div>
+      <div><div class="about-stat-num">4.8★</div><div class="about-stat-label">Average Rating</div></div>
+    </div>
+    <button class="about-cta">OUR STORY →</button>
+  </div>
+</div></section>
+
+<section class="subscription-section"><div class="subscription-inner">
+  <p class="sub-eyebrow">Never Run Out</p>
+  <h2 class="sub-title">Fresh Coffee,<br><em>Every Month</em></h2>
+  <p class="sub-desc">Get your favourite Cypher roast delivered on your schedule — pause, skip or cancel anytime.</p>
+  <p class="sub-value">Save 10% · Free Delivery · Exclusive Subscriber Roasts</p>
+  <div class="sub-form"><input class="sub-input" type="email" placeholder="Your email address"><button class="sub-btn">GET STARTED</button></div>
+  <p class="sub-note">Free to join. Cancel anytime.</p>
+</div></section>
+
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-grid">
+    <div><div class="footer-brand-logo"><img src="https://www.bycypher.com/cdn/shop/files/CYP_new_Logo_2022_1_170x.png?v=1645780332" alt="Cypher Urban Roastery"></div><p class="footer-tagline">UAE's specialty coffee roastery. Sourcing exceptional beans, roasting with craft, serving with purpose.</p><div class="footer-socials"><a href="#" class="footer-social">𝕏</a><a href="#" class="footer-social">f</a><a href="#" class="footer-social">in</a><a href="#" class="footer-social">▶</a></div></div>
+    <div class="footer-col"><h4>Coffee</h4><a href="#">Single Origins</a><a href="#">Blends</a><a href="#">Capsules</a><a href="#">Drip Box</a><a href="#">Cold Brew</a><a href="#">Bundles</a></div>
+    <div class="footer-col"><h4>Explore</h4><a href="#">Academy</a><a href="#">Subscription</a><a href="#">Nabtih</a><a href="#">Coffee Quiz</a><a href="#">About Us</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Shipping Policy</a><a href="#">Returns</a><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Cypher Urban Roastery. All rights reserved.</p><div class="footer-payments"><span class="payment-badge">VISA</span><span class="payment-badge">MC</span><span class="payment-badge">AMEX</span><span class="payment-badge">Apple Pay</span></div></div>
+</div></footer>
+
+<div class="v-badge">★ REDESIGN V6B · 2025</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.slide-dot');
+function goSlide(n){slides[current].classList.remove('active');dots[current].classList.remove('active');current=n;slides[current].classList.add('active');dots[current].classList.add('active');}
+setInterval(()=>goSlide((current+1)%slides.length),4000);
+function filterProducts(type,btn){document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.product-card').forEach(card=>{if(type==='all'||card.dataset.type.includes(type)){card.style.display='';}else{card.style.display='none';}});}
+</script>
+
+</body>
+</html>
