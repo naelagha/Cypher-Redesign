@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import * as WebBrowser from "expo-web-browser";
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import {
   Platform,
   Pressable,
@@ -11,6 +11,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
@@ -104,6 +105,7 @@ function ToggleGroup<T extends string>({
   renderSub?: (v: T) => string;
 }) {
   const colors = useColors();
+  const reducedMotion = useReducedMotion();
   return (
     <View style={toggleStyles.row}>
       {options.map((opt) => (
@@ -119,7 +121,9 @@ function ToggleGroup<T extends string>({
             },
           ]}
           onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            if (opt !== value && Platform.OS !== "web" && !reducedMotion) {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            }
             onChange(opt);
           }}
         >
@@ -172,6 +176,17 @@ export default function SubscribeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topInset = Platform.OS === "web" ? 67 : insets.top;
+  const reducedMotion = useReducedMotion();
+
+  const hapticDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lightHaptic = useCallback(() => {
+    if (Platform.OS === "web" || reducedMotion) return;
+    if (hapticDebounceRef.current) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    hapticDebounceRef.current = setTimeout(() => {
+      hapticDebounceRef.current = null;
+    }, 50);
+  }, [reducedMotion]);
 
   const [drinksPerDay, setDrinksPerDay] = useState(3);
   const [method, setMethod] = useState<CurrentMethod>("cafe");
@@ -271,11 +286,11 @@ export default function SubscribeScreen() {
               min={1}
               max={20}
               onDecrement={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                lightHaptic();
                 setDrinksPerDay((v) => Math.max(1, v - 1));
               }}
               onIncrement={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                lightHaptic();
                 setDrinksPerDay((v) => Math.min(20, v + 1));
               }}
             />
