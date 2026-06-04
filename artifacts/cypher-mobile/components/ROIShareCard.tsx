@@ -12,6 +12,7 @@ import {
 import ViewShot, { type ViewShotRef } from "react-native-view-shot";
 import * as Sharing from "expo-sharing";
 import * as Haptics from "expo-haptics";
+import * as MediaLibrary from "expo-media-library";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -208,15 +209,27 @@ const card = StyleSheet.create({
 
 // ─── Preview Modal ─────────────────────────────────────────────────────────────
 
+type SaveStatus = "idle" | "saving" | "saved" | "denied" | "error";
+
 interface PreviewModalProps {
   visible: boolean;
   data: ROICardData;
   onClose: () => void;
   onShare: () => Promise<void>;
   shareStatus: "idle" | "capturing" | "done" | "error";
+  onSaveToPhotos: () => Promise<void>;
+  saveStatus: SaveStatus;
 }
 
-function PreviewModal({ visible, data, onClose, onShare, shareStatus }: PreviewModalProps) {
+function PreviewModal({
+  visible,
+  data,
+  onClose,
+  onShare,
+  shareStatus,
+  onSaveToPhotos,
+  saveStatus,
+}: PreviewModalProps) {
   const insets = useSafeAreaInsets();
 
   const shareLabel =
@@ -227,6 +240,20 @@ function PreviewModal({ visible, data, onClose, onShare, shareStatus }: PreviewM
         : shareStatus === "error"
           ? "Try again"
           : "Share";
+
+  const saveLabel =
+    saveStatus === "saving"
+      ? "Saving…"
+      : saveStatus === "saved"
+        ? "✓ Saved!"
+        : saveStatus === "denied"
+          ? "Permission denied"
+          : saveStatus === "error"
+            ? "Try again"
+            : "Save to Photos";
+
+  const isSaveDisabled = saveStatus === "saving";
+  const isShareDisabled = shareStatus === "capturing";
 
   return (
     <Modal
@@ -257,28 +284,69 @@ function PreviewModal({ visible, data, onClose, onShare, shareStatus }: PreviewM
             <ROIBrandedCard data={data} />
           </ScrollView>
 
-          {/* Action buttons */}
-          <View style={modal.actions}>
+          {/* Primary actions: Save to Photos + Share (native only) */}
+          {Platform.OS !== "web" && (
+            <View style={modal.actions}>
+              <Pressable
+                style={({ pressed }) => [
+                  modal.saveBtn,
+                  pressed && modal.saveBtnPressed,
+                  isSaveDisabled && modal.saveBtnDisabled,
+                ]}
+                onPress={onSaveToPhotos}
+                disabled={isSaveDisabled}
+              >
+                {saveStatus === "saving" ? (
+                  <ActivityIndicator size="small" color="#C8A96E" />
+                ) : null}
+                <Text style={modal.saveBtnLabel}>{saveLabel}</Text>
+              </Pressable>
+
+              <Pressable
+                style={({ pressed }) => [
+                  modal.shareBtn,
+                  pressed && modal.shareBtnPressed,
+                  isShareDisabled && modal.shareBtnDisabled,
+                ]}
+                onPress={onShare}
+                disabled={isShareDisabled}
+              >
+                {shareStatus === "capturing" ? (
+                  <ActivityIndicator size="small" color="#fff" />
+                ) : null}
+                <Text style={modal.shareBtnLabel}>{shareLabel}</Text>
+              </Pressable>
+            </View>
+          )}
+
+          {/* Web: single share/download button */}
+          {Platform.OS === "web" && (
+            <View style={modal.actionsWeb}>
+              <Pressable
+                style={({ pressed }) => [
+                  modal.shareBtn,
+                  { flex: 0, paddingHorizontal: 32 },
+                  pressed && modal.shareBtnPressed,
+                  isShareDisabled && modal.shareBtnDisabled,
+                ]}
+                onPress={onShare}
+                disabled={isShareDisabled}
+              >
+                {shareStatus === "capturing" ? (
+                  <ActivityIndicator size="small" color="#fff" />
+                ) : null}
+                <Text style={modal.shareBtnLabel}>{shareLabel}</Text>
+              </Pressable>
+            </View>
+          )}
+
+          {/* Cancel */}
+          <View style={modal.cancelRow}>
             <Pressable
               style={({ pressed }) => [modal.cancelBtn, pressed && modal.cancelPressed]}
               onPress={onClose}
             >
               <Text style={modal.cancelLabel}>Cancel</Text>
-            </Pressable>
-
-            <Pressable
-              style={({ pressed }) => [
-                modal.shareBtn,
-                pressed && modal.shareBtnPressed,
-                shareStatus === "capturing" && modal.shareBtnDisabled,
-              ]}
-              onPress={onShare}
-              disabled={shareStatus === "capturing"}
-            >
-              {shareStatus === "capturing" ? (
-                <ActivityIndicator size="small" color="#fff" />
-              ) : null}
-              <Text style={modal.shareBtnLabel}>{shareLabel}</Text>
             </Pressable>
           </View>
         </Pressable>
@@ -330,9 +398,42 @@ const modal = StyleSheet.create({
     marginTop: 28,
     width: "100%",
   },
-  cancelBtn: {
+  actionsWeb: {
+    flexDirection: "row",
+    justifyContent: "center",
+    marginTop: 28,
+    width: "100%",
+  },
+  saveBtn: {
     flex: 1,
     paddingVertical: 15,
+    borderRadius: 10,
+    backgroundColor: "rgba(200,169,110,0.12)",
+    borderWidth: 1.5,
+    borderColor: "rgba(200,169,110,0.4)",
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 8,
+  },
+  saveBtnPressed: {
+    backgroundColor: "rgba(200,169,110,0.2)",
+  },
+  saveBtnDisabled: {
+    opacity: 0.55,
+  },
+  saveBtnLabel: {
+    color: "#C8A96E",
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 0.4,
+  },
+  cancelRow: {
+    marginTop: 10,
+    width: "100%",
+  },
+  cancelBtn: {
+    paddingVertical: 14,
     borderRadius: 10,
     borderWidth: 1.5,
     borderColor: "rgba(255,255,255,0.12)",
@@ -348,7 +449,7 @@ const modal = StyleSheet.create({
     fontWeight: "600",
   },
   shareBtn: {
-    flex: 2,
+    flex: 1,
     paddingVertical: 15,
     borderRadius: 10,
     backgroundColor: "#00B18F",
@@ -381,16 +482,24 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
   const viewShotRef = useRef<ViewShotRef>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [shareStatus, setShareStatus] = useState<"idle" | "capturing" | "done" | "error">("idle");
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
 
   const openPreview = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setShareStatus("idle");
+    setSaveStatus("idle");
     setPreviewOpen(true);
   }, []);
 
   const closePreview = useCallback(() => {
     setPreviewOpen(false);
     setShareStatus("idle");
+    setSaveStatus("idle");
+  }, []);
+
+  const captureImage = useCallback(async (): Promise<string> => {
+    if (!viewShotRef.current?.capture) throw new Error("ViewShot not ready");
+    return viewShotRef.current.capture();
   }, []);
 
   const handleShare = useCallback(async () => {
@@ -399,7 +508,7 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
     setShareStatus("capturing");
 
     try {
-      const uri = await viewShotRef.current.capture!();
+      const uri = await captureImage();
 
       if (Platform.OS === "web") {
         const link = document.createElement("a");
@@ -434,7 +543,38 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
     } catch {
       setShareStatus("error");
     }
-  }, [shareStatus]);
+  }, [shareStatus, captureImage]);
+
+  const handleSaveToPhotos = useCallback(async () => {
+    if (saveStatus === "saving") return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    setSaveStatus("saving");
+
+    try {
+      const uri = await captureImage();
+
+      const { status } = await MediaLibrary.requestPermissionsAsync();
+      if (status !== "granted") {
+        setSaveStatus("denied");
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+        setTimeout(() => setSaveStatus("idle"), 2500);
+        return;
+      }
+
+      await MediaLibrary.saveToLibraryAsync(uri);
+
+      setSaveStatus("saved");
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      setTimeout(() => {
+        setSaveStatus("idle");
+        setPreviewOpen(false);
+      }, 1500);
+    } catch {
+      setSaveStatus("error");
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      setTimeout(() => setSaveStatus("idle"), 2000);
+    }
+  }, [saveStatus, captureImage]);
 
   return (
     <>
@@ -463,6 +603,8 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
         onClose={closePreview}
         onShare={handleShare}
         shareStatus={shareStatus}
+        onSaveToPhotos={handleSaveToPhotos}
+        saveStatus={saveStatus}
       />
     </>
   );
