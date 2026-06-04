@@ -51,6 +51,7 @@ function useCountUp(
   delayMs: number,
   durationMs: number,
   shouldAnimate: boolean,
+  onComplete?: () => void,
 ): number {
   const reduceMotion = useReducedMotion();
   const sv = useSharedValue(shouldAnimate && !reduceMotion ? 0 : target);
@@ -71,7 +72,16 @@ function useCountUp(
       return;
     }
     sv.value = 0;
-    sv.value = withDelay(delayMs, withTiming(target, { duration: durationMs }));
+    const handleFinished = onComplete
+      ? (finished?: boolean) => {
+          "worklet";
+          if (finished) runOnJS(onComplete)();
+        }
+      : undefined;
+    sv.value = withDelay(
+      delayMs,
+      withTiming(target, { duration: durationMs }, handleFinished),
+    );
   }, [target, shouldAnimate, reduceMotion]);
 
   return display;
@@ -82,13 +92,15 @@ function useCountUp(
 export function ROIBrandedCard({
   data,
   shouldAnimate = false,
+  onHeroComplete,
 }: {
   data: ROICardData;
   shouldAnimate?: boolean;
+  onHeroComplete?: () => void;
 }) {
   const isPositive = data.monthlySavings > 0;
 
-  const annualDisplay = useCountUp(data.annualSavings, 80, 400, shouldAnimate);
+  const annualDisplay = useCountUp(data.annualSavings, 80, 400, shouldAnimate, onHeroComplete);
   const monthlyDisplay = useCountUp(data.monthlySavings, 120, 380, shouldAnimate);
   const planDisplay = useCountUp(data.subscriptionCost, 120, 380, shouldAnimate);
 
@@ -285,6 +297,13 @@ function PreviewModal({
   saveStatus,
 }: PreviewModalProps) {
   const insets = useSafeAreaInsets();
+  const reduceMotion = useReducedMotion();
+
+  // ── Haptic pulse when the hero number finishes counting up ────────────────
+  const handleHeroComplete = useCallback(() => {
+    if (reduceMotion || Platform.OS === "web") return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  }, [reduceMotion]);
 
   // ── Increment animKey each time the modal opens so ROIBrandedCard remounts
   // with fresh useSharedValue(0) state, guaranteeing the count-up replays.
@@ -367,7 +386,7 @@ function PreviewModal({
             scrollEnabled={false}
           >
             <Animated.View style={cardAnimStyle}>
-              <ROIBrandedCard key={animKey} data={data} shouldAnimate={visible} />
+              <ROIBrandedCard key={animKey} data={data} shouldAnimate={visible} onHeroComplete={handleHeroComplete} />
             </Animated.View>
           </ScrollView>
 
