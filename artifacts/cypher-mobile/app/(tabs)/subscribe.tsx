@@ -34,12 +34,14 @@ function ToggleGroup<T extends string>({
   onChange,
   renderLabel,
   renderSub,
+  hapticWeight = Haptics.ImpactFeedbackStyle.Light,
 }: {
   options: T[];
   value: T;
   onChange: (v: T) => void;
   renderLabel: (v: T) => string;
   renderSub?: (v: T) => string;
+  hapticWeight?: Haptics.ImpactFeedbackStyle;
 }) {
   const colors = useColors();
   const reducedMotion = useReducedMotion();
@@ -59,7 +61,7 @@ function ToggleGroup<T extends string>({
           ]}
           onPress={() => {
             if (opt !== value && Platform.OS !== "web" && !reducedMotion) {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              Haptics.impactAsync(hapticWeight);
             }
             onChange(opt);
           }}
@@ -264,6 +266,7 @@ export default function SubscribeScreen() {
             options={["taster", "discovery", "mastery"]}
             value={planTier}
             onChange={setPlanTier}
+            hapticWeight={Haptics.ImpactFeedbackStyle.Medium}
             renderLabel={(v) =>
               PLAN_TIERS.find((p) => p.id === v)!.label
             }
