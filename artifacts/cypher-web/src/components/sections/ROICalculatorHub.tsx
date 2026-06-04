@@ -11,6 +11,8 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { useCountUp } from '@/hooks/useCountUp';
+import ShareROIButton from '@/components/ROIShareButton';
+import type { CoffeeSavingsResult, MachineLeasingResult, Year1ValueResult } from '@/components/ROIShareButton';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -381,6 +383,17 @@ function CoffeeSavingsTab() {
     ? drinks.reduce((s, d) => s + d.cupsPerDay * d.beanPrice, 0) / calc.totalCupsPerDay
     : BEANS_PER_CUP;
 
+  const shareResult: CoffeeSavingsResult = {
+    kind: 'coffee',
+    annualSaving: calc.annualSaving,
+    monthlySaving: calc.monthlySaving,
+    currentMonthly: calc.currentMonthly,
+    cypherMonthly: calc.cypherBeansMonthly,
+    cupsPerDay: espressos + cappuccinos,
+    method: methodInfo.label,
+    kgPerMonth: kg,
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
       {/* Controls */}
@@ -486,6 +499,10 @@ function CoffeeSavingsTab() {
             💡 These figures show <span className="text-white font-semibold">coffee-only savings</span> — no machine cost included. Your Cypher subscription also covers a world-class espresso machine and full maintenance. See the <em>Machine Advantage</em> tab to put a number on that too.
           </p>
         </div>
+
+        <div className="flex justify-end">
+          <ShareROIButton result={shareResult} />
+        </div>
       </div>
     </div>
   );
@@ -511,6 +528,16 @@ function MachineLeasingTab() {
   const animCapital = useCountUp(calc.capitalFree);
   const animMaintenance = useCountUp(calc.maintenanceSaved);
   const animTotal = useCountUp(calc.totalAdvantage);
+
+  const shareResult: MachineLeasingResult = {
+    kind: 'machine',
+    machineId: machine.id,
+    machineLabel: machine.label,
+    months,
+    capitalFree: calc.capitalFree,
+    maintenanceSaved: calc.maintenanceSaved,
+    totalAdvantage: calc.totalAdvantage,
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -628,6 +655,10 @@ function MachineLeasingTab() {
             {' '}in interest over {months} months.
           </p>
         </div>
+
+        <div className="flex justify-end">
+          <ShareROIButton result={shareResult} />
+        </div>
       </div>
     </div>
   );
@@ -703,6 +734,17 @@ function Year1ValueTab() {
   const animNetAdv24 = useCountUp(milestones[1]?.net ?? 0);
   const animNetAdv36 = useCountUp(milestones[2]?.net ?? 0);
   const animValues = [animNetAdv12, animNetAdv24, animNetAdv36];
+
+  const shareResult: Year1ValueResult = {
+    kind: 'value',
+    planLabel: plan.label,
+    planPrice: plan.price,
+    kgPerMonth: plan.kg,
+    crossoverMonth,
+    netAt12: milestones[0]?.net ?? 0,
+    netAt24: milestones[1]?.net ?? 0,
+    netAt36: milestones[2]?.net ?? 0,
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -867,6 +909,10 @@ function Year1ValueTab() {
             </p>
           </div>
         ))}
+      </div>
+
+      <div className="flex justify-end">
+        <ShareROIButton result={shareResult} />
       </div>
     </div>
   );
