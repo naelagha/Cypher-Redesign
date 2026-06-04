@@ -5,11 +5,14 @@ import {
   StyleSheet,
   Pressable,
   ActivityIndicator,
+  Modal,
   Platform,
+  ScrollView,
 } from "react-native";
 import ViewShot, { type ViewShotRef } from "react-native-view-shot";
 import * as Sharing from "expo-sharing";
 import * as Haptics from "expo-haptics";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -203,6 +206,171 @@ const card = StyleSheet.create({
   },
 });
 
+// ─── Preview Modal ─────────────────────────────────────────────────────────────
+
+interface PreviewModalProps {
+  visible: boolean;
+  data: ROICardData;
+  onClose: () => void;
+  onShare: () => Promise<void>;
+  shareStatus: "idle" | "capturing" | "done" | "error";
+}
+
+function PreviewModal({ visible, data, onClose, onShare, shareStatus }: PreviewModalProps) {
+  const insets = useSafeAreaInsets();
+
+  const shareLabel =
+    shareStatus === "capturing"
+      ? "Generating…"
+      : shareStatus === "done"
+        ? "✓ Shared!"
+        : shareStatus === "error"
+          ? "Try again"
+          : "Share";
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="slide"
+      onRequestClose={onClose}
+      statusBarTranslucent
+    >
+      <Pressable style={modal.backdrop} onPress={onClose}>
+        <Pressable
+          style={[modal.sheet, { paddingBottom: Math.max(insets.bottom, 24) }]}
+          onPress={() => {}}
+        >
+          {/* Handle bar */}
+          <View style={modal.handle} />
+
+          <Text style={modal.title}>Your Share Card</Text>
+          <Text style={modal.subtitle}>Here's what you'll share</Text>
+
+          {/* Card preview — scrollable on small screens */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={modal.cardScroll}
+            scrollEnabled={false}
+          >
+            <ROIBrandedCard data={data} />
+          </ScrollView>
+
+          {/* Action buttons */}
+          <View style={modal.actions}>
+            <Pressable
+              style={({ pressed }) => [modal.cancelBtn, pressed && modal.cancelPressed]}
+              onPress={onClose}
+            >
+              <Text style={modal.cancelLabel}>Cancel</Text>
+            </Pressable>
+
+            <Pressable
+              style={({ pressed }) => [
+                modal.shareBtn,
+                pressed && modal.shareBtnPressed,
+                shareStatus === "capturing" && modal.shareBtnDisabled,
+              ]}
+              onPress={onShare}
+              disabled={shareStatus === "capturing"}
+            >
+              {shareStatus === "capturing" ? (
+                <ActivityIndicator size="small" color="#fff" />
+              ) : null}
+              <Text style={modal.shareBtnLabel}>{shareLabel}</Text>
+            </Pressable>
+          </View>
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
+const modal = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.72)",
+    justifyContent: "flex-end",
+  },
+  sheet: {
+    backgroundColor: "#141414",
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingTop: 12,
+    paddingHorizontal: 20,
+    alignItems: "center",
+  },
+  handle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: "rgba(255,255,255,0.18)",
+    marginBottom: 20,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: "#fff",
+    letterSpacing: 0.2,
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 13,
+    color: "#888",
+    marginBottom: 24,
+  },
+  cardScroll: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  actions: {
+    flexDirection: "row",
+    gap: 10,
+    marginTop: 28,
+    width: "100%",
+  },
+  cancelBtn: {
+    flex: 1,
+    paddingVertical: 15,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: "rgba(255,255,255,0.12)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  cancelPressed: {
+    backgroundColor: "rgba(255,255,255,0.06)",
+  },
+  cancelLabel: {
+    color: "#aaa",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  shareBtn: {
+    flex: 2,
+    paddingVertical: 15,
+    borderRadius: 10,
+    backgroundColor: "#00B18F",
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 8,
+  },
+  shareBtnPressed: {
+    backgroundColor: "#009478",
+  },
+  shareBtnDisabled: {
+    opacity: 0.65,
+  },
+  shareBtnLabel: {
+    color: "#fff",
+    fontSize: 14,
+    fontWeight: "700",
+    letterSpacing: 0.5,
+  },
+});
+
 // ─── Share Button ─────────────────────────────────────────────────────────────
 
 interface ShareROIButtonProps {
@@ -211,32 +379,44 @@ interface ShareROIButtonProps {
 
 export default function ShareROIButton({ data }: ShareROIButtonProps) {
   const viewShotRef = useRef<ViewShotRef>(null);
-  const [status, setStatus] = useState<"idle" | "capturing" | "done" | "error">("idle");
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [shareStatus, setShareStatus] = useState<"idle" | "capturing" | "done" | "error">("idle");
+
+  const openPreview = useCallback(() => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    setShareStatus("idle");
+    setPreviewOpen(true);
+  }, []);
+
+  const closePreview = useCallback(() => {
+    setPreviewOpen(false);
+    setShareStatus("idle");
+  }, []);
 
   const handleShare = useCallback(async () => {
-    if (status === "capturing" || !viewShotRef.current) return;
+    if (shareStatus === "capturing" || !viewShotRef.current) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    setStatus("capturing");
+    setShareStatus("capturing");
 
     try {
-      // Capture the card as a PNG temp file URI
       const uri = await viewShotRef.current.capture!();
 
       if (Platform.OS === "web") {
-        // Web fallback: download the data URI as a file
         const link = document.createElement("a");
         link.href = uri;
         link.download = `cypher-roi-${Date.now()}.png`;
         link.click();
-        setStatus("done");
-        setTimeout(() => setStatus("idle"), 2000);
+        setShareStatus("done");
+        setTimeout(() => {
+          setPreviewOpen(false);
+          setShareStatus("idle");
+        }, 1500);
         return;
       }
 
       const isAvailable = await Sharing.isAvailableAsync();
       if (!isAvailable) {
-        setStatus("error");
-        setTimeout(() => setStatus("idle"), 2000);
+        setShareStatus("error");
         return;
       }
 
@@ -246,26 +426,19 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
         UTI: "public.png",
       });
 
-      setStatus("done");
-      setTimeout(() => setStatus("idle"), 2000);
+      setShareStatus("done");
+      setTimeout(() => {
+        setPreviewOpen(false);
+        setShareStatus("idle");
+      }, 1500);
     } catch {
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 2000);
+      setShareStatus("error");
     }
-  }, [status]);
-
-  const label =
-    status === "capturing"
-      ? "Generating…"
-      : status === "done"
-        ? "✓ Shared!"
-        : status === "error"
-          ? "Try again"
-          : "↑ Share my results";
+  }, [shareStatus]);
 
   return (
     <>
-      {/* Off-screen card — positioned outside visible area for ViewShot capture */}
+      {/* Off-screen card for ViewShot capture — always mounted so ref is ready */}
       <View style={offscreen.wrapper} pointerEvents="none" aria-hidden>
         <ViewShot
           ref={viewShotRef}
@@ -275,20 +448,22 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
         </ViewShot>
       </View>
 
+      {/* Trigger button */}
       <Pressable
-        onPress={handleShare}
-        disabled={status === "capturing"}
-        style={({ pressed }) => [
-          btn.base,
-          pressed && btn.pressed,
-          status === "capturing" && btn.disabled,
-        ]}
+        onPress={openPreview}
+        style={({ pressed }) => [btn.base, pressed && btn.pressed]}
       >
-        {status === "capturing" ? (
-          <ActivityIndicator size="small" color="#00B18F" />
-        ) : null}
-        <Text style={btn.label}>{label}</Text>
+        <Text style={btn.label}>↑ Share my results</Text>
       </Pressable>
+
+      {/* Preview modal */}
+      <PreviewModal
+        visible={previewOpen}
+        data={data}
+        onClose={closePreview}
+        onShare={handleShare}
+        shareStatus={shareStatus}
+      />
     </>
   );
 }
@@ -317,9 +492,6 @@ const btn = StyleSheet.create({
   },
   pressed: {
     backgroundColor: "rgba(0,177,143,0.08)",
-  },
-  disabled: {
-    opacity: 0.6,
   },
   label: {
     color: "#00B18F",
