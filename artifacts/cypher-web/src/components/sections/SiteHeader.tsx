@@ -61,19 +61,24 @@ export default function SiteHeader() {
             </div>
           </div>
           
-          {['ACADEMY', 'SUBSCRIPTION', 'ABOUT US', 'COFFEE QUIZ'].map(link => (
-            <div key={link} className="relative">
-              <Link href="#" className="font-space text-[13px] font-medium tracking-[.06em] uppercase text-[#0D0D0D] px-4 py-2 rounded transition-colors hover:text-[#00B18F]">
-                {link}
+          {[
+            { label: 'ACADEMY', href: '#' },
+            { label: 'SUBSCRIPTION', href: '/subscription' },
+            { label: 'ABOUT US', href: '#' },
+            { label: 'COFFEE QUIZ', href: '#' },
+          ].map(({ label, href }) => (
+            <div key={label} className="relative">
+              <Link href={href} className="font-space text-[13px] font-medium tracking-[.06em] uppercase text-[#0D0D0D] px-4 py-2 rounded transition-colors hover:text-[#00B18F]">
+                {label}
               </Link>
             </div>
           ))}
         </nav>
 
         <div className="flex items-center gap-4 ml-auto">
-          <button className="bg-[#00B18F] text-white rounded-md font-space text-[12px] font-semibold tracking-[.06em] px-5 py-2.5 transition-colors hover:bg-[#009478] uppercase">
+          <Link href="/subscription" className="bg-[#00B18F] text-white rounded-md font-space text-[12px] font-semibold tracking-[.06em] px-5 py-2.5 transition-colors hover:bg-[#009478] uppercase">
             SUBSCRIBE
-          </button>
+          </Link>
           <button className="p-1.5 text-[#0D0D0D] hover:text-[#00B18F] transition-colors"><Search size={18} /></button>
           <button className="p-1.5 text-[#0D0D0D] hover:text-[#00B18F] transition-colors"><User size={18} /></button>
           <button className="p-1.5 text-[#0D0D0D] hover:text-[#00B18F] transition-colors"><ShoppingBag size={18} /></button>
