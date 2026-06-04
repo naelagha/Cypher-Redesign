@@ -11,7 +11,12 @@ import {
   Text,
   View,
 } from "react-native";
-import { useReducedMotion } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
@@ -28,11 +33,99 @@ import {
 import ShareROIButton from "@/components/ROIShareCard";
 import Stepper from "@/components/Stepper";
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 // Haptic hierarchy for ToggleGroup usages on this screen:
 //   Light  (default) — low-stakes pickers: brew method, machine model
 //   Medium            — plan-tier selection (higher commitment, distinct feel)
 //   Heavy             — reserved for the final CTA ("Start Subscription")
 // Always pass hapticWeight explicitly when the intent deviates from Light.
+
+function ToggleButton<T extends string>({
+  opt,
+  value,
+  onChange,
+  renderLabel,
+  renderSub,
+  hapticWeight,
+  colors,
+  reducedMotion,
+}: {
+  opt: T;
+  value: T;
+  onChange: (v: T) => void;
+  renderLabel: (v: T) => string;
+  renderSub?: (v: T) => string;
+  hapticWeight: Haptics.ImpactFeedbackStyle;
+  colors: ReturnType<typeof useColors>;
+  reducedMotion: boolean;
+}) {
+  const scale = useSharedValue(1);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  const onPressIn = () => {
+    if (!reducedMotion) {
+      scale.value = withSpring(0.95, { damping: 15, stiffness: 400 });
+    }
+  };
+
+  const onPressOut = () => {
+    scale.value = withSpring(1, { damping: 12, stiffness: 300 });
+  };
+
+  return (
+    <AnimatedPressable
+      style={[
+        toggleStyles.btn,
+        {
+          backgroundColor: value === opt ? colors.primary : colors.muted,
+          borderColor: value === opt ? colors.primary : colors.border,
+          flex: 1,
+        },
+        animatedStyle,
+      ]}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      onPress={() => {
+        if (opt !== value && Platform.OS !== "web") {
+          Haptics.impactAsync(hapticWeight);
+        }
+        onChange(opt);
+      }}
+    >
+      <Text
+        style={[
+          toggleStyles.label,
+          {
+            color:
+              value === opt ? colors.primaryForeground : colors.foreground,
+          },
+        ]}
+      >
+        {renderLabel(opt)}
+      </Text>
+      {renderSub && (
+        <Text
+          style={[
+            toggleStyles.sub,
+            {
+              color:
+                value === opt
+                  ? "rgba(255,255,255,0.7)"
+                  : colors.mutedForeground,
+            },
+          ]}
+        >
+          {renderSub(opt)}
+        </Text>
+      )}
+    </AnimatedPressable>
+  );
+}
+
 function ToggleGroup<T extends string>({
   options,
   value,
@@ -53,51 +146,17 @@ function ToggleGroup<T extends string>({
   return (
     <View style={toggleStyles.row}>
       {options.map((opt) => (
-        <Pressable
+        <ToggleButton
           key={opt}
-          style={[
-            toggleStyles.btn,
-            {
-              backgroundColor:
-                value === opt ? colors.primary : colors.muted,
-              borderColor: value === opt ? colors.primary : colors.border,
-              flex: 1,
-            },
-          ]}
-          onPress={() => {
-            if (opt !== value && Platform.OS !== "web" && !reducedMotion) {
-              Haptics.impactAsync(hapticWeight);
-            }
-            onChange(opt);
-          }}
-        >
-          <Text
-            style={[
-              toggleStyles.label,
-              {
-                color:
-                  value === opt ? colors.primaryForeground : colors.foreground,
-              },
-            ]}
-          >
-            {renderLabel(opt)}
-          </Text>
-          {renderSub && (
-            <Text
-              style={[
-                toggleStyles.sub,
-                {
-                  color:
-                    value === opt
-                      ? "rgba(255,255,255,0.7)"
-                      : colors.mutedForeground,
-                },
-              ]}
-            >
-              {renderSub(opt)}
-            </Text>
-          )}
-        </Pressable>
+          opt={opt}
+          value={value}
+          onChange={onChange}
+          renderLabel={renderLabel}
+          renderSub={renderSub}
+          hapticWeight={hapticWeight}
+          colors={colors}
+          reducedMotion={reducedMotion}
+        />
       ))}
     </View>
   );
