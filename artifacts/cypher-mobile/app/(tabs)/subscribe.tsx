@@ -115,6 +115,7 @@ export default function SubscribeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topInset = Platform.OS === "web" ? 67 : insets.top;
+  const reducedMotion = useReducedMotion();
 
   const [drinksPerDay, setDrinksPerDay] = useState(3);
   const [method, setMethod] = useState<CurrentMethod>("cafe");
@@ -168,7 +169,9 @@ export default function SubscribeScreen() {
   const savingsPositive = monthlySavings > 0;
 
   const handleSubscribe = async () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    if (Platform.OS !== "web" && !reducedMotion) {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+    }
     await WebBrowser.openBrowserAsync(SUBSCRIPTION_URL);
   };
 
