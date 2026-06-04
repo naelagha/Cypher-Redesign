@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import {
   LineChart,
   Line,
@@ -59,6 +59,36 @@ function buildShareUrl(params: Record<string, string>): string {
   url.hash = 'roi-calculator';
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
   return url.toString();
+}
+
+// ─── localStorage helpers ────────────────────────────────────────────────────
+
+const LS_KEYS = {
+  coffee: 'cypher_roi_coffee',
+  machine: 'cypher_roi_machine',
+  value: 'cypher_roi_value',
+} as const;
+
+function lsGet<T>(key: string): T | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch { return null; }
+}
+
+function lsSet(key: string, value: unknown): void {
+  try {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch { /* ignore quota / private-mode errors */ }
+}
+
+function lsDel(key: string): void {
+  try {
+    if (typeof window === 'undefined') return;
+    localStorage.removeItem(key);
+  } catch { /* ignore */ }
 }
 
 // ─── Copy Link Button ───────────────────────────────────────────────────────
@@ -375,6 +405,10 @@ const DEFAULT_DRINKS: DrinkEntry[] = [
 
 function CoffeeSavingsTab() {
   const [drinks, setDrinks] = useState<DrinkEntry[]>(() => {
+    // 1. localStorage
+    const saved = lsGet<{ drinks: DrinkEntry[] }>(LS_KEYS.coffee);
+    if (saved?.drinks && Array.isArray(saved.drinks) && saved.drinks.length > 0) return saved.drinks;
+    // 2. URL params
     const raw = getSearchParams().get('drinks');
     if (raw) {
       try {
@@ -391,12 +425,28 @@ function CoffeeSavingsTab() {
         }
       } catch { /* ignore malformed params */ }
     }
+    // 3. defaults
     return DEFAULT_DRINKS;
   });
   const [kg, setKg] = useState<number>(() => {
+    const saved = lsGet<{ kg: number }>(LS_KEYS.coffee);
+    if (saved?.kg != null && KG_OPTIONS.includes(saved.kg)) return saved.kg;
     const v = Number(getSearchParams().get('kg'));
     return KG_OPTIONS.includes(v) ? v : 2;
   });
+
+  const skipPersistRef = useRef(false);
+  useEffect(() => {
+    if (skipPersistRef.current) { skipPersistRef.current = false; return; }
+    lsSet(LS_KEYS.coffee, { drinks, kg });
+  }, [drinks, kg]);
+
+  const handleReset = () => {
+    lsDel(LS_KEYS.coffee);
+    skipPersistRef.current = true;
+    setDrinks(DEFAULT_DRINKS);
+    setKg(2);
+  };
 
   const updateDrink = (id: string, updates: Partial<DrinkEntry>) =>
     setDrinks(ds => ds.map(d => d.id === id ? { ...d, ...updates } : d));
@@ -538,6 +588,15 @@ function CoffeeSavingsTab() {
             <span className="font-space text-[13px] font-semibold text-[#00B18F]">AED {calc.cypherBeansMonthly.toLocaleString()}</span>
           </div>
         </div>
+
+        <div className="flex justify-end">
+          <button
+            onClick={handleReset}
+            className="font-space text-[10px] text-[#444] hover:text-[#888] transition-colors underline underline-offset-2"
+          >
+            Reset to defaults
+          </button>
+        </div>
       </div>
 
       {/* Dual comparison panels */}
@@ -578,13 +637,30 @@ function CoffeeSavingsTab() {
 // ─── Tab 2: Machine Leasing Advantage ──────────────────────────────────────
 
 function MachineLeasingTab() {
-  const [machineId, setMachineId] = useState<'JL05' | 'JL10'>(() =>
-    getSearchParams().get('machine') === 'JL10' ? 'JL10' : 'JL05',
-  );
+  const [machineId, setMachineId] = useState<'JL05' | 'JL10'>(() => {
+    const saved = lsGet<{ machineId: string }>(LS_KEYS.machine);
+    if (saved?.machineId === 'JL05' || saved?.machineId === 'JL10') return saved.machineId;
+    return getSearchParams().get('machine') === 'JL10' ? 'JL10' : 'JL05';
+  });
   const [months, setMonths] = useState(() => {
+    const saved = lsGet<{ months: number }>(LS_KEYS.machine);
+    if (saved?.months != null && [6, 12, 18, 24, 30, 36].includes(saved.months)) return saved.months;
     const v = Number(getSearchParams().get('months'));
     return [6, 12, 18, 24, 30, 36].includes(v) ? v : 24;
   });
+
+  const skipPersistRef = useRef(false);
+  useEffect(() => {
+    if (skipPersistRef.current) { skipPersistRef.current = false; return; }
+    lsSet(LS_KEYS.machine, { machineId, months });
+  }, [machineId, months]);
+
+  const handleReset = () => {
+    lsDel(LS_KEYS.machine);
+    skipPersistRef.current = true;
+    setMachineId('JL05');
+    setMonths(24);
+  };
 
   const machine = MACHINES.find(m => m.id === machineId)!;
 
@@ -671,6 +747,15 @@ function MachineLeasingTab() {
               </p>
             </div>
           </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            onClick={handleReset}
+            className="font-space text-[10px] text-[#444] hover:text-[#888] transition-colors underline underline-offset-2"
+          >
+            Reset to defaults
+          </button>
         </div>
       </div>
 
@@ -775,13 +860,30 @@ function ChartTooltip({ active, payload, label, crossoverMonth }: ChartTooltipPr
 
 function Year1ValueTab() {
   const [planId, setPlanId] = useState(() => {
+    const saved = lsGet<{ planId: string }>(LS_KEYS.value);
+    if (saved?.planId && SUBSCRIPTION_PLANS.some(p => p.id === saved.planId)) return saved.planId;
     const v = getSearchParams().get('plan') ?? '';
     return SUBSCRIPTION_PLANS.some(p => p.id === v) ? v : 'jl05-2kg';
   });
   const [viewMonths, setViewMonths] = useState<12 | 24 | 36>(() => {
+    const saved = lsGet<{ viewMonths: number }>(LS_KEYS.value);
+    if (saved?.viewMonths != null && ([12, 24, 36] as number[]).includes(saved.viewMonths)) return saved.viewMonths as 12 | 24 | 36;
     const v = Number(getSearchParams().get('view'));
     return ([12, 24, 36] as number[]).includes(v) ? (v as 12 | 24 | 36) : 36;
   });
+
+  const skipPersistRef = useRef(false);
+  useEffect(() => {
+    if (skipPersistRef.current) { skipPersistRef.current = false; return; }
+    lsSet(LS_KEYS.value, { planId, viewMonths });
+  }, [planId, viewMonths]);
+
+  const handleReset = () => {
+    lsDel(LS_KEYS.value);
+    skipPersistRef.current = true;
+    setPlanId('jl05-2kg');
+    setViewMonths(36);
+  };
 
   const plan = SUBSCRIPTION_PLANS.find(p => p.id === planId)!;
   const machine = MACHINES.find(m => m.id === plan.machine)!;
@@ -910,6 +1012,15 @@ function Year1ValueTab() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="flex justify-end -mt-4">
+        <button
+          onClick={handleReset}
+          className="font-space text-[10px] text-[#444] hover:text-[#888] transition-colors underline underline-offset-2"
+        >
+          Reset to defaults
+        </button>
       </div>
 
       {/* Chart */}
