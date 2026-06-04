@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useCountUp } from '@/hooks/useCountUp';
 
 const CAFE_ESPRESSO = 18;
 const CAFE_CAPPUCCINO = 25;
@@ -115,18 +116,17 @@ export default function ROICalculatorSection() {
     const monthlySavings = currentMonthly - subMonthly;
     const annualSavings = monthlySavings * 12;
 
-    // Break-even: subscription includes a machine worth machinePrice AED.
-    // If the subscription costs MORE per month than current habit, the extra
-    // monthly spend is effectively "paying for" the machine. Once those
-    // extra payments total the machine's retail price, you break even.
-    // Formula: breakEvenMonths = machinePrice / extraCostPerMonth
     const machinePrice = plan.machine === 'JL05' ? 2899 : 4999;
-    const extraPerMonth = subMonthly - currentMonthly; // positive = sub costs more
+    const extraPerMonth = subMonthly - currentMonthly;
     const breakEvenMonths: number | null =
       extraPerMonth > 0 ? Math.ceil(machinePrice / extraPerMonth) : null;
 
     return { currentMonthly, subMonthly, monthlySavings, annualSavings, cupsPerDay, breakEvenMonths, machinePrice, extraPerMonth };
   }, [espressos, cappuccinos, method, plan]);
+
+  // Animated values — count up/down smoothly on every change.
+  const animatedAnnual = useCountUp(calc.annualSavings);
+  const animatedMonthly = useCountUp(calc.monthlySavings);
 
   const fmt = (n: number) => `AED ${Math.abs(Math.round(n)).toLocaleString()}`;
   const isPositive = calc.monthlySavings > 0;
@@ -244,7 +244,7 @@ export default function ROICalculatorSection() {
           {/* Right — Output */}
           <div className="flex flex-col gap-4">
 
-            {/* Hero savings number */}
+            {/* Hero savings number — animates via useCountUp */}
             <div className={`rounded-3xl p-8 relative overflow-hidden transition-all duration-300 ${
               isPositive
                 ? 'bg-gradient-to-br from-[#C8A96E]/10 to-[#C8A96E]/5 border border-[#C8A96E]/30'
@@ -257,12 +257,12 @@ export default function ROICalculatorSection() {
               <p className="font-space text-[11px] font-bold tracking-[.12em] uppercase text-[#C8A96E] mb-2">
                 {isPositive ? '12-Month Savings' : '12-Month Difference'}
               </p>
-              <p className={`font-serif font-semibold leading-none transition-all duration-500 text-[64px] ${isPositive ? 'text-[#C8A96E]' : 'text-[#888]'}`}>
-                {isPositive ? '+' : ''}{fmt(calc.annualSavings)}
+              <p className={`font-serif font-semibold leading-none text-[64px] tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#888]'}`}>
+                {isPositive ? '+' : ''}{fmt(animatedAnnual)}
               </p>
               <p className="font-space text-[13px] text-[#888] mt-3 leading-[1.5]">
                 {isPositive
-                  ? `That's ${fmt(calc.monthlySavings)} back in your pocket every single month.`
+                  ? `That's ${fmt(animatedMonthly)} back in your pocket every single month.`
                   : `Switch from ${METHODS.find(m=>m.id===method)?.label.toLowerCase()} to café pricing to see larger savings.`
                 }
               </p>
@@ -284,10 +284,10 @@ export default function ROICalculatorSection() {
               />
             </div>
 
-            {/* Monthly savings */}
+            {/* Monthly savings — also animates */}
             <StatCard
               label="Monthly Savings"
-              value={isPositive ? `+${fmt(calc.monthlySavings)}` : fmt(calc.monthlySavings)}
+              value={isPositive ? `+${fmt(animatedMonthly)}` : fmt(animatedMonthly)}
               sub={isPositive ? 'Every month, indefinitely' : 'Subscription costs more per month'}
               accent={isPositive ? 'teal' : 'none'}
             />
