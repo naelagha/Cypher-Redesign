@@ -114,10 +114,18 @@ export default function ROICalculatorSection() {
     const subMonthly = plan.price;
     const monthlySavings = currentMonthly - subMonthly;
     const annualSavings = monthlySavings * 12;
-    const breakEvenMonths = monthlySavings > 0
-      ? null
-      : Math.abs(Math.ceil(annualSavings === 0 ? 0 : 12 / (1 - currentMonthly / subMonthly)));
-    return { currentMonthly, subMonthly, monthlySavings, annualSavings, cupsPerDay, breakEvenMonths };
+
+    // Break-even: subscription includes a machine worth machinePrice AED.
+    // If the subscription costs MORE per month than current habit, the extra
+    // monthly spend is effectively "paying for" the machine. Once those
+    // extra payments total the machine's retail price, you break even.
+    // Formula: breakEvenMonths = machinePrice / extraCostPerMonth
+    const machinePrice = plan.machine === 'JL05' ? 2899 : 4999;
+    const extraPerMonth = subMonthly - currentMonthly; // positive = sub costs more
+    const breakEvenMonths: number | null =
+      extraPerMonth > 0 ? Math.ceil(machinePrice / extraPerMonth) : null;
+
+    return { currentMonthly, subMonthly, monthlySavings, annualSavings, cupsPerDay, breakEvenMonths, machinePrice, extraPerMonth };
   }, [espressos, cappuccinos, method, plan]);
 
   const fmt = (n: number) => `AED ${Math.abs(Math.round(n)).toLocaleString()}`;
@@ -284,23 +292,45 @@ export default function ROICalculatorSection() {
               accent={isPositive ? 'teal' : 'none'}
             />
 
-            {/* Break-even or cups context */}
+            {/* Break-even indicator */}
             {isPositive ? (
-              <div className="bg-[#00B18F]/5 border border-[#00B18F]/20 rounded-2xl px-6 py-4 flex items-center gap-3">
+              <div className="bg-[#00B18F]/5 border border-[#00B18F]/20 rounded-2xl px-6 py-4 flex items-center gap-3 transition-all duration-300">
                 <span className="text-[28px]">🏆</span>
                 <div>
                   <p className="font-space text-[12px] font-semibold text-[#00B18F] tracking-[.05em]">
-                    You're already saving from month 1
+                    Saving from month 1 — no break-even wait
                   </p>
                   <p className="font-space text-[11px] text-[#666] mt-0.5">
-                    At {calc.cupsPerDay} cups/day, your Cypher subscription pays for itself and more.
+                    At {calc.cupsPerDay} cups/day from {METHODS.find(m => m.id === method)?.label}, the subscription is cheaper immediately.
                   </p>
                 </div>
+              </div>
+            ) : calc.breakEvenMonths !== null ? (
+              <div className="bg-white/[0.04] border border-[#C8A96E]/25 rounded-2xl px-6 py-4 transition-all duration-300">
+                <div className="flex items-center justify-between mb-2">
+                  <p className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-[#C8A96E]">
+                    Break-Even Point
+                  </p>
+                  <span className="font-serif text-[32px] font-semibold text-[#C8A96E] leading-none transition-all duration-500">
+                    {calc.breakEvenMonths}
+                    <span className="font-space text-[13px] font-normal text-[#888] ml-1">months</span>
+                  </span>
+                </div>
+                {/* Progress bar */}
+                <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-[#C8A96E] to-[#e8c98e] rounded-full transition-all duration-700"
+                    style={{ width: `${Math.min(100, (1 / calc.breakEvenMonths) * 100 * 3)}%` }}
+                  />
+                </div>
+                <p className="font-space text-[11px] text-[#666] mt-2">
+                  After {calc.breakEvenMonths} months the {plan.machine} (AED {calc.machinePrice.toLocaleString()}) is effectively paid for — then your coffee is cheaper than {METHODS.find(m => m.id === method)?.label.toLowerCase()} forever.
+                </p>
               </div>
             ) : (
               <div className="bg-white/[0.03] border border-white/10 rounded-2xl px-6 py-4">
                 <p className="font-space text-[12px] text-[#666]">
-                  💡 Increase your daily cups or try the Café comparison — most café drinkers save <span className="text-[#00B18F] font-semibold">AED 1,000+</span> per year.
+                  💡 Try the Café comparison — most café drinkers save <span className="text-[#00B18F] font-semibold">AED 1,000+</span> per year with a Cypher subscription.
                 </p>
               </div>
             )}
