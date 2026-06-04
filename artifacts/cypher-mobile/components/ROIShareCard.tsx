@@ -17,9 +17,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
+  useAnimatedReaction,
   withSpring,
   withTiming,
   withDelay,
+  runOnJS,
+  useReducedMotion,
 } from "react-native-reanimated";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -41,10 +44,54 @@ export interface ROICardData {
 const fmtAed = (n: number) =>
   `AED ${Math.round(Math.abs(n)).toLocaleString("en-AE")}`;
 
+// ─── Count-up hook ────────────────────────────────────────────────────────────
+
+function useCountUp(
+  target: number,
+  delayMs: number,
+  durationMs: number,
+  shouldAnimate: boolean,
+): number {
+  const reduceMotion = useReducedMotion();
+  const sv = useSharedValue(shouldAnimate && !reduceMotion ? 0 : target);
+  const [display, setDisplay] = useState(
+    shouldAnimate && !reduceMotion ? 0 : target,
+  );
+
+  useAnimatedReaction(
+    () => sv.value,
+    (val) => {
+      runOnJS(setDisplay)(Math.round(val));
+    },
+  );
+
+  useEffect(() => {
+    if (!shouldAnimate || reduceMotion) {
+      sv.value = target;
+      return;
+    }
+    sv.value = 0;
+    sv.value = withDelay(delayMs, withTiming(target, { duration: durationMs }));
+  }, [target, shouldAnimate, reduceMotion]);
+
+  return display;
+}
+
 // ─── Branded Card (captured by ViewShot) ─────────────────────────────────────
 
-export function ROIBrandedCard({ data }: { data: ROICardData }) {
+export function ROIBrandedCard({
+  data,
+  shouldAnimate = false,
+}: {
+  data: ROICardData;
+  shouldAnimate?: boolean;
+}) {
   const isPositive = data.monthlySavings > 0;
+
+  const annualDisplay = useCountUp(data.annualSavings, 80, 400, shouldAnimate);
+  const monthlyDisplay = useCountUp(data.monthlySavings, 120, 380, shouldAnimate);
+  const planDisplay = useCountUp(data.subscriptionCost, 120, 380, shouldAnimate);
+
   return (
     <View style={card.container}>
       {/* Glow accent */}
@@ -67,7 +114,7 @@ export function ROIBrandedCard({ data }: { data: ROICardData }) {
       {/* Hero number */}
       <Text style={[card.heroValue, !isPositive && card.heroNeutral]}>
         {isPositive ? "+" : ""}
-        {fmtAed(data.annualSavings)}
+        {fmtAed(annualDisplay)}
       </Text>
       <Text style={card.heroSub}>saved on coffee per year</Text>
 
@@ -77,12 +124,12 @@ export function ROIBrandedCard({ data }: { data: ROICardData }) {
           <Text style={card.statLabel}>MONTHLY SAVING</Text>
           <Text style={[card.statValue, { color: "#00B18F" }]}>
             {isPositive ? "+" : ""}
-            {fmtAed(data.monthlySavings)}
+            {fmtAed(monthlyDisplay)}
           </Text>
         </View>
         <View style={card.statBox}>
           <Text style={card.statLabel}>CYPHER PLAN</Text>
-          <Text style={card.statValue}>{fmtAed(data.subscriptionCost)}/mo</Text>
+          <Text style={card.statValue}>{fmtAed(planDisplay)}/mo</Text>
         </View>
       </View>
 
@@ -311,7 +358,7 @@ function PreviewModal({
             scrollEnabled={false}
           >
             <Animated.View style={cardAnimStyle}>
-              <ROIBrandedCard data={data} />
+              <ROIBrandedCard data={data} shouldAnimate={visible} />
             </Animated.View>
           </ScrollView>
 
@@ -610,12 +657,13 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
   return (
     <>
       {/* Off-screen card for ViewShot capture — always mounted so ref is ready */}
+      {/* shouldAnimate is intentionally false here so the captured image has static numbers */}
       <View style={offscreen.wrapper} pointerEvents="none" aria-hidden>
         <ViewShot
           ref={viewShotRef}
           options={{ format: "png", quality: 1, result: "tmpfile" }}
         >
-          <ROIBrandedCard data={data} />
+          <ROIBrandedCard data={data} shouldAnimate={false} />
         </ViewShot>
       </View>
 
