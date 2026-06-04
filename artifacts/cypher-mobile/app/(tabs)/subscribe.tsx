@@ -28,6 +28,11 @@ import {
 import ShareROIButton from "@/components/ROIShareCard";
 import Stepper from "@/components/Stepper";
 
+// Haptic hierarchy for ToggleGroup usages on this screen:
+//   Light  (default) — low-stakes pickers: brew method, machine model
+//   Medium            — plan-tier selection (higher commitment, distinct feel)
+//   Heavy             — reserved for the final CTA ("Start Subscription")
+// Always pass hapticWeight explicitly when the intent deviates from Light.
 function ToggleGroup<T extends string>({
   options,
   value,
@@ -225,7 +230,7 @@ export default function SubscribeScreen() {
           </View>
         </View>
 
-        {/* Current method */}
+        {/* Current method — Light haptic (low-stakes picker, default) */}
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>
             CURRENTLY BUYING FROM
@@ -243,7 +248,7 @@ export default function SubscribeScreen() {
           />
         </View>
 
-        {/* Machine */}
+        {/* Machine — Light haptic (low-stakes picker, default) */}
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>
             MACHINE
@@ -260,7 +265,7 @@ export default function SubscribeScreen() {
           />
         </View>
 
-        {/* Plan */}
+        {/* Plan — Medium haptic (higher-commitment choice, one tier above pickers) */}
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>
             SUBSCRIPTION PLAN
