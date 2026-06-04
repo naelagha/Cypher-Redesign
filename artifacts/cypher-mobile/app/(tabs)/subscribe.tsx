@@ -1,7 +1,8 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import * as WebBrowser from "expo-web-browser";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Platform,
   Pressable,
@@ -176,6 +177,31 @@ export default function SubscribeScreen() {
   const [method, setMethod] = useState<CurrentMethod>("cafe");
   const [machineId, setMachineId] = useState<MachineId>("jl05");
   const [planTier, setPlanTier] = useState<PlanTier>("discovery");
+
+  useEffect(() => {
+    AsyncStorage.getItem("@cypher/calculator_settings")
+      .then((raw) => {
+        if (!raw) return;
+        const saved = JSON.parse(raw) as {
+          drinksPerDay?: number;
+          method?: CurrentMethod;
+          machineId?: MachineId;
+          planTier?: PlanTier;
+        };
+        if (typeof saved.drinksPerDay === "number") setDrinksPerDay(saved.drinksPerDay);
+        if (saved.method === "cafe" || saved.method === "capsules") setMethod(saved.method);
+        if (MACHINES.some((m) => m.id === saved.machineId)) setMachineId(saved.machineId!);
+        if (["taster", "discovery", "mastery"].includes(saved.planTier ?? "")) setPlanTier(saved.planTier!);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    AsyncStorage.setItem(
+      "@cypher/calculator_settings",
+      JSON.stringify({ drinksPerDay, method, machineId, planTier })
+    ).catch(() => {});
+  }, [drinksPerDay, method, machineId, planTier]);
 
   const machine = MACHINES.find((m) => m.id === machineId)!;
   const subscriptionCost = machine.monthlyPlans[planTier];
