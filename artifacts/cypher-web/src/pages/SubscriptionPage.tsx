@@ -2,7 +2,7 @@ import { useState } from 'react';
 import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
-import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
+import ROICalculatorHub from '@/components/sections/ROICalculatorHub';
 
 const PLANS = [
   {
@@ -412,8 +412,8 @@ export default function SubscriptionPage() {
         </div>
       </section>
 
-      {/* ── ROI Calculator ───────────────────────────────────────────── */}
-      <ROICalculatorSection />
+      {/* ── ROI Hub ──────────────────────────────────────────────────── */}
+      <ROICalculatorHub />
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
       <section className="py-20 px-6 md:px-12 bg-[#0a0a0a]">
