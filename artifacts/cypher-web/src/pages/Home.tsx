@@ -10,6 +10,7 @@ import NabtihSection from '@/components/sections/NabtihSection';
 import MerchSection from '@/components/sections/MerchSection';
 import AboutSection from '@/components/sections/AboutSection';
 import SubscriptionSection from '@/components/sections/SubscriptionSection';
+import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import SiteFooter from '@/components/sections/SiteFooter';
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
       <MerchSection />
       <AboutSection />
       <SubscriptionSection />
+      <ROICalculatorSection />
       <SiteFooter />
     </div>
   );
