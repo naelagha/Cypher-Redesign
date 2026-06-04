@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Cypher Urban Roastery"
+version = "1.0.0"
+id = "artifacts/cypher-web"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23519
+
+[services.development]
+run = "pnpm --filter @workspace/cypher-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cypher-web", "run", "build" ]
+publicDir = "artifacts/cypher-web/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23519"
+BASE_PATH = "/"
