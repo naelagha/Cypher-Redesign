@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import * as WebBrowser from "expo-web-browser";
-import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Platform,
   Pressable,
@@ -26,70 +26,7 @@ import {
   type CurrentMethod,
 } from "@/constants/plans";
 import ShareROIButton from "@/components/ROIShareCard";
-
-function Stepper({
-  value,
-  min,
-  max,
-  onDecrement,
-  onIncrement,
-}: {
-  value: number;
-  min: number;
-  max: number;
-  onDecrement: () => void;
-  onIncrement: () => void;
-}) {
-  const colors = useColors();
-  return (
-    <View style={stepperStyles.row}>
-      <Pressable
-        style={[
-          stepperStyles.btn,
-          { backgroundColor: colors.muted, borderColor: colors.border },
-          value <= min && stepperStyles.btnDisabled,
-        ]}
-        onPress={onDecrement}
-        disabled={value <= min}
-      >
-        <Text style={[stepperStyles.btnText, { color: colors.foreground }]}>
-          −
-        </Text>
-      </Pressable>
-      <Text style={[stepperStyles.value, { color: colors.foreground }]}>
-        {value}
-      </Text>
-      <Pressable
-        style={[
-          stepperStyles.btn,
-          { backgroundColor: colors.muted, borderColor: colors.border },
-          value >= max && stepperStyles.btnDisabled,
-        ]}
-        onPress={onIncrement}
-        disabled={value >= max}
-      >
-        <Text style={[stepperStyles.btnText, { color: colors.foreground }]}>
-          +
-        </Text>
-      </Pressable>
-    </View>
-  );
-}
-
-const stepperStyles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: 16 },
-  btn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1.5,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  btnDisabled: { opacity: 0.3 },
-  btnText: { fontSize: 20, fontWeight: "300" as const, lineHeight: 24 },
-  value: { fontSize: 28, fontWeight: "700" as const, minWidth: 40, textAlign: "center" },
-});
+import Stepper from "@/components/Stepper";
 
 function ToggleGroup<T extends string>({
   options,
@@ -176,17 +113,6 @@ export default function SubscribeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topInset = Platform.OS === "web" ? 67 : insets.top;
-  const reducedMotion = useReducedMotion();
-
-  const hapticDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lightHaptic = useCallback(() => {
-    if (Platform.OS === "web" || reducedMotion) return;
-    if (hapticDebounceRef.current) return;
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    hapticDebounceRef.current = setTimeout(() => {
-      hapticDebounceRef.current = null;
-    }, 50);
-  }, [reducedMotion]);
 
   const [drinksPerDay, setDrinksPerDay] = useState(3);
   const [method, setMethod] = useState<CurrentMethod>("cafe");
@@ -285,14 +211,8 @@ export default function SubscribeScreen() {
               value={drinksPerDay}
               min={1}
               max={20}
-              onDecrement={() => {
-                lightHaptic();
-                setDrinksPerDay((v) => Math.max(1, v - 1));
-              }}
-              onIncrement={() => {
-                lightHaptic();
-                setDrinksPerDay((v) => Math.min(20, v + 1));
-              }}
+              onDecrement={() => setDrinksPerDay((v) => Math.max(1, v - 1))}
+              onIncrement={() => setDrinksPerDay((v) => Math.min(20, v + 1))}
             />
             <Text style={[styles.stepperHint, { color: colors.mutedForeground }]}>
               {drinksPerDay * 30} cups/mo
