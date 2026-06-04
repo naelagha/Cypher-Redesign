@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import {
   LineChart,
   Line,
@@ -44,6 +44,46 @@ const KG_OPTIONS = [1, 2, 3];
 
 const fmt = (n: number, decimals = 0) =>
   `AED ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+
+// ─── URL helpers ────────────────────────────────────────────────────────────
+
+function getSearchParams(): URLSearchParams {
+  if (typeof window === 'undefined') return new URLSearchParams();
+  return new URLSearchParams(window.location.search);
+}
+
+function buildShareUrl(params: Record<string, string>): string {
+  if (typeof window === 'undefined') return '';
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = 'roi-calculator';
+  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  return url.toString();
+}
+
+// ─── Copy Link Button ───────────────────────────────────────────────────────
+
+function CopyLinkButton({ getUrl }: { getUrl: () => string }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(getUrl());
+      setStatus('copied');
+      setTimeout(() => setStatus('idle'), 2000);
+    } catch {
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 2000);
+    }
+  };
+  return (
+    <button
+      onClick={handleCopy}
+      className="inline-flex items-center gap-2 font-space text-[12px] font-bold tracking-[.06em] uppercase px-6 py-3 rounded-xl border border-white/[0.12] text-[#888] hover:bg-white/[0.05] hover:border-white/20 hover:text-[#aaa] transition-all duration-200"
+    >
+      {status === 'copied' ? '✓ Copied!' : status === 'error' ? 'Copy failed' : '🔗 Copy link'}
+    </button>
+  );
+}
 
 // ─── Shared sub-components ─────────────────────────────────────────────────
 
@@ -334,8 +374,29 @@ const DEFAULT_DRINKS: DrinkEntry[] = [
 ];
 
 function CoffeeSavingsTab() {
-  const [drinks, setDrinks] = useState<DrinkEntry[]>(DEFAULT_DRINKS);
-  const [kg, setKg] = useState(2);
+  const [drinks, setDrinks] = useState<DrinkEntry[]>(() => {
+    const raw = getSearchParams().get('drinks');
+    if (raw) {
+      try {
+        const parsed = JSON.parse(decodeURIComponent(raw));
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map((d, i) => ({
+            id: `url-${i}`,
+            name: String(d.n ?? 'Drink'),
+            emoji: (EMOJI_OPTIONS as string[]).includes(d.e) ? d.e : '☕',
+            cupsPerDay: Math.max(0, Math.min(8, Number(d.c ?? 1))),
+            capsulePrice: Math.max(0, Number(d.cp ?? CAPSULE_PER_CUP)),
+            beanPrice: Math.max(0, Number(d.bp ?? BEANS_PER_CUP)),
+          }));
+        }
+      } catch { /* ignore malformed params */ }
+    }
+    return DEFAULT_DRINKS;
+  });
+  const [kg, setKg] = useState<number>(() => {
+    const v = Number(getSearchParams().get('kg'));
+    return KG_OPTIONS.includes(v) ? v : 2;
+  });
 
   const updateDrink = (id: string, updates: Partial<DrinkEntry>) =>
     setDrinks(ds => ds.map(d => d.id === id ? { ...d, ...updates } : d));
@@ -385,14 +446,19 @@ function CoffeeSavingsTab() {
 
   const shareResult: CoffeeSavingsResult = {
     kind: 'coffee',
-    annualSaving: calc.annualSaving,
-    monthlySaving: calc.monthlySaving,
-    currentMonthly: calc.currentMonthly,
+    annualSaving: calc.annualVsCapsules,
+    monthlySaving: calc.savingVsCapsules,
+    currentMonthly: calc.capsuleMonthly,
     cypherMonthly: calc.cypherBeansMonthly,
-    cupsPerDay: espressos + cappuccinos,
-    method: methodInfo.label,
+    cupsPerDay: calc.totalCupsPerDay,
+    method: 'Capsules',
     kgPerMonth: kg,
   };
+
+  const getCoffeeUrl = useCallback(() => {
+    const compact = drinks.map(d => ({ n: d.name, e: d.emoji, c: d.cupsPerDay, cp: d.capsulePrice, bp: d.beanPrice }));
+    return buildShareUrl({ tab: 'coffee', kg: String(kg), drinks: encodeURIComponent(JSON.stringify(compact)) });
+  }, [drinks, kg]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -500,7 +566,8 @@ function CoffeeSavingsTab() {
           </p>
         </div>
 
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-3">
+          <CopyLinkButton getUrl={getCoffeeUrl} />
           <ShareROIButton result={shareResult} />
         </div>
       </div>
@@ -511,8 +578,13 @@ function CoffeeSavingsTab() {
 // ─── Tab 2: Machine Leasing Advantage ──────────────────────────────────────
 
 function MachineLeasingTab() {
-  const [machineId, setMachineId] = useState<'JL05' | 'JL10'>('JL05');
-  const [months, setMonths] = useState(24);
+  const [machineId, setMachineId] = useState<'JL05' | 'JL10'>(() =>
+    getSearchParams().get('machine') === 'JL10' ? 'JL10' : 'JL05',
+  );
+  const [months, setMonths] = useState(() => {
+    const v = Number(getSearchParams().get('months'));
+    return [6, 12, 18, 24, 30, 36].includes(v) ? v : 24;
+  });
 
   const machine = MACHINES.find(m => m.id === machineId)!;
 
@@ -538,6 +610,11 @@ function MachineLeasingTab() {
     maintenanceSaved: calc.maintenanceSaved,
     totalAdvantage: calc.totalAdvantage,
   };
+
+  const getMachineUrl = useCallback(
+    () => buildShareUrl({ tab: 'machine', machine: machineId, months: String(months) }),
+    [machineId, months],
+  );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -656,7 +733,8 @@ function MachineLeasingTab() {
           </p>
         </div>
 
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-3">
+          <CopyLinkButton getUrl={getMachineUrl} />
           <ShareROIButton result={shareResult} />
         </div>
       </div>
