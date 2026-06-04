@@ -1,0 +1,83 @@
+This audit is most useful if it's based on what the site *actually* is under the hood, not a guess — so let me inspect the live build properly: the SEO/meta layer, the mobile rendering, and whether the CTAs actually fire. I've still got it open in Browser 1.The JS read worked this time (permissions stuck after you approved). That already surfaced several concrete technical issues. Now let me check the mobile rendering, since the UAE is a mobile-first market.The window resized but the screenshot tool re-rendered at desktop width, so I can't trust my eyes on mobile here. Let me confirm the real viewport and whether the grid actually reflows — one quick read so I don't make a false claim either way.Window resize didn't actually take (the viewport reported back at 1858px), so I'll be honest: I **could not verify mobile** this session and I'm flagging it as "must-test" rather than guessing. Everything else below is from real inspection of the live build, not assumption.
+
+One reframe before the report, because it changes the advice: **this is a Replit preview URL, not your SEO target.** `bycypher.com` is where ranking actually matters. So the SEO section here is really about two things — (a) not letting this prototype get indexed and compete with your real domain, and (b) building the title/meta/schema/heading *templates* correctly now so they carry over when this becomes production.
+
+---
+
+## Executive Summary — biggest quick wins
+
+The build is strong on commerce mechanics (add-to-cart grid, filters, an excellent ROI calculator) and visual identity. The fastest, highest-value fixes are almost all **technical hygiene and hierarchy**, not redesign:
+
+1. **Replace the placeholder meta description** — it currently reads as Replit boilerplate ("built on Replit. Update this description…") *and the page is set to be indexed*, so that's the snippet Google would show. Embarrassing and free to fix.
+2. **Add an H1.** The page has **zero** H1 tags — everything is H2. One clear H1 ("Specialty Coffee, Roasted Fresh in the UAE") fixes an SEO and accessibility miss at once.
+3. **Set the prototype to `noindex`** so it can't get crawled and create duplicate-content confusion with bycypher.com.
+4. **Fix the hero mismatch** — it leads with Nabtih olive oil but the button says "Shop Coffee Beans." Lead with coffee.
+5. **Pull the subscription/ROI calculator up** — your single best conversion asset is buried at the bottom.
+
+---
+
+## Detailed Findings
+
+### 1. SEO & Technical Health
+- **Title tag — FAIL.** "Cypher Urban Roastery" (21 chars), no keywords or location. *Fix:* "Cypher Urban Roastery | Specialty Coffee Beans Roasted in the UAE" (~55–60 chars).
+- **Meta description — FAIL.** Replit placeholder text. *Fix:* write a 150–160 char benefit-led description with "specialty coffee," "freshly roasted," "UAE/Dubai," "ships worldwide."
+- **Indexability — FAIL (for a staging URL).** `robots: index, follow` on a preview domain. *Fix:* `noindex, nofollow` until this is the live production site.
+- **H1 — FAIL.** No H1 element exists. *Fix:* promote the hero headline to a single H1; keep section titles as H2.
+- **Structured data — FAIL.** Zero JSON-LD. No Product, Organization, or AggregateRating schema → you forfeit price/star rich results in search. *Fix:* add Product schema per item and Organization schema sitewide.
+- **Canonical & og:image — FAIL.** No canonical tag; no social-share image (links shared to WhatsApp/Insta render blank). *Fix:* add both.
+- **Viewport — MINOR FAIL.** `maximum-scale=1` disables pinch-zoom (accessibility). *Fix:* remove `maximum-scale`.
+- **Arabic/hreflang — GAP.** English only; the brand serves an Arabic audience and the real site has an `/ar/` version. *Fix:* plan AR locale + hreflang for production.
+- **Image alt text — PASS.** All 36 images have alt attributes. Good.
+- **Favicon present, no desktop horizontal-scroll — PASS.**
+
+### 2. User Experience (UX) & Design
+- **Visual identity — PASS.** Distinctive, on-brand, real product artwork, clean cards with roast badges and flavour chips. Genuinely good.
+- **Hero clarity — FAIL.** Category/message mismatch (olive-oil visual, coffee CTA) makes the first decision confusing. *Fix:* coffee-led hero; demote Nabtih to a secondary banner.
+- **Navigation — PASS.** Shop / Academy / Subscription / About / Quiz is clear and logical.
+- **Section order — PARTIAL.** Highest-intent content (subscription) sits last; Story stats interrupt the commerce flow. *Fix:* reorder toward beans → subscription → ecosystem → academy → story.
+- **Plan presentation — FAIL.** Six tiles labelled "JL05 / JL10" with no plain-language meaning = choice paralysis. *Fix:* fewer options, human labels, picture the machine.
+- **Mobile — NOT VERIFIED.** Couldn't confirm reflow this session. *Action:* hands-on test of the ROI sliders, the 6-tile plan grid, and the marquee ticker on a real phone before launch — these are the components most likely to break narrow.
+
+### 3. Conversion Rate Optimization (CRO)
+- **Value proposition — PARTIAL.** Trust strip is strong, but the hero doesn't state a single clear coffee value prop (it's showing a different category). *Fix:* one-line promise in the H1.
+- **Primary CTA (add-to-cart on grid) — PASS.** On every card, visually prominent, well placed. This was your original goal and it's achieved.
+- **Filtering — PASS.** Roast/type tabs reduce friction well.
+- **Subscription ROI calculator — PASS on concept, FAIL on placement.** Excellent persuasion (cheaper-than-café-from-month-one), but bottom-of-page. *Fix:* surface a teaser high up; wire the hero/nav "Subscribe" button directly to it.
+- **Cart feedback — UNVERIFIED.** I didn't trigger a purchase action; confirm add-to-cart opens a drawer / gives confirmation (silent adds kill trust).
+- **Missing conversion levers — FIX opportunities:** subscribe-vs-one-time toggle *on the product card*; grind/size selection inline; free-shipping progress nudge in cart ("AED X from free shipping"); grinder/gear cross-sell.
+
+### 4. Content Quality & Trust Signals
+- **Trust assets exist — PASS.** 4.8/5, 3,200+ reviews, roasting since 2017, direct trade, academy. Strong raw material.
+- **Trust placement — PARTIAL FAIL.** Proof sits only in the top strip. *Fix:* put star ratings on product cards and certification/academy credibility next to the subscription CTA, where money decisions happen.
+- **Contact & legal trust — GAP.** No visible address/phone, no security/returns reassurance near purchase, and the real site's HACCP/certification badges aren't carried over. *Fix:* add contact details + policy links to the footer and a reassurance line at checkout.
+- **Copy — PASS.** Benefit-led and readable ("Never run out," "From farm to your table").
+- **Brand-safety flag.** "From the River to the Sea" in the hero is a contested phrase for a worldwide-shipping store (audience and payment-processor risk). Not a content-quality fail — a deliberate-decision item.
+
+---
+
+## Prioritized Action Plan
+
+**High Impact / Low Effort (do first — mostly minutes each):**
+1. Rewrite title tag + meta description (kill the Replit placeholder).
+2. Add a single H1 to the hero.
+3. Set prototype to `noindex` until production.
+4. Add og:image + canonical.
+5. Swap the hero to coffee-led; keep Nabtih as a secondary banner.
+6. Surface a subscription/ROI teaser above the fold and link the Subscribe button to it.
+7. Rename JL05/JL10 plans in plain language.
+8. Remove `maximum-scale=1`.
+
+**High Impact / Medium Effort (next sprint):**
+9. Full mobile QA pass (calculator, plan grid, ticker).
+10. Add JSON-LD Product + Organization schema.
+11. Reorder homepage sections around the coffee→subscription journey.
+12. Add review stars + trust signals at product and subscription decision points.
+13. Verify/strengthen the add-to-cart feedback + cart drawer.
+
+**High Effort (roadmap):**
+14. Subscribe-vs-one-time toggle and grind selection on product cards.
+15. Arabic locale + hreflang.
+16. Wholesale/B2B side-door and the Coffee Quiz wired in as the newcomer on-ramp.
+17. Cart upsell/cross-sell logic and free-shipping progress mechanics.
+
+When you send the task prompts, tell me whether you want me editing the live Replit files (cleaner for the technical fixes 1–8) or mocking up the bigger UX/CRO changes first — and if it'd help, I can turn this audit into a checklist file you can work through.
