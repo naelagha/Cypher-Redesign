@@ -18,6 +18,7 @@ interface StepperProps {
   max: number;
   onDecrement: () => void;
   onIncrement: () => void;
+  size?: "sm" | "md";
 }
 
 function useStepperButton(disabled: boolean) {
@@ -62,8 +63,10 @@ export default function Stepper({
   max,
   onDecrement,
   onIncrement,
+  size = "md",
 }: StepperProps) {
   const colors = useColors();
+  const sm = size === "sm";
 
   const decDisabled = value <= min;
   const incDisabled = value >= max;
@@ -71,12 +74,25 @@ export default function Stepper({
   const dec = useStepperButton(decDisabled);
   const inc = useStepperButton(incDisabled);
 
+  const btnSize = sm ? 28 : 40;
+  const btnRadius = btnSize / 2;
+  const gap = sm ? 8 : 16;
+  const btnFontSize = sm ? 16 : 20;
+  const valueFontSize = sm ? 16 : 28;
+  const valueMinWidth = sm ? 24 : 40;
+
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, { gap }]}>
       <AnimatedPressable
         style={[
           styles.btn,
-          { backgroundColor: colors.muted, borderColor: colors.border },
+          {
+            width: btnSize,
+            height: btnSize,
+            borderRadius: btnRadius,
+            backgroundColor: colors.muted,
+            borderColor: colors.border,
+          },
           decDisabled && styles.btnDisabled,
           dec.animatedStyle,
         ]}
@@ -89,15 +105,21 @@ export default function Stepper({
         disabled={decDisabled}
         hitSlop={8}
       >
-        <Text style={[styles.btnText, { color: colors.foreground }]}>−</Text>
+        <Text style={[styles.btnText, { color: colors.foreground, fontSize: btnFontSize }]}>−</Text>
       </AnimatedPressable>
 
-      <Text style={[styles.value, { color: colors.foreground }]}>{value}</Text>
+      <Text style={[styles.value, { color: colors.foreground, fontSize: valueFontSize, minWidth: valueMinWidth }]}>{value}</Text>
 
       <AnimatedPressable
         style={[
           styles.btn,
-          { backgroundColor: colors.muted, borderColor: colors.border },
+          {
+            width: btnSize,
+            height: btnSize,
+            borderRadius: btnRadius,
+            backgroundColor: colors.muted,
+            borderColor: colors.border,
+          },
           incDisabled && styles.btnDisabled,
           inc.animatedStyle,
         ]}
@@ -110,28 +132,23 @@ export default function Stepper({
         disabled={incDisabled}
         hitSlop={8}
       >
-        <Text style={[styles.btnText, { color: colors.foreground }]}>+</Text>
+        <Text style={[styles.btnText, { color: colors.foreground, fontSize: btnFontSize }]}>+</Text>
       </AnimatedPressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: 16 },
+  row: { flexDirection: "row", alignItems: "center" },
   btn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
     borderWidth: 1.5,
     alignItems: "center",
     justifyContent: "center",
   },
   btnDisabled: { opacity: 0.3 },
-  btnText: { fontSize: 20, fontWeight: "300" as const, lineHeight: 24 },
+  btnText: { fontWeight: "300" as const, lineHeight: 24 },
   value: {
-    fontSize: 28,
     fontWeight: "700" as const,
-    minWidth: 40,
     textAlign: "center",
   },
 });

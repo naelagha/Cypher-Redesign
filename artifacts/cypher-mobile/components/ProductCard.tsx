@@ -10,6 +10,7 @@ import Animated, {
 
 import { useColors } from "@/hooks/useColors";
 import type { Product } from "@/constants/products";
+import Stepper from "@/components/Stepper";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -22,6 +23,7 @@ export function ProductCard({ product, onPress }: Props) {
   const colors = useColors();
   const scale = useSharedValue(1);
   const [imgError, setImgError] = useState(false);
+  const [quantity, setQuantity] = useState(0);
 
   const animStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -115,9 +117,26 @@ export function ProductCard({ product, onPress }: Props) {
           <Text style={[styles.price, { color: colors.foreground }]}>
             {product.price}
           </Text>
-          <View style={[styles.addBtn, { backgroundColor: colors.primary }]}>
-            <Text style={styles.addBtnText}>ADD</Text>
-          </View>
+          {quantity === 0 ? (
+            <Pressable
+              style={[styles.addBtn, { backgroundColor: colors.primary }]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                setQuantity(1);
+              }}
+            >
+              <Text style={styles.addBtnText}>ADD</Text>
+            </Pressable>
+          ) : (
+            <Stepper
+              size="sm"
+              value={quantity}
+              min={0}
+              max={10}
+              onDecrement={() => setQuantity((q) => q - 1)}
+              onIncrement={() => setQuantity((q) => q + 1)}
+            />
+          )}
         </View>
       </View>
     </AnimatedPressable>
