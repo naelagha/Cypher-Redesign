@@ -8,6 +8,7 @@ import {
   Modal,
   Platform,
   ScrollView,
+  Share,
 } from "react-native";
 import ViewShot, { type ViewShotRef } from "react-native-view-shot";
 import * as Sharing from "expo-sharing";
@@ -633,21 +634,28 @@ export default function ShareROIButton({ data }: ShareROIButtonProps) {
         return;
       }
 
-      const isAvailable = await Sharing.isAvailableAsync();
-      if (!isAvailable) {
-        setShareStatus("error");
-        return;
+      if (Platform.OS === "ios") {
+        // iOS: Share.share returns {action} so we can distinguish a completed
+        // share (sharedAction) from a cancel (dismissedAction) — only pulse on success.
+        const result = await Share.share({ url: uri });
+        if (result.action === Share.sharedAction && !reduceMotion) {
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        }
+      } else {
+        // Android: expo-sharing handles file→content URI conversion; the Android
+        // Share API provides no reliable completion signal, so we skip the haptic
+        // rather than fire it on every dismiss.
+        const isAvailable = await Sharing.isAvailableAsync();
+        if (!isAvailable) {
+          setShareStatus("error");
+          return;
+        }
+        await Sharing.shareAsync(uri, {
+          mimeType: "image/png",
+          dialogTitle: "Share my Cypher ROI summary",
+        });
       }
 
-      await Sharing.shareAsync(uri, {
-        mimeType: "image/png",
-        dialogTitle: "Share my Cypher ROI summary",
-        UTI: "public.png",
-      });
-
-      if (!reduceMotion) {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      }
       setShareStatus("done");
       setTimeout(() => {
         setPreviewOpen(false);
