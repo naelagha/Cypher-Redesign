@@ -185,11 +185,11 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   heroTagline: {
-    fontSize: 38,
-    fontWeight: "800" as const,
+    fontSize: 42,
+    fontFamily: "CormorantGaramond_700Bold",
     color: "#F7F4EF",
-    lineHeight: 44,
-    letterSpacing: -0.5,
+    lineHeight: 48,
+    letterSpacing: 0,
     marginBottom: 12,
   },
   heroYear: {
@@ -209,9 +209,9 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   statValue: {
-    fontSize: 22,
-    fontWeight: "800" as const,
-    letterSpacing: -0.3,
+    fontSize: 24,
+    fontFamily: "CormorantGaramond_700Bold",
+    letterSpacing: 0,
   },
   statLabel: {
     fontSize: 11,
@@ -226,9 +226,9 @@ const styles = StyleSheet.create({
     paddingTop: 32,
   },
   sectionTitle: {
-    fontSize: 22,
-    fontWeight: "700" as const,
-    letterSpacing: -0.3,
+    fontSize: 26,
+    fontFamily: "CormorantGaramond_600SemiBold",
+    letterSpacing: 0,
     marginBottom: 14,
   },
   body: {

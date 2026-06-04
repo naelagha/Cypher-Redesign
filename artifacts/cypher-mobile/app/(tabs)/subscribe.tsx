@@ -441,9 +441,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   headerTitle: {
-    fontSize: 28,
-    fontWeight: "800" as const,
-    letterSpacing: -0.5,
+    fontSize: 34,
+    fontFamily: "CormorantGaramond_700Bold",
+    letterSpacing: 0,
   },
   headerSub: {
     fontSize: 13,
@@ -493,9 +493,9 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   resultValue: {
-    fontSize: 22,
-    fontWeight: "800" as const,
-    letterSpacing: -0.3,
+    fontSize: 24,
+    fontFamily: "CormorantGaramond_700Bold",
+    letterSpacing: 0,
   },
   resultSub: {
     fontSize: 11,

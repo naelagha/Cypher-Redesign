@@ -197,11 +197,11 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   heroTitle: {
-    fontSize: 48,
-    fontWeight: "800" as const,
+    fontSize: 52,
+    fontFamily: "CormorantGaramond_700Bold",
     color: "#F7F4EF",
-    lineHeight: 52,
-    letterSpacing: -0.5,
+    lineHeight: 56,
+    letterSpacing: 0,
     marginBottom: 10,
   },
   heroSub: {
@@ -275,9 +275,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionTitle: {
-    fontSize: 22,
-    fontWeight: "700" as const,
-    letterSpacing: -0.3,
+    fontSize: 26,
+    fontFamily: "CormorantGaramond_600SemiBold",
+    letterSpacing: 0,
   },
   sectionLink: {
     fontSize: 11,
@@ -308,10 +308,10 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   subTeaserTitle: {
-    fontSize: 30,
-    fontWeight: "800" as const,
+    fontSize: 34,
+    fontFamily: "CormorantGaramond_700Bold",
     color: "#F7F4EF",
-    lineHeight: 34,
+    lineHeight: 38,
     marginBottom: 10,
   },
   subTeaserDesc: {

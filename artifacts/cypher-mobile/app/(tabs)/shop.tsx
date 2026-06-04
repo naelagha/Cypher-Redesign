@@ -160,9 +160,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   headerTitle: {
-    fontSize: 28,
-    fontWeight: "800" as const,
-    letterSpacing: -0.5,
+    fontSize: 34,
+    fontFamily: "CormorantGaramond_700Bold",
+    letterSpacing: 0,
   },
   headerCount: {
     fontSize: 13,
