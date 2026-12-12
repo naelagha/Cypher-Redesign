@@ -415,16 +415,25 @@ export default function ProductPage() {
             </div>
 
             <div className="mt-4">
-              <label htmlFor="product-grind" className="mb-2 block font-display text-[13px] uppercase">How should we grind it?</label>
-              <select
-                id="product-grind"
-                value={grind}
-                onChange={event => setGrind(event.target.value as GrindOption)}
-                data-testid="select-product-grind"
-                className="min-h-12 w-full appearance-none border border-black/30 bg-[#FBF5EA] px-3.5 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2"
-              >
-                {GRINDS.map(option => <option key={option} value={option}>{option === 'Pour Over / V60' ? 'Filter' : option}</option>)}
-              </select>
+              <span className="mb-2 block font-display text-[13px] uppercase" id="grind-label">How should we grind it?</span>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-labelledby="grind-label">
+                {GRINDS.map(option => {
+                  const label = option === 'Pour Over / V60' ? 'Filter' : option;
+                  const active = grind === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      aria-pressed={active}
+                      data-testid={`button-grind-${slugify(option)}`}
+                      onClick={() => setGrind(option)}
+                      className={`flex min-h-11 items-center justify-center gap-1.5 border px-2 text-center text-xs font-bold uppercase tracking-[.02em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2 ${active ? 'border-black bg-[#00B18F] text-black' : 'border-black/25 bg-[#FBF5EA] text-[#303333] hover:border-black'}`}
+                    >
+                      {active && <Check size={13} aria-hidden="true" />}{label}
+                    </button>
+                  );
+                })}
+              </div>
               <p className="mt-1.5 text-xs text-[#45494B]">Choose whole bean to grind fresh at home.</p>
             </div>
 

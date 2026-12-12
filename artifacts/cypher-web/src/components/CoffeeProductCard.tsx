@@ -18,6 +18,18 @@ interface CoffeeProductCardProps {
   blockAccent?: 'green' | 'cobalt' | 'none';
 }
 
+const GRIND_SHORT: Record<GrindOption, string> = {
+  'Whole Bean': 'Whole',
+  'Espresso': 'Espresso',
+  'Pour Over / V60': 'V60',
+  'French Press': 'French',
+  'Aeropress': 'Aero',
+};
+
+function grindTestId(value: GrindOption): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function mapBadgeTone(tone: CoffeeProduct['badgeTone']): 'ink' | 'cherry' | 'gold' | 'green' | 'purple' {
   switch (tone) {
     case 'new':
@@ -161,25 +173,27 @@ export default function CoffeeProductCard({
             </div>
 
             <div>
-              <label
-                htmlFor={`grind-${product.id}-hero`}
-                className="block text-[12px] font-semibold text-[#45494B] mb-1.5"
-              >
+              <span className="block text-[12px] font-semibold text-[#45494B] mb-1.5">
                 Grind profile
-              </label>
-              <select
-                id={`grind-${product.id}-hero`}
-                value={grind}
-                onChange={e => setGrind(e.target.value as GrindOption)}
-                className="w-full text-[13px] font-medium text-black bg-white border border-black/18 rounded-[8px] px-3 py-2 outline-none focus:border-black"
-                data-testid={`grind-${product.id}`}
-              >
+              </span>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Grind profile">
                 {GRIND_OPTIONS.map(g => (
-                  <option key={g} value={g}>
-                    {g}
-                  </option>
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={grind === g}
+                    onClick={() => setGrind(g)}
+                    className={`text-[12px] font-semibold px-2.5 py-1.5 rounded-[6px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                      grind === g
+                        ? 'bg-black border-black text-white'
+                        : 'bg-white border-black/18 text-black hover:border-black'
+                    }`}
+                    data-testid={`grind-${product.id}-${grindTestId(g)}`}
+                  >
+                    {GRIND_SHORT[g]}
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
           </div>
 
@@ -339,25 +353,27 @@ export default function CoffeeProductCard({
           </div>
 
           <div>
-            <label
-              htmlFor={`grind-${product.id}-${variant}`}
-              className="block text-[12px] font-semibold text-[#45494B] mb-1"
-            >
+            <span className="block text-[12px] font-semibold text-[#45494B] mb-1">
               Grind
-            </label>
-            <select
-              id={`grind-${product.id}-${variant}`}
-              value={grind}
-              onChange={e => setGrind(e.target.value as GrindOption)}
-              className="w-full text-[12px] font-medium text-black bg-white border border-black/18 rounded-[6px] px-2 py-1.5 outline-none focus:border-black"
-              data-testid={`grind-${product.id}`}
-            >
+            </span>
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Grind">
               {GRIND_OPTIONS.map(g => (
-                <option key={g} value={g}>
-                  {g}
-                </option>
+                <button
+                  key={g}
+                  type="button"
+                  aria-pressed={grind === g}
+                  onClick={() => setGrind(g)}
+                  className={`text-[11px] font-semibold px-2 py-1.5 rounded-[6px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                    grind === g
+                      ? 'bg-black border-black text-white'
+                      : 'bg-white border-black/18 text-black hover:border-black'
+                  }`}
+                  data-testid={`grind-${product.id}-${grindTestId(g)}`}
+                >
+                  {GRIND_SHORT[g]}
+                </button>
               ))}
-            </select>
+            </div>
           </div>
         </div>
 
@@ -368,7 +384,7 @@ export default function CoffeeProductCard({
             onClick={() => setIsSubscribe(false)}
             className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] transition-colors ${
               !isSubscribe
-                ? 'bg-white text-black border border-black/15'
+                ? 'bg-black text-white'
                 : 'text-[#45494B] hover:text-black'
             }`}
             data-testid={`once-${product.id}`}
