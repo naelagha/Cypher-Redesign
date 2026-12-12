@@ -317,6 +317,16 @@ export default function ProductPage() {
             </div>
             <div className="absolute right-4 top-4 z-10 font-arabic text-xl font-bold text-black/80 sm:right-6 sm:top-6" lang="ar" dir="rtl">قهوة اليوم</div>
             <div className="absolute inset-x-0 top-[45%] h-[76px] -rotate-[8deg] border-y border-black/15 bg-[#F6B50B]" />
+            {/* Engraved screen-print sunburst — the radiating-sun motif from Cypher's bag labels */}
+            <svg aria-hidden="true" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full text-black/[0.17]">
+              <g fill="none" stroke="currentColor">
+                {Array.from({ length: 25 }).map((_, i) => {
+                  const a = Math.PI * (i / 24);
+                  return <line key={i} x1="200" y1="300" x2={200 - Math.cos(a) * 420} y2={300 - Math.sin(a) * 420} strokeWidth="0.8" />;
+                })}
+                <circle cx="200" cy="300" r="150" strokeWidth="1.2" strokeDasharray="1.5 4" />
+              </g>
+            </svg>
             <div className="relative flex flex-1 items-center justify-center px-8 pb-7 pt-16">
               <img
                 src={activeImage.src}

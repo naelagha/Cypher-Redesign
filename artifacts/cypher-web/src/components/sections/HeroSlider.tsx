@@ -179,6 +179,17 @@ export default function HeroSlider() {
             style={{ backgroundColor: slide.bandColor }}
           />
 
+          {/* Engraved screen-print sunburst — radiating-sun motif from Cypher's bag labels */}
+          <svg aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full text-black/[0.14]">
+            <g fill="none" stroke="currentColor">
+              {Array.from({ length: 25 }).map((_, i) => {
+                const a = Math.PI * (i / 24);
+                return <line key={i} x1="200" y1="260" x2={200 - Math.cos(a) * 400} y2={260 - Math.sin(a) * 400} strokeWidth="0.8" />;
+              })}
+              <circle cx="200" cy="260" r="150" strokeWidth="1.2" strokeDasharray="1.5 4" />
+            </g>
+          </svg>
+
           {/* Subtle riso grid hairline frame */}
           <div className="absolute inset-5 border border-black/15 rounded-[3px] pointer-events-none" />
 

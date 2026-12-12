@@ -199,6 +199,15 @@ export default function SubscriptionPage() {
               </div>
               <div className="absolute inset-x-0 top-[49px] bottom-[84px] flex items-center justify-center overflow-hidden bg-[#00B18F] px-6 py-4">
                 <div aria-hidden="true" className="absolute -left-16 right-[-64px] top-1/2 h-[96px] -translate-y-1/2 rotate-[-12deg] border-y-2 border-black/15 bg-[#F6B50B]" />
+                <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full text-black/[0.16]">
+                  <g fill="none" stroke="currentColor">
+                    {Array.from({ length: 25 }).map((_, i) => {
+                      const a = Math.PI * (i / 24);
+                      return <line key={i} x1="200" y1="170" x2={200 - Math.cos(a) * 320} y2={170 - Math.sin(a) * 320} strokeWidth="0.7" />;
+                    })}
+                    <circle cx="200" cy="170" r="120" strokeWidth="1.1" strokeDasharray="1.5 4" />
+                  </g>
+                </svg>
                 <img
                   src={selectedMachine.image}
                   alt={`${selectedMachine.name} espresso machine`}
