@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 const slides = [
   {
@@ -22,7 +23,7 @@ export default function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative h-[460px] sm:h-[560px] md:h-[640px] overflow-hidden bg-[#0D0D0D]">
+    <section className="relative h-[460px] sm:h-[560px] md:h-[640px] overflow-hidden bg-[#141210]">
       <h1 className="sr-only">
         Cypher Urban Roastery — Freshly Roasted Specialty Coffee in Dubai, UAE
       </h1>
@@ -30,7 +31,7 @@ export default function HeroSlider() {
       {slides.map((slide, idx) => (
         <div
           key={slide.src}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+          className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
             idx === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
           }`}
         >
@@ -42,23 +43,23 @@ export default function HeroSlider() {
         </div>
       ))}
 
-      {/* Subtle bottom gradient for CTA contrast on mobile and desktop */}
+      {/* Subtle bottom scrim for CTA legibility */}
       <div
-        className="absolute inset-x-0 bottom-0 h-44 pointer-events-none z-10"
+        className="absolute inset-x-0 bottom-0 h-36 pointer-events-none z-10"
         style={{
           background:
-            'linear-gradient(to top, rgba(13,13,13,0.6) 0%, rgba(13,13,13,0) 100%)',
+            'linear-gradient(to top, rgba(20,18,16,0.55) 0%, rgba(20,18,16,0) 100%)',
         }}
       />
 
-      {/* Slide indicators (max 2 slides) */}
+      {/* Squared slide bars (max 2 slides) */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
         {slides.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setCurrent(idx)}
-            className={`h-2 rounded-full bg-white transition-all duration-300 ${
-              idx === current ? 'w-7 opacity-100' : 'w-2 opacity-50 hover:opacity-80'
+            className={`h-1.5 rounded-[2px] bg-[#FAF8F4] transition-all duration-300 ${
+              idx === current ? 'w-8 opacity-100' : 'w-3 opacity-45 hover:opacity-80'
             }`}
             aria-label={`Go to slide ${idx + 1}`}
           />
@@ -69,10 +70,11 @@ export default function HeroSlider() {
       <div className="absolute bottom-14 left-6 sm:left-12 md:left-16 z-20">
         <a
           href="#shop-coffee"
-          className="bg-[#231712] text-white border border-white/25 shadow-[0_10px_30px_rgba(0,0,0,0.45)] text-[14px] font-bold tracking-[.08em] px-8 sm:px-10 py-4 rounded-lg uppercase transition-all hover:bg-[#3A271F] hover:-translate-y-0.5 inline-block"
+          className="inline-flex items-center gap-2 bg-[#231712] text-[#FAF8F4] border border-white/20 text-[14px] font-semibold px-7 sm:px-8 py-3.5 rounded-[8px] transition-colors hover:bg-[#3A271F]"
           data-testid="button-hero-cta"
         >
-          SHOP COFFEE BEANS →
+          <span>Shop coffee beans</span>
+          <ArrowRight size={16} strokeWidth={1.75} />
         </a>
       </div>
     </section>

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Star, ShieldCheck, Coffee } from 'lucide-react';
+import { Star, ShieldCheck } from 'lucide-react';
 import { CAPSULES_MACHINES_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
+import { StampTag } from '@/components/RoasterStamp';
 
-function CapsuleMachineCard({ product }: { product: SimpleProduct }) {
+function CapsuleMachineCard({ product, featured = false }: { product: SimpleProduct; featured?: boolean }) {
   const { addItem } = useCart();
   const [selectedOption, setSelectedOption] = useState(product.options?.[0] ?? '');
 
@@ -31,71 +32,70 @@ function CapsuleMachineCard({ product }: { product: SimpleProduct }) {
   };
 
   return (
-    <div
+    <article
       data-testid={`card-capsule-machine-${product.id}`}
-      className="bg-white border border-[#eae6df] rounded-2xl overflow-hidden group hover:shadow-[0_12px_36px_rgba(0,0,0,0.09)] hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+      className={`bg-[#FAF8F4] border border-[#231712]/10 rounded-[12px] overflow-hidden relative flex transition-colors hover:border-[#231712]/28 shadow-[0_1px_2px_rgba(35,23,18,0.03)] ${
+        featured ? 'flex-col md:flex-row' : 'flex-col'
+      }`}
     >
       {product.badge && (
-        <div
-          className={`absolute top-3 left-3 z-10 text-[11px] font-bold tracking-[.06em] px-2.5 py-1 rounded-full uppercase ${
-            product.badgeTone === 'green' || product.badgeTone === 'new'
-              ? 'bg-[#00B18F] text-[#0D0D0D]'
-              : 'bg-[#231712] text-white'
-          }`}
-        >
-          {product.badge}
+        <div className="absolute top-3 left-3 z-10">
+          <StampTag tone={product.badgeTone === 'green' || product.badgeTone === 'new' ? 'accent' : 'ink'}>
+            {product.badge}
+          </StampTag>
         </div>
       )}
 
-      <div className="h-[200px] bg-[#F7F4EF] p-4 flex items-center justify-center">
+      <div
+        className={`${
+          featured ? 'md:w-[44%] h-[220px] md:h-auto' : 'h-[185px]'
+        } bg-[#EFE9DF] p-5 flex items-center justify-center shrink-0 border-b ${
+          featured ? 'md:border-b-0 md:border-r' : ''
+        } border-[#231712]/8`}
+      >
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-contain"
           loading="lazy"
         />
       </div>
 
-      <div className="p-4 sm:p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <span className="text-[12px] font-bold tracking-[.05em] uppercase text-[#6B6B6B] truncate">
-            {product.subCategory}
-          </span>
-          <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#0D0D0D] shrink-0">
-            <Star size={13} className="fill-[#C8A96E] text-[#8A6828]" />
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <StampTag tone="muted">{product.subCategory}</StampTag>
+          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#231712] shrink-0">
+            <Star size={13} strokeWidth={1.75} className="fill-[#231712] text-[#231712]" />
             {product.rating.toFixed(1)}
-            <span className="font-normal text-[#6B6B6B]">({product.reviewCount})</span>
+            <span className="font-normal text-[#6B645C]">({product.reviewCount})</span>
           </span>
         </div>
 
-        <h3 className="text-[20px] font-bold text-[#0D0D0D] mb-1.5 leading-snug">
+        <h3 className={`font-display font-bold text-[#231712] mb-1.5 leading-snug ${featured ? 'text-[24px]' : 'text-[19px]'}`}>
           {product.name}
         </h3>
 
         {product.notes && (
           <div className="flex flex-wrap gap-1.5 mb-3.5">
             {product.notes.map(note => (
-              <span
-                key={note}
-                className="text-[12px] text-[#4A4742] bg-[#F7F4EF] border border-[#e0dbd3] px-2.5 py-0.5 rounded-full"
-              >
+              <StampTag key={note} tone="muted">
                 {note}
-              </span>
+              </StampTag>
             ))}
           </div>
         )}
 
         {product.options && (
-          <div className="flex flex-col gap-1.5 mb-4 pt-2.5 border-t border-[#f0ede8]">
+          <div className="flex flex-col gap-1.5 mb-4 pt-2.5 border-t border-[#231712]/8">
             {product.options.map(opt => (
               <button
                 key={opt}
                 type="button"
                 onClick={() => setSelectedOption(opt)}
-                className={`text-[12px] font-bold py-1.5 px-2.5 rounded-md border text-left transition-colors ${
+                className={`text-[12px] font-semibold py-1.5 px-2.5 rounded-[6px] border text-left transition-colors ${
                   selectedOption === opt
                     ? 'bg-[#231712] border-[#231712] text-white'
-                    : 'bg-white border-[#dcd7cf] text-[#4A4742] hover:border-[#231712]'
+                    : 'bg-white border-[#231712]/16 text-[#4A423B] hover:border-[#231712]'
                 }`}
               >
                 {opt}
@@ -107,55 +107,65 @@ function CapsuleMachineCard({ product }: { product: SimpleProduct }) {
         <div className="mt-auto">
           <div className="flex items-center justify-between gap-2 mb-2">
             <div>
-              <span className="text-[18px] font-extrabold text-[#0D0D0D] tabular-nums">
+              <span className="text-[18px] font-bold text-[#231712] tabular-nums">
                 {formatDhs(displayPrice)}
               </span>
               {isSubPlan && (
-                <span className="text-[12px] font-semibold text-[#6B6B6B] ml-1">/mo</span>
+                <span className="text-[12px] font-medium text-[#6B645C] ml-1">/mo</span>
               )}
             </div>
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="bg-[#231712] text-white rounded-lg text-[12px] font-bold tracking-[.05em] px-4 py-2.5 uppercase hover:bg-[#3A271F] transition-colors shrink-0"
+              className="bg-[#231712] text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#3A271F] transition-colors shrink-0"
               data-testid={`button-quick-add-${product.id}`}
             >
-              ADD TO CART
+              Add to cart
             </button>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#555] pt-2 border-t border-[#f4f1ec]">
-            <ShieldCheck size={13} className="text-[#007A62] shrink-0" />
+          <div className="flex items-center gap-1.5 text-[11.5px] text-[#574E45] pt-2 border-t border-[#231712]/8">
+            <ShieldCheck size={13} strokeWidth={1.75} className="text-[#231712] shrink-0" />
             <span>UAE warranty &amp; 48-hour service guarantee</span>
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 export default function CapsulesMachinesSection() {
+  const capsules = CAPSULES_MACHINES_PRODUCTS.slice(0, 2);
+  const machines = CAPSULES_MACHINES_PRODUCTS.slice(2);
+
   return (
-    <section id="capsules-machines" className="bg-white py-20 px-6 md:px-12">
+    <section id="capsules-machines" className="bg-[#FAF8F4] py-20 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[.12em] uppercase text-[#007A62] mb-2">
-              <Coffee size={14} />
-              <span>Convenience &amp; Hardware</span>
-            </div>
-            <h2 className="text-[36px] md:text-[42px] font-bold text-[#0D0D0D] leading-tight">
-              Capsules, Drip &amp; <em className="text-[#8A6828] italic">Machines</em>
+            <p className="text-[14px] font-medium text-[#574E45] mb-1.5">
+              Convenience &amp; espresso hardware
+            </p>
+            <h2 className="font-display text-[36px] md:text-[44px] font-extrabold text-[#231712] leading-[1.06]">
+              Capsules, Drip &amp; Machines
             </h2>
           </div>
-          <p className="text-[14px] text-[#555] max-w-[440px]">
+          <p className="text-[14px] text-[#574E45] max-w-[440px]">
             Specialty pods, single-serve drip boxes, and bean-to-cup espresso machines — buy outright or start a monthly subscription.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CAPSULES_MACHINES_PRODUCTS.map(product => (
-            <CapsuleMachineCard key={product.id} product={product} />
-          ))}
+        {/* Asymmetric 2-tier layout: 2 featured horizontal machine offers + 2 compact capsule/drip cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            {machines.map(product => (
+              <CapsuleMachineCard key={product.id} product={product} featured />
+            ))}
+          </div>
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+            {capsules.map(product => (
+              <CapsuleMachineCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

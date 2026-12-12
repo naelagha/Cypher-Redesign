@@ -1,14 +1,15 @@
-import React from 'react';
-
 export default function AnnouncementBar() {
+  const ticker =
+    'Freshly roasted weekly in Dubai  /  Specialty grade Arabica  /  Free UAE shipping over Dhs. 150.00  /  Ships worldwide  /  Direct trade since 2017';
+
   return (
-    <div className="bg-[#0D0D0D] text-white py-2.5 overflow-hidden whitespace-nowrap">
-      <div className="inline-flex animate-[marquee_30s_linear_infinite]">
-        <span className="px-10 text-[12px] tracking-[.08em] opacity-90 font-sans uppercase">
-          ☕ FRESHLY ROASTED WEEKLY · SPECIALTY GRADE ARABICA · SHIPS WORLDWIDE · FREE SHIPPING OVER Dhs. 150.00 · DIRECT TRADE · ETHICALLY SOURCED · ROASTING SINCE 2017 · UAE&apos;S #1 SPECIALTY ROASTERY
+    <div className="bg-[#1C1511] text-[#EFE9DF] py-2 overflow-hidden whitespace-nowrap border-b border-white/10">
+      <div className="inline-flex animate-[marquee_34s_linear_infinite]">
+        <span className="px-10 font-stamp text-[11px] tracking-[.06em] uppercase opacity-90">
+          {ticker}
         </span>
-        <span className="px-10 text-[12px] tracking-[.08em] opacity-90 font-sans uppercase">
-          ☕ FRESHLY ROASTED WEEKLY · SPECIALTY GRADE ARABICA · SHIPS WORLDWIDE · FREE SHIPPING OVER Dhs. 150.00 · DIRECT TRADE · ETHICALLY SOURCED · ROASTING SINCE 2017 · UAE&apos;S #1 SPECIALTY ROASTERY
+        <span className="px-10 font-stamp text-[11px] tracking-[.06em] uppercase opacity-90">
+          {ticker}
         </span>
       </div>
     </div>

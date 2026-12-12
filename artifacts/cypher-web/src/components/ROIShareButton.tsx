@@ -138,42 +138,32 @@ function ROICard({ result }: { result: ROIResult }) {
     <div
       style={{
         width: 560,
-        background: 'linear-gradient(135deg, #0D0D0D 0%, #111 100%)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        borderRadius: 24,
+        background: '#141210',
+        border: '1px solid rgba(255,255,255,0.12)',
+        borderRadius: 12,
         padding: '36px 40px',
         fontFamily: "'Assistant', sans-serif",
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Glow accent */}
-      <div style={{
-        position: 'absolute',
-        top: -60,
-        right: -60,
-        width: 200,
-        height: 200,
-        borderRadius: '50%',
-        background: 'radial-gradient(ellipse, rgba(0,177,143,0.2) 0%, transparent 70%)',
-        pointerEvents: 'none',
-      }} />
-
       {/* Logo / brand strip */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28 }}>
         <div style={{
           width: 32,
           height: 32,
-          borderRadius: 8,
+          borderRadius: 6,
           background: '#00B18F',
+          color: '#141210',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: 16,
-        }}>☕</div>
+          fontSize: 13,
+          fontWeight: 800,
+        }}>CY</div>
         <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#fff', letterSpacing: '0.04em' }}>CYPHER</div>
-          <div style={{ fontSize: 10, color: '#555', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Urban Roastery · ROI Hub</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#FAF8F4', letterSpacing: '0.04em' }}>CYPHER</div>
+          <div style={{ fontSize: 10, color: '#A8A196', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Urban Roastery · ROI Hub</div>
         </div>
       </div>
 

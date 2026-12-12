@@ -1,5 +1,19 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import {
+  Coffee,
+  Package,
+  Calendar,
+  Info,
+  Zap,
+  Wallet,
+  Award,
+  Settings,
+  TrendingUp,
+  Link2,
+  Check,
+  ArrowRight,
+} from 'lucide-react';
+import {
   LineChart,
   Line,
   XAxis,
@@ -114,9 +128,21 @@ function CopyLinkButton({ getUrl }: { getUrl: () => string }) {
   return (
     <button
       onClick={handleCopy}
-      className="inline-flex items-center gap-2 font-space text-[12px] font-bold tracking-[.06em] uppercase px-6 py-3 rounded-xl border border-[#0D0D0D]/20 text-[#6B6860] hover:bg-[#0D0D0D]/[0.05] hover:border-[#0D0D0D]/30 hover:text-[#0D0D0D] transition-all duration-200"
+      className="inline-flex items-center gap-2 text-[13px] font-semibold px-5 py-2.5 rounded-[8px] border border-[#231712]/20 text-[#231712] hover:bg-[#EFE9DF] transition-colors"
     >
-      {status === 'copied' ? '✓ Copied!' : status === 'error' ? 'Copy failed' : '🔗 Copy link'}
+      {status === 'copied' ? (
+        <>
+          <Check size={14} strokeWidth={1.75} />
+          <span>Copied</span>
+        </>
+      ) : status === 'error' ? (
+        <span>Copy failed</span>
+      ) : (
+        <>
+          <Link2 size={14} strokeWidth={1.75} />
+          <span>Copy link</span>
+        </>
+      )}
     </button>
   );
 }
@@ -179,38 +205,15 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
     <div className="flex flex-col gap-2">
       {/* Top row: emoji picker + name input + cups count + remove */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 flex-1 min-w-0">
-          {/* Emoji picker */}
-          <div className="relative">
-            <button
-              onClick={() => setEmojiOpen(o => !o)}
-              className="text-[20px] leading-none hover:opacity-70 transition-opacity"
-              title="Change icon"
-            >
-              {drink.emoji}
-            </button>
-            {emojiOpen && (
-              <div className="absolute top-full left-0 mt-1 z-20 flex gap-1 bg-white border border-[#0D0D0D]/[0.1] rounded-xl p-2 shadow-xl">
-                {EMOJI_OPTIONS.map(e => (
-                  <button
-                    key={e}
-                    onClick={() => { onUpdate(drink.id, { emoji: e }); setEmojiOpen(false); }}
-                    className="text-[18px] hover:scale-125 transition-transform px-1"
-                  >
-                    {e}
-                  </button>
-                ))}
-              </div>
-            )}
+          <div className="flex items-center gap-2 flex-1 min-w-0">
+            <Coffee size={15} strokeWidth={1.75} className="text-[#574E45] shrink-0" />
+            <input
+              value={drink.name}
+              onChange={e => onUpdate(drink.id, { name: e.target.value })}
+              className="bg-transparent text-[14px] font-semibold text-[#231712] flex-1 min-w-0 outline-none border-b border-transparent focus:border-[#231712]/30 transition-colors"
+              placeholder="Drink name"
+            />
           </div>
-          {/* Editable name */}
-          <input
-            value={drink.name}
-            onChange={e => onUpdate(drink.id, { name: e.target.value })}
-            className="bg-transparent font-space text-[13px] font-medium text-[#3D3830] tracking-[.03em] flex-1 min-w-0 outline-none border-b border-transparent focus:border-[#0D0D0D]/30 transition-colors"
-            placeholder="Drink name"
-          />
-        </div>
         <div className="flex items-center gap-2 shrink-0">
           <span className="font-serif text-[26px] font-semibold text-[#0D0D0D] leading-none">
             {drink.cupsPerDay}
@@ -256,11 +259,12 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       {showPrices && (
         <div className="flex gap-3 pt-1">
           <label className="flex flex-col gap-1.5 flex-1">
-            <span className="font-space text-[12px] font-semibold tracking-[.06em] uppercase text-[#6B6B6B]">
-              💊 Capsule / pod
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#574E45]">
+              <Package size={13} strokeWidth={1.75} />
+              Capsule / pod
             </span>
-            <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#231712] transition-colors">
-              <span className="font-space text-[12px] text-[#6B6B6B]">Dhs.</span>
+            <div className="flex items-center gap-1.5 bg-[#EFE9DF] border border-[#231712]/15 rounded-[6px] px-3 py-2 focus-within:border-[#231712] transition-colors">
+              <span className="text-[12px] text-[#574E45]">Dhs.</span>
               <input
                 type="number"
                 step="0.10"
@@ -268,17 +272,18 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
                 max="100"
                 value={drink.capsulePrice}
                 onChange={e => onUpdate(drink.id, { capsulePrice: Math.max(0.1, Number(e.target.value)) })}
-                className="bg-transparent font-space text-[13px] text-[#0D0D0D] w-full outline-none"
+                className="bg-transparent text-[13px] text-[#231712] w-full outline-none"
               />
-              <span className="font-space text-[12px] text-[#6B6B6B]">/cup</span>
+              <span className="text-[12px] text-[#574E45]">/cup</span>
             </div>
           </label>
           <label className="flex flex-col gap-1.5 flex-1">
-            <span className="font-space text-[12px] font-semibold tracking-[.06em] uppercase text-[#6B6B6B]">
-              ☕ Home beans
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#574E45]">
+              <Coffee size={13} strokeWidth={1.75} />
+              Home beans
             </span>
-            <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#231712] transition-colors">
-              <span className="font-space text-[12px] text-[#6B6B6B]">Dhs.</span>
+            <div className="flex items-center gap-1.5 bg-[#EFE9DF] border border-[#231712]/15 rounded-[6px] px-3 py-2 focus-within:border-[#231712] transition-colors">
+              <span className="text-[12px] text-[#574E45]">Dhs.</span>
               <input
                 type="number"
                 step="0.10"
@@ -307,8 +312,9 @@ function DurationSlider({ value, onChange }: DurationSliderProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="font-space text-[13px] font-medium text-[#3D3830] tracking-[.03em]">
-          📅 Subscription duration
+        <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#231712]">
+          <Calendar size={15} strokeWidth={1.75} className="text-[#574E45]" />
+          <span>Subscription duration</span>
         </span>
         <span className="font-serif text-[26px] font-semibold text-[#0D0D0D] leading-none">
           {value}
@@ -355,15 +361,19 @@ function ComparisonPanel({ label, icon, theirMonthly, cypherMonthly, monthlySavi
   const isPositive = monthlySaving > 0;
 
   return (
-    <div className={`rounded-2xl p-6 border flex flex-col gap-4 transition-all duration-300 shadow-sm ${
+    <div className={`rounded-[12px] p-6 border flex flex-col gap-4 ${
       isPositive
-        ? 'bg-gradient-to-br from-[#FBF6EC] to-white border-[#C8A96E]/30'
-        : 'bg-white border-[#0D0D0D]/[0.08]'
+        ? 'bg-[#FAF8F4] border-[#007A62]/35'
+        : 'bg-[#FAF8F4] border-[#231712]/10'
     }`}>
       {/* Header */}
       <div className="flex items-center gap-2">
-        <span className="text-[20px]">{icon}</span>
-        <p className="font-space text-[12px] font-bold tracking-[.08em] uppercase text-[#6B6B6B]">
+        {icon === 'capsules' ? (
+          <Package size={16} strokeWidth={1.75} className="text-[#574E45]" />
+        ) : (
+          <Coffee size={16} strokeWidth={1.75} className="text-[#574E45]" />
+        )}
+        <p className="text-[13px] font-semibold text-[#574E45]">
           vs {label}
         </p>
       </div>
@@ -602,7 +612,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
       <div className="flex flex-col gap-4">
         <ComparisonPanel
           label="Capsules"
-          icon="💊"
+          icon="capsules"
           theirMonthly={calc.capsuleMonthly}
           cypherMonthly={calc.cypherBeansMonthly}
           monthlySaving={calc.savingVsCapsules}
@@ -611,16 +621,17 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
         />
         <ComparisonPanel
           label="Regular Beans"
-          icon="☕"
+          icon="beans"
           theirMonthly={calc.beansMonthly}
           cypherMonthly={calc.cypherBeansMonthly}
           monthlySaving={calc.savingVsBeans}
           annualSaving={calc.annualVsBeans}
           perCupHint={`Avg bean price: Dhs. ${avgBeanPerCup.toFixed(2)}/cup · Cypher: Dhs. ${cypherPerCup.toFixed(2)}/cup`}
         />
-        <div className="bg-[#F0ECE6] border border-[#0D0D0D]/[0.08] rounded-2xl px-6 py-4">
-          <p className="font-space text-[12px] text-[#555] leading-[1.7]">
-            💡 These figures show <span className="text-[#0D0D0D] font-semibold">coffee-only savings</span> — no machine cost included. Your Cypher subscription also covers a world-class espresso machine and full maintenance. See the <em>Machine Advantage</em> tab to put a number on that too.
+        <div className="bg-[#EFE9DF] border border-[#231712]/10 rounded-[12px] px-5 py-4 flex items-start gap-2.5">
+          <Info size={16} strokeWidth={1.75} className="text-[#231712] shrink-0 mt-0.5" />
+          <p className="text-[13px] text-[#574E45] leading-[1.65]">
+            These figures show <span className="text-[#231712] font-semibold">coffee-only savings</span> — no machine cost included. Your Cypher subscription also covers a world-class espresso machine and full maintenance. See the <em>Machine Advantage</em> tab to put a number on that too.
           </p>
         </div>
 
@@ -733,14 +744,14 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
         <div className="border-t border-[#0D0D0D]/[0.08]" />
 
         {/* 48-hr guarantee callout */}
-        <div className="bg-[#00B18F]/[0.1] border border-[#007A62]/25 rounded-2xl px-5 py-4">
+        <div className="bg-[#EDF5F2] border border-[#007A62]/30 rounded-[12px] px-5 py-4">
           <div className="flex items-start gap-3">
-            <span className="text-[24px] mt-0.5">⚡</span>
+            <Zap size={17} strokeWidth={1.75} className="text-[#007A62] shrink-0 mt-0.5" />
             <div>
-              <p className="font-space text-[13px] font-bold text-[#007A62] tracking-[.04em]">
-                48-Hour Repair / Replacement Guarantee
+              <p className="text-[13px] font-semibold text-[#006854]">
+                48-hour repair / replacement guarantee
               </p>
-              <p className="font-space text-[12px] text-[#555] mt-1 leading-[1.6]">
+              <p className="text-[12.5px] text-[#574E45] mt-1 leading-[1.6]">
                 If your machine ever breaks down, Cypher repairs or replaces it within 48 hours — at zero cost to you. Typical out-of-warranty repair: Dhs. 300.00–800.00.
               </p>
             </div>
@@ -760,16 +771,14 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
       {/* Outputs */}
       <div className="flex flex-col gap-4">
         {/* Hero total advantage */}
-        <div className="rounded-3xl p-8 relative overflow-hidden bg-gradient-to-br from-[#FBF6EC] to-white border border-[#C8A96E]/40 shadow-sm">
-          <div className="absolute top-0 right-0 w-[200px] h-[200px] rounded-full opacity-20 pointer-events-none"
-            style={{ background: 'radial-gradient(ellipse, #C8A96E 0%, transparent 70%)' }} />
-          <p className="font-space text-[12px] font-bold tracking-[.12em] uppercase text-[#8A6828] mb-2">
-            Total Machine Advantage over {months} months
+        <div className="rounded-[12px] p-7 bg-[#FAF8F4] border border-[#231712]/15">
+          <p className="text-[13px] font-semibold text-[#007A62] mb-2">
+            Total machine advantage over {months} months
           </p>
-          <p className="font-serif font-semibold leading-none text-[56px] tabular-nums text-[#8A6828]">
+          <p className="font-display font-extrabold leading-none text-[48px] tabular-nums text-[#231712]">
             {fmt(animTotal)}
           </p>
-          <p className="font-space text-[13px] text-[#555] mt-3 leading-[1.5]">
+          <p className="text-[13.5px] text-[#574E45] mt-3 leading-[1.5]">
             Capital kept free + maintenance costs Cypher absorbs for you.
           </p>
         </div>
@@ -806,10 +815,11 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
         </div>
 
         {/* Investment comparison */}
-        <div className="bg-[#F0ECE6] border border-[#0D0D0D]/[0.08] rounded-2xl px-6 py-4">
-          <p className="font-space text-[12px] text-[#555] leading-[1.7]">
-            💰 Keeping <span className="text-[#0D0D0D] font-semibold">{fmt(machine.retail)}</span> in your pocket instead of a machine purchase means you could invest it — at 5% annual return that's{' '}
-            <span className="text-[#8A6828] font-semibold">
+        <div className="bg-[#EFE9DF] border border-[#231712]/10 rounded-[12px] px-5 py-4 flex items-start gap-2.5">
+          <Wallet size={16} strokeWidth={1.75} className="text-[#231712] shrink-0 mt-0.5" />
+          <p className="text-[13px] text-[#574E45] leading-[1.65]">
+            Keeping <span className="text-[#231712] font-semibold">{fmt(machine.retail)}</span> in your pocket instead of a machine purchase means you could invest it — at 5% annual return that&apos;s{' '}
+            <span className="text-[#007A62] font-semibold">
               {fmt(Math.round(machine.retail * 0.05 * (months / 12)))}
             </span>
             {' '}in interest over {months} months.
@@ -999,13 +1009,13 @@ function Year1ValueTab({
           </div>
 
           {crossoverMonth !== null ? (
-            <div className="bg-[#00B18F]/[0.1] border border-[#007A62]/30 rounded-2xl p-5 flex items-center gap-3">
-              <span className="text-[28px]">🏆</span>
+            <div className="bg-[#EDF5F2] border border-[#007A62]/30 rounded-[12px] p-5 flex items-start gap-3">
+              <Award size={18} strokeWidth={1.75} className="text-[#007A62] shrink-0 mt-0.5" />
               <div>
-                <p className="font-space text-[13px] font-bold text-[#007A62] tracking-[.04em]">
+                <p className="text-[13px] font-semibold text-[#006854]">
                   Value crossover: Month {crossoverMonth}
                 </p>
-                <p className="font-space text-[12px] text-[#555] mt-0.5">
+                <p className="text-[12.5px] text-[#574E45] mt-0.5">
                   Cumulative value received exceeds total paid from month {crossoverMonth} onwards — permanently.
                 </p>
               </div>
@@ -1094,10 +1104,10 @@ function Year1ValueTab({
         {milestones.map((m, i) => (
           <div
             key={m.month}
-            className={`rounded-2xl p-6 border transition-all duration-300 shadow-sm ${
+            className={`rounded-[12px] p-6 border ${
               m.net > 0
-                ? 'bg-gradient-to-br from-[#FBF6EC] to-white border-[#C8A96E]/40'
-                : 'bg-white border-[#0D0D0D]/[0.08]'
+                ? 'bg-[#FAF8F4] border-[#007A62]/35'
+                : 'bg-[#FAF8F4] border-[#231712]/10'
             }`}
           >
             <p className="font-space text-[12px] font-bold tracking-[.08em] uppercase text-[#6B6B6B] mb-2">
@@ -1128,9 +1138,9 @@ function Year1ValueTab({
 // ─── ROI Calculator Hub ─────────────────────────────────────────────────────
 
 const TABS = [
-  { id: 'coffee', label: 'Coffee Savings', icon: '☕' },
-  { id: 'machine', label: 'Machine Advantage', icon: '⚙️' },
-  { id: 'value', label: 'Year 1+ Value', icon: '📈' },
+  { id: 'coffee', label: 'Coffee savings', icon: Coffee },
+  { id: 'machine', label: 'Machine advantage', icon: Settings },
+  { id: 'value', label: 'Year 1+ value', icon: TrendingUp },
 ] as const;
 
 type TabId = typeof TABS[number]['id'];
@@ -1174,49 +1184,44 @@ export default function ROICalculatorHub() {
   }, []);
 
   return (
-    <section id="roi-calculator" className="py-24 px-6 md:px-12 bg-[#F7F4EF] relative overflow-hidden">
-      {/* Background glow */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full opacity-[0.06] pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse, #00B18F 0%, transparent 70%)' }}
-      />
-
-      <div className="max-w-[1200px] mx-auto relative z-10">
+    <section id="roi-calculator" className="py-20 md:py-24 px-6 md:px-12 bg-[#F5F1E9]">
+      <div className="max-w-[1200px] mx-auto">
         {/* Header */}
-        <div className="text-center mb-14">
-          <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#007A62] mb-4">
-            Your Investment. Your Returns.
+        <div className="mb-12 max-w-[600px]">
+          <p className="text-[14px] font-medium text-[#574E45] mb-2">
+            Your investment, your returns
           </p>
-          <h2 className="font-serif text-[44px] md:text-[56px] font-bold text-[#0D0D0D] leading-tight mb-4">
-            The ROI <em className="text-[#8A6828] italic">Hub</em>
+          <h2 className="font-display text-[38px] md:text-[50px] font-extrabold text-[#231712] leading-[1.06] mb-3">
+            The ROI Hub
           </h2>
-          <p className="font-sans text-[16px] text-[#555] max-w-[560px] mx-auto leading-[1.7]">
+          <p className="text-[15px] text-[#574E45] leading-[1.65]">
             Three calculators. Three ways to see the value of a Cypher subscription — coffee savings, machine value, and long-term returns.
           </p>
         </div>
 
-        {/* Tab bar */}
-        <div className="flex gap-1 bg-white border border-[#0D0D0D]/[0.08] rounded-2xl p-1.5 mb-10 max-w-[600px] mx-auto shadow-sm">
-          {TABS.map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => handleTabChange(tab.id)}
-              className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-space text-[12px] font-semibold tracking-[.04em] transition-all duration-200 ${
-                activeTab === tab.id
-                  ? 'bg-[#231712] text-white shadow-lg'
-                  : 'text-[#6B6B6B] hover:text-[#0D0D0D]'
-              }`}
-            >
-              <span>{tab.icon}</span>
-              <span className="hidden sm:inline">{tab.label}</span>
-            </button>
-          ))}
+        {/* Quiet underline tab bar — no pills or heavy drop shadows */}
+        <div className="flex items-center gap-6 overflow-x-auto border-b border-[#231712]/12 mb-10" role="tablist">
+          {TABS.map(tab => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleTabChange(tab.id)}
+                className={`inline-flex items-center gap-2 pb-3.5 -mb-px border-b-2 text-[14px] font-semibold transition-colors whitespace-nowrap ${
+                  active
+                    ? 'border-[#231712] text-[#231712]'
+                    : 'border-transparent text-[#6B645C] hover:text-[#231712]'
+                }`}
+              >
+                <Icon size={15} strokeWidth={1.75} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
-
-        {/* Tab label (mobile) */}
-        <p className="sm:hidden text-center font-space text-[13px] font-semibold text-[#0D0D0D] mb-8">
-          {TABS.find(t => t.id === activeTab)?.label}
-        </p>
 
         {/* Tab content */}
         <div className="transition-all duration-300">
@@ -1241,9 +1246,10 @@ export default function ROICalculatorHub() {
             href="https://www.bycypher.com/collections/machines-coffee-subscription"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-[#231712] hover:bg-[#3A271F] text-white font-space text-[13px] font-bold tracking-[.08em] uppercase px-10 py-4 rounded-xl transition-colors"
+            className="inline-flex items-center gap-2 bg-[#231712] hover:bg-[#3A271F] text-[#FAF8F4] text-[14px] font-semibold px-9 py-4 rounded-[8px] transition-colors"
           >
-            Start Saving — Subscribe Now →
+            <span>Start saving — subscribe now</span>
+            <ArrowRight size={16} strokeWidth={1.75} />
           </a>
         </div>
 

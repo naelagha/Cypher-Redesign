@@ -1,13 +1,19 @@
 import { useState } from 'react';
-import { Star, Leaf, ShieldCheck } from 'lucide-react';
+import { Star, ShieldCheck, ArrowRight } from 'lucide-react';
 import { TEA_MATCHA_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
+import { StampTag } from '@/components/RoasterStamp';
 
-function TeaCard({ product }: { product: SimpleProduct }) {
+function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boolean }) {
   const { addItem } = useCart();
   const [selectedOption, setSelectedOption] = useState(product.options?.[0] ?? '');
 
-  const optionMultiplier = selectedOption.includes('100g') || selectedOption.includes('150g') || selectedOption.includes('120g') ? 1.85 : 1;
+  const optionMultiplier =
+    selectedOption.includes('100g') ||
+    selectedOption.includes('150g') ||
+    selectedOption.includes('120g')
+      ? 1.85
+      : 1;
   const price = Math.round(product.price * optionMultiplier);
 
   const handleQuickAdd = () => {
@@ -23,73 +29,75 @@ function TeaCard({ product }: { product: SimpleProduct }) {
   };
 
   return (
-    <div
+    <article
       data-testid={`card-tea-${product.id}`}
-      className="bg-white border border-[#e3eae4] rounded-2xl overflow-hidden group hover:shadow-[0_12px_36px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+      className={`bg-[#FAF8F4] border border-[#231712]/10 rounded-[12px] overflow-hidden relative flex transition-colors hover:border-[#231712]/28 shadow-[0_1px_2px_rgba(35,23,18,0.03)] ${
+        wide ? 'flex-col md:flex-row' : 'flex-col'
+      }`}
     >
       {product.badge && (
-        <div
-          className={`absolute top-3 left-3 z-10 text-[11px] font-bold tracking-[.06em] px-2.5 py-1 rounded-full uppercase ${
-            product.badgeTone === 'best'
-              ? 'bg-[#231712] text-white'
-              : product.badgeTone === 'gold'
-              ? 'bg-[#C8A96E] text-[#0D0D0D]'
-              : 'bg-[#00B18F] text-[#0D0D0D]'
-          }`}
-        >
-          {product.badge}
+        <div className="absolute top-3 left-3 z-10">
+          <StampTag tone={product.badgeTone === 'best' ? 'ink' : 'accent'}>
+            {product.badge}
+          </StampTag>
         </div>
       )}
 
-      <div className="h-[200px] bg-[#EEF3EE] overflow-hidden">
+      <div
+        className={`${
+          wide ? 'md:w-[44%] h-[230px] md:h-auto' : 'h-[195px]'
+        } bg-[#EFE9DF] overflow-hidden shrink-0 border-b md:border-b-0 ${
+          wide ? 'md:border-r' : ''
+        } border-[#231712]/8`}
+      >
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover"
           loading="lazy"
         />
       </div>
 
-      <div className="p-4 sm:p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <span className="text-[12px] font-bold tracking-[.05em] uppercase text-[#007A62] truncate">
-            {product.subCategory}
-          </span>
-          <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#0D0D0D] shrink-0">
-            <Star size={13} className="fill-[#C8A96E] text-[#8A6828]" />
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <StampTag tone="muted">{product.subCategory}</StampTag>
+          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#231712] shrink-0">
+            <Star size={13} strokeWidth={1.75} className="fill-[#231712] text-[#231712]" />
             {product.rating.toFixed(1)}
-            <span className="font-normal text-[#6B6B6B]">({product.reviewCount})</span>
+            <span className="font-normal text-[#6B645C]">({product.reviewCount})</span>
           </span>
         </div>
 
-        <h3 className="text-[20px] font-bold text-[#0D0D0D] mb-1.5 leading-snug">
+        <h3 className={`font-display font-bold text-[#231712] mb-1.5 leading-snug ${wide ? 'text-[26px]' : 'text-[20px]'}`}>
           {product.name}
         </h3>
+        {wide && (
+          <p className="text-[14px] text-[#574E45] leading-[1.6] mb-3">
+            {product.description}
+          </p>
+        )}
 
         {product.notes && (
           <div className="flex flex-wrap gap-1.5 mb-3.5">
             {product.notes.map(note => (
-              <span
-                key={note}
-                className="text-[12px] text-[#354A3E] bg-[#EEF3EE] border border-[#d6e2d8] px-2.5 py-0.5 rounded-full"
-              >
+              <StampTag key={note} tone="muted">
                 {note}
-              </span>
+              </StampTag>
             ))}
           </div>
         )}
 
         {product.options && (
-          <div className="grid grid-cols-2 gap-1.5 mb-4 pt-2.5 border-t border-[#eef2ee]">
+          <div className="grid grid-cols-2 gap-1.5 mb-4 pt-2.5 border-t border-[#231712]/8">
             {product.options.map(opt => (
               <button
                 key={opt}
                 type="button"
                 onClick={() => setSelectedOption(opt)}
-                className={`text-[12px] font-bold py-1.5 px-2 rounded-md border transition-colors ${
+                className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] border transition-colors ${
                   selectedOption === opt
                     ? 'bg-[#231712] border-[#231712] text-white'
-                    : 'bg-white border-[#d6ded7] text-[#4A4742] hover:border-[#231712]'
+                    : 'bg-white border-[#231712]/16 text-[#4A423B] hover:border-[#231712]'
                 }`}
               >
                 {opt}
@@ -100,60 +108,66 @@ function TeaCard({ product }: { product: SimpleProduct }) {
 
         <div className="mt-auto">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-[18px] font-extrabold text-[#0D0D0D] tabular-nums">
+            <span className="text-[18px] font-bold text-[#231712] tabular-nums">
               {formatDhs(price)}
             </span>
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="bg-[#231712] text-white rounded-lg text-[12px] font-bold tracking-[.05em] px-4 py-2.5 uppercase hover:bg-[#3A271F] transition-colors"
+              className="bg-[#231712] text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#3A271F] transition-colors"
               data-testid={`button-quick-add-${product.id}`}
             >
-              ADD TO CART
+              Add to cart
             </button>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#555] pt-2 border-t border-[#f0f3f0]">
-            <ShieldCheck size={13} className="text-[#007A62] shrink-0" />
-            <span>Single-estate loose leaf · Air-sealed freshness</span>
+          <div className="flex items-center gap-1.5 text-[11.5px] text-[#574E45] pt-2 border-t border-[#231712]/8">
+            <ShieldCheck size={13} strokeWidth={1.75} className="text-[#231712] shrink-0" />
+            <span>Single-estate loose leaf · Air-sealed</span>
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 export default function TeaMatchaSection() {
+  const [featuredTea, ...otherTeas] = TEA_MATCHA_PRODUCTS;
+
   return (
     <section
       id="tea-matcha"
-      className="bg-[#F5F8F5] py-20 px-6 md:px-12 border-t border-b border-[#e3eae4]"
+      className="bg-[#F5F1E9] py-20 px-6 md:px-12 border-y border-[#231712]/10"
     >
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[.12em] uppercase text-[#007A62] mb-2">
-              <Leaf size={14} />
-              <span>New Category · Direct Harvest</span>
-            </div>
-            <h2 className="text-[36px] md:text-[42px] font-bold text-[#0D0D0D] leading-tight">
-              Teas &amp; <em className="text-[#007A62] italic">Matcha</em>
+            <p className="text-[14px] font-medium text-[#574E45] mb-1.5">
+              Direct-harvest loose leaf &amp; stone-milled Uji
+            </p>
+            <h2 className="font-display text-[36px] md:text-[44px] font-extrabold text-[#231712] leading-[1.06]">
+              Teas &amp; Matcha
             </h2>
-            <p className="text-[15px] text-[#555] mt-2 max-w-[540px]">
-              High-mountain oolongs, aromatic yuzu black tea, and first-harvest ceremonial Uji matcha — curated with the same rigor as our specialty coffee.
+            <p className="text-[15px] text-[#574E45] mt-2 max-w-[540px]">
+              High-mountain oolongs, aromatic yuzu black tea, and first-harvest ceremonial matcha — curated with the same rigor as our specialty coffee.
             </p>
           </div>
           <a
             href="#tea-matcha"
-            className="text-[13px] font-bold tracking-[.06em] text-[#007A62] hover:text-[#231712] uppercase shrink-0"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#231712] hover:text-[#007A62] shrink-0 underline underline-offset-4"
           >
-            EXPLORE ALL TEAS →
+            <span>Explore all teas</span>
+            <ArrowRight size={14} strokeWidth={1.75} />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {TEA_MATCHA_PRODUCTS.map(product => (
-            <TeaCard key={product.id} product={product} />
-          ))}
+        {/* Asymmetric rhythm: wide featured Matcha card on top + 3-up loose leaf row */}
+        <div className="flex flex-col gap-6">
+          {featuredTea && <TeaCard product={featuredTea} wide />}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {otherTeas.map(product => (
+              <TeaCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

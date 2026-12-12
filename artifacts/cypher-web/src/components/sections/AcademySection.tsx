@@ -1,45 +1,45 @@
-import { Coffee, GraduationCap, Monitor, Award } from 'lucide-react';
+import { Coffee, GraduationCap, Monitor, Award, ArrowUpRight } from 'lucide-react';
 
 const courses = [
-  { icon: Coffee, label: "Brew & You at Home" },
-  { icon: GraduationCap, label: "Brew School Solo" },
-  { icon: Monitor, label: "Group In-House Training" },
-  { icon: Award, label: "Private Sessions" }
+  { icon: Coffee, label: 'Brew & You at Home' },
+  { icon: GraduationCap, label: 'Brew School Solo' },
+  { icon: Monitor, label: 'Group In-House Training' },
+  { icon: Award, label: 'Private Sessions' },
 ];
 
 export default function AcademySection() {
   return (
-    <section id="academy" className="bg-[#0a0a0a]">
+    <section id="academy" className="bg-[#141210] border-b border-white/10">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2">
-        <div className="relative overflow-hidden min-h-[520px]">
+        <div className="relative overflow-hidden min-h-[480px]">
           <img
             src="https://www.bycypher.com/cdn/shop/files/Untitled-1-01_934fb07e-d20e-4f74-ae60-133d7410dc0d.png?v=1629291791"
             alt="Cypher Academy"
             className="w-full h-full object-cover object-center absolute inset-0"
-            style={{ minHeight: 520 }}
+            style={{ minHeight: 480 }}
           />
         </div>
 
-        <div className="bg-[#0a0a0a] px-10 py-[72px] flex flex-col justify-center md:px-16">
-          <p className="text-[12px] font-bold tracking-[.12em] uppercase text-[#00B18F] mb-4">
+        <div className="bg-[#141210] px-8 py-16 flex flex-col justify-center md:px-14">
+          <p className="text-[14px] font-medium text-[#A8A196] mb-2">
             Cypher Academy
           </p>
-          <h2 className="font-serif text-[52px] font-bold text-white leading-[1.1] mb-5">
-            Master<br />the <em className="text-[#C8A96E] italic">Craft</em>
+          <h2 className="font-display text-[42px] md:text-[50px] font-extrabold text-[#FAF8F4] leading-[1.06] mb-5">
+            Master the craft
           </h2>
-          <p className="text-[15px] text-[#C4C0BA] leading-[1.7] mb-8">
+          <p className="text-[15px] text-[#CFC8BE] leading-[1.7] mb-8">
             From your first pour-over to advanced barista techniques — hands-on workshops and courses designed for every level of coffee lover, at home or in person.
           </p>
 
-          <div className="grid grid-cols-2 gap-3 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
             {courses.map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="bg-[#111] border border-[#222] rounded-lg p-4 flex items-center gap-2.5 transition-colors hover:border-[#00B18F] cursor-pointer"
+                className="bg-[#1B1815] border border-white/10 rounded-[8px] p-4 flex items-center gap-3 transition-colors hover:border-white/30 cursor-pointer"
                 data-testid={`course-card-${label.replace(/\s+/g, '-').toLowerCase()}`}
               >
-                <Icon size={28} className="text-[#00B18F] shrink-0" />
-                <span className="font-space text-[12px] font-semibold tracking-[.05em] uppercase text-[#E0DDD8]">
+                <Icon size={18} strokeWidth={1.75} className="text-[#FAF8F4] shrink-0" />
+                <span className="text-[13px] font-semibold text-[#EFE9DF]">
                   {label}
                 </span>
               </div>
@@ -50,10 +50,11 @@ export default function AcademySection() {
             href="https://www.bycypher.com/pages/classes-training"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#00B18F] text-[#0D0D0D] text-center font-space text-[13px] font-bold tracking-[.06em] uppercase py-4 px-8 rounded-md hover:bg-[#00C9A2] transition-colors block"
+            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-[#141210] text-[13px] font-semibold py-3.5 px-7 rounded-[8px] hover:bg-[#00C9A2] transition-colors"
             data-testid="link-explore-courses"
           >
-            EXPLORE COURSES ↗
+            <span>Explore courses</span>
+            <ArrowUpRight size={15} strokeWidth={1.75} />
           </a>
         </div>
       </div>
