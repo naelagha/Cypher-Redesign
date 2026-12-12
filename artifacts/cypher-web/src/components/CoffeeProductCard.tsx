@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'wouter';
 import { Star, ShieldCheck, Repeat } from 'lucide-react';
 import {
   CoffeeProduct,
@@ -61,6 +62,7 @@ export default function CoffeeProductCard({
   };
 
   const badgeTone = mapBadgeTone(product.badgeTone);
+  const productPath = `/coffee/${product.id.replace(/^coffee-/, '')}`;
 
   if (variant === 'hero') {
     const posterBg = blockAccent === 'cobalt' ? '#334FB4' : '#00B18F';
@@ -80,12 +82,19 @@ export default function CoffeeProductCard({
               <StampTag tone={badgeTone}>{product.badge}</StampTag>
             </div>
           )}
-          <img
-            src={product.img}
-            alt={product.name}
-            className="relative z-10 w-full max-w-[215px] h-[235px] object-contain"
-            loading="lazy"
-          />
+          <Link
+            href={productPath}
+            aria-label={`View ${product.name} coffee details`}
+            data-testid={`link-product-image-${product.id}`}
+            className="relative z-10"
+          >
+            <img
+              src={product.img}
+              alt={product.name}
+              className="w-full max-w-[215px] h-[235px] object-contain transition-transform duration-300 hover:scale-[1.03]"
+              loading="lazy"
+            />
+          </Link>
           <div className="relative z-10 mt-4">
             <RoasterStamp origin={product.origin} process={product.process} />
           </div>
@@ -107,7 +116,13 @@ export default function CoffeeProductCard({
           </div>
 
           <h3 className="font-display text-[30px] sm:text-[34px] text-black uppercase leading-[1.04] mb-2">
-            {product.name}
+            <Link
+              href={productPath}
+              data-testid={`link-product-name-${product.id}`}
+              className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4]"
+            >
+              {product.name}
+            </Link>
           </h3>
           <p className="text-[14px] text-[#45494B] leading-[1.6] mb-4">
             {product.process} — small-batch roasted to order at our Dubai roastery and sealed within hours of cooling.
@@ -250,12 +265,19 @@ export default function CoffeeProductCard({
           variant === 'compact' ? 'h-[165px]' : 'h-[195px]'
         } ${imageBg} p-4 flex items-center justify-center border-b border-black/10`}
       >
-        <img
-          src={product.img}
-          alt={product.name}
-          className="w-full h-full object-contain"
-          loading="lazy"
-        />
+        <Link
+          href={productPath}
+          aria-label={`View ${product.name} coffee details`}
+          data-testid={`link-product-image-${product.id}`}
+          className="w-full h-full"
+        >
+          <img
+            src={product.img}
+            alt={product.name}
+            className="w-full h-full object-contain transition-transform duration-300 hover:scale-[1.03]"
+            loading="lazy"
+          />
+        </Link>
       </div>
 
       <div className="p-4 sm:p-5 flex flex-col flex-1">
@@ -273,7 +295,13 @@ export default function CoffeeProductCard({
         </div>
 
         <h3 className="font-display text-[20px] text-black uppercase mb-2 leading-snug">
-          {product.name}
+          <Link
+            href={productPath}
+            data-testid={`link-product-name-${product.id}`}
+            className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4]"
+          >
+            {product.name}
+          </Link>
         </h3>
 
         {/* Squared flavour-note stamps */}

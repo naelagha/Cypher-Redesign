@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import SubscriptionPage from "@/pages/SubscriptionPage";
 import QuizPage from "@/pages/QuizPage";
+import ProductPage from "@/pages/ProductPage";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/subscription" component={SubscriptionPage} />
       <Route path="/quiz" component={QuizPage} />
+      <Route path="/coffee/:slug" component={ProductPage} />
       <Route component={NotFound} />
     </Switch>
   );

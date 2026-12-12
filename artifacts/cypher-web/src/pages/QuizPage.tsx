@@ -245,11 +245,18 @@ function QuizResultCard({
         <div className="absolute top-3.5 right-3.5 z-20">
           <StampTag tone="ink">{coffee.packLabel}</StampTag>
         </div>
-        <img
-          src={coffee.img}
-          alt={coffee.name}
-          className="relative z-10 h-[180px] w-full max-w-[190px] object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,0.22)]"
-        />
+        <Link
+          href={`/coffee/${coffee.id.replace(/^coffee-/, '')}`}
+          aria-label={`View ${coffee.name} coffee details`}
+          data-testid={`link-quiz-product-image-${tier}`}
+          className="relative z-10"
+        >
+          <img
+            src={coffee.img}
+            alt={coffee.name}
+            className="h-[180px] w-full max-w-[190px] object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,0.22)] transition-transform duration-300 hover:scale-[1.03]"
+          />
+        </Link>
       </div>
 
       {/* Details */}
@@ -261,6 +268,16 @@ function QuizResultCard({
         <h3 className="font-display text-[26px] uppercase leading-[1.04] text-black mb-2">
           {coffee.name}
         </h3>
+
+        {tier === 'best-match' && (
+          <Link
+            href={`/coffee/${coffee.id.replace(/^coffee-/, '')}`}
+            data-testid="link-quiz-best-match-details"
+            className="inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-[#334FB4] underline underline-offset-4 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] mb-3"
+          >
+            Explore full coffee profile <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        )}
 
         <div className="flex flex-wrap gap-1.5 mb-4">
           {coffee.notes.slice(0, 3).map(note => (
