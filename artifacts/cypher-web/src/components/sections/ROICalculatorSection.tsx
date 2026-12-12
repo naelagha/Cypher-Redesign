@@ -86,12 +86,14 @@ interface StatCardProps {
 }
 
 function StatCard({ label, value, sub, accent = 'none' }: StatCardProps) {
-  const borderColor =
-    accent === 'teal' ? 'border-[#00B18F]/50' : 'border-black/12';
-  const valueColor = accent === 'teal' ? 'text-black' : 'text-black';
+  const cardStyle =
+    accent === 'teal'
+      ? 'bg-[#00B18F]/12 border-[#00B18F]/55'
+      : 'bg-[#FBF5EA] border-black/12';
+  const valueColor = 'text-black';
 
   return (
-    <div className={`bg-[#FBF5EA] border ${borderColor} rounded-[4px] p-5 flex flex-col gap-1.5`}>
+    <div className={`${cardStyle} border rounded-[4px] p-5 flex flex-col gap-1.5`}>
       <p className="text-[13px] font-medium text-[#45494B]">{label}</p>
       <p className={`font-display font-extrabold leading-none text-[30px] sm:text-[34px] tabular-nums ${valueColor}`}>
         {value}
@@ -250,15 +252,18 @@ export default function ROICalculatorSection({
 
           {/* Right — Output */}
           <div className="flex flex-col gap-4">
-            {/* Hero savings — clean solid card, no glow or gradient wash */}
-            <div className="rounded-[4px] p-7 bg-[#FBF5EA] border border-black/15">
-              <p className="text-[13px] font-semibold text-[#334FB4] mb-2">
+            {/* Hero savings — bold cobalt poster panel */}
+            <div className="rounded-[4px] p-7 bg-[#334FB4] border-2 border-black">
+              <p className="font-stamp text-[12px] uppercase tracking-[.06em] font-semibold text-white/80 mb-2">
                 {isPositive ? '12-month savings' : '12-month difference'}
               </p>
-              <p className={`font-display leading-none text-[48px] sm:text-[56px] tabular-nums ${isPositive ? 'text-[#334FB4]' : 'text-black'}`}>
+              <p
+                className={`font-display leading-none text-[48px] sm:text-[58px] tabular-nums ${isPositive ? 'text-[#F6B50B]' : 'text-[#F4EBDB]'}`}
+                style={{ textShadow: '2px 2px 0 rgba(0,0,0,0.3)' }}
+              >
                 {signedFmt(animatedAnnual)}
               </p>
-              <p className="text-[14px] text-[#45494B] mt-3 leading-[1.5]">
+              <p className="text-[14px] text-white/90 mt-3 leading-[1.5]">
                 {isPositive
                   ? `That's ${fmt(animatedMonthly)} back in your pocket every single month.`
                   : `Switch from ${METHODS.find(m => m.id === method)?.label.toLowerCase()} to café pricing to see larger savings.`}
