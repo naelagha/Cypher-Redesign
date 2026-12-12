@@ -15,6 +15,10 @@ export default function BrandManifesto() {
         }}
       />
 
+      {/* Large engraved coffee-branch watermarks, like an inked bag-label corner */}
+      <BotanicalCoffeeBranch variant="branch" className="pointer-events-none absolute -bottom-8 -left-6 h-44 w-44 -rotate-[18deg] text-black/[0.09] sm:h-56 sm:w-56" />
+      <BotanicalCoffeeBranch variant="branch" className="pointer-events-none absolute -top-10 right-24 hidden h-40 w-40 rotate-[150deg] text-black/[0.07] lg:block" />
+
       <div className="relative z-10 mx-auto max-w-[1100px] px-6 py-16 md:px-12 md:py-20 text-center">
         <ArabicKicker ar="محمصة سايفر الحضرية" en="Est. 2017 · Dubai, UAE" onColorBlock align="center" />
 

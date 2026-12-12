@@ -147,6 +147,8 @@ export default function SubscriptionPage() {
           className="pointer-events-none absolute inset-0"
           style={{ background: 'linear-gradient(180deg, rgba(51,79,180,0.82) 0%, rgba(51,79,180,0.72) 50%, rgba(51,79,180,0.88) 100%)' }}
         />
+        {/* Engraved coffee-branch watermark, like an inked bag-label corner */}
+        <BotanicalCoffeeBranch variant="branch" className="pointer-events-none absolute -bottom-10 -left-8 h-52 w-52 -rotate-[18deg] text-black/[0.10]" />
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-11 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
           <div className="max-w-[700px]">
             <ArabicKicker ar="نادي سايفر" en="The Cypher Club" onColorBlock />
