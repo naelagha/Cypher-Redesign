@@ -283,7 +283,7 @@ export default function ShareROIButton({ result, className }: ShareROIButtonProp
         disabled={status === 'generating'}
         className={
           className ??
-          'inline-flex items-center gap-2 font-space text-[12px] font-bold tracking-[.06em] uppercase px-6 py-3 rounded-xl border border-[#00B18F]/40 text-[#00B18F] hover:bg-[#00B18F]/10 hover:border-[#00B18F] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
+          'inline-flex items-center gap-2 font-space text-[12px] font-bold tracking-[.06em] uppercase px-6 py-3 rounded-xl border border-[#231712]/30 text-[#231712] hover:bg-[#231712]/[0.06] hover:border-[#231712] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
         }
       >
         {status === 'generating' ? (

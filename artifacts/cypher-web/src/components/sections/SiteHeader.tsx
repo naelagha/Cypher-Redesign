@@ -16,15 +16,15 @@ export default function SiteHeader() {
 
         <nav className="flex-1 flex justify-center gap-2">
           <div className="group relative">
-            <Link href="#" className="font-space text-[13px] font-medium tracking-[.06em] uppercase text-[#0D0D0D] px-4 py-2 rounded transition-colors hover:text-[#00B18F]">
+            <Link href="#" className="font-space text-[13px] font-medium tracking-[.06em] uppercase text-[#0D0D0D] px-4 py-2 rounded transition-colors hover:text-[#007A62]">
               SHOP
             </Link>
             
             {/* Mega Menu */}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 bg-white border border-[#e8e4de] border-t-[3px] border-t-[#00B18F] shadow-[0_20px_60px_rgba(0,0,0,0.12)] min-w-[780px] p-8 hidden group-hover:flex gap-8">
+            <div className="absolute top-full left-1/2 -translate-x-1/2 bg-white border border-[#e8e4de] border-t-[3px] border-t-[#231712] shadow-[0_20px_60px_rgba(0,0,0,0.12)] min-w-[780px] p-8 hidden group-hover:flex gap-8">
               <div className="flex flex-col gap-1 min-w-[160px] border-r border-[#f0ede8] pr-6">
                 {['Single Origins', 'Blends', 'Capsules', 'Drip Box', 'Cold Brew', 'Bundles', 'Accessories'].map(cat => (
-                  <Link key={cat} href="#" className="font-sans text-[12px] font-semibold tracking-[.06em] uppercase text-[#555] px-3 py-2 rounded transition-colors hover:bg-[#F7F4EF] hover:text-[#00B18F] whitespace-nowrap">
+                  <Link key={cat} href="#" className="font-sans text-[12px] font-semibold tracking-[.06em] uppercase text-[#555] px-3 py-2 rounded transition-colors hover:bg-[#F7F4EF] hover:text-[#007A62] whitespace-nowrap">
                     {cat}
                   </Link>
                 ))}
@@ -44,9 +44,9 @@ export default function SiteHeader() {
                   ].map(p => (
                     <div key={p.name} className="text-center p-2 rounded-lg cursor-pointer transition-all border border-transparent hover:border-[#e8e4de] hover:bg-[#fafaf8]">
                       <img src={`https://www.bycypher.com/cdn/shop/files/${p.img}`} alt={p.name} className="w-16 h-16 object-contain mx-auto mb-1.5" />
-                      <div className="font-sans text-[11px] font-semibold text-[#0D0D0D] mb-0.5">{p.name}</div>
-                      <div className="font-sans text-[11px] text-[#00B18F] font-bold mb-1.5">{p.price}</div>
-                      <button className="w-full bg-[#00B18F] text-white border-none rounded font-sans text-[10px] font-semibold tracking-[.04em] py-1 px-2.5 transition-colors hover:bg-[#009478]">
+                      <div className="font-sans text-[12px] font-semibold text-[#0D0D0D] mb-0.5">{p.name}</div>
+                      <div className="font-sans text-[12px] text-[#007A62] font-bold mb-1.5">{p.price}</div>
+                      <button className="w-full bg-[#231712] text-white border-none rounded font-sans text-[11px] font-semibold tracking-[.04em] py-1.5 px-2.5 transition-colors hover:bg-[#3A271F]">
                         ADD TO CART
                       </button>
                     </div>
@@ -54,8 +54,8 @@ export default function SiteHeader() {
                 </div>
                 
                 <div className="mt-4 pt-4 border-t border-[#f0ede8] flex gap-4">
-                  <Link href="#" className="font-sans text-[12px] font-semibold text-[#00B18F] tracking-[.04em]">View All Coffees ↗</Link>
-                  <Link href="#" className="font-sans text-[12px] font-semibold text-[#00B18F] tracking-[.04em]">Coffee Quiz — Find Your Roast ↗</Link>
+                  <Link href="#" className="font-sans text-[13px] font-semibold text-[#007A62] hover:text-[#231712] tracking-[.04em]">View All Coffees ↗</Link>
+                  <Link href="#" className="font-sans text-[13px] font-semibold text-[#007A62] hover:text-[#231712] tracking-[.04em]">Coffee Quiz — Find Your Roast ↗</Link>
                 </div>
               </div>
             </div>
@@ -68,7 +68,7 @@ export default function SiteHeader() {
             { label: 'COFFEE QUIZ', href: '#' },
           ].map(({ label, href }) => (
             <div key={label} className="relative">
-              <Link href={href} className="font-space text-[13px] font-medium tracking-[.06em] uppercase text-[#0D0D0D] px-4 py-2 rounded transition-colors hover:text-[#00B18F]">
+              <Link href={href} className="font-space text-[13px] font-medium tracking-[.06em] uppercase text-[#0D0D0D] px-4 py-2 rounded transition-colors hover:text-[#007A62]">
                 {label}
               </Link>
             </div>
@@ -76,12 +76,12 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-4 ml-auto">
-          <Link href="/subscription" className="bg-[#00B18F] text-white rounded-md font-space text-[12px] font-semibold tracking-[.06em] px-5 py-2.5 transition-colors hover:bg-[#009478] uppercase">
+          <Link href="/subscription" className="bg-[#231712] text-white rounded-md font-space text-[12px] font-semibold tracking-[.06em] px-5 py-2.5 transition-colors hover:bg-[#3A271F] uppercase">
             SUBSCRIBE
           </Link>
-          <button className="p-1.5 text-[#0D0D0D] hover:text-[#00B18F] transition-colors"><Search size={18} /></button>
-          <button className="p-1.5 text-[#0D0D0D] hover:text-[#00B18F] transition-colors"><User size={18} /></button>
-          <button className="p-1.5 text-[#0D0D0D] hover:text-[#00B18F] transition-colors"><ShoppingBag size={18} /></button>
+          <button className="p-1.5 text-[#0D0D0D] hover:text-[#007A62] transition-colors"><Search size={18} /></button>
+          <button className="p-1.5 text-[#0D0D0D] hover:text-[#007A62] transition-colors"><User size={18} /></button>
+          <button className="p-1.5 text-[#0D0D0D] hover:text-[#007A62] transition-colors"><ShoppingBag size={18} /></button>
         </div>
       </div>
     </header>

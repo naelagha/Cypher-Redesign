@@ -16,7 +16,7 @@ export default function SiteFooter() {
               alt="Cypher Urban Roastery"
               className="h-[52px] w-auto mb-4 opacity-90"
             />
-            <p className="text-[14px] text-[#888] leading-[1.6] mb-5">
+            <p className="text-[14px] text-[#B8B4AE] leading-[1.6] mb-5">
               Where craft meets culture — specialty coffee roasted in the heart of the UAE.
             </p>
             <div className="flex gap-3">
@@ -24,7 +24,7 @@ export default function SiteFooter() {
                 <a
                   key={i}
                   href="#"
-                  className="w-9 h-9 rounded-full border border-[#333] flex items-center justify-center text-[#aaa] text-sm hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
+                  className="w-9 h-9 rounded-full border border-[#444] flex items-center justify-center text-[#C8C4BE] text-sm hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
                   data-testid={`link-social-${i}`}
                 >
                   <Icon size={14} />
@@ -34,10 +34,10 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-white mb-4">Shop</h4>
+            <h4 className="font-space text-[12px] font-bold tracking-[.1em] uppercase text-white mb-4">Shop</h4>
             <div className="flex flex-col gap-2">
               {shopLinks.map(link => (
-                <a key={link} href="#" className="text-[13px] text-[#888] hover:text-[#00B18F] transition-colors">
+                <a key={link} href="#" className="text-[13px] text-[#B8B4AE] hover:text-[#00B18F] transition-colors">
                   {link}
                 </a>
               ))}
@@ -45,10 +45,10 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-white mb-4">Learn</h4>
+            <h4 className="font-space text-[12px] font-bold tracking-[.1em] uppercase text-white mb-4">Learn</h4>
             <div className="flex flex-col gap-2">
               {learnLinks.map(link => (
-                <a key={link} href="#" className="text-[13px] text-[#888] hover:text-[#00B18F] transition-colors">
+                <a key={link} href="#" className="text-[13px] text-[#B8B4AE] hover:text-[#00B18F] transition-colors">
                   {link}
                 </a>
               ))}
@@ -56,10 +56,10 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-white mb-4">Company</h4>
+            <h4 className="font-space text-[12px] font-bold tracking-[.1em] uppercase text-white mb-4">Company</h4>
             <div className="flex flex-col gap-2">
               {companyLinks.map(link => (
-                <a key={link} href="#" className="text-[13px] text-[#888] hover:text-[#00B18F] transition-colors">
+                <a key={link} href="#" className="text-[13px] text-[#B8B4AE] hover:text-[#00B18F] transition-colors">
                   {link}
                 </a>
               ))}
@@ -68,14 +68,14 @@ export default function SiteFooter() {
         </div>
 
         <div className="border-t border-[#1a1a1a] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-[12px] text-[#555]">
+          <p className="text-[13px] text-[#A8A49E]">
             © {new Date().getFullYear()} Cypher Urban Roastery. All rights reserved.
           </p>
           <div className="flex gap-2">
             {paymentBadges.map(badge => (
               <span
                 key={badge}
-                className="bg-[#1a1a1a] border border-[#2a2a2a] rounded px-2 py-0.5 text-[11px] text-[#666] font-semibold"
+                className="bg-[#1a1a1a] border border-[#333] rounded px-2.5 py-0.5 text-[12px] text-[#C4C0BA] font-semibold"
               >
                 {badge}
               </span>

@@ -21,13 +21,13 @@ export default function AcademySection() {
         </div>
 
         <div className="bg-[#0a0a0a] px-10 py-[72px] flex flex-col justify-center md:px-16">
-          <p className="text-[11px] font-bold tracking-[.12em] uppercase text-[#00B18F] mb-4">
+          <p className="text-[12px] font-bold tracking-[.12em] uppercase text-[#00B18F] mb-4">
             Cypher Academy
           </p>
           <h2 className="font-serif text-[52px] font-semibold text-white leading-[1.1] mb-5">
             Master<br />the <em className="text-[#C8A96E] italic">Craft</em>
           </h2>
-          <p className="text-[15px] text-[#aaa] leading-[1.7] mb-8">
+          <p className="text-[15px] text-[#C4C0BA] leading-[1.7] mb-8">
             From your first pour-over to advanced barista techniques — hands-on workshops and courses designed for every level of coffee lover, at home or in person.
           </p>
 
@@ -39,7 +39,7 @@ export default function AcademySection() {
                 data-testid={`course-card-${label.replace(/\s+/g, '-').toLowerCase()}`}
               >
                 <Icon size={28} className="text-[#00B18F] shrink-0" />
-                <span className="font-space text-[11px] font-semibold tracking-[.06em] uppercase text-[#ccc]">
+                <span className="font-space text-[12px] font-semibold tracking-[.05em] uppercase text-[#E0DDD8]">
                   {label}
                 </span>
               </div>
@@ -50,7 +50,7 @@ export default function AcademySection() {
             href="https://www.bycypher.com/pages/classes-training"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#00B18F] text-white text-center font-space text-[13px] font-semibold tracking-[.06em] uppercase py-4 px-8 rounded-md hover:bg-[#009478] transition-colors block"
+            className="bg-[#00B18F] text-[#0D0D0D] text-center font-space text-[13px] font-bold tracking-[.06em] uppercase py-4 px-8 rounded-md hover:bg-[#00C9A2] transition-colors block"
             data-testid="link-explore-courses"
           >
             EXPLORE COURSES ↗

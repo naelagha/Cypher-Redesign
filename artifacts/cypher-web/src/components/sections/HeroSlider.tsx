@@ -43,7 +43,7 @@ export default function HeroSlider() {
       </div>
 
       <div className="absolute bottom-12 left-16 z-20">
-        <Link href="#" className="bg-[#00B18F] text-white font-space text-[13px] font-semibold tracking-[.08em] px-8 py-3.5 rounded-md uppercase transition-all hover:bg-[#009478] hover:-translate-y-0.5 inline-block">
+        <Link href="#" className="bg-[#231712] text-white border border-white/25 shadow-[0_10px_30px_rgba(0,0,0,0.4)] font-space text-[14px] font-bold tracking-[.08em] px-10 py-4 rounded-lg uppercase transition-all hover:bg-[#3A271F] hover:-translate-y-0.5 inline-block">
           SHOP COFFEE BEANS →
         </Link>
       </div>

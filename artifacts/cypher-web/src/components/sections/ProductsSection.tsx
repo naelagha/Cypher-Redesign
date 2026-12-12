@@ -4,17 +4,17 @@ const products = [
   {
     id: 1, name: "Chanzo", img: "CHANZO_2025_-_250g.png", origin: "Single Origin · Uganda",
     process: "Washed · Light", notes: ["Black Tea", "Bergamot", "Lemon"], price: "AED 65",
-    badge: "LIGHT", badgeColor: "bg-[#00B18F]", tags: ["single", "light"]
+    badge: "LIGHT", badgeColor: "bg-[#00B18F] text-[#0D0D0D]", tags: ["single", "light"]
   },
   {
     id: 2, name: "Guji", img: "GUJI2026.png", origin: "Single Origin · Ethiopia",
     process: "Natural · Light-Medium", notes: ["Blueberry", "Jasmine", "Dark Chocolate"], price: "AED 65",
-    badge: "SPECIALTY", badgeColor: "bg-[#C8A96E]", tags: ["single", "light", "specialty"]
+    badge: "SPECIALTY", badgeColor: "bg-[#C8A96E] text-[#0D0D0D]", tags: ["single", "light", "specialty"]
   },
   {
     id: 3, name: "Mesele", img: "MESELE.png", origin: "Single Origin · Ethiopia",
     process: "Natural · Light", notes: ["Raspberry", "Rose", "Caramel"], price: "AED 80",
-    badge: "PREMIUM", badgeColor: "bg-[#C8A96E]", tags: ["single", "light", "specialty"]
+    badge: "PREMIUM", badgeColor: "bg-[#C8A96E] text-[#0D0D0D]", tags: ["single", "light", "specialty"]
   },
   {
     id: 4, name: "Il Fenomeno", img: "BRAZIL-ILFENOMENO.png", origin: "Single Origin · Brazil",
@@ -29,7 +29,7 @@ const products = [
   {
     id: 6, name: "Kief", img: "WEBSITETEMPLATE_KIEF.png", origin: "Single Origin · Burundi",
     process: "Washed · Medium", notes: ["Plum", "Red Apple", "Brown Sugar"], price: "AED 65",
-    badge: "LIMITED", badgeColor: "bg-[#0D0D0D]", tags: ["single", "medium", "specialty"]
+    badge: "LIMITED", badgeColor: "bg-[#231712] text-white", tags: ["single", "medium", "specialty"]
   },
   {
     id: 7, name: "3BRoz", img: "HOUSEBLEND-3BROZ.png", origin: "Signature Blend",
@@ -62,9 +62,9 @@ export default function ProductsSection() {
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <h2 className="font-serif text-[40px] font-semibold text-[#0D0D0D]">
-            Shop <em className="text-[#C8A96E] italic">Coffee Beans</em>
+            Shop <em className="text-[#8A6828] italic">Coffee Beans</em>
           </h2>
-          <a href="#" className="font-sans text-[12px] font-semibold tracking-[.06em] text-[#00B18F] hover:text-[#009478] uppercase">
+          <a href="#" className="font-sans text-[13px] font-semibold tracking-[.06em] text-[#007A62] hover:text-[#231712] uppercase">
             VIEW ALL →
           </a>
         </div>
@@ -77,8 +77,8 @@ export default function ProductsSection() {
               data-testid={`filter-tab-${tab.value}`}
               className={`font-space text-[12px] font-semibold tracking-[.06em] px-4 py-2 rounded-full border-[1.5px] transition-colors uppercase ${
                 activeTab === tab.value
-                  ? "bg-[#00B18F] border-[#00B18F] text-white"
-                  : "bg-white border-[#e8e4de] text-[#555] hover:border-[#00B18F] hover:text-[#00B18F]"
+                  ? "bg-[#231712] border-[#231712] text-white"
+                  : "bg-white border-[#e8e4de] text-[#555] hover:border-[#231712] hover:text-[#231712]"
               }`}
             >
               {tab.label}
@@ -94,7 +94,7 @@ export default function ProductsSection() {
               className="bg-white border border-[#f0ede8] rounded-xl overflow-hidden group hover:shadow-[0_12px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
             >
               {product.badge && (
-                <div className={`absolute top-3 left-3 z-10 text-white text-[10px] font-bold tracking-[.06em] px-2 py-1 rounded-full uppercase ${product.badgeColor}`}>
+                <div className={`absolute top-3 left-3 z-10 text-[11px] font-bold tracking-[.06em] px-2.5 py-1 rounded-full uppercase ${product.badgeColor}`}>
                   {product.badge}
                 </div>
               )}
@@ -106,12 +106,12 @@ export default function ProductsSection() {
                 />
               </div>
               <div className="p-4 flex flex-col flex-1">
-                <div className="text-[10px] font-bold tracking-[.08em] uppercase text-[#888] mb-1">{product.origin}</div>
+                <div className="text-[12px] font-bold tracking-[.06em] uppercase text-[#6B6B6B] mb-1">{product.origin}</div>
                 <h3 className="font-serif text-[20px] font-semibold text-[#0D0D0D] mb-0.5">{product.name}</h3>
-                <div className="text-[12px] text-[#999] mb-2.5">{product.process}</div>
-                <div className="flex flex-wrap gap-1 mb-4">
+                <div className="text-[13px] text-[#6B6B6B] mb-2.5">{product.process}</div>
+                <div className="flex flex-wrap gap-1.5 mb-4">
                   {product.notes.map(note => (
-                    <span key={note} className="text-[10px] text-[#666] bg-[#F7F4EF] border border-[#e8e4de] px-2 py-0.5 rounded-full">
+                    <span key={note} className="text-[12px] text-[#4A4742] bg-[#F7F4EF] border border-[#e0dbd3] px-2.5 py-0.5 rounded-full">
                       {note}
                     </span>
                   ))}
@@ -119,7 +119,7 @@ export default function ProductsSection() {
                 <div className="mt-auto flex items-center justify-between pt-2">
                   <div className="text-[18px] font-bold text-[#0D0D0D]">{product.price}</div>
                   <button
-                    className="bg-[#00B18F] text-white rounded-md font-space text-[11px] font-semibold tracking-[.05em] px-3.5 py-2 uppercase hover:bg-[#009478] transition-colors"
+                    className="bg-[#231712] text-white rounded-md font-space text-[12px] font-semibold tracking-[.05em] px-3.5 py-2 uppercase hover:bg-[#3A271F] transition-colors"
                     data-testid={`button-add-to-cart-${product.id}`}
                   >
                     ADD TO CART

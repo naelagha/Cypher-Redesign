@@ -47,7 +47,7 @@ export default function FlavourSection() {
           <h2 className="font-serif text-[42px] font-semibold text-white">
             Know Your <em className="text-[#C8A96E] italic">Flavour</em>
           </h2>
-          <a href="#" className="ml-auto font-sans text-[12px] font-semibold tracking-[.06em] text-[#00B18F] hover:text-[#009478] uppercase shrink-0">
+          <a href="#" className="ml-auto font-sans text-[13px] font-semibold tracking-[.06em] text-[#00B18F] hover:text-[#00C9A2] uppercase shrink-0">
             TAKE THE COFFEE QUIZ ↗
           </a>
         </div>
@@ -80,18 +80,18 @@ function FlavourPanel({ panel }: { panel: typeof panels[0] }) {
       />
       <div
         className="absolute inset-0 flex flex-col justify-end p-8 transition-all duration-300"
-        style={{ background: hovered ? 'rgba(0,0,0,0.65)' : 'rgba(0,0,0,0.5)' }}
+        style={{ background: hovered ? 'rgba(0,0,0,0.68)' : 'rgba(0,0,0,0.54)' }}
       >
-        <div className="text-[10px] font-bold tracking-[.1em] uppercase text-[#00B18F] mb-2">
+        <div className="text-[12px] font-bold tracking-[.1em] uppercase text-[#00B18F] mb-2">
           {panel.badge}
         </div>
         <div className="font-serif text-[36px] font-semibold text-white mb-1">{panel.name}</div>
-        <div className="text-[13px] text-[#aaa] mb-3">{panel.origin}</div>
+        <div className="text-[14px] text-[#D4D0C8] mb-3">{panel.origin}</div>
         <div className="flex flex-wrap gap-1.5 mb-4">
           {panel.notes.map(note => (
             <span
               key={note}
-              className="text-[11px] text-[#ddd] bg-white/10 border border-white/20 px-2.5 py-0.5 rounded-full"
+              className="text-[12px] text-white/95 bg-white/15 border border-white/25 px-3 py-1 rounded-full"
             >
               {note}
             </span>
@@ -99,7 +99,7 @@ function FlavourPanel({ panel }: { panel: typeof panels[0] }) {
         </div>
         <div className="flex items-center gap-3">
           <span className="text-[22px] font-bold text-white">{panel.price}</span>
-          <button className="bg-[#00B18F] text-white border-none rounded-md font-space text-[11px] font-semibold tracking-[.06em] px-4 py-2.5 uppercase hover:bg-[#009478] transition-colors" data-testid={`button-add-to-cart-${panel.id}`}>
+          <button className="bg-[#00B18F] text-[#0D0D0D] border-none rounded-md font-space text-[12px] font-bold tracking-[.06em] px-4 py-2.5 uppercase hover:bg-[#00C9A2] transition-colors" data-testid={`button-add-to-cart-${panel.id}`}>
             ADD TO CART
           </button>
         </div>

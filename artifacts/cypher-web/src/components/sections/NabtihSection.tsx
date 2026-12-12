@@ -18,13 +18,13 @@ export default function NabtihSection() {
         </div>
 
         <div>
-          <p className="text-[11px] font-bold tracking-[.12em] uppercase text-[#C8A96E] mb-4">
+          <p className="text-[12px] font-bold tracking-[.12em] uppercase text-[#7A5E2E] mb-4">
             Nabtih by Cypher
           </p>
           <h2 className="font-serif text-[48px] font-semibold text-[#0D0D0D] leading-[1.1] mb-5">
-            From Farm<br />to <em className="text-[#C8A96E] italic">Your Table</em>
+            From Farm<br />to <em className="text-[#8A6828] italic">Your Table</em>
           </h2>
-          <p className="text-[15px] text-[#666] leading-[1.7] mb-8">
+          <p className="text-[15px] text-[#555] leading-[1.7] mb-8">
             Nabtih sources premium artisan food directly from Palestinian farms — olive oils, spices, ceramics and heritage goods that tell a story. Every purchase supports the farmers who grow it.
           </p>
 
@@ -32,7 +32,7 @@ export default function NabtihSection() {
             {tags.map(tag => (
               <span
                 key={tag}
-                className="text-[12px] font-semibold bg-white border border-[#e8e4de] text-[#555] px-3.5 py-1.5 rounded-full"
+                className="text-[13px] font-semibold bg-white border border-[#dfd9cf] text-[#4A4742] px-3.5 py-1.5 rounded-full"
               >
                 {tag}
               </span>
@@ -40,7 +40,7 @@ export default function NabtihSection() {
           </div>
 
           <button
-            className="bg-[#0D0D0D] text-white font-space text-[13px] font-semibold tracking-[.06em] uppercase px-8 py-4 rounded-md transition-colors hover:bg-[#00B18F]"
+            className="bg-[#231712] text-white font-space text-[13px] font-semibold tracking-[.06em] uppercase px-8 py-4 rounded-md transition-colors hover:bg-[#3A271F]"
             data-testid="button-explore-nabtih"
           >
             EXPLORE NABTIH

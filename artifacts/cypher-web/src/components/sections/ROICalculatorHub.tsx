@@ -133,20 +133,20 @@ interface StatCardProps {
 
 function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) {
   const borderColor =
-    accent === 'teal' ? 'border-[#00B18F]/40' :
-    accent === 'gold' ? 'border-[#C8A96E]/40' :
+    accent === 'teal' ? 'border-[#007A62]/35' :
+    accent === 'gold' ? 'border-[#C8A96E]/50' :
     'border-[#0D0D0D]/[0.08]';
   const valueColor =
-    accent === 'teal' ? 'text-[#00B18F]' :
-    accent === 'gold' ? 'text-[#C8A96E]' :
+    accent === 'teal' ? 'text-[#007A62]' :
+    accent === 'gold' ? 'text-[#8A6828]' :
     'text-[#0D0D0D]';
   return (
     <div className={`bg-white border ${borderColor} rounded-2xl p-6 flex flex-col gap-2 transition-all duration-300 shadow-sm`}>
-      <p className="font-space text-[11px] font-semibold tracking-[.1em] uppercase text-[#888]">{label}</p>
+      <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#6B6B6B]">{label}</p>
       <p className={`font-serif font-semibold leading-none transition-all duration-500 ${large ? 'text-[44px]' : 'text-[32px]'} ${valueColor}`}>
         {value}
       </p>
-      {sub && <p className="font-space text-[12px] text-[#888]">{sub}</p>}
+      {sub && <p className="font-space text-[12px] text-[#6B6B6B]">{sub}</p>}
     </div>
   );
 }
@@ -214,12 +214,12 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
         <div className="flex items-center gap-2 shrink-0">
           <span className="font-serif text-[26px] font-semibold text-[#0D0D0D] leading-none">
             {drink.cupsPerDay}
-            <span className="font-space text-[11px] font-normal text-[#888] ml-1">/day</span>
+            <span className="font-space text-[12px] font-normal text-[#6B6B6B] ml-1">/day</span>
           </span>
           {canRemove && (
             <button
               onClick={() => onRemove(drink.id)}
-              className="text-[#C0B4A8] hover:text-[#888] text-[14px] w-5 h-5 flex items-center justify-center transition-colors"
+              className="text-[#6B6B6B] hover:text-[#0D0D0D] text-[14px] w-5 h-5 flex items-center justify-center transition-colors"
               title="Remove drink"
             >
               ✕
@@ -239,14 +239,14 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       />
       <div className="flex justify-between mb-0.5">
         {[0,1,2,3,4,5,6,7,8].map(i => (
-          <span key={i} className={`font-space text-[10px] ${i === drink.cupsPerDay ? 'text-[#00B18F]' : 'text-[#C0B4A8]'}`}>{i}</span>
+          <span key={i} className={`font-space text-[12px] ${i === drink.cupsPerDay ? 'text-[#007A62] font-bold' : 'text-[#6B6B6B]'}`}>{i}</span>
         ))}
       </div>
 
       {/* Custom price toggle */}
       <button
         onClick={() => setShowPrices(s => !s)}
-        className="self-start font-space text-[10px] text-[#888] hover:text-[#0D0D0D] transition-colors"
+        className="self-start font-space text-[12px] text-[#6B6B6B] hover:text-[#0D0D0D] transition-colors"
       >
         {showPrices
           ? '▲ hide prices'
@@ -256,11 +256,11 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       {showPrices && (
         <div className="flex gap-3 pt-1">
           <label className="flex flex-col gap-1.5 flex-1">
-            <span className="font-space text-[10px] font-semibold tracking-[.08em] uppercase text-[#888]">
+            <span className="font-space text-[12px] font-semibold tracking-[.06em] uppercase text-[#6B6B6B]">
               💊 Capsule / pod
             </span>
-            <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#00B18F]/50 transition-colors">
-              <span className="font-space text-[11px] text-[#888]">AED</span>
+            <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#231712] transition-colors">
+              <span className="font-space text-[12px] text-[#6B6B6B]">AED</span>
               <input
                 type="number"
                 step="0.10"
@@ -270,15 +270,15 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
                 onChange={e => onUpdate(drink.id, { capsulePrice: Math.max(0.1, Number(e.target.value)) })}
                 className="bg-transparent font-space text-[13px] text-[#0D0D0D] w-full outline-none"
               />
-              <span className="font-space text-[10px] text-[#999]">/cup</span>
+              <span className="font-space text-[12px] text-[#6B6B6B]">/cup</span>
             </div>
           </label>
           <label className="flex flex-col gap-1.5 flex-1">
-            <span className="font-space text-[10px] font-semibold tracking-[.08em] uppercase text-[#888]">
+            <span className="font-space text-[12px] font-semibold tracking-[.06em] uppercase text-[#6B6B6B]">
               ☕ Home beans
             </span>
-            <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#00B18F]/50 transition-colors">
-              <span className="font-space text-[11px] text-[#888]">AED</span>
+            <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#231712] transition-colors">
+              <span className="font-space text-[12px] text-[#6B6B6B]">AED</span>
               <input
                 type="number"
                 step="0.10"
@@ -288,7 +288,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
                 onChange={e => onUpdate(drink.id, { beanPrice: Math.max(0.1, Number(e.target.value)) })}
                 className="bg-transparent font-space text-[13px] text-[#0D0D0D] w-full outline-none"
               />
-              <span className="font-space text-[10px] text-[#999]">/cup</span>
+              <span className="font-space text-[12px] text-[#6B6B6B]">/cup</span>
             </div>
           </label>
         </div>
@@ -312,7 +312,7 @@ function DurationSlider({ value, onChange }: DurationSliderProps) {
         </span>
         <span className="font-serif text-[26px] font-semibold text-[#0D0D0D] leading-none">
           {value}
-          <span className="font-space text-[11px] font-normal text-[#888] ml-1">months</span>
+          <span className="font-space text-[12px] font-normal text-[#6B6B6B] ml-1">months</span>
         </span>
       </div>
       <input
@@ -326,7 +326,7 @@ function DurationSlider({ value, onChange }: DurationSliderProps) {
       />
       <div className="flex justify-between">
         {marks.map(m => (
-          <span key={m} className={`font-space text-[10px] ${m === value ? 'text-[#00B18F]' : 'text-[#C0B4A8]'}`}>
+          <span key={m} className={`font-space text-[12px] ${m === value ? 'text-[#007A62] font-bold' : 'text-[#6B6B6B]'}`}>
             {m}
           </span>
         ))}
@@ -363,17 +363,17 @@ function ComparisonPanel({ label, icon, theirMonthly, cypherMonthly, monthlySavi
       {/* Header */}
       <div className="flex items-center gap-2">
         <span className="text-[20px]">{icon}</span>
-        <p className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-[#888]">
+        <p className="font-space text-[12px] font-bold tracking-[.08em] uppercase text-[#6B6B6B]">
           vs {label}
         </p>
       </div>
 
       {/* Annual saving — hero number */}
       <div>
-        <p className="font-space text-[10px] font-semibold tracking-[.1em] uppercase text-[#888] mb-1">
+        <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#6B6B6B] mb-1">
           Annual Saving
         </p>
-        <p className={`font-serif font-semibold leading-none text-[48px] tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#0D0D0D]'}`}>
+        <p className={`font-serif font-semibold leading-none text-[48px] tabular-nums ${isPositive ? 'text-[#8A6828]' : 'text-[#0D0D0D]'}`}>
           {isPositive ? '+' : ''}{fmt(animAnnual)}
         </p>
       </div>
@@ -383,23 +383,23 @@ function ComparisonPanel({ label, icon, theirMonthly, cypherMonthly, monthlySavi
       {/* Monthly breakdown */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="font-space text-[11px] text-[#888]">{label}</span>
-          <span className="font-space text-[13px] font-semibold text-[#6B6860] tabular-nums">{fmt(animTheir)}<span className="text-[10px] text-[#888] ml-1">/mo</span></span>
+          <span className="font-space text-[12px] text-[#6B6B6B]">{label}</span>
+          <span className="font-space text-[13px] font-semibold text-[#555] tabular-nums">{fmt(animTheir)}<span className="text-[12px] text-[#6B6B6B] ml-1">/mo</span></span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="font-space text-[11px] text-[#00B18F]">Cypher Beans</span>
-          <span className="font-space text-[13px] font-semibold text-[#00B18F] tabular-nums">{fmt(animCypher)}<span className="text-[10px] text-[#00B18F]/60 ml-1">/mo</span></span>
+          <span className="font-space text-[12px] text-[#007A62]">Cypher Beans</span>
+          <span className="font-space text-[13px] font-semibold text-[#007A62] tabular-nums">{fmt(animCypher)}<span className="text-[12px] text-[#007A62] ml-1">/mo</span></span>
         </div>
         <div className="h-px bg-[#0D0D0D]/[0.06] my-0.5" />
         <div className="flex items-center justify-between">
-          <span className="font-space text-[11px] font-semibold text-[#6B6860]">Monthly saving</span>
-          <span className={`font-space text-[14px] font-bold tabular-nums ${isPositive ? 'text-[#C8A96E]' : 'text-[#0D0D0D]'}`}>
+          <span className="font-space text-[12px] font-semibold text-[#555]">Monthly saving</span>
+          <span className={`font-space text-[14px] font-bold tabular-nums ${isPositive ? 'text-[#8A6828]' : 'text-[#0D0D0D]'}`}>
             {isPositive ? '+' : ''}{fmt(animMonthly)}
           </span>
         </div>
       </div>
 
-      <p className="font-space text-[10px] text-[#888] leading-[1.6]">{perCupHint}</p>
+      <p className="font-space text-[12px] text-[#6B6B6B] leading-[1.6]">{perCupHint}</p>
     </div>
   );
 }
@@ -531,7 +531,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
           {/* Add drink */}
           <button
             onClick={addDrink}
-            className="flex items-center justify-center gap-2 font-space text-[11px] font-semibold tracking-[.06em] uppercase text-[#888] hover:text-[#00B18F] border border-dashed border-[#0D0D0D]/15 hover:border-[#00B18F]/30 rounded-xl py-3 transition-all"
+            className="flex items-center justify-center gap-2 font-space text-[12px] font-semibold tracking-[.06em] uppercase text-[#6B6B6B] hover:text-[#231712] border border-dashed border-[#0D0D0D]/20 hover:border-[#231712]/40 rounded-xl py-3 transition-all"
           >
             <span className="text-[16px] leading-none">+</span> Add another drink
           </button>
@@ -541,7 +541,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
 
         {/* Cypher bean tier */}
         <div>
-          <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#888] mb-3">
+          <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#555] mb-3">
             Cypher bean tier
           </p>
           <div className="flex gap-3">
@@ -551,21 +551,21 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
                 onClick={() => onKgChange(k)}
                 className={`flex-1 font-space text-[12px] font-semibold tracking-[.04em] px-3 py-3 rounded-xl border transition-all text-center ${
                   sharedKg === k
-                    ? 'bg-[#00B18F]/10 border-[#00B18F] text-[#0D0D0D]'
-                    : 'border-[#0D0D0D]/15 text-[#6B6860] hover:border-[#0D0D0D]/30'
+                    ? 'bg-[#231712]/[0.06] border-[#231712] text-[#0D0D0D]'
+                    : 'border-[#0D0D0D]/15 text-[#555] hover:border-[#0D0D0D]/35'
                 }`}
               >
-                <div className={`text-[10px] font-bold tracking-[.08em] uppercase mb-0.5 ${sharedKg === k ? 'text-[#00B18F]' : 'text-[#888]'}`}>
+                <div className={`text-[11px] font-bold tracking-[.08em] uppercase mb-0.5 ${sharedKg === k ? 'text-[#007A62]' : 'text-[#6B6B6B]'}`}>
                   Beans
                 </div>
                 <div>{k} kg/mo</div>
-                <div className={`text-[13px] mt-0.5 ${sharedKg === k ? 'text-[#0D0D0D]' : 'text-[#888]'}`}>
+                <div className={`text-[13px] mt-0.5 ${sharedKg === k ? 'text-[#0D0D0D]' : 'text-[#6B6B6B]'}`}>
                   AED {(k * CYPHER_BEAN_COST_PER_KG).toLocaleString()}/mo
                 </div>
               </button>
             ))}
           </div>
-          <p className="font-space text-[11px] text-[#888] mt-2">
+          <p className="font-space text-[12px] text-[#6B6B6B] mt-2">
             {sharedKg} kg ≈ {(sharedKg * CUPS_PER_KG).toLocaleString()} cups · AED {cypherPerCup.toFixed(2)}/cup · beans only, machine not included
           </p>
         </div>
@@ -575,23 +575,23 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
         {/* Live summary */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="font-space text-[11px] text-[#888]">Total cups / day</span>
+            <span className="font-space text-[12px] text-[#6B6B6B]">Total cups / day</span>
             <span className="font-serif text-[22px] font-semibold text-[#0D0D0D] leading-none">{calc.totalCupsPerDay}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="font-space text-[11px] text-[#888]">Total cups / month</span>
-            <span className="font-space text-[13px] font-semibold text-[#6B6860]">{calc.cupsPerMonth}</span>
+            <span className="font-space text-[12px] text-[#6B6B6B]">Total cups / month</span>
+            <span className="font-space text-[13px] font-semibold text-[#555]">{calc.cupsPerMonth}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="font-space text-[11px] text-[#888]">Cypher cost / month</span>
-            <span className="font-space text-[13px] font-semibold text-[#00B18F]">AED {calc.cypherBeansMonthly.toLocaleString()}</span>
+            <span className="font-space text-[12px] text-[#6B6B6B]">Cypher cost / month</span>
+            <span className="font-space text-[13px] font-semibold text-[#007A62]">AED {calc.cypherBeansMonthly.toLocaleString()}</span>
           </div>
         </div>
 
         <div className="flex justify-end">
           <button
             onClick={handleReset}
-            className="font-space text-[10px] text-[#888] hover:text-[#0D0D0D] transition-colors underline underline-offset-2"
+            className="font-space text-[12px] text-[#6B6B6B] hover:text-[#0D0D0D] transition-colors underline underline-offset-2"
           >
             Reset to defaults
           </button>
@@ -619,7 +619,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
           perCupHint={`Avg bean price: AED ${avgBeanPerCup.toFixed(2)}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
         />
         <div className="bg-[#F0ECE6] border border-[#0D0D0D]/[0.08] rounded-2xl px-6 py-4">
-          <p className="font-space text-[11px] text-[#6B6860] leading-[1.7]">
+          <p className="font-space text-[12px] text-[#555] leading-[1.7]">
             💡 These figures show <span className="text-[#0D0D0D] font-semibold">coffee-only savings</span> — no machine cost included. Your Cypher subscription also covers a world-class espresso machine and full maintenance. See the <em>Machine Advantage</em> tab to put a number on that too.
           </p>
         </div>
@@ -695,7 +695,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
       {/* Controls */}
       <div className="bg-white border border-[#0D0D0D]/[0.08] rounded-3xl p-8 flex flex-col gap-8 shadow-sm">
         <div>
-          <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#888] mb-3">
+          <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#555] mb-3">
             Machine model
           </p>
           <div className="flex flex-col gap-3">
@@ -705,21 +705,21 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
                 onClick={() => onMachineChange(m.id as 'JL05' | 'JL10')}
                 className={`flex items-center justify-between w-full px-5 py-4 rounded-2xl border transition-all text-left ${
                   sharedMachineId === m.id
-                    ? 'bg-[#00B18F]/10 border-[#00B18F]'
-                    : 'border-[#0D0D0D]/15 hover:border-[#0D0D0D]/30'
+                    ? 'bg-[#231712]/[0.06] border-[#231712]'
+                    : 'border-[#0D0D0D]/15 hover:border-[#0D0D0D]/35'
                 }`}
               >
                 <div>
-                  <div className={`font-space text-[13px] font-bold tracking-[.04em] ${sharedMachineId === m.id ? 'text-[#0D0D0D]' : 'text-[#6B6860]'}`}>
+                  <div className={`font-space text-[13px] font-bold tracking-[.04em] ${sharedMachineId === m.id ? 'text-[#0D0D0D]' : 'text-[#555]'}`}>
                     {m.id}
                   </div>
-                  <div className="font-space text-[11px] text-[#888] mt-0.5">{m.label.split('—')[1].trim()}</div>
+                  <div className="font-space text-[12px] text-[#6B6B6B] mt-0.5">{m.label.split('—')[1].trim()}</div>
                 </div>
                 <div className="text-right">
-                  <div className={`font-serif text-[20px] font-semibold ${sharedMachineId === m.id ? 'text-[#00B18F]' : 'text-[#6B6860]'}`}>
+                  <div className={`font-serif text-[20px] font-semibold ${sharedMachineId === m.id ? 'text-[#007A62]' : 'text-[#555]'}`}>
                     AED {m.retail.toLocaleString()}
                   </div>
-                  <div className="font-space text-[10px] text-[#888] mt-0.5">retail value</div>
+                  <div className="font-space text-[12px] text-[#6B6B6B] mt-0.5">retail value</div>
                 </div>
               </button>
             ))}
@@ -733,14 +733,14 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
         <div className="border-t border-[#0D0D0D]/[0.08]" />
 
         {/* 48-hr guarantee callout */}
-        <div className="bg-[#00B18F]/[0.07] border border-[#00B18F]/20 rounded-2xl px-5 py-4">
+        <div className="bg-[#00B18F]/[0.1] border border-[#007A62]/25 rounded-2xl px-5 py-4">
           <div className="flex items-start gap-3">
             <span className="text-[24px] mt-0.5">⚡</span>
             <div>
-              <p className="font-space text-[12px] font-bold text-[#00B18F] tracking-[.05em]">
+              <p className="font-space text-[13px] font-bold text-[#007A62] tracking-[.04em]">
                 48-Hour Repair / Replacement Guarantee
               </p>
-              <p className="font-space text-[11px] text-[#888] mt-1 leading-[1.6]">
+              <p className="font-space text-[12px] text-[#555] mt-1 leading-[1.6]">
                 If your machine ever breaks down, Cypher repairs or replaces it within 48 hours — at zero cost to you. Typical out-of-warranty repair: AED 300–800.
               </p>
             </div>
@@ -750,7 +750,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
         <div className="flex justify-end">
           <button
             onClick={handleReset}
-            className="font-space text-[10px] text-[#888] hover:text-[#0D0D0D] transition-colors underline underline-offset-2"
+            className="font-space text-[12px] text-[#6B6B6B] hover:text-[#0D0D0D] transition-colors underline underline-offset-2"
           >
             Reset to defaults
           </button>
@@ -760,16 +760,16 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
       {/* Outputs */}
       <div className="flex flex-col gap-4">
         {/* Hero total advantage */}
-        <div className="rounded-3xl p-8 relative overflow-hidden bg-gradient-to-br from-[#FBF6EC] to-white border border-[#C8A96E]/30 shadow-sm">
+        <div className="rounded-3xl p-8 relative overflow-hidden bg-gradient-to-br from-[#FBF6EC] to-white border border-[#C8A96E]/40 shadow-sm">
           <div className="absolute top-0 right-0 w-[200px] h-[200px] rounded-full opacity-20 pointer-events-none"
             style={{ background: 'radial-gradient(ellipse, #C8A96E 0%, transparent 70%)' }} />
-          <p className="font-space text-[11px] font-bold tracking-[.12em] uppercase text-[#C8A96E] mb-2">
+          <p className="font-space text-[12px] font-bold tracking-[.12em] uppercase text-[#8A6828] mb-2">
             Total Machine Advantage over {months} months
           </p>
-          <p className="font-serif font-semibold leading-none text-[56px] tabular-nums text-[#C8A96E]">
+          <p className="font-serif font-semibold leading-none text-[56px] tabular-nums text-[#8A6828]">
             {fmt(animTotal)}
           </p>
-          <p className="font-space text-[13px] text-[#6B6860] mt-3 leading-[1.5]">
+          <p className="font-space text-[13px] text-[#555] mt-3 leading-[1.5]">
             Capital kept free + maintenance costs Cypher absorbs for you.
           </p>
         </div>
@@ -790,26 +790,26 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
         </div>
 
         {/* Machine cost per month — dramatic zero */}
-        <div className="bg-[#00B18F]/[0.07] border border-[#00B18F]/30 rounded-2xl p-6 flex items-center justify-between">
+        <div className="bg-[#00B18F]/[0.1] border border-[#007A62]/30 rounded-2xl p-6 flex items-center justify-between">
           <div>
-            <p className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-[#00B18F]">
+            <p className="font-space text-[12px] font-bold tracking-[.08em] uppercase text-[#007A62]">
               Effective Machine Cost / Month
             </p>
-            <p className="font-space text-[11px] text-[#888] mt-1">
+            <p className="font-space text-[12px] text-[#555] mt-1">
               The {machine.id} is loaned — you pay for coffee, not hardware.
             </p>
           </div>
           <div className="text-right">
-            <div className="font-serif text-[52px] font-semibold text-[#00B18F] leading-none">AED 0</div>
-            <div className="font-space text-[10px] text-[#888] mt-1">per month</div>
+            <div className="font-serif text-[52px] font-semibold text-[#007A62] leading-none">AED 0</div>
+            <div className="font-space text-[12px] text-[#555] mt-1">per month</div>
           </div>
         </div>
 
         {/* Investment comparison */}
         <div className="bg-[#F0ECE6] border border-[#0D0D0D]/[0.08] rounded-2xl px-6 py-4">
-          <p className="font-space text-[11px] text-[#6B6860] leading-[1.7]">
+          <p className="font-space text-[12px] text-[#555] leading-[1.7]">
             💰 Keeping <span className="text-[#0D0D0D] font-semibold">{fmt(machine.retail)}</span> in your pocket instead of a machine purchase means you could invest it — at 5% annual return that's{' '}
-            <span className="text-[#C8A96E] font-semibold">
+            <span className="text-[#8A6828] font-semibold">
               AED {Math.round(machine.retail * 0.05 * (months / 12)).toLocaleString()}
             </span>
             {' '}in interest over {months} months.
@@ -949,7 +949,7 @@ function Year1ValueTab({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Plan selector */}
         <div className="bg-white border border-[#0D0D0D]/[0.08] rounded-2xl p-6 shadow-sm">
-          <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#888] mb-3">
+          <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#555] mb-3">
             Subscription plan
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -957,17 +957,17 @@ function Year1ValueTab({
               <button
                 key={p.id}
                 onClick={() => onPlanChange(p.kg, p.machine as 'JL05' | 'JL10')}
-                className={`font-space text-[11px] font-semibold tracking-[.04em] px-3 py-3 rounded-xl border transition-all text-left ${
+                className={`font-space text-[12px] font-semibold tracking-[.04em] px-3 py-3 rounded-xl border transition-all text-left ${
                   planId === p.id
-                    ? 'bg-[#00B18F]/10 border-[#00B18F] text-[#0D0D0D]'
-                    : 'border-[#0D0D0D]/15 text-[#6B6860] hover:border-[#0D0D0D]/30'
+                    ? 'bg-[#231712]/[0.06] border-[#231712] text-[#0D0D0D]'
+                    : 'border-[#0D0D0D]/15 text-[#555] hover:border-[#0D0D0D]/35'
                 }`}
               >
-                <div className={`text-[10px] font-bold tracking-[.08em] uppercase mb-0.5 ${planId === p.id ? 'text-[#00B18F]' : 'text-[#888]'}`}>
+                <div className={`text-[11px] font-bold tracking-[.08em] uppercase mb-0.5 ${planId === p.id ? 'text-[#007A62]' : 'text-[#6B6B6B]'}`}>
                   {MACHINE_SHORT_NAMES[p.machine] ?? p.machine}
                 </div>
                 <div>{p.kg} kg/mo</div>
-                <div className={`text-[13px] mt-0.5 ${planId === p.id ? 'text-[#0D0D0D]' : 'text-[#888]'}`}>
+                <div className={`text-[13px] mt-0.5 ${planId === p.id ? 'text-[#0D0D0D]' : 'text-[#6B6B6B]'}`}>
                   AED {p.price.toLocaleString()}
                 </div>
               </button>
@@ -978,7 +978,7 @@ function Year1ValueTab({
         {/* View toggle + crossover callout */}
         <div className="flex flex-col gap-4">
           <div className="bg-white border border-[#0D0D0D]/[0.08] rounded-2xl p-6 shadow-sm">
-            <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#888] mb-3">
+            <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#555] mb-3">
               Timeline view
             </p>
             <div className="flex gap-2">
@@ -988,8 +988,8 @@ function Year1ValueTab({
                   onClick={() => setViewMonths(m)}
                   className={`flex-1 font-space text-[12px] font-semibold tracking-[.04em] py-2.5 rounded-xl border transition-all ${
                     viewMonths === m
-                      ? 'bg-[#00B18F] border-[#00B18F] text-white'
-                      : 'border-[#0D0D0D]/15 text-[#888] hover:border-[#0D0D0D]/30'
+                      ? 'bg-[#231712] border-[#231712] text-white'
+                      : 'border-[#0D0D0D]/15 text-[#555] hover:border-[#0D0D0D]/35'
                   }`}
                 >
                   {m} mo
@@ -999,20 +999,20 @@ function Year1ValueTab({
           </div>
 
           {crossoverMonth !== null ? (
-            <div className="bg-[#00B18F]/[0.07] border border-[#00B18F]/30 rounded-2xl p-5 flex items-center gap-3">
+            <div className="bg-[#00B18F]/[0.1] border border-[#007A62]/30 rounded-2xl p-5 flex items-center gap-3">
               <span className="text-[28px]">🏆</span>
               <div>
-                <p className="font-space text-[12px] font-bold text-[#00B18F] tracking-[.04em]">
+                <p className="font-space text-[13px] font-bold text-[#007A62] tracking-[.04em]">
                   Value crossover: Month {crossoverMonth}
                 </p>
-                <p className="font-space text-[11px] text-[#888] mt-0.5">
+                <p className="font-space text-[12px] text-[#555] mt-0.5">
                   Cumulative value received exceeds total paid from month {crossoverMonth} onwards — permanently.
                 </p>
               </div>
             </div>
           ) : (
             <div className="bg-[#F0ECE6] border border-[#0D0D0D]/[0.08] rounded-2xl p-5">
-              <p className="font-space text-[12px] text-[#888]">
+              <p className="font-space text-[12px] text-[#555]">
                 Value crossover occurs after the selected view window. Extend to 36 months to see it.
               </p>
             </div>
@@ -1023,7 +1023,7 @@ function Year1ValueTab({
       <div className="flex justify-end -mt-4">
         <button
           onClick={handleReset}
-          className="font-space text-[10px] text-[#888] hover:text-[#0D0D0D] transition-colors underline underline-offset-2"
+          className="font-space text-[12px] text-[#6B6B6B] hover:text-[#0D0D0D] transition-colors underline underline-offset-2"
         >
           Reset to defaults
         </button>
@@ -1031,7 +1031,7 @@ function Year1ValueTab({
 
       {/* Chart */}
       <div className="bg-white border border-[#0D0D0D]/[0.08] rounded-3xl p-6 md:p-8 shadow-sm">
-        <p className="font-space text-[11px] font-bold tracking-[.1em] uppercase text-[#888] mb-6">
+        <p className="font-space text-[12px] font-bold tracking-[.08em] uppercase text-[#6B6B6B] mb-6">
           Cumulative Value Received vs Amount Paid · {viewMonths}-month view
         </p>
         <ResponsiveContainer width="100%" height={320}>
@@ -1084,7 +1084,7 @@ function Year1ValueTab({
             />
           </LineChart>
         </ResponsiveContainer>
-        <p className="font-space text-[10px] text-[#888] mt-4">
+        <p className="font-space text-[12px] text-[#6B6B6B] mt-4">
           Value received = {machine.id} retail (AED {machine.retail.toLocaleString()}) + maintenance + {plan.kg} kg/mo beans valued at café price (AED {AVG_CAFE_PRICE}/cup avg). Amount paid = AED {plan.price.toLocaleString()}/mo subscription.
         </p>
       </div>
@@ -1096,19 +1096,19 @@ function Year1ValueTab({
             key={m.month}
             className={`rounded-2xl p-6 border transition-all duration-300 shadow-sm ${
               m.net > 0
-                ? 'bg-gradient-to-br from-[#FBF6EC] to-white border-[#C8A96E]/30'
+                ? 'bg-gradient-to-br from-[#FBF6EC] to-white border-[#C8A96E]/40'
                 : 'bg-white border-[#0D0D0D]/[0.08]'
             }`}
           >
-            <p className="font-space text-[10px] font-bold tracking-[.1em] uppercase text-[#888] mb-2">
+            <p className="font-space text-[12px] font-bold tracking-[.08em] uppercase text-[#6B6B6B] mb-2">
               Net advantage at {m.month} months
             </p>
             <p className={`font-serif text-[32px] font-semibold leading-none tabular-nums transition-all duration-500 ${
-              m.net > 0 ? 'text-[#C8A96E]' : 'text-[#0D0D0D]'
+              m.net > 0 ? 'text-[#8A6828]' : 'text-[#0D0D0D]'
             }`}>
               {m.net > 0 ? '+' : ''}{fmt(animValues[i])}
             </p>
-            <p className="font-space text-[11px] text-[#888] mt-2">
+            <p className="font-space text-[12px] text-[#6B6B6B] mt-2">
               {m.net > 0
                 ? `AED ${Math.round(m.net / m.month).toLocaleString()} advantage per month`
                 : 'Value crossover not yet reached'}
@@ -1184,13 +1184,13 @@ export default function ROICalculatorHub() {
       <div className="max-w-[1200px] mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-14">
-          <p className="font-space text-[11px] font-bold tracking-[.14em] uppercase text-[#00B18F] mb-4">
+          <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#007A62] mb-4">
             Your Investment. Your Returns.
           </p>
           <h2 className="font-serif text-[44px] md:text-[56px] font-semibold text-[#0D0D0D] leading-tight mb-4">
-            The ROI <em className="text-[#C8A96E] italic">Hub</em>
+            The ROI <em className="text-[#8A6828] italic">Hub</em>
           </h2>
-          <p className="font-sans text-[16px] text-[#6B6860] max-w-[560px] mx-auto leading-[1.7]">
+          <p className="font-sans text-[16px] text-[#555] max-w-[560px] mx-auto leading-[1.7]">
             Three calculators. Three ways to see the value of a Cypher subscription — coffee savings, machine value, and long-term returns.
           </p>
         </div>
@@ -1203,8 +1203,8 @@ export default function ROICalculatorHub() {
               onClick={() => handleTabChange(tab.id)}
               className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-space text-[12px] font-semibold tracking-[.04em] transition-all duration-200 ${
                 activeTab === tab.id
-                  ? 'bg-[#00B18F] text-white shadow-lg'
-                  : 'text-[#888] hover:text-[#0D0D0D]'
+                  ? 'bg-[#231712] text-white shadow-lg'
+                  : 'text-[#6B6B6B] hover:text-[#0D0D0D]'
               }`}
             >
               <span>{tab.icon}</span>
@@ -1241,14 +1241,14 @@ export default function ROICalculatorHub() {
             href="https://www.bycypher.com/collections/machines-coffee-subscription"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-[#00B18F] hover:bg-[#009478] text-white font-space text-[13px] font-bold tracking-[.08em] uppercase px-10 py-4 rounded-xl transition-colors"
+            className="inline-block bg-[#231712] hover:bg-[#3A271F] text-white font-space text-[13px] font-bold tracking-[.08em] uppercase px-10 py-4 rounded-xl transition-colors"
           >
             Start Saving — Subscribe Now →
           </a>
         </div>
 
         {/* Footnote */}
-        <p className="text-center font-space text-[11px] text-[#999] mt-8">
+        <p className="text-center font-space text-[12px] text-[#6B6B6B] mt-8">
           Estimates based on 30 days/month. Café prices: espresso AED 18, cappuccino AED 25 (avg AED 21.50). Beans at AED 280/kg (Cypher subscription rate). Maintenance: 2 services/year at AED 150 each. Machine retail: JL05 AED 2,899 · JL10 AED 4,999.
         </p>
       </div>
