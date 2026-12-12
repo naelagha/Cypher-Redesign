@@ -8,8 +8,17 @@ const panels = COFFEE_PRODUCTS.slice(0, 4);
 
 export default function FlavourSection() {
   return (
-    <section className="bg-[#202223] py-20 px-6 md:px-12 border-b border-white/10">
-      <div className="max-w-[1400px] mx-auto">
+    <section className="relative overflow-hidden bg-[#202223] py-20 px-6 md:px-12 border-b border-white/10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          opacity: 0.4,
+          backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.4px)',
+          backgroundSize: '7px 7px',
+        }}
+      />
+      <div className="relative z-10 max-w-[1400px] mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <ArabicKicker ar="نكهات القهوة" en="Tasting notes decoded" dark />

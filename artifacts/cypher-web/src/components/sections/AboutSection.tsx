@@ -10,7 +10,7 @@ const stats = [
 
 export default function AboutSection() {
   return (
-    <section className="bg-[#FBF5EA] border-t border-black/12">
+    <section id="our-story" className="bg-[#FBF5EA] border-t border-black/12 scroll-mt-20">
       {/* Full-bleed roastery mural — real Cypher screen-print artwork */}
       <div className="relative w-full border-b-4 border-black bg-[#EFE4CF] overflow-hidden">
         <img

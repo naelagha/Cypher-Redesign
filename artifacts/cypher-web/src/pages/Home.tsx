@@ -3,6 +3,7 @@ import SiteHeader from '@/components/sections/SiteHeader';
 import HeroSlider from '@/components/sections/HeroSlider';
 import RoastStrip from '@/components/sections/RoastStrip';
 import BrandManifesto from '@/components/sections/BrandManifesto';
+import JourneyRouter from '@/components/sections/JourneyRouter';
 import BestSellersSection from '@/components/sections/BestSellersSection';
 import ProductsSection from '@/components/sections/ProductsSection';
 import ExperienceSeals from '@/components/sections/ExperienceSeals';
@@ -31,6 +32,7 @@ export default function Home() {
       <HeroSlider />
       <RoastStrip />
       <BrandManifesto />
+      <JourneyRouter />
       <BestSellersSection />
       <ProductsSection />
       <ExperienceSeals />

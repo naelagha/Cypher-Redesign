@@ -1,33 +1,130 @@
-import { Instagram, Twitter, Facebook, Youtube } from 'lucide-react';
+import { Instagram, Facebook, Youtube, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { PrintRosetteSeal } from '@/components/PrintAccents';
 
-const shopLinks = ['Single Origins', 'Blends', 'Capsules', 'Drip Box', 'Cold Brew', 'Bundles'];
-const learnLinks = ['Coffee Quiz', 'Cypher Academy', 'Blog', 'Brew Guides'];
-const companyLinks = ['About Us', 'Nabtih', 'Merch', 'Contact', 'Careers'];
+type FLink = { label: string; href: string; route?: boolean };
+
+const shopLinks: FLink[] = [
+  { label: 'Coffee beans', href: '/#shop-coffee' },
+  { label: 'Tea & Matcha', href: '/#tea-matcha' },
+  { label: 'Capsules & Machines', href: '/#capsules-machines' },
+  { label: 'Nabtih pantry', href: '/#nabtih-world' },
+  { label: 'Cypher merch', href: '/#merch' },
+  { label: 'Best sellers', href: '/#best-sellers' },
+];
+
+const learnLinks: FLink[] = [
+  { label: 'Coffee quiz', href: '/quiz', route: true },
+  { label: 'Cypher Academy', href: '/#academy' },
+  { label: 'Free brew guides', href: '/#brew-guides' },
+  { label: 'Our story', href: '/#our-story' },
+];
+
+const clubLinks: FLink[] = [
+  { label: 'The Cypher Club', href: '/subscription', route: true },
+  { label: 'How it works', href: '/subscription#how-it-works', route: true },
+  { label: 'Savings calculator', href: '/#roi-calculator' },
+  { label: 'Shop by experience', href: '/#shop-by-experience' },
+];
+
 const paymentBadges = ['VISA', 'MC', 'AMEX', 'APPLE PAY'];
+
+function FooterLink({ link }: { link: FLink }) {
+  const cls = 'text-[13.5px] text-[#F4EBDB]/70 hover:text-[#00B18F] transition-colors';
+  return link.route ? (
+    <Link href={link.href} className={cls}>{link.label}</Link>
+  ) : (
+    <a href={link.href} className={cls}>{link.label}</a>
+  );
+}
+
+function Column({ title, links }: { title: string; links: FLink[] }) {
+  return (
+    <div>
+      <h4 className="font-stamp text-[11px] uppercase tracking-[0.08em] text-[#00B18F] mb-4">{title}</h4>
+      <div className="flex flex-col gap-2.5">
+        {links.map(l => <FooterLink key={l.label} link={l} />)}
+      </div>
+    </div>
+  );
+}
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-black pt-16 pb-8 px-6 md:px-12 border-t border-white/10">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div>
+    <footer className="relative overflow-hidden bg-[#202223] text-[#F4EBDB] border-t-4 border-black">
+      {/* halftone print texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          opacity: 0.4,
+          backgroundImage: 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.4px)',
+          backgroundSize: '7px 7px',
+        }}
+      />
+
+      {/* Poster colophon band */}
+      <div className="relative z-10 border-b border-white/12 px-6 md:px-12 py-14">
+        <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-[620px]">
+            <ArabicKicker ar="محمصة سايفر الحضرية" en="Dubai, UAE · Since 2017" dark />
+            <h2
+              className="font-display text-[34px] sm:text-[44px] md:text-[52px] uppercase leading-[0.98] text-[#F4EBDB]"
+              style={{ textShadow: '2px 2px 0 rgba(0,0,0,0.3)' }}
+            >
+              Where craft<br className="hidden sm:block" /> meets culture.
+            </h2>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/subscription"
+                className="inline-flex items-center gap-2 bg-[#00B18F] text-black text-[14px] font-bold px-6 py-3.5 rounded-[3px] hover:bg-[#00B18F]/90 transition-colors"
+              >
+                Join The Cypher Club <ArrowUpRight size={16} strokeWidth={2} />
+              </Link>
+              <a
+                href="/#shop-coffee"
+                className="inline-flex items-center gap-2 border border-white/35 text-[#F4EBDB] text-[14px] font-bold px-6 py-3.5 rounded-[3px] hover:border-white hover:bg-white/10 transition-colors"
+              >
+                Shop coffee
+              </a>
+            </div>
+          </div>
+          <div className="hidden lg:block shrink-0">
+            <PrintRosetteSeal
+              idSuffix="footer"
+              text="SPECIALTY GRADE · DIRECT TRADE · ROASTED FRESH · "
+              centerLabel="CYP"
+              sizeClass="w-[124px] h-[124px]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Link columns */}
+      <div className="relative z-10 px-6 md:px-12 py-12">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-2 sm:grid-cols-4 gap-10">
+          <div className="col-span-2 sm:col-span-1">
             <img
               src="https://www.bycypher.com/cdn/shop/files/CYP_new_Logo_2022_1_170x.png?v=1645780332"
               alt="Cypher Urban Roastery"
-              className="h-[52px] w-auto mb-4 opacity-90"
+              className="h-[48px] w-auto mb-4 opacity-90"
             />
-            <ArabicKicker ar="محمصة سايفر" en="Urban Roastery" dark />
-            <p className="text-[14px] text-[#FBF5EA]/75 leading-[1.6] mb-5">
-              Where craft meets culture — specialty coffee roasted in the heart of the UAE.
+            <p className="text-[13.5px] text-[#F4EBDB]/70 leading-[1.6] mb-5 max-w-[260px]">
+              Specialty coffee roasted fresh every week in Dubai. Direct trade, shipped worldwide.
             </p>
             <div className="flex gap-2.5">
-              {[Instagram, Twitter, Facebook, Youtube].map((Icon, i) => (
+              {[
+                { Icon: Instagram, href: 'https://www.instagram.com/by_cypher/' },
+                { Icon: Facebook, href: 'https://www.bycypher.com' },
+                { Icon: Youtube, href: 'https://www.bycypher.com' },
+              ].map(({ Icon, href }, i) => (
                 <a
                   key={i}
-                  href="#"
-                  className="w-9 h-9 rounded-[3px] border border-white/20 flex items-center justify-center text-[#FBF5EA]/75 hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-[3px] border border-white/20 flex items-center justify-center text-[#F4EBDB]/75 hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
                   data-testid={`link-social-${i}`}
                 >
                   <Icon size={15} strokeWidth={1.75} />
@@ -36,59 +133,22 @@ export default function SiteFooter() {
             </div>
           </div>
 
-          <div>
-            <h4 className="font-display text-[13px] text-[#FBF5EA] uppercase mb-4">Shop</h4>
-            <div className="flex flex-col gap-2">
-              {shopLinks.map(link => (
-                <a key={link} href="#shop-coffee" className="text-[13px] text-[#FBF5EA]/70 hover:text-[#00B18F] transition-colors">
-                  {link}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h4 className="font-display text-[13px] text-[#FBF5EA] uppercase mb-4">Learn</h4>
-            <div className="flex flex-col gap-2">
-              {learnLinks.map(link =>
-                link === 'Coffee Quiz' ? (
-                  <Link
-                    key={link}
-                    href="/quiz"
-                    className="text-[13px] text-[#FBF5EA]/70 hover:text-[#00B18F] transition-colors"
-                  >
-                    {link}
-                  </Link>
-                ) : (
-                  <a key={link} href="#academy" className="text-[13px] text-[#FBF5EA]/70 hover:text-[#00B18F] transition-colors">
-                    {link}
-                  </a>
-                )
-              )}
-            </div>
-          </div>
-
-          <div>
-            <h4 className="font-display text-[13px] text-[#FBF5EA] uppercase mb-4">Company</h4>
-            <div className="flex flex-col gap-2">
-              {companyLinks.map(link => (
-                <a key={link} href="#nabtih-world" className="text-[13px] text-[#FBF5EA]/70 hover:text-[#00B18F] transition-colors">
-                  {link}
-                </a>
-              ))}
-            </div>
-          </div>
+          <Column title="Shop" links={shopLinks} />
+          <Column title="Learn" links={learnLinks} />
+          <Column title="The Club & more" links={clubLinks} />
         </div>
+      </div>
 
-        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-[13px] text-[#FBF5EA]/60">
+      <div className="relative z-10 border-t border-white/10 px-6 md:px-12 py-6">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-[13px] text-[#F4EBDB]/55">
             © {new Date().getFullYear()} Cypher Urban Roastery. All rights reserved.
           </p>
           <div className="flex gap-2">
             {paymentBadges.map(badge => (
               <span
                 key={badge}
-                className="bg-[#202223] border border-white/15 rounded-[4px] px-2.5 py-0.5 font-stamp text-[11px] text-[#FBF5EA]/75"
+                className="bg-black border border-white/15 rounded-[4px] px-2.5 py-0.5 font-stamp text-[11px] text-[#F4EBDB]/75"
               >
                 {badge}
               </span>
