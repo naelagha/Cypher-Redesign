@@ -14,11 +14,28 @@ import { RoasterStamp, StampTag } from '@/components/RoasterStamp';
 interface CoffeeProductCardProps {
   product: CoffeeProduct;
   variant?: 'default' | 'hero' | 'compact';
+  blockAccent?: 'green' | 'cobalt' | 'none';
+}
+
+function mapBadgeTone(tone: CoffeeProduct['badgeTone']): 'ink' | 'cherry' | 'gold' | 'green' | 'purple' {
+  switch (tone) {
+    case 'new':
+      return 'cherry';
+    case 'green':
+      return 'green';
+    case 'gold':
+      return 'gold';
+    case 'best':
+    case 'dark':
+    default:
+      return 'ink';
+  }
 }
 
 export default function CoffeeProductCard({
   product,
   variant = 'default',
+  blockAccent = 'none',
 }: CoffeeProductCardProps) {
   const { addItem } = useCart();
   const [weight, setWeight] = useState<WeightOption>('250g');
@@ -43,55 +60,56 @@ export default function CoffeeProductCard({
     });
   };
 
-  const badgeTone =
-    product.badgeTone === 'new' || product.badgeTone === 'green'
-      ? 'accent'
-      : product.badgeTone === 'best'
-      ? 'ink'
-      : 'muted';
+  const badgeTone = mapBadgeTone(product.badgeTone);
 
   if (variant === 'hero') {
+    const posterBg = blockAccent === 'cobalt' ? '#334FB4' : '#00B18F';
     return (
       <article
         data-testid={`card-product-${product.id}`}
-        className="bg-[#FAF8F4] border border-[#231712]/12 rounded-[12px] overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-[0_1px_3px_rgba(35,23,18,0.04)]"
+        className="bg-[#FBF5EA] border border-black/15 rounded-[12px] overflow-hidden grid grid-cols-1 md:grid-cols-12"
       >
-        <div className="md:col-span-5 bg-[#EFE9DF] p-6 sm:p-8 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-[#231712]/10 min-h-[280px]">
+        {/* Flat saturated colour block with diagonal gold poster stripe */}
+        <div
+          className="md:col-span-5 p-6 sm:p-8 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-black/15 min-h-[290px] overflow-hidden"
+          style={{ backgroundColor: posterBg }}
+        >
+          <div className="absolute -left-12 -right-12 h-[88px] bg-[#F6B50B] -rotate-12 border-y border-black/15 pointer-events-none" />
           {product.badge && (
-            <div className="absolute top-4 left-4">
+            <div className="absolute top-4 left-4 z-10">
               <StampTag tone={badgeTone}>{product.badge}</StampTag>
             </div>
           )}
           <img
             src={product.img}
             alt={product.name}
-            className="w-full max-w-[230px] h-[240px] object-contain"
+            className="relative z-10 w-full max-w-[215px] h-[235px] object-contain"
             loading="lazy"
           />
-          <div className="mt-4">
+          <div className="relative z-10 mt-4">
             <RoasterStamp origin={product.origin} process={product.process} />
           </div>
         </div>
 
         <div className="md:col-span-7 p-6 sm:p-7 flex flex-col">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-[13px] font-medium text-[#6B645C]">
-              Featured roaster&apos;s pick
+            <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-[#334FB4]">
+              #1 Roaster&apos;s Pick
             </span>
             <span
-              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#231712]"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-black"
               aria-label={`Rated ${product.rating} out of 5 from ${product.reviewCount} reviews`}
             >
-              <Star size={14} strokeWidth={1.75} className="fill-[#231712] text-[#231712]" />
+              <Star size={14} strokeWidth={1.75} className="fill-black text-black" />
               {product.rating.toFixed(1)}
-              <span className="font-normal text-[#6B645C]">({product.reviewCount})</span>
+              <span className="font-normal text-[#45494B]">({product.reviewCount})</span>
             </span>
           </div>
 
-          <h3 className="font-display text-[30px] sm:text-[34px] font-extrabold text-[#231712] leading-[1.08] mb-2">
+          <h3 className="font-display text-[30px] sm:text-[34px] text-black uppercase leading-[1.04] mb-2">
             {product.name}
           </h3>
-          <p className="text-[14px] text-[#574E45] leading-[1.6] mb-4">
+          <p className="text-[14px] text-[#45494B] leading-[1.6] mb-4">
             {product.process} — small-batch roasted to order at our Dubai roastery and sealed within hours of cooling.
           </p>
 
@@ -103,9 +121,9 @@ export default function CoffeeProductCard({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 pt-4 border-t border-[#231712]/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 pt-4 border-t border-black/10">
             <div>
-              <span className="block text-[12px] font-medium text-[#6B645C] mb-1.5">
+              <span className="block text-[12px] font-semibold text-[#45494B] mb-1.5">
                 Bag weight
               </span>
               <div className="grid grid-cols-2 gap-1.5">
@@ -116,8 +134,8 @@ export default function CoffeeProductCard({
                     onClick={() => setWeight(opt.id)}
                     className={`text-[13px] font-semibold py-2 rounded-[8px] border transition-colors ${
                       weight === opt.id
-                        ? 'bg-[#231712] border-[#231712] text-white'
-                        : 'bg-white border-[#231712]/18 text-[#231712] hover:border-[#231712]'
+                        ? 'bg-black border-black text-white'
+                        : 'bg-white border-black/18 text-black hover:border-black'
                     }`}
                     data-testid={`weight-${product.id}-${opt.id}`}
                   >
@@ -130,7 +148,7 @@ export default function CoffeeProductCard({
             <div>
               <label
                 htmlFor={`grind-${product.id}-hero`}
-                className="block text-[12px] font-medium text-[#6B645C] mb-1.5"
+                className="block text-[12px] font-semibold text-[#45494B] mb-1.5"
               >
                 Grind profile
               </label>
@@ -138,7 +156,7 @@ export default function CoffeeProductCard({
                 id={`grind-${product.id}-hero`}
                 value={grind}
                 onChange={e => setGrind(e.target.value as GrindOption)}
-                className="w-full text-[13px] font-medium text-[#231712] bg-white border border-[#231712]/18 rounded-[8px] px-3 py-2 outline-none focus:border-[#231712]"
+                className="w-full text-[13px] font-medium text-black bg-white border border-black/18 rounded-[8px] px-3 py-2 outline-none focus:border-black"
                 data-testid={`grind-${product.id}`}
               >
                 {GRIND_OPTIONS.map(g => (
@@ -150,14 +168,14 @@ export default function CoffeeProductCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-1 bg-[#EFE9DF] p-1 rounded-[8px] mb-5 border border-[#231712]/10">
+          <div className="grid grid-cols-2 gap-1 bg-[#F4EBDB] p-1 rounded-[8px] mb-5 border border-black/12">
             <button
               type="button"
               onClick={() => setIsSubscribe(false)}
               className={`text-[13px] font-semibold py-1.5 px-2.5 rounded-[6px] transition-colors ${
                 !isSubscribe
-                  ? 'bg-white text-[#231712] border border-[#231712]/12'
-                  : 'text-[#574E45] hover:text-[#231712]'
+                  ? 'bg-white text-black border border-black/15'
+                  : 'text-[#45494B] hover:text-black'
               }`}
               data-testid={`once-${product.id}`}
             >
@@ -168,8 +186,8 @@ export default function CoffeeProductCard({
               onClick={() => setIsSubscribe(true)}
               className={`text-[13px] font-semibold py-1.5 px-2.5 rounded-[6px] transition-colors inline-flex items-center justify-center gap-1.5 ${
                 isSubscribe
-                  ? 'bg-[#007A62] text-white'
-                  : 'text-[#574E45] hover:text-[#231712]'
+                  ? 'bg-[#00B18F] text-black'
+                  : 'text-[#45494B] hover:text-black'
               }`}
               data-testid={`sub-${product.id}`}
             >
@@ -181,11 +199,11 @@ export default function CoffeeProductCard({
           <div className="mt-auto">
             <div className="flex items-center justify-between gap-3 mb-2.5">
               <div>
-                <div className="text-[22px] font-bold text-[#231712] tabular-nums leading-tight">
+                <div className="text-[22px] font-bold text-black tabular-nums leading-tight">
                   {formatDhs(finalPrice)}
                 </div>
                 {isSubscribe && (
-                  <div className="text-[12px] text-[#6B645C] line-through tabular-nums">
+                  <div className="text-[12px] text-[#868785] line-through tabular-nums">
                     {formatDhs(basePrice)}
                   </div>
                 )}
@@ -193,14 +211,14 @@ export default function CoffeeProductCard({
               <button
                 type="button"
                 onClick={handleAdd}
-                className="bg-[#231712] text-white rounded-[8px] text-[13px] font-semibold px-6 py-3 hover:bg-[#3A271F] transition-colors shrink-0"
+                className="bg-black text-white rounded-[8px] text-[13px] font-semibold px-6 py-3 hover:bg-[#202223] transition-colors shrink-0"
                 data-testid={`button-add-to-cart-${product.id}`}
               >
                 {isSubscribe ? 'Subscribe & add to cart' : 'Add to cart'}
               </button>
             </div>
-            <div className="flex items-center gap-1.5 text-[12px] text-[#574E45] pt-2.5 border-t border-[#231712]/10">
-              <ShieldCheck size={14} strokeWidth={1.75} className="text-[#231712] shrink-0" />
+            <div className="flex items-center gap-1.5 text-[12px] text-[#45494B] pt-2.5 border-t border-black/10">
+              <ShieldCheck size={14} strokeWidth={1.75} className="text-black shrink-0" />
               <span>Freshly roasted to order · Direct trade certified</span>
             </div>
           </div>
@@ -209,10 +227,17 @@ export default function CoffeeProductCard({
     );
   }
 
+  const imageBg =
+    blockAccent === 'cobalt'
+      ? 'bg-[#334FB4]'
+      : blockAccent === 'green'
+      ? 'bg-[#00B18F]'
+      : 'bg-[#F4EBDB]';
+
   return (
     <article
       data-testid={`card-product-${product.id}`}
-      className="bg-[#FAF8F4] border border-[#231712]/10 rounded-[12px] overflow-hidden relative flex flex-col transition-colors hover:border-[#231712]/28 shadow-[0_1px_2px_rgba(35,23,18,0.03)]"
+      className="bg-[#FBF5EA] border border-black/12 rounded-[12px] overflow-hidden relative flex flex-col transition-colors hover:border-black/35"
     >
       {product.badge && (
         <div className="absolute top-3 left-3 z-10">
@@ -222,8 +247,8 @@ export default function CoffeeProductCard({
 
       <div
         className={`${
-          variant === 'compact' ? 'h-[160px]' : 'h-[195px]'
-        } bg-[#EFE9DF] p-4 flex items-center justify-center border-b border-[#231712]/8`}
+          variant === 'compact' ? 'h-[165px]' : 'h-[195px]'
+        } ${imageBg} p-4 flex items-center justify-center border-b border-black/10`}
       >
         <img
           src={product.img}
@@ -234,20 +259,20 @@ export default function CoffeeProductCard({
       </div>
 
       <div className="p-4 sm:p-5 flex flex-col flex-1">
-        {/* Signature Decypher Roaster Stamp + Rating */}
+        {/* Signature Cypher Roaster Stamp + Rating */}
         <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
           <RoasterStamp origin={product.origin} process={product.process} />
           <span
-            className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#231712] shrink-0"
+            className="inline-flex items-center gap-1 text-[12px] font-semibold text-black shrink-0"
             aria-label={`Rated ${product.rating} out of 5 from ${product.reviewCount} reviews`}
           >
-            <Star size={13} strokeWidth={1.75} className="fill-[#231712] text-[#231712]" />
+            <Star size={13} strokeWidth={1.75} className="fill-black text-black" />
             {product.rating.toFixed(1)}
-            <span className="font-normal text-[#6B645C]">({product.reviewCount})</span>
+            <span className="font-normal text-[#45494B]">({product.reviewCount})</span>
           </span>
         </div>
 
-        <h3 className="font-display text-[21px] font-bold text-[#231712] mb-2 leading-snug">
+        <h3 className="font-display text-[20px] text-black uppercase mb-2 leading-snug">
           {product.name}
         </h3>
 
@@ -261,9 +286,9 @@ export default function CoffeeProductCard({
         </div>
 
         {/* Inline options: Weight + Grind */}
-        <div className="grid grid-cols-2 gap-2 mb-2.5 pt-3 border-t border-[#231712]/8">
+        <div className="grid grid-cols-2 gap-2 mb-2.5 pt-3 border-t border-black/10">
           <div>
-            <span className="block text-[12px] font-medium text-[#6B645C] mb-1">
+            <span className="block text-[12px] font-semibold text-[#45494B] mb-1">
               Weight
             </span>
             <div className="grid grid-cols-2 gap-1">
@@ -274,8 +299,8 @@ export default function CoffeeProductCard({
                   onClick={() => setWeight(opt.id)}
                   className={`text-[12px] font-semibold py-1.5 rounded-[6px] border transition-colors ${
                     weight === opt.id
-                      ? 'bg-[#231712] border-[#231712] text-white'
-                      : 'bg-white border-[#231712]/16 text-[#4A423B] hover:border-[#231712]'
+                      ? 'bg-black border-black text-white'
+                      : 'bg-white border-black/18 text-black hover:border-black'
                   }`}
                   data-testid={`weight-${product.id}-${opt.id}`}
                 >
@@ -288,7 +313,7 @@ export default function CoffeeProductCard({
           <div>
             <label
               htmlFor={`grind-${product.id}-${variant}`}
-              className="block text-[12px] font-medium text-[#6B645C] mb-1"
+              className="block text-[12px] font-semibold text-[#45494B] mb-1"
             >
               Grind
             </label>
@@ -296,7 +321,7 @@ export default function CoffeeProductCard({
               id={`grind-${product.id}-${variant}`}
               value={grind}
               onChange={e => setGrind(e.target.value as GrindOption)}
-              className="w-full text-[12px] font-medium text-[#231712] bg-white border border-[#231712]/16 rounded-[6px] px-2 py-1.5 outline-none focus:border-[#231712]"
+              className="w-full text-[12px] font-medium text-black bg-white border border-black/18 rounded-[6px] px-2 py-1.5 outline-none focus:border-black"
               data-testid={`grind-${product.id}`}
             >
               {GRIND_OPTIONS.map(g => (
@@ -308,15 +333,15 @@ export default function CoffeeProductCard({
           </div>
         </div>
 
-        {/* One-time vs Subscribe & Save 10% segmented control */}
-        <div className="grid grid-cols-2 gap-1 bg-[#EFE9DF] p-1 rounded-[8px] mb-3.5 border border-[#231712]/8">
+        {/* One-time vs Subscribe & Save 10% */}
+        <div className="grid grid-cols-2 gap-1 bg-[#F4EBDB] p-1 rounded-[8px] mb-3.5 border border-black/10">
           <button
             type="button"
             onClick={() => setIsSubscribe(false)}
             className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] transition-colors ${
               !isSubscribe
-                ? 'bg-white text-[#231712] border border-[#231712]/12'
-                : 'text-[#574E45] hover:text-[#231712]'
+                ? 'bg-white text-black border border-black/15'
+                : 'text-[#45494B] hover:text-black'
             }`}
             data-testid={`once-${product.id}`}
           >
@@ -327,8 +352,8 @@ export default function CoffeeProductCard({
             onClick={() => setIsSubscribe(true)}
             className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] transition-colors inline-flex items-center justify-center gap-1 ${
               isSubscribe
-                ? 'bg-[#007A62] text-white'
-                : 'text-[#574E45] hover:text-[#231712]'
+                ? 'bg-[#00B18F] text-black'
+                : 'text-[#45494B] hover:text-black'
             }`}
             data-testid={`sub-${product.id}`}
           >
@@ -341,11 +366,11 @@ export default function CoffeeProductCard({
         <div className="mt-auto">
           <div className="flex items-center justify-between gap-2 mb-2">
             <div>
-              <div className="text-[18px] font-bold text-[#231712] tabular-nums leading-tight">
+              <div className="text-[18px] font-bold text-black tabular-nums leading-tight">
                 {formatDhs(finalPrice)}
               </div>
               {isSubscribe && (
-                <div className="text-[12px] text-[#6B645C] line-through tabular-nums">
+                <div className="text-[12px] text-[#868785] line-through tabular-nums">
                   {formatDhs(basePrice)}
                 </div>
               )}
@@ -353,15 +378,15 @@ export default function CoffeeProductCard({
             <button
               type="button"
               onClick={handleAdd}
-              className="bg-[#231712] text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#3A271F] transition-colors shrink-0"
+              className="bg-black text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
               data-testid={`button-add-to-cart-${product.id}`}
             >
               {isSubscribe ? 'Subscribe + Add' : 'Add to cart'}
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[11.5px] text-[#574E45] pt-2 border-t border-[#231712]/8">
-            <ShieldCheck size={13} strokeWidth={1.75} className="text-[#231712] shrink-0" />
+          <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
+            <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
             <span>Freshly roasted to order · Direct trade</span>
           </div>
         </div>

@@ -10,16 +10,16 @@ const items = [
 
 export default function RoastStrip() {
   return (
-    <div className="bg-[#EFE9DF] border-y border-[#231712]/12 py-4 px-6 md:px-12">
+    <div className="bg-[#FBF5EA] border-b border-black/12 py-4 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         {items.map(({ icon: Icon, title, sub }) => (
-          <div key={title} className="flex items-center gap-3 text-[#231712]">
-            <div className="w-8 h-8 rounded-[6px] border border-[#231712]/15 bg-[#FAF8F4] flex items-center justify-center shrink-0">
-              <Icon size={16} strokeWidth={1.75} className="text-[#231712]" />
+          <div key={title} className="flex items-center gap-3 text-black">
+            <div className="w-8 h-8 rounded-[4px] border border-black/15 bg-[#F4EBDB] flex items-center justify-center shrink-0">
+              <Icon size={16} strokeWidth={1.75} className="text-black" />
             </div>
             <div className="min-w-0">
               <div className="text-[13px] font-semibold leading-tight truncate">{title}</div>
-              <div className="text-[12px] text-[#574E45] leading-tight truncate">{sub}</div>
+              <div className="text-[12px] text-[#45494B] leading-tight truncate">{sub}</div>
             </div>
           </div>
         ))}

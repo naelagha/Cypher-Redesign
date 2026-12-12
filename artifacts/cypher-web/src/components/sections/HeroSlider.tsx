@@ -1,16 +1,76 @@
 import { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { StampTag } from '@/components/RoasterStamp';
 
 const slides = [
   {
-    src: 'https://www.bycypher.com/cdn/shop/files/DRIP_BOX_WEBSITE_BANNER_JULY.png',
-    alt: 'Freshly roasted specialty coffee from Cypher Urban Roastery Dubai',
+    id: 'coffee-beans',
+    arabic: 'محمصة سايفر · دبي',
+    kicker: 'Specialty Coffee Roastery',
+    headline: 'ROASTED FRESH IN DUBAI.',
+    sub: 'Traceable single-origin Arabica & espresso blends, roasted weekly in small batches and shipped worldwide.',
+    ctaLabel: 'Shop coffee beans',
+    ctaHref: '#shop-coffee',
+    blockColor: '#00B18F',
+    bandColor: '#F6B50B',
+    badgeText: 'NEW HARVEST',
+    badgeTone: 'cherry' as const,
+    productImg: 'https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png',
+    productAlt: 'Chanzo Single Origin Uganda 250g coffee bag by Cypher Urban Roastery',
+    productCaption: 'CHANZO · UGANDA · WASHED',
   },
   {
-    src: 'https://www.bycypher.com/cdn/shop/files/CYPHER_JETTINO_WEBSITE_BANNER_V4-01.png',
-    alt: 'Cypher Automatic Espresso Machines and Coffee Subscription',
+    id: 'drip-subscription',
+    arabic: 'قهوة مختصة · اشتراك',
+    kicker: 'Drip Box & Espresso Plans',
+    headline: 'SIP ANYWHERE. SAVE MONTHLY.',
+    sub: 'Single-serve specialty drip bags and automatic espresso machine subscriptions with freshly roasted beans delivered monthly.',
+    ctaLabel: 'Explore subscriptions',
+    ctaHref: '/subscription',
+    blockColor: '#334FB4',
+    bandColor: '#F6B50B',
+    badgeText: 'SUBSCRIPTION',
+    badgeTone: 'gold' as const,
+    productImg: 'https://www.bycypher.com/cdn/shop/files/CYPHERDRIPCOFFEEBOX.png',
+    productAlt: 'Cypher Specialty Drip Coffee Box',
+    productCaption: 'DRIP BOX · 10 SINGLE SERVES',
   },
 ];
+
+function RotatingStampBadge() {
+  return (
+    <div
+      className="w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] rounded-full bg-[#FBF5EA] border-2 border-black flex items-center justify-center select-none"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 120 120"
+        className="w-[96px] h-[96px] sm:w-[108px] sm:h-[108px] animate-stamp-spin"
+      >
+        <defs>
+          <path
+            id="cypherStampCircle"
+            d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+          />
+        </defs>
+        <text
+          fill="#000000"
+          fontSize="8.8"
+          fontWeight="600"
+          fontFamily="'IBM Plex Mono', monospace"
+          letterSpacing="1.6"
+        >
+          <textPath href="#cypherStampCircle" startOffset="0%">
+            SPECIALTY GRADE · DIRECT TRADE · ROASTED FRESH ·
+          </textPath>
+        </text>
+      </svg>
+      <span className="absolute font-display text-[13px] text-black tracking-tight">
+        CYP
+      </span>
+    </div>
+  );
+}
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
@@ -18,64 +78,111 @@ export default function HeroSlider() {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent(prev => (prev + 1) % slides.length);
-    }, 5500);
+    }, 6500);
     return () => clearInterval(timer);
   }, []);
 
+  const slide = slides[current];
+
   return (
-    <section className="relative h-[460px] sm:h-[560px] md:h-[640px] overflow-hidden bg-[#141210]">
-      <h1 className="sr-only">
-        Cypher Urban Roastery — Freshly Roasted Specialty Coffee in Dubai, UAE
-      </h1>
+    <section className="relative bg-[#F4EBDB] border-b border-black/15 overflow-hidden">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[540px] md:min-h-[600px]">
+        {/* Left — Warm Cream Poster Typography Column */}
+        <div className="lg:col-span-6 px-6 sm:px-10 md:px-14 py-12 md:py-16 flex flex-col justify-between bg-[#F4EBDB] relative z-10">
+          <div>
+            <div className="flex items-center justify-between gap-3 mb-6">
+              <div className="flex items-center gap-2.5">
+                <span
+                  dir="rtl"
+                  lang="ar"
+                  className="font-arabic text-[16px] font-bold text-[#334FB4]"
+                >
+                  {slide.arabic}
+                </span>
+                <span className="text-black/25">/</span>
+                <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-[#45494B]">
+                  {slide.kicker}
+                </span>
+              </div>
+              <StampTag tone={slide.badgeTone}>{slide.badgeText}</StampTag>
+            </div>
 
-      {slides.map((slide, idx) => (
-        <div
-          key={slide.src}
-          className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-            idx === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
-          }`}
-        >
-          <img
-            src={slide.src}
-            alt={slide.alt}
-            className="w-full h-full object-cover object-center"
-          />
+            <h1 className="font-display text-[44px] sm:text-[56px] md:text-[64px] text-black leading-[0.98] uppercase mb-5">
+              {slide.headline}
+            </h1>
+
+            <p className="text-[16px] sm:text-[17px] text-[#45494B] leading-[1.6] max-w-[480px] mb-8">
+              {slide.sub}
+            </p>
+
+            {/* Single solid high-contrast primary CTA */}
+            <div className="flex items-center gap-4 flex-wrap">
+              <a
+                href={slide.ctaHref}
+                className="inline-flex items-center gap-2.5 bg-black text-white text-[14px] font-semibold px-8 py-4 rounded-[8px] hover:bg-[#202223] transition-colors"
+                data-testid="button-hero-cta"
+              >
+                <span>{slide.ctaLabel}</span>
+                <ArrowRight size={16} strokeWidth={2} />
+              </a>
+              <span className="font-stamp text-[11px] uppercase tracking-[0.05em] text-[#45494B]">
+                Free UAE shipping over Dhs. 150.00
+              </span>
+            </div>
+          </div>
+
+          {/* Slide switcher (max 2 slides) */}
+          <div className="flex items-center gap-3 mt-10 pt-6 border-t border-black/10">
+            {slides.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setCurrent(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-2 rounded-[2px] transition-all duration-300 ${
+                  idx === current
+                    ? 'w-10 bg-black'
+                    : 'w-4 bg-black/25 hover:bg-black/50'
+                }`}
+              />
+            ))}
+            <span className="ml-auto font-stamp text-[11px] uppercase tracking-[0.06em] text-[#45494B]">
+              0{current + 1} / 0{slides.length}
+            </span>
+          </div>
         </div>
-      ))}
 
-      {/* Subtle bottom scrim for CTA legibility */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-36 pointer-events-none z-10"
-        style={{
-          background:
-            'linear-gradient(to top, rgba(20,18,16,0.55) 0%, rgba(20,18,16,0) 100%)',
-        }}
-      />
-
-      {/* Squared slide bars (max 2 slides) */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-        {slides.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setCurrent(idx)}
-            className={`h-1.5 rounded-[2px] bg-[#FAF8F4] transition-all duration-300 ${
-              idx === current ? 'w-8 opacity-100' : 'w-3 opacity-45 hover:opacity-80'
-            }`}
-            aria-label={`Go to slide ${idx + 1}`}
-          />
-        ))}
-      </div>
-
-      {/* Single solid high-contrast primary CTA */}
-      <div className="absolute bottom-14 left-6 sm:left-12 md:left-16 z-20">
-        <a
-          href="#shop-coffee"
-          className="inline-flex items-center gap-2 bg-[#231712] text-[#FAF8F4] border border-white/20 text-[14px] font-semibold px-7 sm:px-8 py-3.5 rounded-[8px] transition-colors hover:bg-[#3A271F]"
-          data-testid="button-hero-cta"
+        {/* Right — Flat Saturated Colour Block + Contrasting Diagonal Band */}
+        <div
+          className="lg:col-span-6 relative min-h-[380px] sm:min-h-[440px] lg:min-h-full flex items-center justify-center p-8 sm:p-12 overflow-hidden border-t lg:border-t-0 lg:border-l border-black/15 transition-colors duration-500"
+          style={{ backgroundColor: slide.blockColor }}
         >
-          <span>Shop coffee beans</span>
-          <ArrowRight size={16} strokeWidth={1.75} />
-        </a>
+          {/* Bold flat diagonal poster band behind product */}
+          <div
+            className="absolute -left-24 -right-24 h-[140px] sm:h-[170px] -rotate-12 pointer-events-none border-y-2 border-black/15"
+            style={{ backgroundColor: slide.bandColor }}
+          />
+
+          {/* Subtle riso grid hairline frame */}
+          <div className="absolute inset-5 border border-black/15 rounded-[8px] pointer-events-none" />
+
+          {/* Product artwork */}
+          <div className="relative z-10 flex flex-col items-center">
+            <img
+              src={slide.productImg}
+              alt={slide.productAlt}
+              className="w-[230px] sm:w-[290px] md:w-[320px] h-[270px] sm:h-[340px] object-contain"
+            />
+            <div className="mt-4 bg-[#FBF5EA] border border-black/20 rounded-[4px] px-3 py-1 font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-black">
+              {slide.productCaption}
+            </div>
+          </div>
+
+          {/* Rotating circular stamp badge — signature poster detail */}
+          <div className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20">
+            <RotatingStampBadge />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Star, ShieldCheck, ArrowRight } from 'lucide-react';
 import { TEA_MATCHA_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
-import { StampTag } from '@/components/RoasterStamp';
+import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
 
 function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boolean }) {
   const { addItem } = useCart();
@@ -28,51 +28,56 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
     });
   };
 
+  const badgeTone =
+    product.badgeTone === 'best'
+      ? 'ink'
+      : product.badgeTone === 'gold'
+      ? 'gold'
+      : 'cherry';
+
   return (
     <article
       data-testid={`card-tea-${product.id}`}
-      className={`bg-[#FAF8F4] border border-[#231712]/10 rounded-[12px] overflow-hidden relative flex transition-colors hover:border-[#231712]/28 shadow-[0_1px_2px_rgba(35,23,18,0.03)] ${
+      className={`bg-[#FBF5EA] border border-black/12 rounded-[12px] overflow-hidden relative flex transition-colors hover:border-black/35 ${
         wide ? 'flex-col md:flex-row' : 'flex-col'
       }`}
     >
       {product.badge && (
         <div className="absolute top-3 left-3 z-10">
-          <StampTag tone={product.badgeTone === 'best' ? 'ink' : 'accent'}>
-            {product.badge}
-          </StampTag>
+          <StampTag tone={badgeTone}>{product.badge}</StampTag>
         </div>
       )}
 
       <div
         className={`${
-          wide ? 'md:w-[44%] h-[230px] md:h-auto' : 'h-[195px]'
-        } bg-[#EFE9DF] overflow-hidden shrink-0 border-b md:border-b-0 ${
-          wide ? 'md:border-r' : ''
-        } border-[#231712]/8`}
+          wide ? 'md:w-[44%] h-[240px] md:h-auto bg-[#00B18F] p-5' : 'h-[195px] bg-[#F4EBDB]'
+        } overflow-hidden shrink-0 border-b ${
+          wide ? 'md:border-b-0 md:border-r' : ''
+        } border-black/12 relative flex items-center justify-center`}
       >
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-cover"
+          className={wide ? 'w-full h-full object-cover rounded-[8px] border border-black/15' : 'w-full h-full object-cover'}
           loading="lazy"
         />
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <StampTag tone="muted">{product.subCategory}</StampTag>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#231712] shrink-0">
-            <Star size={13} strokeWidth={1.75} className="fill-[#231712] text-[#231712]" />
+          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-black shrink-0">
+            <Star size={13} strokeWidth={1.75} className="fill-black text-black" />
             {product.rating.toFixed(1)}
-            <span className="font-normal text-[#6B645C]">({product.reviewCount})</span>
+            <span className="font-normal text-[#45494B]">({product.reviewCount})</span>
           </span>
         </div>
 
-        <h3 className={`font-display font-bold text-[#231712] mb-1.5 leading-snug ${wide ? 'text-[26px]' : 'text-[20px]'}`}>
+        <h3 className={`font-display text-black uppercase mb-1.5 leading-snug ${wide ? 'text-[26px]' : 'text-[19px]'}`}>
           {product.name}
         </h3>
         {wide && (
-          <p className="text-[14px] text-[#574E45] leading-[1.6] mb-3">
+          <p className="text-[14px] text-[#45494B] leading-[1.6] mb-3">
             {product.description}
           </p>
         )}
@@ -88,7 +93,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
         )}
 
         {product.options && (
-          <div className="grid grid-cols-2 gap-1.5 mb-4 pt-2.5 border-t border-[#231712]/8">
+          <div className="grid grid-cols-2 gap-1.5 mb-4 pt-2.5 border-t border-black/10">
             {product.options.map(opt => (
               <button
                 key={opt}
@@ -96,8 +101,8 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
                 onClick={() => setSelectedOption(opt)}
                 className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] border transition-colors ${
                   selectedOption === opt
-                    ? 'bg-[#231712] border-[#231712] text-white'
-                    : 'bg-white border-[#231712]/16 text-[#4A423B] hover:border-[#231712]'
+                    ? 'bg-black border-black text-white'
+                    : 'bg-white border-black/18 text-black hover:border-black'
                 }`}
               >
                 {opt}
@@ -108,20 +113,20 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
 
         <div className="mt-auto">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-[18px] font-bold text-[#231712] tabular-nums">
+            <span className="text-[18px] font-bold text-black tabular-nums">
               {formatDhs(price)}
             </span>
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="bg-[#231712] text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#3A271F] transition-colors"
+              className="bg-black text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors"
               data-testid={`button-quick-add-${product.id}`}
             >
               Add to cart
             </button>
           </div>
-          <div className="flex items-center gap-1.5 text-[11.5px] text-[#574E45] pt-2 border-t border-[#231712]/8">
-            <ShieldCheck size={13} strokeWidth={1.75} className="text-[#231712] shrink-0" />
+          <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
+            <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
             <span>Single-estate loose leaf · Air-sealed</span>
           </div>
         </div>
@@ -136,31 +141,28 @@ export default function TeaMatchaSection() {
   return (
     <section
       id="tea-matcha"
-      className="bg-[#F5F1E9] py-20 px-6 md:px-12 border-y border-[#231712]/10"
+      className="bg-[#F4EBDB] py-20 px-6 md:px-12 border-b border-black/12"
     >
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <p className="text-[14px] font-medium text-[#574E45] mb-1.5">
-              Direct-harvest loose leaf &amp; stone-milled Uji
-            </p>
-            <h2 className="font-display text-[36px] md:text-[44px] font-extrabold text-[#231712] leading-[1.06]">
+            <ArabicKicker ar="شاي وماتشا" en="Direct-harvest loose leaf & stone-milled Uji" />
+            <h2 className="font-display text-[36px] md:text-[44px] text-black uppercase leading-[1.02]">
               Teas &amp; Matcha
             </h2>
-            <p className="text-[15px] text-[#574E45] mt-2 max-w-[540px]">
+            <p className="text-[15px] text-[#45494B] mt-2 max-w-[540px]">
               High-mountain oolongs, aromatic yuzu black tea, and first-harvest ceremonial matcha — curated with the same rigor as our specialty coffee.
             </p>
           </div>
           <a
             href="#tea-matcha"
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#231712] hover:text-[#007A62] shrink-0 underline underline-offset-4"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-black hover:text-[#334FB4] shrink-0 underline underline-offset-4"
           >
             <span>Explore all teas</span>
             <ArrowRight size={14} strokeWidth={1.75} />
           </a>
         </div>
 
-        {/* Asymmetric rhythm: wide featured Matcha card on top + 3-up loose leaf row */}
         <div className="flex flex-col gap-6">
           {featuredTea && <TeaCard product={featuredTea} wide />}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

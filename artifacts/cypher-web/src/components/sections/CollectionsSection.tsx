@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { formatFromDhs } from '@/lib/catalog';
+import { ArabicKicker } from '@/components/RoasterStamp';
 
 const collections = [
   {
@@ -9,6 +10,7 @@ const collections = [
     sub: 'Traceable · Terroir-driven',
     priceFrom: 65,
     href: '#shop-coffee',
+    accent: '#00B18F',
     img: 'https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png',
   },
   {
@@ -17,25 +19,28 @@ const collections = [
     sub: 'Oolongs · Yuzu Black · Uji Matcha',
     priceFrom: 72,
     href: '#tea-matcha',
+    accent: '#334FB4',
     img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: 3,
-    label: 'Capsules & Drip Box',
+    label: 'Capsules & Drip',
     sub: 'Brew anywhere · Zero friction',
     priceFrom: 37,
     href: '#capsules-machines',
+    accent: '#F6B50B',
     img: 'https://www.bycypher.com/cdn/shop/files/CYPHERDRIPCOFFEEBOX.png',
   },
 ];
 
 export default function CollectionsSection() {
   return (
-    <section className="bg-[#FAF8F4] py-20 px-6 md:px-12 border-b border-[#231712]/10">
+    <section className="bg-[#F4EBDB] py-20 px-6 md:px-12 border-b border-black/12">
       <div className="max-w-[1400px] mx-auto">
-        <div className="flex items-end justify-between mb-8">
-          <h2 className="font-display text-[36px] md:text-[42px] font-extrabold text-[#231712]">
-            Shop by collection
+        <div className="mb-8">
+          <ArabicKicker ar="المجموعات" en="Explore the roastery" />
+          <h2 className="font-display text-[36px] md:text-[42px] text-black uppercase">
+            Shop by Collection
           </h2>
         </div>
 
@@ -55,7 +60,7 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
   return (
     <a
       href={col.href}
-      className="relative rounded-[12px] overflow-hidden h-[300px] block group border border-[#231712]/12"
+      className="relative rounded-[12px] overflow-hidden h-[300px] block group border border-black/15"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-testid={`collection-tile-${col.id}`}
@@ -63,21 +68,22 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
       <img
         src={col.img}
         alt={col.label}
-        className="w-full h-full object-cover bg-[#EFE9DF]"
+        className="w-full h-full object-cover bg-[#FBF5EA]"
         loading="lazy"
       />
       <div
         className="absolute inset-0 flex flex-col items-start justify-end p-6 transition-colors duration-300"
-        style={{ background: hovered ? 'rgba(20,18,16,0.68)' : 'rgba(20,18,16,0.52)' }}
+        style={{ background: hovered ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.52)' }}
       >
-        <div className="font-display text-[28px] font-extrabold text-[#FAF8F4] leading-tight mb-1">
+        <div className="w-10 h-1.5 mb-3 rounded-[2px]" style={{ backgroundColor: col.accent }} />
+        <div className="font-display text-[26px] text-[#FBF5EA] uppercase leading-tight mb-1">
           {col.label}
         </div>
-        <div className="text-[13px] text-[#E6E0D6] mb-1">{col.sub}</div>
-        <div className="font-stamp text-[12px] text-[#FAF8F4]/90 mb-4">
+        <div className="text-[13px] text-[#FBF5EA]/85 mb-1">{col.sub}</div>
+        <div className="font-stamp text-[12px] text-[#F6B50B] mb-4">
           {formatFromDhs(col.priceFrom)}
         </div>
-        <span className="inline-flex items-center gap-1.5 bg-[#231712] border border-white/20 text-[#FAF8F4] px-4 py-2 rounded-[8px] text-[13px] font-semibold group-hover:bg-[#3A271F] transition-colors">
+        <span className="inline-flex items-center gap-1.5 bg-black border border-white/20 text-white px-4 py-2 rounded-[8px] text-[13px] font-semibold group-hover:bg-[#202223] transition-colors">
           <span>Explore</span>
           <ArrowRight size={14} strokeWidth={1.75} />
         </span>

@@ -1,14 +1,14 @@
 export default function AnnouncementBar() {
   const ticker =
-    'Freshly roasted weekly in Dubai  /  Specialty grade Arabica  /  Free UAE shipping over Dhs. 150.00  /  Ships worldwide  /  Direct trade since 2017';
+    'FRESHLY ROASTED WEEKLY IN DUBAI  /  SPECIALTY GRADE ARABICA  /  FREE UAE SHIPPING OVER DHS. 150.00  /  SHIPS WORLDWIDE  /  DIRECT TRADE SINCE 2017';
 
   return (
-    <div className="bg-[#1C1511] text-[#EFE9DF] py-2 overflow-hidden whitespace-nowrap border-b border-white/10">
+    <div className="bg-black text-[#FBF5EA] py-2 overflow-hidden whitespace-nowrap border-b border-black">
       <div className="inline-flex animate-[marquee_34s_linear_infinite]">
-        <span className="px-10 font-stamp text-[11px] tracking-[.06em] uppercase opacity-90">
+        <span className="px-10 font-stamp text-[11px] tracking-[.06em] uppercase">
           {ticker}
         </span>
-        <span className="px-10 font-stamp text-[11px] tracking-[.06em] uppercase opacity-90">
+        <span className="px-10 font-stamp text-[11px] tracking-[.06em] uppercase">
           {ticker}
         </span>
       </div>

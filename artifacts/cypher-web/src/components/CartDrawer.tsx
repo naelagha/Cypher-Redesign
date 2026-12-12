@@ -47,19 +47,19 @@ export default function CartDrawer() {
         onClick={closeCart}
       />
 
-      <div className="relative z-10 w-full max-w-[440px] bg-[#FAF8F4] border-l border-[#231712]/12 h-full flex flex-col">
+      <div className="relative z-10 w-full max-w-[440px] bg-[#FBF5EA] border-l border-black/15 h-full flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#231712]/10">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-black/12">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag size={18} strokeWidth={1.75} className="text-[#231712]" />
-            <h2 className="font-display text-[19px] font-bold text-[#231712]">
+            <ShoppingBag size={18} strokeWidth={1.75} className="text-black" />
+            <h2 className="font-display text-[18px] text-black uppercase">
               Your cart ({totalItems})
             </h2>
           </div>
           <button
             onClick={closeCart}
             aria-label="Close cart"
-            className="p-2 rounded-[8px] text-[#574E45] hover:text-[#231712] hover:bg-[#EFE9DF] transition-colors"
+            className="p-2 rounded-[8px] text-[#45494B] hover:text-black hover:bg-[#F4EBDB] transition-colors"
             data-testid="button-close-cart"
           >
             <X size={18} strokeWidth={1.75} />
@@ -67,30 +67,30 @@ export default function CartDrawer() {
         </div>
 
         {/* Free-shipping progress bar */}
-        <div className="px-6 py-3.5 bg-[#EFE9DF] border-b border-[#231712]/10">
-          <div className="flex items-center gap-2 text-[13px] font-semibold text-[#231712] mb-2">
+        <div className="px-6 py-3.5 bg-[#F4EBDB] border-b border-black/12">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-black mb-2">
             {unlockedFreeShipping ? (
               <>
-                <CheckCircle2 size={16} strokeWidth={1.75} className="text-[#007A62] shrink-0" />
+                <CheckCircle2 size={16} strokeWidth={1.75} className="text-[#334FB4] shrink-0" />
                 <span>You&apos;ve unlocked free shipping</span>
               </>
             ) : (
               <>
-                <Truck size={16} strokeWidth={1.75} className="text-[#231712] shrink-0" />
+                <Truck size={16} strokeWidth={1.75} className="text-black shrink-0" />
                 <span>
-                  You&apos;re <strong className="text-[#007A62]">{formatDhs(amountToFreeShipping)}</strong> away from free shipping
+                  You&apos;re <strong className="text-[#334FB4]">{formatDhs(amountToFreeShipping)}</strong> away from free shipping
                 </span>
               </>
             )}
           </div>
-          <div className="h-1.5 w-full bg-[#231712]/12 rounded-[2px] overflow-hidden">
+          <div className="h-1.5 w-full bg-black/12 rounded-[2px] overflow-hidden">
             <div
-              className="h-full bg-[#007A62] rounded-[2px] transition-all duration-500"
+              className="h-full bg-[#00B18F] rounded-[2px] transition-all duration-500"
               style={{ width: `${freeShippingProgress}%` }}
               data-testid="free-shipping-progress"
             />
           </div>
-          <p className="text-[12px] text-[#574E45] mt-1.5">
+          <p className="text-[12px] text-[#45494B] mt-1.5">
             Free UAE delivery over {formatDhs(FREE_SHIPPING_THRESHOLD)} · Worldwide shipping available
           </p>
         </div>
@@ -147,7 +147,7 @@ export default function CartDrawer() {
                     )}
                     {item.isSubscription && (
                       <div className="mt-1.5">
-                        <StampTag tone="accent">Subscribe &amp; Save 10%</StampTag>
+                        <StampTag tone="green">Subscribe &amp; Save 10%</StampTag>
                       </div>
                     )}
                     <div className="flex items-center justify-between mt-3">
@@ -212,7 +212,7 @@ export default function CartDrawer() {
 
             <button
               onClick={() => setCheckoutNotice(true)}
-              className="w-full bg-[#231712] hover:bg-[#3A271F] text-white text-[14px] font-semibold py-3.5 rounded-[8px] transition-colors"
+              className="w-full bg-black hover:bg-[#202223] text-white text-[14px] font-semibold py-3.5 rounded-[8px] transition-colors"
               data-testid="button-checkout"
             >
               Checkout · {formatDhs(subtotal)}

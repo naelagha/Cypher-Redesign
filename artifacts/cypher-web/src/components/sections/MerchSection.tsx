@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Star, ShieldCheck } from 'lucide-react';
 import { MERCH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
-import { StampTag } from '@/components/RoasterStamp';
+import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
 
 function MerchCard({ product }: { product: SimpleProduct }) {
   const { addItem } = useCart();
@@ -23,12 +23,14 @@ function MerchCard({ product }: { product: SimpleProduct }) {
   return (
     <article
       data-testid={`card-merch-${product.id}`}
-      className="bg-[#1B1815] border border-white/10 rounded-[12px] overflow-hidden flex flex-col hover:border-white/25 transition-colors"
+      className="bg-[#181A1B] border border-white/12 rounded-[12px] overflow-hidden flex flex-col hover:border-white/30 transition-colors"
     >
-      <div className="relative h-[220px] bg-[#221F1B] p-4 flex items-center justify-center border-b border-white/8">
+      <div className="relative h-[220px] bg-[#26292B] p-4 flex items-center justify-center border-b border-white/10">
         {product.badge && (
           <div className="absolute top-3 left-3">
-            <StampTag tone="dark">{product.badge}</StampTag>
+            <StampTag tone={product.badgeTone === 'best' ? 'gold' : 'purple'}>
+              {product.badge}
+            </StampTag>
           </div>
         )}
         <img
@@ -41,16 +43,16 @@ function MerchCard({ product }: { product: SimpleProduct }) {
 
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="font-stamp text-[11px] text-[#A8A196] truncate">
+          <span className="font-stamp text-[11px] text-[#868785] truncate">
             {product.subCategory}
           </span>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FAF8F4] shrink-0">
-            <Star size={12} strokeWidth={1.75} className="fill-[#FAF8F4] text-[#FAF8F4]" />
+          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FBF5EA] shrink-0">
+            <Star size={12} strokeWidth={1.75} className="fill-[#F6B50B] text-[#F6B50B]" />
             {product.rating.toFixed(1)}
           </span>
         </div>
 
-        <h3 className="font-display text-[19px] font-bold text-[#FAF8F4] mb-3.5">
+        <h3 className="font-display text-[18px] text-[#FBF5EA] uppercase mb-3.5">
           {product.name}
         </h3>
 
@@ -63,8 +65,8 @@ function MerchCard({ product }: { product: SimpleProduct }) {
                 onClick={() => setSize(opt)}
                 className={`text-[12px] font-semibold py-1.5 rounded-[6px] border transition-colors ${
                   size === opt
-                    ? 'bg-[#FAF8F4] border-[#FAF8F4] text-[#141210]'
-                    : 'bg-transparent border-white/18 text-[#CFC8BE] hover:border-white/45'
+                    ? 'bg-[#FBF5EA] border-[#FBF5EA] text-black'
+                    : 'bg-transparent border-white/20 text-[#FBF5EA]/80 hover:border-white/50'
                 }`}
               >
                 {opt}
@@ -74,13 +76,13 @@ function MerchCard({ product }: { product: SimpleProduct }) {
         )}
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-3 border-t border-white/10">
-          <span className="text-[17px] font-bold text-[#FAF8F4] tabular-nums">
+          <span className="text-[17px] font-bold text-[#FBF5EA] tabular-nums">
             {formatDhs(product.price)}
           </span>
           <button
             type="button"
             onClick={handleQuickAdd}
-            className="bg-[#00B18F] text-[#141210] text-[12px] font-semibold px-4 py-2 rounded-[8px] hover:bg-[#00C9A2] transition-colors"
+            className="bg-[#00B18F] text-black text-[12px] font-semibold px-4 py-2 rounded-[8px] hover:bg-[#00C9A2] transition-colors"
             data-testid={`button-quick-add-${product.id}`}
           >
             Add to cart
@@ -93,22 +95,20 @@ function MerchCard({ product }: { product: SimpleProduct }) {
 
 export default function MerchSection() {
   return (
-    <section id="merch" className="bg-[#141210] py-20 px-6 md:px-12">
+    <section id="merch" className="bg-[#202223] py-20 px-6 md:px-12 border-b border-white/10">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-[14px] font-medium text-[#A8A196] mb-1.5">
-              Cypher merch
-            </p>
-            <h2 className="font-display text-[36px] md:text-[44px] font-extrabold text-[#FAF8F4] leading-[1.08] mb-3">
-              Wear the culture
+            <ArabicKicker ar="ملابس سايفر" en="Limited-run apparel" dark />
+            <h2 className="font-display text-[36px] md:text-[44px] text-[#FBF5EA] uppercase leading-[1.04] mb-3">
+              Wear the Culture
             </h2>
-            <p className="text-[15px] text-[#B8B2A8] leading-[1.65] max-w-[540px]">
-              Limited-run heavyweight apparel made for the specialty coffee community. Pick your size and add straight to your bag.
+            <p className="text-[15px] text-[#FBF5EA]/75 leading-[1.65] max-w-[540px]">
+              Heavyweight screen-printed apparel made for the specialty coffee community. Pick your size and add straight to your bag.
             </p>
           </div>
-          <div className="flex items-center gap-2 text-[13px] text-[#B8B2A8]">
-            <ShieldCheck size={16} strokeWidth={1.75} className="text-[#FAF8F4] shrink-0" />
+          <div className="flex items-center gap-2 text-[13px] text-[#FBF5EA]/75">
+            <ShieldCheck size={16} strokeWidth={1.75} className="text-[#00B18F] shrink-0" />
             <span>Free UAE exchanges · Ships worldwide</span>
           </div>
         </div>

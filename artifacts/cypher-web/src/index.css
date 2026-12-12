@@ -57,9 +57,10 @@
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
   --font-sans: 'Assistant', sans-serif;
-  --font-serif: 'Bricolage Grotesque', sans-serif;
-  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-serif: 'Archivo Black', sans-serif;
+  --font-display: 'Archivo Black', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: 'Cairo', 'Assistant', sans-serif;
   --font-space: 'Assistant', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -94,13 +95,19 @@
   --muted-foreground: 0 0% 42%;
   --accent: 38 49% 60%;
   --accent-foreground: 0 0% 5%;
-  --cypher-cta: #231712;
-  --cypher-cta-hover: #3A271F;
   --cypher-green: #00B18F;
-  --cypher-green-text: #007A62;
-  --cypher-gold-text: #8A6828;
-  --cypher-muted-light: #6B6B6B;
-  --cypher-muted-dark: #A8A49E;
+  --cypher-cobalt: #334FB4;
+  --cypher-ink: #000000;
+  --cypher-panel: #202223;
+  --cypher-cream: #F4EBDB;
+  --cypher-paper: #FBF5EA;
+  --cypher-body: #45494B;
+  --cypher-muted: #868785;
+  --cypher-cherry: #E23A2E;
+  --cypher-gold: #F6B50B;
+  --cypher-purple: #9A5FC0;
+  --cypher-cta: #000000;
+  --cypher-cta-hover: #202223;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
   --input: 30 20% 85%;
@@ -160,31 +167,37 @@
   html,
   body {
     font-family: 'Assistant', sans-serif;
-    background-color: #FAF8F4;
-    color: #231712;
+    background-color: var(--cypher-cream);
+    color: var(--cypher-ink);
     @apply antialiased;
   }
 
   h1,
   h2 {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
   }
 
   h3 {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-weight: 700;
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
     letter-spacing: -0.015em;
   }
 }
 
 .font-display {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
 }
 
 .font-stamp {
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-arabic {
+  font-family: 'Cairo', 'Assistant', sans-serif;
 }
 
 @keyframes marquee {
@@ -192,14 +205,23 @@
   100% { transform: translateX(-50%); }
 }
 
-/* ROI Calculator — custom range slider */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-stamp-spin {
+  animation: spinSlow 22s linear infinite;
+}
+
+/* ROI Calculator — flat ink range slider */
 .cypher-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 3px;
   border-radius: 2px;
-  background: #D8D0C4;
+  background: rgba(0, 0, 0, 0.16);
   outline: none;
   cursor: pointer;
 }
@@ -209,10 +231,10 @@
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  background: #231712;
+  background: #000000;
   cursor: pointer;
-  border: 2px solid #FAF8F4;
-  box-shadow: 0 0 0 1px #231712;
+  border: 2px solid #FBF5EA;
+  box-shadow: 0 0 0 1px #000000;
   transition: transform 0.15s ease;
 }
 .cypher-range::-webkit-slider-thumb:hover {
@@ -221,19 +243,19 @@
 .cypher-range::-webkit-slider-runnable-track {
   height: 3px;
   border-radius: 2px;
-  background: #D8D0C4;
+  background: rgba(0, 0, 0, 0.16);
 }
 .cypher-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  background: #231712;
+  background: #000000;
   cursor: pointer;
-  border: 2px solid #FAF8F4;
-  box-shadow: 0 0 0 1px #231712;
+  border: 2px solid #FBF5EA;
+  box-shadow: 0 0 0 1px #000000;
 }
 .cypher-range::-moz-range-track {
   height: 3px;
   border-radius: 2px;
-  background: #D8D0C4;
+  background: rgba(0, 0, 0, 0.16);
 }
