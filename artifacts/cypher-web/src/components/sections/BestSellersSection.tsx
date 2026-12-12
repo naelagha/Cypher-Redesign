@@ -6,7 +6,6 @@ import { Award, Flame } from 'lucide-react';
 
 export default function BestSellersSection() {
   const featuredItems = COFFEE_PRODUCTS.filter(p => p.featured);
-  const [heroProduct, ...sideProducts] = featuredItems;
 
   return (
     <section
@@ -39,23 +38,11 @@ export default function BestSellersSection() {
         </div>
 
         {/* Colour-blocked asymmetric rhythm: #1 hero bean on Cypher green block beside 2 compact best sellers */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {heroProduct && (
-            <div className="lg:col-span-6">
-              <CoffeeProductCard product={heroProduct} variant="hero" blockAccent="green" />
-            </div>
-          )}
-
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {sideProducts.map((product, idx) => (
-              <CoffeeProductCard
-                key={product.id}
-                product={product}
-                variant="compact"
-                blockAccent={idx === 0 ? 'cobalt' : 'none'}
-              />
-            ))}
-          </div>
+        {/* Uniform grid — every featured roast gets the same card + engraved stage */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {featuredItems.map(product => (
+            <CoffeeProductCard key={product.id} product={product} />
+          ))}
         </div>
       </div>
     </section>
