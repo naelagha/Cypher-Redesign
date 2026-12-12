@@ -26,8 +26,8 @@ export default function AcademySection() {
           <h2 className="font-display text-[42px] md:text-[50px] text-[#FBF5EA] uppercase leading-[1.02] mb-5">
             Master the craft
           </h2>
-          <p className="text-[15px] text-[#FBF5EA]/80 leading-[1.7] mb-8">
-            From your first pour-over to advanced barista techniques — hands-on workshops and courses designed for every level of coffee lover, at home or in person.
+          <p className="text-[16px] text-[#FBF5EA]/80 leading-[1.6] mb-8 max-w-[460px]">
+            First pour-over to pro barista. Hands-on courses for every level — at home or in person.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
