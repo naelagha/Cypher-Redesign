@@ -28,8 +28,8 @@ export default function AboutSection() {
             </h2>
             <BotanicalCoffeeBranch variant="sprig" className="w-12 h-6 text-[#334FB4]/80 hidden sm:inline-block" />
           </div>
-          <p className="text-[15px] text-[#45494B] leading-[1.7] mb-8">
-            We started with one goal — to bring world-class specialty coffee to the UAE. Today, Cypher is more than a roastery. It&apos;s a community of coffee lovers, baristas, and explorers who believe every cup tells a story.
+          <p className="text-[16px] text-[#45494B] leading-[1.6] mb-8 max-w-[440px]">
+            World-class specialty coffee, roasted in the UAE since 2017. More than a roastery — a community that believes every cup tells a story.
           </p>
 
           <div className="grid grid-cols-2 gap-6 mb-8 pt-6 border-t border-black/12">

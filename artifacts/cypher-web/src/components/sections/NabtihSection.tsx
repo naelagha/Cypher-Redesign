@@ -151,8 +151,8 @@ export default function NabtihSection() {
               <h2 className="font-display text-[36px] md:text-[48px] text-black uppercase leading-[1.02] mb-4">
                 From Farm to Your Table
               </h2>
-              <p className="text-[16px] text-[#45494B] leading-[1.7] max-w-[600px]">
-                Separate from our Dubai coffee roastery, Nabtih is Cypher&apos;s dedicated heritage house — partnering directly with Palestinian olive groves, spice co-ops, Hebron ceramicists, textile weavers, and botanical soapmakers.
+              <p className="text-[17px] text-[#45494B] leading-[1.6] max-w-[520px]">
+                Cypher&apos;s sister house. Direct from Palestinian olive groves, spice co-ops and artisan makers — oil, pantry, ceramics and home.
               </p>
             </div>
           </div>
