@@ -50,7 +50,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
 
       <div
         className={`${
-          wide ? 'md:w-[44%] h-[240px] md:h-auto bg-[#00B18F] p-5' : 'h-[195px] bg-[#F4EBDB]'
+          wide ? 'md:w-[44%] h-[240px] md:h-auto bg-[#00B18F] p-5' : 'h-[195px] bg-[#F4EBDB] p-4'
         } overflow-hidden shrink-0 border-b ${
           wide ? 'md:border-b-0 md:border-r' : ''
         } border-black/12 relative flex items-center justify-center`}
@@ -58,7 +58,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
         <img
           src={product.img}
           alt={product.name}
-          className={wide ? 'w-full h-full object-cover rounded-[3px] border border-black/15' : 'w-full h-full object-cover'}
+          className="w-full h-full object-contain"
           loading="lazy"
         />
       </div>

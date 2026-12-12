@@ -9,7 +9,7 @@ const collections = [
     label: 'Single Origins',
     sub: 'Traceable · Terroir-driven',
     priceFrom: 65,
-    href: '#shop-coffee',
+    href: '/#shop-coffee',
     accent: '#00B18F',
     img: 'https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png',
   },
@@ -18,7 +18,7 @@ const collections = [
     label: 'Teas & Matcha',
     sub: 'Oolongs · Yuzu Black · Uji Matcha',
     priceFrom: 72,
-    href: '#tea-matcha',
+    href: '/#tea-matcha',
     accent: '#334FB4',
     img: 'https://www.bycypher.com/cdn/shop/files/40G_KEWEL_MATCHA_FRONTVIEW_1.png?width=600',
   },
@@ -27,7 +27,7 @@ const collections = [
     label: 'Capsules & Drip',
     sub: 'Brew anywhere · Zero friction',
     priceFrom: 37,
-    href: '#capsules-machines',
+    href: '/#capsules-machines',
     accent: '#F6B50B',
     img: 'https://www.bycypher.com/cdn/shop/files/CYPHERDRIPCOFFEEBOX.png',
   },
@@ -68,12 +68,16 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
       <img
         src={col.img}
         alt={col.label}
-        className="w-full h-full object-cover bg-[#FBF5EA]"
+        className="w-full h-full object-contain object-[center_38%] bg-[#FBF5EA] p-6"
         loading="lazy"
       />
       <div
-        className="absolute inset-0 flex flex-col items-start justify-end p-6 transition-colors duration-300"
-        style={{ background: hovered ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.52)' }}
+        className="absolute inset-0 flex flex-col items-start justify-end p-6 transition-opacity duration-300"
+        style={{
+          background:
+            'linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.42) 42%, rgba(0,0,0,0.05) 100%)',
+          opacity: hovered ? 1 : 0.92,
+        }}
       >
         <div className="w-10 h-1.5 mb-3 rounded-[2px]" style={{ backgroundColor: col.accent }} />
         <div className="font-display text-[26px] text-[#FBF5EA] uppercase leading-tight mb-1">

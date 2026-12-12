@@ -23,7 +23,7 @@ export default function SiteHeader() {
         <nav className="hidden lg:flex flex-1 justify-center gap-1" aria-label="Primary">
           <div className="group relative">
             <a
-              href="#shop-coffee"
+              href="/#shop-coffee"
               className="text-[14px] font-semibold text-black px-4 py-2 transition-colors hover:text-[#334FB4] inline-block"
             >
               Shop
@@ -33,13 +33,13 @@ export default function SiteHeader() {
             <div className="absolute top-full left-1/2 -translate-x-1/2 bg-[#FBF5EA] border border-black/18 border-t-2 border-t-black rounded-b-[12px] min-w-[780px] p-7 hidden group-hover:flex gap-8">
               <div className="flex flex-col gap-1 min-w-[170px] border-r border-black/10 pr-6">
                 {[
-                  { label: 'Best Sellers', href: '#best-sellers' },
-                  { label: 'Single Origins', href: '#shop-coffee' },
-                  { label: 'Blends', href: '#shop-coffee' },
-                  { label: 'Teas & Matcha', href: '#tea-matcha' },
-                  { label: 'Capsules & Machines', href: '#capsules-machines' },
-                  { label: 'Nabtih Pantry', href: '#nabtih-world' },
-                  { label: 'Cypher Merch', href: '#merch' },
+                  { label: 'Best Sellers', href: '/#best-sellers' },
+                  { label: 'Single Origins', href: '/#shop-coffee' },
+                  { label: 'Blends', href: '/#shop-coffee' },
+                  { label: 'Teas & Matcha', href: '/#tea-matcha' },
+                  { label: 'Capsules & Machines', href: '/#capsules-machines' },
+                  { label: 'Nabtih Pantry', href: '/#nabtih-world' },
+                  { label: 'Cypher Merch', href: '/#merch' },
                 ].map(cat => (
                   <a
                     key={cat.label}
@@ -92,13 +92,13 @@ export default function SiteHeader() {
 
                 <div className="mt-4 pt-3.5 border-t border-black/10 flex gap-5">
                   <a
-                    href="#shop-coffee"
+                    href="/#shop-coffee"
                     className="text-[13px] font-semibold text-black hover:text-[#334FB4] underline underline-offset-4"
                   >
                     View all coffees
                   </a>
                   <a
-                    href="#tea-matcha"
+                    href="/#tea-matcha"
                     className="text-[13px] font-semibold text-black hover:text-[#334FB4] underline underline-offset-4"
                   >
                     Explore teas &amp; matcha
@@ -109,7 +109,7 @@ export default function SiteHeader() {
           </div>
 
           <a
-            href="#tea-matcha"
+            href="/#tea-matcha"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
           >
             Tea &amp; Matcha
@@ -128,13 +128,13 @@ export default function SiteHeader() {
             Coffee Quiz
           </Link>
           <a
-            href="#nabtih-world"
+            href="/#nabtih-world"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
           >
             Nabtih
           </a>
           <a
-            href="#academy"
+            href="/#academy"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
           >
             Academy
@@ -194,14 +194,14 @@ export default function SiteHeader() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-black/12 py-4 flex flex-col gap-1 bg-[#FBF5EA]">
           {[
-            { label: 'Best Sellers', href: '#best-sellers', isRoute: false },
-            { label: 'Shop Coffee Beans', href: '#shop-coffee', isRoute: false },
-            { label: 'Teas & Matcha', href: '#tea-matcha', isRoute: false },
-            { label: 'Capsules & Machines', href: '#capsules-machines', isRoute: false },
+            { label: 'Best Sellers', href: '/#best-sellers', isRoute: false },
+            { label: 'Shop Coffee Beans', href: '/#shop-coffee', isRoute: false },
+            { label: 'Teas & Matcha', href: '/#tea-matcha', isRoute: false },
+            { label: 'Capsules & Machines', href: '/#capsules-machines', isRoute: false },
             { label: 'The Cypher Club', href: '/subscription', isRoute: true },
             { label: 'Coffee Quiz', href: '/quiz', isRoute: true },
-            { label: 'Nabtih Heritage World', href: '#nabtih-world', isRoute: false },
-            { label: 'Cypher Merch', href: '#merch', isRoute: false },
+            { label: 'Nabtih Heritage World', href: '/#nabtih-world', isRoute: false },
+            { label: 'Cypher Merch', href: '/#merch', isRoute: false },
           ].map(item =>
             item.isRoute ? (
               <Link

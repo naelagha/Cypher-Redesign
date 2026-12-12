@@ -130,7 +130,7 @@ export default function SubscriptionPage() {
   }, []);
 
   return (
-    <main className="cypher-subscription min-h-[100dvh] overflow-x-hidden bg-[#F4EBDB] text-black">
+    <main className="cypher-subscription min-h-[100dvh] bg-[#F4EBDB] text-black">
       <AnnouncementBar />
       <SiteHeader />
 

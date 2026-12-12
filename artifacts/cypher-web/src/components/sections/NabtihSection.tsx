@@ -48,12 +48,12 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
           wide ? 'md:w-[44%] h-[230px] md:h-auto' : 'h-[190px]'
         } bg-[#E8DFCE] overflow-hidden shrink-0 border-b ${
           wide ? 'md:border-b-0 md:border-r' : ''
-        } border-black/12`}
+        } border-black/12 flex items-center justify-center p-4`}
       >
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
           loading="lazy"
         />
       </div>

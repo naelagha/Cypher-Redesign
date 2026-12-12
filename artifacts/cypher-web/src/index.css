@@ -172,6 +172,15 @@
     @apply antialiased;
   }
 
+  html {
+    /* Offset anchor jumps so sections clear the sticky header */
+    scroll-padding-top: 88px;
+    scroll-behavior: smooth;
+    /* Clip horizontal overflow at the viewport WITHOUT creating a scroll
+       container (so position: sticky keeps working) */
+    overflow-x: clip;
+  }
+
   h1,
   h2 {
     font-family: 'Archivo Black', sans-serif;

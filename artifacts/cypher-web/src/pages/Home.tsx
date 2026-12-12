@@ -2,6 +2,7 @@ import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import HeroSlider from '@/components/sections/HeroSlider';
 import RoastStrip from '@/components/sections/RoastStrip';
+import BrandManifesto from '@/components/sections/BrandManifesto';
 import BestSellersSection from '@/components/sections/BestSellersSection';
 import ProductsSection from '@/components/sections/ProductsSection';
 import ExperienceSeals from '@/components/sections/ExperienceSeals';
@@ -21,7 +22,7 @@ import SeoStructuredData from '@/components/SeoStructuredData';
 
 export default function Home() {
   return (
-    <div className="cypher-print-home min-h-screen bg-white overflow-x-hidden">
+    <div className="cypher-print-home min-h-screen bg-white">
       <SeoStructuredData />
       <AnnouncementBar />
       <SiteHeader />
@@ -29,6 +30,7 @@ export default function Home() {
       {/* ── Cypher Urban Roastery World ─────────────────────────────── */}
       <HeroSlider />
       <RoastStrip />
+      <BrandManifesto />
       <BestSellersSection />
       <ProductsSection />
       <ExperienceSeals />
