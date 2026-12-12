@@ -1,4 +1,5 @@
 import { Instagram, Twitter, Facebook, Youtube } from 'lucide-react';
+import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
 const shopLinks = ['Single Origins', 'Blends', 'Capsules', 'Drip Box', 'Cold Brew', 'Bundles'];
@@ -49,11 +50,21 @@ export default function SiteFooter() {
           <div>
             <h4 className="font-display text-[13px] text-[#FBF5EA] uppercase mb-4">Learn</h4>
             <div className="flex flex-col gap-2">
-              {learnLinks.map(link => (
-                <a key={link} href="#academy" className="text-[13px] text-[#FBF5EA]/70 hover:text-[#00B18F] transition-colors">
-                  {link}
-                </a>
-              ))}
+              {learnLinks.map(link =>
+                link === 'Coffee Quiz' ? (
+                  <Link
+                    key={link}
+                    href="/quiz"
+                    className="text-[13px] text-[#FBF5EA]/70 hover:text-[#00B18F] transition-colors"
+                  >
+                    {link}
+                  </Link>
+                ) : (
+                  <a key={link} href="#academy" className="text-[13px] text-[#FBF5EA]/70 hover:text-[#00B18F] transition-colors">
+                    {link}
+                  </a>
+                )
+              )}
             </div>
           </div>
 

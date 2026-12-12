@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Link } from 'wouter';
 import { ArrowDown, ArrowRight, Check, ChevronDown, Coffee, Package, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
 import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
+import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
 
 const SUBSCRIBE_URL = 'https://www.bycypher.com/collections/machines-coffee-subscription';
 
@@ -118,6 +120,13 @@ export default function SubscriptionPage() {
   const selectedMachine = MACHINES.find(machine => machine.id === machineId)!;
   const selectedPrice = selectedMachine.prices[coffeeGrams];
   const selectedQuantity = QUANTITIES.find(tier => tier.grams === coffeeGrams)!;
+
+  const matchedCoffee = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    const coffeeParam = new URLSearchParams(window.location.search).get('coffee');
+    if (!coffeeParam) return null;
+    return QUIZ_COFFEES.find(c => c.id === coffeeParam) ?? null;
+  }, []);
 
   return (
     <main className="cypher-subscription min-h-[100dvh] overflow-x-hidden bg-[#F4EBDB] text-black">
@@ -235,7 +244,7 @@ export default function SubscriptionPage() {
               </div>
               <h3 className="mt-8 font-display text-[21px] uppercase">Find the coffees you love.</h3>
               <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">
-                Take the <a href="https://www.bycypher.com/collections/coffee#ttquiz-2040" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#334FB4] underline underline-offset-4" data-testid="link-coffee-quiz">Coffee Quiz</a>. We rotate fresh origins around your palate.
+                Take the <Link href="/quiz" className="font-semibold text-[#334FB4] underline underline-offset-4" data-testid="link-coffee-quiz">Coffee Quiz</Link>. We rotate fresh origins around your palate.
               </p>
             </article>
             <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
@@ -349,6 +358,16 @@ export default function SubscriptionPage() {
               <div className="p-5">
                 <span className="font-stamp text-[10px] uppercase text-[#45494B]">THE CYPHER CLUB · {selectedQuantity.label} MONTHLY</span>
                 <h3 className="mt-2 font-display text-[28px] uppercase leading-[1.05]">{selectedMachine.name}<br />+ fresh coffee</h3>
+                {matchedCoffee && (
+                  <div className="mt-3 border border-black bg-[#00B18F] px-3 py-2 text-black" data-testid="banner-matched-coffee">
+                    <span className="font-stamp text-[9.5px] font-bold uppercase tracking-[0.08em] block">
+                      QUIZ MATCH PRESELECTED
+                    </span>
+                    <span className="text-[13px] font-bold">
+                      {matchedCoffee.name} ({matchedCoffee.origin.replace(/^Single Origin\s*·\s*/i, '')})
+                    </span>
+                  </div>
+                )}
                 <div className="mt-5 flex items-end justify-between border-y border-black/20 py-4">
                   <span className="text-[13px] text-[#45494B]">Monthly total</span>
                   <span className="font-display text-[24px] leading-none">{money(selectedPrice)}</span>

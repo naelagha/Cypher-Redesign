@@ -120,6 +120,13 @@ export default function SiteHeader() {
           >
             The Cypher Club
           </Link>
+          <Link
+            href="/quiz"
+            data-testid="link-nav-coffee-quiz"
+            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
+          >
+            Coffee Quiz
+          </Link>
           <a
             href="#nabtih-world"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
@@ -187,23 +194,35 @@ export default function SiteHeader() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-black/12 py-4 flex flex-col gap-1 bg-[#FBF5EA]">
           {[
-            { label: 'Best Sellers', href: '#best-sellers' },
-            { label: 'Shop Coffee Beans', href: '#shop-coffee' },
-            { label: 'Teas & Matcha', href: '#tea-matcha' },
-            { label: 'Capsules & Machines', href: '#capsules-machines' },
-            { label: 'The Cypher Club', href: '/subscription' },
-            { label: 'Nabtih Heritage World', href: '#nabtih-world' },
-            { label: 'Cypher Merch', href: '#merch' },
-          ].map(item => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-[15px] font-semibold text-black px-2 py-2.5 rounded-[6px] hover:bg-[#F4EBDB]"
-            >
-              {item.label}
-            </a>
-          ))}
+            { label: 'Best Sellers', href: '#best-sellers', isRoute: false },
+            { label: 'Shop Coffee Beans', href: '#shop-coffee', isRoute: false },
+            { label: 'Teas & Matcha', href: '#tea-matcha', isRoute: false },
+            { label: 'Capsules & Machines', href: '#capsules-machines', isRoute: false },
+            { label: 'The Cypher Club', href: '/subscription', isRoute: true },
+            { label: 'Coffee Quiz', href: '/quiz', isRoute: true },
+            { label: 'Nabtih Heritage World', href: '#nabtih-world', isRoute: false },
+            { label: 'Cypher Merch', href: '#merch', isRoute: false },
+          ].map(item =>
+            item.isRoute ? (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[15px] font-semibold text-black px-2 py-2.5 rounded-[6px] hover:bg-[#F4EBDB]"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[15px] font-semibold text-black px-2 py-2.5 rounded-[6px] hover:bg-[#F4EBDB]"
+              >
+                {item.label}
+              </a>
+            )
+          )}
           <Link
             href="/subscription"
             onClick={() => setMobileMenuOpen(false)}
