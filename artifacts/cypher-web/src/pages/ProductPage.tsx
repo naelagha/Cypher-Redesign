@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
 import {
-  ArrowDownRight,
-  ArrowRight,
   Check,
   Coffee,
   Heart,
@@ -13,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import CoffeeProductCard from '@/components/CoffeeProductCard';
+import { StampButton } from '@/components/StampButton';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import { ArabicKicker, RoasterStamp, StampTag } from '@/components/RoasterStamp';
@@ -211,9 +210,9 @@ export default function ProductPage() {
           <p className="font-stamp text-xs uppercase tracking-[.15em] text-[#334FB4]">Coffee file not found</p>
           <h1 className="mt-4 text-4xl">THIS BAG IS OFF THE SHELF.</h1>
           <p className="mx-auto mt-4 max-w-md text-[#45494B]">Try another coffee from the roastery, or take the quiz to find your next cup.</p>
-          <Link href="/" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 bg-black px-6 font-bold text-[#FBF5EA] hover:bg-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">
-            Back to the roastery <ArrowRight size={16} />
-          </Link>
+          <div className="mt-8 flex justify-center">
+            <StampButton href="/" tone="ink" size="md">Back to the roastery</StampButton>
+          </div>
         </main>
         <SiteFooter />
       </div>
@@ -401,7 +400,7 @@ export default function ProductPage() {
                       aria-pressed={weight === option.id}
                       data-testid={`button-weight-${option.id}`}
                       onClick={() => setWeight(option.id)}
-                      className={`flex min-h-[66px] items-center justify-between border px-3.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2 ${weight === option.id ? 'border-black bg-[#00B18F]' : 'border-black/25 bg-[#FBF5EA] hover:border-black'}`}
+                      className={`flex min-h-[66px] items-center justify-between rounded-[3px] border-2 border-black px-3.5 py-2 text-left transition-transform duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2 ${weight === option.id ? 'bg-[#00B18F] translate-x-[2px] translate-y-[2px] shadow-none' : 'bg-[#FBF5EA] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
                     >
                       <span>
                         <span className="block font-display text-sm uppercase">{option.label}</span>
@@ -427,7 +426,7 @@ export default function ProductPage() {
                       aria-pressed={active}
                       data-testid={`button-grind-${slugify(option)}`}
                       onClick={() => setGrind(option)}
-                      className={`flex min-h-11 items-center justify-center gap-1.5 border px-2 text-center text-xs font-bold uppercase tracking-[.02em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2 ${active ? 'border-black bg-[#00B18F] text-black' : 'border-black/25 bg-[#FBF5EA] text-[#303333] hover:border-black'}`}
+                      className={`flex min-h-11 items-center justify-center gap-1.5 rounded-[3px] border-2 border-black px-2 text-center font-stamp text-xs uppercase tracking-[.04em] transition-transform duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2 ${active ? 'bg-[#00B18F] text-black translate-x-[2px] translate-y-[2px] shadow-none' : 'bg-[#FBF5EA] text-[#303333] shadow-[2px_2px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
                     >
                       {active && <Check size={13} aria-hidden="true" />}{label}
                     </button>
@@ -437,12 +436,12 @@ export default function ProductPage() {
               <p className="mt-1.5 text-xs text-[#45494B]">Choose whole bean to grind fresh at home.</p>
             </div>
 
-            <div className="mt-4 border border-black/20 bg-[#FBF5EA] p-3">
+            <div className="mt-4 border-2 border-black bg-[#FBF5EA] p-3">
               <div className="grid grid-cols-2 gap-2">
-                <button type="button" aria-pressed={!subscription} data-testid="button-purchase-once" onClick={() => setSubscription(false)} className={`min-h-[42px] border px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${!subscription ? 'border-black bg-black text-[#FBF5EA]' : 'border-transparent text-[#303333] hover:border-black/30'}`}>
+                <button type="button" aria-pressed={!subscription} data-testid="button-purchase-once" onClick={() => setSubscription(false)} className={`min-h-[42px] rounded-[2px] border-2 border-black px-2 font-stamp text-xs uppercase tracking-[.03em] transition-transform duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${!subscription ? 'bg-black text-[#FBF5EA] translate-x-[1px] translate-y-[1px]' : 'bg-[#FBF5EA] text-[#303333] hover:-translate-y-[1px]'}`}>
                   One-time <span className="ml-1 tabular-nums">{formatDhs(oneTimePrice)}</span>
                 </button>
-                <button type="button" aria-pressed={subscription} data-testid="button-purchase-subscription" onClick={() => setSubscription(true)} className={`min-h-[42px] border px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${subscription ? 'border-black bg-[#00B18F] text-black' : 'border-transparent text-[#303333] hover:border-black/30'}`}>
+                <button type="button" aria-pressed={subscription} data-testid="button-purchase-subscription" onClick={() => setSubscription(true)} className={`min-h-[42px] rounded-[2px] border-2 border-black px-2 font-stamp text-xs uppercase tracking-[.03em] transition-transform duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${subscription ? 'bg-[#00B18F] text-black translate-x-[1px] translate-y-[1px]' : 'bg-[#FBF5EA] text-[#303333] hover:-translate-y-[1px]'}`}>
                   Subscribe · save 10% <span className="ml-1 tabular-nums">{formatDhs(subPrice)}</span>
                 </button>
               </div>
@@ -455,16 +454,16 @@ export default function ProductPage() {
                 <p className="mt-0.5 font-display text-[27px] tabular-nums" data-testid="text-current-price">{formatDhs(activePrice)}</p>
                 <p className="text-xs text-[#45494B]" data-testid="text-price-per-kg">{formatDhs(pricePerKg)} per kg</p>
               </div>
-              <button type="button" onClick={handleAdd} data-testid="button-product-add-to-cart" className="flex min-h-[52px] flex-1 items-center justify-center gap-2 bg-black px-4 text-sm font-bold text-[#FBF5EA] transition-colors hover:bg-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2 sm:flex-none sm:min-w-[220px]">
-                {added ? <><Check size={17} /> Added to bag</> : <>Add to cart <ArrowDownRight size={17} /></>}
-              </button>
+              <StampButton as="button" onClick={handleAdd} data-testid="button-product-add-to-cart" tone="ink" size="lg" className="min-h-[52px] flex-1 sm:flex-none sm:min-w-[220px]">
+                {added ? <><Check size={17} /> Added to bag</> : 'Add to cart'}
+              </StampButton>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-black/15 pt-3 text-xs text-[#303333]" data-testid="text-availability-delivery">
               <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 bg-[#00B18F] ring-1 ring-black/30" /> Available to order</span>
               <span>Roasted to order · ships in 1–2 days · free over {formatDhs(FREE_SHIPPING_THRESHOLD)}</span>
             </div>
-            <Link href={`/subscription?coffee=${encodeURIComponent(coffee.id)}`} data-testid="link-cypher-club-prefill" className="mt-4 flex min-h-11 items-center justify-between border-b border-black/30 pb-2 text-sm font-bold transition-colors hover:text-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">
-              <span>Add to The Cypher Club · save 10%</span><ArrowRight size={16} />
+            <Link href={`/subscription?coffee=${encodeURIComponent(coffee.id)}`} data-testid="link-cypher-club-prefill" className="mt-4 flex min-h-11 items-center justify-between border-b-2 border-black pb-2 font-stamp text-xs uppercase tracking-[.04em] transition-colors hover:text-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">
+              <span>Add to The Cypher Club · save 10%</span>
             </Link>
           </div>
         </section>
@@ -634,9 +633,9 @@ export default function ProductPage() {
               <h2 className="text-[30px] leading-none sm:text-[40px]">THE BAG HAS MORE TO SAY.</h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#45494B]">Try the demo panel: open a brew recipe, save your preferred grind and dose, leave a local rating, or reorder this coffee straight into your cart. Nothing is sent anywhere.</p>
             </div>
-            <button type="button" onClick={() => setDemoOpen(true)} data-testid="button-open-bag-demo" className="flex min-h-12 items-center justify-center gap-2 border border-black bg-[#00B18F] px-5 text-sm font-bold transition-colors hover:bg-[#F6B50B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2">
-              <QrCode size={18} /> Open bag demo <ArrowRight size={16} />
-            </button>
+            <StampButton as="button" onClick={() => setDemoOpen(true)} data-testid="button-open-bag-demo" tone="green" size="md" className="min-h-12">
+              <QrCode size={18} /> Open bag demo
+            </StampButton>
           </div>
         </section>
 
@@ -678,7 +677,7 @@ export default function ProductPage() {
               <ArabicKicker ar="اختر ما يناسبك" en="Pair it with your brew" />
               <h2 className="text-[32px] sm:text-[44px]">THE RIGHT SETUP.<br className="hidden sm:block" /> THEN ANOTHER BAG.</h2>
             </div>
-            <Link href="/" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold underline underline-offset-4 hover:text-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">Browse the roastery <ArrowRight size={15} /></Link>
+            <Link href="/" className="inline-flex min-h-10 items-center font-stamp text-xs uppercase tracking-[.04em] underline underline-offset-4 decoration-2 hover:text-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">Browse the roastery</Link>
           </div>
           <div className="mt-5 border-l-4 border-[#00B18F] pl-4">
             <p className="font-stamp text-[10px] uppercase tracking-[.1em] text-[#334FB4]">
@@ -700,9 +699,9 @@ export default function ProductPage() {
               <h2 className="max-w-3xl text-[34px] leading-[.96] sm:text-[52px]">MAKE YOUR NEXT CUP A REGULAR.</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#202223]">Choose your rhythm, switch your beans, and save 10% on every Cypher Club coffee order.</p>
             </div>
-            <Link href="/subscription" data-testid="link-final-subscription" className="flex min-h-14 shrink-0 items-center gap-3 border border-black bg-black px-6 text-sm font-bold text-[#FBF5EA] transition-colors hover:bg-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2">
-              Explore The Cypher Club <ArrowRight size={17} />
-            </Link>
+            <StampButton href="/subscription" data-testid="link-final-subscription" tone="ink" size="lg" className="min-h-14 shrink-0">
+              Explore The Cypher Club
+            </StampButton>
           </div>
         </section>
       </main>

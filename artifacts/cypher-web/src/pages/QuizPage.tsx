@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import {
-  ArrowLeft,
-  ArrowRight,
   Check,
   Coffee,
   Flame,
@@ -17,6 +15,7 @@ import {
 import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
+import { StampButton } from '@/components/StampButton';
 import { ArabicKicker, RoasterStamp, StampTag } from '@/components/RoasterStamp';
 import { useCart } from '@/context/CartContext';
 import { formatDhs } from '@/lib/catalog';
@@ -57,10 +56,10 @@ const STEP_THEMES = [
     darkKicker: false,
     ar: 'طريقة التحضير',
     en: 'Step 01 · Brew method',
-    activeCard: 'bg-[#00B18F] text-black border-2 border-black',
-    idleCard: 'bg-[#FBF5EA] text-black border border-black/25 hover:border-black',
-    nextBtn: 'bg-[#00B18F] text-black hover:bg-[#00B18F]/90',
-    backBtn: 'border border-white/60 text-white hover:bg-white/10',
+    activeCard: 'bg-[#00B18F] text-black border-2 border-black translate-x-[2px] translate-y-[2px]',
+    idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
+    nextBtn: 'bg-[#00B18F] text-black border-black',
+    backBtn: 'bg-transparent border-white text-white hover:-translate-y-[1px]',
   },
   {
     bg: 'bg-[#00B18F]',
@@ -71,10 +70,10 @@ const STEP_THEMES = [
     darkKicker: false,
     ar: 'حبوب أم مطحونة',
     en: 'Step 02 · Format & grind',
-    activeCard: 'bg-[#334FB4] text-white border-2 border-black',
-    idleCard: 'bg-[#FBF5EA] text-black border border-black/25 hover:border-black',
-    nextBtn: 'bg-black text-white hover:bg-[#202223]',
-    backBtn: 'border border-black text-black hover:bg-black/10',
+    activeCard: 'bg-[#334FB4] text-white border-2 border-black translate-x-[2px] translate-y-[2px]',
+    idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
+    nextBtn: 'bg-black text-[#FBF5EA] border-black',
+    backBtn: 'bg-transparent border-black text-black hover:-translate-y-[1px]',
   },
   {
     bg: 'bg-[#F4EBDB]',
@@ -85,10 +84,10 @@ const STEP_THEMES = [
     darkKicker: false,
     ar: 'النكهات المفضلة',
     en: 'Step 03 · Flavour profile',
-    activeCard: 'bg-[#00B18F] text-black border-2 border-black',
-    idleCard: 'bg-[#FBF5EA] text-black border border-black/20 hover:border-black',
-    nextBtn: 'bg-black text-white hover:bg-[#202223]',
-    backBtn: 'border border-black text-black hover:bg-black/10',
+    activeCard: 'bg-[#00B18F] text-black border-2 border-black translate-x-[2px] translate-y-[2px]',
+    idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
+    nextBtn: 'bg-black text-[#FBF5EA] border-black',
+    backBtn: 'bg-transparent border-black text-black hover:-translate-y-[1px]',
   },
   {
     bg: 'bg-black',
@@ -99,10 +98,10 @@ const STEP_THEMES = [
     darkKicker: true,
     ar: 'كيف تشربها',
     en: 'Step 04 · Serving style',
-    activeCard: 'bg-[#F6B50B] text-black border-2 border-white',
-    idleCard: 'bg-[#17191A] text-[#FBF5EA] border border-white/25 hover:border-white',
-    nextBtn: 'bg-[#00B18F] text-black hover:bg-[#00B18F]/90',
-    backBtn: 'border border-white/55 text-[#FBF5EA] hover:bg-white/10',
+    activeCard: 'bg-[#F6B50B] text-black border-2 border-white translate-x-[2px] translate-y-[2px]',
+    idleCard: 'bg-[#17191A] text-[#FBF5EA] border-2 border-[#FBF5EA] shadow-[3px_3px_0_#00B18F] hover:-translate-y-[1px]',
+    nextBtn: 'bg-[#00B18F] text-black border-black',
+    backBtn: 'bg-transparent border-[#FBF5EA] text-[#FBF5EA] hover:-translate-y-[1px]',
   },
   {
     bg: 'bg-[#334FB4]',
@@ -113,10 +112,10 @@ const STEP_THEMES = [
     darkKicker: false,
     ar: 'روح الاستكشاف',
     en: 'Step 05 · Adventure level',
-    activeCard: 'bg-[#F6B50B] text-black border-2 border-black',
-    idleCard: 'bg-[#FBF5EA] text-black border border-black/25 hover:border-black',
-    nextBtn: 'bg-[#00B18F] text-black hover:bg-[#00B18F]/90',
-    backBtn: 'border border-white/60 text-white hover:bg-white/10',
+    activeCard: 'bg-[#F6B50B] text-black border-2 border-black translate-x-[2px] translate-y-[2px]',
+    idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
+    nextBtn: 'bg-[#00B18F] text-black border-black',
+    backBtn: 'bg-transparent border-white text-white hover:-translate-y-[1px]',
   },
   {
     bg: 'bg-[#00B18F]',
@@ -127,10 +126,10 @@ const STEP_THEMES = [
     darkKicker: false,
     ar: 'هدفك اليوم',
     en: 'Step 06 · How you want to buy',
-    activeCard: 'bg-black text-white border-2 border-black',
-    idleCard: 'bg-[#FBF5EA] text-black border border-black/25 hover:border-black',
-    nextBtn: 'bg-[#334FB4] text-white hover:bg-[#273e94]',
-    backBtn: 'border border-black text-black hover:bg-black/10',
+    activeCard: 'bg-black text-white border-2 border-black translate-x-[2px] translate-y-[2px]',
+    idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
+    nextBtn: 'bg-[#334FB4] text-[#FBF5EA] border-black',
+    backBtn: 'bg-transparent border-black text-black hover:-translate-y-[1px]',
   },
 ] as const;
 
@@ -273,9 +272,9 @@ function QuizResultCard({
           <Link
             href={`/coffee/${coffee.id.replace(/^coffee-/, '')}`}
             data-testid="link-quiz-best-match-details"
-            className="inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-[#334FB4] underline underline-offset-4 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] mb-3"
+            className="inline-flex w-fit items-center font-stamp text-[12px] uppercase tracking-[.04em] text-[#334FB4] underline underline-offset-4 decoration-2 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] mb-3"
           >
-            Explore full coffee profile <ArrowRight size={14} aria-hidden="true" />
+            Explore full coffee profile
           </Link>
         )}
 
@@ -565,8 +564,8 @@ export default function QuizPage() {
               {Array.from({ length: TOTAL_STEPS }).map((_, idx) => (
                 <div
                   key={idx}
-                  className={`h-2 border border-black/30 transition-colors ${
-                    idx <= step ? 'bg-[#F6B50B]' : 'bg-white/25'
+                  className={`h-2.5 rounded-[1px] border-2 border-black transition-colors ${
+                    idx <= step ? 'bg-[#F6B50B]' : 'bg-[#FBF5EA]/40'
                   }`}
                 />
               ))}
@@ -592,7 +591,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-brew-${option.id}`}
                         onClick={() => handleSelectBrew(option.id)}
-                        className={`p-5 text-left transition-colors min-h-[124px] flex flex-col justify-between ${
+                        className={`p-5 text-left rounded-[3px] transition-transform duration-100 min-h-[124px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -647,7 +646,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-form-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, beanForm: option.id }))}
-                        className={`p-6 text-left transition-colors min-h-[144px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[144px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -723,7 +722,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-flavour-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, flavour: option.id }))}
-                        className={`p-6 text-left transition-colors min-h-[144px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[144px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -770,7 +769,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-drink-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, drinkStyle: option.id }))}
-                        className={`p-6 text-left transition-colors min-h-[156px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[156px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -814,7 +813,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-adventure-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, adventure: option.id }))}
-                        className={`p-6 text-left transition-colors min-h-[172px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[172px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -864,7 +863,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-intent-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, intent: option.id }))}
-                        className={`p-6 text-left transition-colors min-h-[168px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[168px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -898,11 +897,11 @@ export default function QuizPage() {
                 onClick={handleBack}
                 disabled={step === 0}
                 data-testid="button-quiz-back"
-                className={`inline-flex min-h-[48px] items-center gap-2 px-5 text-[14px] font-bold transition-colors ${
-                  step === 0 ? 'opacity-35 cursor-not-allowed border border-current' : theme.backBtn
+                className={`inline-flex min-h-[48px] items-center px-5 font-stamp text-[13px] uppercase tracking-[.05em] rounded-[3px] border-2 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] ${
+                  step === 0 ? 'opacity-35 cursor-not-allowed border-current' : theme.backBtn
                 }`}
               >
-                <ArrowLeft size={16} /> Back
+                Back
               </button>
 
               <button
@@ -910,12 +909,11 @@ export default function QuizPage() {
                 onClick={handleNext}
                 disabled={!canProceed}
                 data-testid="button-quiz-next"
-                className={`inline-flex min-h-[48px] items-center gap-2 px-7 text-[14px] font-bold transition-colors ${
-                  canProceed ? theme.nextBtn : 'bg-black/30 text-white/65 cursor-not-allowed'
+                className={`inline-flex min-h-[48px] items-center px-7 font-stamp text-[13px] uppercase tracking-[.05em] rounded-[3px] border-2 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
+                  canProceed ? `${theme.nextBtn} shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]` : 'bg-black/30 text-white/65 border-black/30 cursor-not-allowed'
                 }`}
               >
                 {step === TOTAL_STEPS - 1 ? 'See my 3 matches' : 'Next'}
-                <ArrowRight size={16} />
               </button>
             </div>
           </div>
@@ -1032,13 +1030,15 @@ export default function QuizPage() {
                       Pair your matched coffee with a Cypher espresso machine delivered monthly — and after 12 monthly payments, the machine is yours to keep.
                     </p>
                   </div>
-                  <Link
+                  <StampButton
                     href={`/subscription?coffee=${encodeURIComponent(bestMatch.coffee.id)}`}
                     data-testid="link-join-club-preselected"
-                    className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 bg-black text-white px-6 text-[14px] font-bold hover:bg-[#334FB4] transition-colors whitespace-nowrap"
+                    tone="ink"
+                    size="lg"
+                    className="min-h-[52px] shrink-0 whitespace-nowrap"
                   >
-                    Join The Cypher Club <ArrowRight size={17} />
-                  </Link>
+                    Join The Cypher Club
+                  </StampButton>
                 </div>
               )}
 
