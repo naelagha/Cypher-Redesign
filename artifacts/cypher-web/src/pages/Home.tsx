@@ -4,6 +4,7 @@ import HeroSlider from '@/components/sections/HeroSlider';
 import RoastStrip from '@/components/sections/RoastStrip';
 import BestSellersSection from '@/components/sections/BestSellersSection';
 import ProductsSection from '@/components/sections/ProductsSection';
+import ExperienceSeals from '@/components/sections/ExperienceSeals';
 import TeaMatchaSection from '@/components/sections/TeaMatchaSection';
 import CapsulesMachinesSection from '@/components/sections/CapsulesMachinesSection';
 import FlavourSection from '@/components/sections/FlavourSection';
@@ -29,6 +30,7 @@ export default function Home() {
       <RoastStrip />
       <BestSellersSection />
       <ProductsSection />
+      <ExperienceSeals />
       <TeaMatchaSection />
       <CapsulesMachinesSection />
       <FlavourSection />

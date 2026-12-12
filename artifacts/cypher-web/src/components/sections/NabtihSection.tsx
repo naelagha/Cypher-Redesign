@@ -134,6 +134,16 @@ export default function NabtihSection() {
         </div>
       </div>
 
+      {/* Full-bleed Nabtih heritage line-pattern — real Cypher artwork */}
+      <div className="w-full overflow-hidden border-b-4 border-black bg-[#F4EBDB]">
+        <img
+          src="https://www.bycypher.com/cdn/shop/files/NABTIH_1.jpg?width=1900"
+          alt="Nabtih by Cypher — heritage pattern"
+          className="w-full h-[120px] sm:h-[150px] md:h-[180px] object-cover object-center"
+          loading="lazy"
+        />
+      </div>
+
       <div className="py-20 px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">

@@ -134,8 +134,19 @@ export default function SubscriptionPage() {
       <AnnouncementBar />
       <SiteHeader />
 
-      <section className="relative border-b border-black/20 bg-[#334FB4] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-11 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
+      <section className="relative overflow-hidden border-b border-black/20 bg-[#334FB4] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]">
+        {/* Faint Cypher harvest print behind the cobalt */}
+        <img
+          src="https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=1900"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.14] mix-blend-luminosity"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'linear-gradient(180deg, rgba(51,79,180,0.82) 0%, rgba(51,79,180,0.72) 50%, rgba(51,79,180,0.88) 100%)' }}
+        />
+        <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-11 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
           <div className="max-w-[700px]">
             <ArabicKicker ar="نادي سايفر" en="The Cypher Club" onColorBlock />
             <StampTag tone="gold">YOUR COFFEE CLUB / 12-MONTH OWNERSHIP</StampTag>
