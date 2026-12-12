@@ -19,7 +19,7 @@ import SeoStructuredData from '@/components/SeoStructuredData';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
+    <div className="cypher-print-home min-h-screen bg-white overflow-x-hidden">
       <SeoStructuredData />
       <AnnouncementBar />
       <SiteHeader />

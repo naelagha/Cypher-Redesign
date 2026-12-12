@@ -293,7 +293,7 @@ export default function ProductPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#F4EBDB] text-black">
+    <div className="cypher-print-product min-h-[100dvh] bg-[#F4EBDB] text-black">
       <SiteHeader />
       <main>
         <div className="border-b border-black/15 bg-[#FBF5EA] px-4 py-3 sm:px-7">

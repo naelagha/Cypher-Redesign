@@ -535,7 +535,7 @@ export default function QuizPage() {
   const bestMatch = recommendations[0];
 
   return (
-    <main className="min-h-[100dvh] overflow-x-hidden bg-[#F4EBDB] text-black flex flex-col">
+    <main className="cypher-print-quiz min-h-[100dvh] overflow-x-hidden bg-[#F4EBDB] text-black flex flex-col">
       <AnnouncementBar />
       <SiteHeader />
 
