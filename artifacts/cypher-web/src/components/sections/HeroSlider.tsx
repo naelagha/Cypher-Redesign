@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { StampTag } from '@/components/RoasterStamp';
+import { SparkleMark } from '@/components/PrintAccents';
 
 const slides = [
   {
@@ -40,12 +41,13 @@ const slides = [
 function RotatingStampBadge() {
   return (
     <div
-      className="w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] rounded-full bg-[#FBF5EA] border-2 border-black flex items-center justify-center select-none"
+      className="relative w-[104px] h-[104px] sm:w-[116px] sm:h-[116px] rounded-full bg-[#FBF5EA] border-2 border-black flex items-center justify-center select-none shadow-[2px_2px_0_rgba(0,0,0,0.22)]"
       aria-hidden="true"
     >
+      <div className="absolute inset-[4px] rounded-full border border-dashed border-black/35 pointer-events-none" />
       <svg
         viewBox="0 0 120 120"
-        className="w-[96px] h-[96px] sm:w-[108px] sm:h-[108px] animate-stamp-spin"
+        className="w-[94px] h-[94px] sm:w-[106px] sm:h-[106px] animate-stamp-spin"
       >
         <defs>
           <path
@@ -104,7 +106,10 @@ export default function HeroSlider() {
                   {slide.kicker}
                 </span>
               </div>
-              <StampTag tone={slide.badgeTone}>{slide.badgeText}</StampTag>
+              <div className="flex items-center gap-2">
+                <SparkleMark size={15} className="text-black" />
+                <StampTag tone={slide.badgeTone}>{slide.badgeText}</StampTag>
+              </div>
             </div>
 
             <h1 className="font-display text-[44px] sm:text-[56px] md:text-[64px] text-black leading-[0.98] uppercase mb-5">

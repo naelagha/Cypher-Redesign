@@ -6,6 +6,7 @@ import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
+import { BotanicalCoffeeBranch, ScallopEdge, SparkleMark } from '@/components/PrintAccents';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
 
 const SUBSCRIBE_URL = 'https://www.bycypher.com/collections/machines-coffee-subscription';
@@ -215,6 +216,7 @@ export default function SubscriptionPage() {
             </div>
           </div>
         </div>
+        <ScallopEdge fill="#F4EBDB" position="bottom" />
       </section>
 
       <section id="how-it-works" className="border-b border-black/15 bg-[#F4EBDB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
@@ -222,7 +224,11 @@ export default function SubscriptionPage() {
           <div className="grid gap-8 md:grid-cols-[.75fr_1.25fr] md:items-end">
             <div>
               <ArabicKicker ar="قهوة مختصة" en="Four simple steps" />
-              <h2 className="max-w-[480px] font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">How The Cypher Club works.</h2>
+              <div className="flex items-start gap-2.5">
+                <h2 className="max-w-[480px] font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">How The Cypher Club works.</h2>
+                <SparkleMark size={16} className="text-black mt-2 hidden sm:inline-block" />
+                <BotanicalCoffeeBranch className="w-8 h-9 text-[#334FB4]/80 mt-1 hidden sm:inline-block" />
+              </div>
             </div>
             <p className="max-w-[530px] text-[16px] leading-[1.7] text-[#45494B] md:justify-self-end">
               Your setup, your coffee, your schedule. And after a year, the machine is yours.

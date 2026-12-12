@@ -17,6 +17,12 @@ import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import { ArabicKicker, RoasterStamp, StampTag } from '@/components/RoasterStamp';
 import {
+  BotanicalCoffeeBranch,
+  PrintRosetteSeal,
+  ScallopEdge,
+  SparkleMark,
+} from '@/components/PrintAccents';
+import {
   CAPSULES_MACHINES_PRODUCTS,
   FREE_SHIPPING_THRESHOLD,
   formatDhs,
@@ -322,6 +328,13 @@ export default function ProductPage() {
               <div className="absolute bottom-5 left-5 z-10 hidden sm:block">
                 <RoasterStamp origin={coffee.origin} process={coffee.process} />
               </div>
+              <div className="absolute bottom-5 right-5 z-10 hidden sm:block">
+                <PrintRosetteSeal
+                  idSuffix={`product-${coffee.id}`}
+                  sizeClass="w-[86px] h-[86px] md:w-[96px] md:h-[96px]"
+                  centerLabel="CYP"
+                />
+              </div>
             </div>
             <div className="flex flex-col gap-3 border-t border-black/20 bg-[#FBF5EA]/90 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <span className="font-stamp text-[10px] uppercase tracking-[.1em]">A fresh bag, from Dubai</span>
@@ -471,7 +484,10 @@ export default function ProductPage() {
             <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
             <div>
               <ArabicKicker ar="مذاق" en="In the cup" />
-              <h2 className="text-[34px] leading-[.98] sm:text-[48px]">A LITTLE WILD.<br />A LOT OF CLARITY.</h2>
+              <div className="flex items-start gap-2.5">
+                <h2 className="text-[34px] leading-[.98] sm:text-[48px]">A LITTLE WILD.<br />A LOT OF CLARITY.</h2>
+                <BotanicalCoffeeBranch className="w-8 h-9 text-[#334FB4]/80 mt-1 hidden sm:inline-block" />
+              </div>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#45494B]">Tasting notes are a map, not a promise. Brew it your way and follow the details that stand out to you.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -524,7 +540,8 @@ export default function ProductPage() {
           </div>
         </section>
 
-        <section className="bg-[#334FB4] px-5 py-12 text-[#FBF5EA] sm:px-8 sm:py-16" data-testid="section-brew-guide">
+        <section className="relative bg-[#334FB4] px-5 py-12 text-[#FBF5EA] sm:px-8 sm:py-16" data-testid="section-brew-guide">
+          <ScallopEdge fill="#F4EBDB" position="top" />
           <div className="mx-auto max-w-[1240px]">
             <ArabicKicker ar="طريقة التحضير" en="Brew it your way" onColorBlock />
             <div className="grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
@@ -573,7 +590,10 @@ export default function ProductPage() {
           </div>
           <div className="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-16">
             <ArabicKicker ar={isGuji ? 'ኢትዮጵያ' : 'من المحمصة'} en="The origin" />
-            <h2 className="max-w-xl text-[34px] leading-[.98] sm:text-[48px]">{isGuji ? <>A LANDSCAPE THAT<br />LEAVES ITS MARK.</> : <>A COFFEE WITH<br />ITS OWN CHARACTER.</>}</h2>
+            <div className="flex items-start gap-2.5">
+              <h2 className="max-w-xl text-[34px] leading-[.98] sm:text-[48px]">{isGuji ? <>A LANDSCAPE THAT<br />LEAVES ITS MARK.</> : <>A COFFEE WITH<br />ITS OWN CHARACTER.</>}</h2>
+              <SparkleMark size={16} color="#FBF5EA" className="text-black mt-1.5 hidden sm:inline-block" />
+            </div>
             {isGuji ? (
               <>
                 <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-[#202223]">
@@ -663,7 +683,8 @@ export default function ProductPage() {
           </div>
         </section>
 
-        <section className="bg-[#00B18F] px-5 py-12 sm:px-8 sm:py-16" data-testid="section-subscription-cta">
+        <section className="relative bg-[#00B18F] px-5 py-12 sm:px-8 sm:py-16" data-testid="section-subscription-cta">
+          <ScallopEdge fill="#F4EBDB" position="top" />
           <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div>
               <ArabicKicker ar="كل شهر، على مزاجك" en="Coffee that keeps up" />

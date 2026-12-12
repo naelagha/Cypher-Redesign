@@ -1,6 +1,7 @@
 import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import CoffeeProductCard from '@/components/CoffeeProductCard';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { BotanicalCoffeeBranch, SparkleMark } from '@/components/PrintAccents';
 import { Award, Flame } from 'lucide-react';
 
 export default function BestSellersSection() {
@@ -16,9 +17,13 @@ export default function BestSellersSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <ArabicKicker ar="الأكثر مبيعاً" en="Most loved roasts & new harvests" />
-            <h2 className="font-display text-[36px] md:text-[46px] text-black uppercase leading-[1.02]">
-              Best Sellers &amp; Offers
-            </h2>
+            <div className="flex items-center gap-3">
+              <h2 className="font-display text-[36px] md:text-[46px] text-black uppercase leading-[1.02]">
+                Best Sellers &amp; Offers
+              </h2>
+              <SparkleMark size={16} className="text-black hidden sm:inline-block" />
+              <BotanicalCoffeeBranch className="w-8 h-9 text-[#334FB4]/80 hidden sm:inline-block" />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-[13px] text-[#45494B]">

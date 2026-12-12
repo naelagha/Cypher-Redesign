@@ -1,17 +1,23 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { ScallopEdge, SparkleMark } from '@/components/PrintAccents';
 
 export default function SubscriptionSection() {
   const [email, setEmail] = useState('');
 
   return (
-    <section className="py-20 px-6 md:px-12 bg-[#202223] border-y border-white/10">
+    <section className="relative py-20 px-6 md:px-12 bg-[#202223] border-y border-white/10">
+      <ScallopEdge fill="#F4EBDB" position="top" />
       <div className="max-w-[820px] mx-auto text-center">
         <ArabicKicker ar="الاشتراك الشهري" en="Roastery subscription" dark align="center" />
-        <h2 className="font-display text-[40px] md:text-[50px] text-[#FBF5EA] uppercase leading-[1.06] mb-4">
-          Fresh coffee, every week
-        </h2>
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <SparkleMark size={16} className="text-[#FBF5EA]/70 hidden sm:inline-block" />
+          <h2 className="font-display text-[40px] md:text-[50px] text-[#FBF5EA] uppercase leading-[1.06]">
+            Fresh coffee, every week
+          </h2>
+          <SparkleMark size={16} className="text-[#FBF5EA]/70 hidden sm:inline-block" />
+        </div>
         <p className="text-[16px] text-[#FBF5EA]/80 leading-[1.65] mb-3">
           Handpicked specialty roasts delivered to your door — tailored to your taste, delivered on your schedule.
         </p>

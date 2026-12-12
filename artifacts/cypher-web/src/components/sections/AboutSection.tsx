@@ -1,4 +1,5 @@
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
 
 const stats = [
   { num: '7+', label: 'Years of roasting' },
@@ -21,9 +22,12 @@ export default function AboutSection() {
 
         <div>
           <ArabicKicker ar="قصتنا" en="Our story" />
-          <h2 className="font-display text-[38px] md:text-[46px] text-black uppercase leading-[1.02] mb-5">
-            Brewing culture since 2017
-          </h2>
+          <div className="flex items-center gap-3 mb-5">
+            <h2 className="font-display text-[38px] md:text-[46px] text-black uppercase leading-[1.02]">
+              Brewing culture since 2017
+            </h2>
+            <BotanicalCoffeeBranch variant="sprig" className="w-12 h-6 text-[#334FB4]/80 hidden sm:inline-block" />
+          </div>
           <p className="text-[15px] text-[#45494B] leading-[1.7] mb-8">
             We started with one goal — to bring world-class specialty coffee to the UAE. Today, Cypher is more than a roastery. It&apos;s a community of coffee lovers, baristas, and explorers who believe every cup tells a story.
           </p>

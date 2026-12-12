@@ -314,78 +314,118 @@
   box-shadow: none !important;
 }
 
-/* Cypher print-craft layer: lightweight paper tooth, riso dots and poster framing. */
+/* Cypher print-craft layer: lightweight paper grain, 45-deg riso halftone, and poster framing. */
 .cypher-print-home,
 .cypher-print-product,
 .cypher-print-quiz,
 .cypher-subscription {
+  --cypher-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E");
   --cypher-paper-tooth:
-    radial-gradient(circle, rgba(35, 23, 18, 0.055) 0.45px, transparent 0.7px),
-    repeating-linear-gradient(9deg, transparent 0 3px, rgba(35, 23, 18, 0.012) 3px 4px);
-  --cypher-halftone: radial-gradient(circle, rgba(0, 0, 0, 0.105) 0.7px, transparent 0.9px);
-  --cypher-branch-engraving: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 52' fill='none' stroke='%23334FB4' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 49C22 35 21 21 12 7M21 38c-7 0-11-4-12-10 7-1 12 2 12 10ZM20 28c-6-1-9-5-9-11 6 0 10 4 9 11ZM22 44c7-1 11-5 12-11-7 0-11 4-12 11ZM20 19c3-6 7-9 12-9-1 6-5 10-12 9ZM14 13c-4-2-5-5-5-8 4 1 7 4 7 8Z'/%3E%3Ccircle cx='28' cy='24' r='2.6'/%3E%3Ccircle cx='29' cy='29' r='2.6'/%3E%3C/svg%3E");
+    var(--cypher-paper-grain),
+    radial-gradient(circle, rgba(35, 23, 18, 0.04) 0.45px, transparent 0.7px);
+  --cypher-halftone:
+    radial-gradient(circle, rgba(0, 0, 0, 0.095) 0.85px, transparent 1.05px),
+    radial-gradient(circle, rgba(0, 0, 0, 0.095) 0.85px, transparent 1.05px);
+  --cypher-halftone-dark:
+    radial-gradient(circle, rgba(251, 245, 234, 0.055) 0.8px, transparent 1px),
+    radial-gradient(circle, rgba(251, 245, 234, 0.055) 0.8px, transparent 1px);
 }
 
+/* Subtle uncoated paper stock texture on cream & paper panels; text stays crisp. */
 .cypher-print-product,
 .cypher-print-quiz,
-.cypher-subscription {
-  background-image: var(--cypher-paper-tooth);
-  background-size: 5px 5px, 11px 11px;
-  background-blend-mode: multiply;
-}
-
-/* A faint, repeatable paper surface on cream panels; no raster assets or text overlays. */
+.cypher-subscription,
 .cypher-print-home section:is([class~="bg-[#F4EBDB]"], [class~="bg-[#FBF5EA]"]),
 .cypher-print-home article:is([class~="bg-[#F4EBDB]"], [class~="bg-[#FBF5EA]"]),
+.cypher-print-home div[class~="bg-[#FBF5EA]"],
 .cypher-print-product section:is([class~="bg-[#F4EBDB]"], [class~="bg-[#FBF5EA]"]),
 .cypher-print-quiz section:is([class~="bg-[#F4EBDB]"], [class~="bg-[#FBF5EA]"]),
 .cypher-subscription section:is([class~="bg-[#F4EBDB]"], [class~="bg-[#FBF5EA]"]) {
   background-image: var(--cypher-paper-tooth);
-  background-size: 5px 5px, 11px 11px;
-  background-blend-mode: multiply;
+  background-size: 140px 140px, 6px 6px;
 }
 
-/* Halftone shading sits on selected ink blocks, not on controls or every card. */
+/* 45-degree staggered risograph halftone shading on saturated colour blocks. */
 .cypher-print-home > section:first-of-type > div > div:nth-child(2),
-.cypher-print-home section[class~="bg-[#202223]"],
+.cypher-print-home [data-testid^="card-product-"] div[class~="bg-[#334FB4]"],
+.cypher-print-home [data-testid^="card-product-"] div[class~="bg-[#00B18F]"],
+.cypher-print-home [data-testid^="card-product-"] div[style*="background-color"],
 .cypher-print-product [data-testid="product-purchase-area"] > div:first-child,
 .cypher-print-product [data-testid="section-brew-guide"],
-.cypher-print-product [data-testid="section-reviews"],
+.cypher-print-product [data-testid="section-origin-story"],
 .cypher-print-product [data-testid="section-subscription-cta"],
 .cypher-print-quiz section[data-testid^="quiz-step-"],
-.cypher-subscription > main > section:first-of-type,
-.cypher-subscription section[class~="bg-[#334FB4]"],
-.cypher-subscription section[class~="bg-[#202223]"] {
+.cypher-print-quiz section[class~="bg-[#334FB4]"],
+.cypher-subscription > section:first-of-type,
+.cypher-subscription section[class~="bg-[#334FB4]"] {
   background-image: var(--cypher-halftone);
-  background-size: 7px 7px;
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
   background-blend-mode: multiply;
 }
 
-/* Poster registration on a few headline moments; body and control text stay crisp. */
-.cypher-print-home > section:first-of-type h1,
-.cypher-print-product [data-testid="product-purchase-area"] h1,
-.cypher-subscription > main > section:first-of-type h1 {
-  text-shadow: 1.5px 1.5px 0 rgba(226, 58, 46, 0.3);
+/* Subtle warm-ink halftone on dark charcoal poster bands. */
+.cypher-print-home section[class~="bg-[#202223]"],
+.cypher-print-product [data-testid="section-reviews"],
+.cypher-subscription section[class~="bg-[#202223]"] {
+  background-image: var(--cypher-halftone-dark);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
 }
 
+/* Selective silk-screen mis-registration echo on key hero headlines only. */
+.cypher-print-home > section:first-of-type h1 {
+  text-shadow: 2px 2px 0 rgba(0, 177, 143, 0.36), 3.5px 3.5px 0 rgba(226, 58, 46, 0.2);
+}
+
+.cypher-print-product [data-testid="product-purchase-area"] h1 {
+  text-shadow: 2px 2px 0 rgba(51, 79, 180, 0.25);
+}
+
+.cypher-subscription > section:first-of-type h1 {
+  text-shadow: 2.5px 2.5px 0 rgba(0, 0, 0, 0.36);
+}
+
+/* Double-line arched engraving frame echoing Cypher's coffee bag artwork. */
 .cypher-print-home > section:first-of-type > div > div:nth-child(2) {
   isolation: isolate;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3), inset 0 0 0 5px rgba(251, 245, 234, 0.1), inset 0 0 0 6px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28), inset 0 0 0 5px rgba(251, 245, 234, 0.12), inset 0 0 0 6px rgba(0, 0, 0, 0.2);
 }
 
 .cypher-print-home > section:first-of-type > div > div:nth-child(2)::before {
   content: "";
   position: absolute;
-  inset: 13% 24% 11%;
-  border: 1px solid rgba(0, 0, 0, 0.22);
-  border-radius: 50% 50% 2px 2px / 26% 26% 2px 2px;
+  inset: 11% 20% 9%;
+  border: 1.5px solid rgba(0, 0, 0, 0.26);
+  border-radius: 50% 50% 4px 4px / 28% 28% 4px 4px;
   pointer-events: none;
   z-index: 1;
 }
 
-/* Ticket perforations replace selected plain section hairlines. */
+.cypher-print-home > section:first-of-type > div > div:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  inset: calc(11% + 5px) calc(20% + 5px) calc(9% + 5px);
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  border-radius: 50% 50% 2px 2px / 28% 28% 2px 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cypher-print-product [data-testid="product-purchase-area"] > div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 10% 14% 16%;
+  border: 1.5px solid rgba(0, 0, 0, 0.22);
+  border-radius: 50% 50% 4px 4px / 26% 26% 4px 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ticket-perforation dashed edges replace plain hairline section dividers. */
 .cypher-print-home section[class~="border-b"],
 .cypher-print-home section[class~="border-y"],
+.cypher-print-home div[class~="border-b"],
 .cypher-print-product section[class~="border-b"],
 .cypher-print-product section[class~="border-y"],
 .cypher-print-quiz section[class~="border-b"],
@@ -394,69 +434,28 @@
   border-bottom-style: dashed;
 }
 
-/* A quiet double-ink frame around featured cards and the key product panels. */
+.cypher-print-home section[class~="border-y"],
+.cypher-print-home section[class~="border-t"],
+.cypher-print-product section[class~="border-y"],
+.cypher-subscription section[class~="border-y"] {
+  border-top-style: dashed;
+}
+
+/* Crisp double-rule poster frame on key cards and featured panels. */
 .cypher-print-home #best-sellers article,
 .cypher-print-home [data-testid^="collection-tile-"],
+.cypher-print-home #roi-calculator > div > div:last-child > div:first-child,
 .cypher-print-quiz [data-testid^="card-quiz-result-"],
 .cypher-print-product [data-testid="section-qr-demo"] > div,
-.cypher-subscription #how-it-works article {
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 0 0 4px rgba(0, 0, 0, 0.035);
-}
-
-/* Botanical engraving and gold registration sparkles mark selected section titles. */
-.cypher-print-home #best-sellers h2::before,
-.cypher-print-home #shop-coffee h2::before,
-.cypher-print-product [data-testid="section-tasting-notes"] h2::before,
-.cypher-print-product [data-testid="section-origin-story"] h2::before,
-.cypher-subscription #how-it-works h2::before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  right: -49px;
-  width: 34px;
-  height: 42px;
-  background: var(--cypher-branch-engraving) center / contain no-repeat;
-  opacity: 0.78;
-  pointer-events: none;
-}
-
-.cypher-print-home #best-sellers h2,
-.cypher-print-home #shop-coffee h2,
-.cypher-print-product [data-testid="section-tasting-notes"] h2,
-.cypher-print-product [data-testid="section-origin-story"] h2,
-.cypher-subscription #how-it-works h2 {
-  position: relative;
-}
-
-.cypher-print-home #best-sellers h2::after,
-.cypher-print-home #shop-coffee h2::after,
-.cypher-print-product [data-testid="section-tasting-notes"] h2::after,
-.cypher-print-product [data-testid="section-origin-story"] h2::after,
-.cypher-subscription #how-it-works h2::after {
-  content: "✦";
-  position: absolute;
-  top: -8px;
-  right: -17px;
-  color: #b77900;
-  font-family: "Assistant", sans-serif;
-  font-size: 16px;
-  line-height: 1;
+.cypher-subscription #choose-plan aside {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+    inset 0 0 0 4px rgba(251, 245, 234, 0.65),
+    inset 0 0 0 5px rgba(0, 0, 0, 0.11);
 }
 
 .animate-stamp-spin {
-  filter: drop-shadow(1px 1px 0 rgba(226, 58, 46, 0.28));
-}
-
-@media (max-width: 640px) {
-  .cypher-print-home #best-sellers h2::before,
-  .cypher-print-home #shop-coffee h2::before,
-  .cypher-print-product [data-testid="section-tasting-notes"] h2::before,
-  .cypher-print-product [data-testid="section-origin-story"] h2::before,
-  .cypher-subscription #how-it-works h2::before {
-    right: -31px;
-    width: 24px;
-    height: 32px;
-  }
+  filter: drop-shadow(1px 1px 0 rgba(226, 58, 46, 0.25));
 }
 
 @media (prefers-reduced-motion: reduce) {
