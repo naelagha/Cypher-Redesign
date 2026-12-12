@@ -7,9 +7,21 @@ export default function SubscriptionSection() {
   const [email, setEmail] = useState('');
 
   return (
-    <section className="relative py-20 px-6 md:px-12 bg-[#202223] border-y border-white/10">
+    <section className="relative py-20 px-6 md:px-12 bg-[#202223] border-y border-white/10 overflow-hidden">
+      {/* Full-bleed Cypher harvest mural behind a dark scrim */}
+      <img
+        src="https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=1900"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+        loading="lazy"
+      />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'linear-gradient(180deg, rgba(23,24,25,0.86) 0%, rgba(23,24,25,0.74) 45%, rgba(23,24,25,0.9) 100%)' }}
+      />
       <ScallopEdge fill="#F4EBDB" position="top" />
-      <div className="max-w-[820px] mx-auto text-center">
+      <div className="relative z-10 max-w-[820px] mx-auto text-center">
         <ArabicKicker ar="الاشتراك الشهري" en="Roastery subscription" dark align="center" />
         <div className="flex items-center justify-center gap-3 mb-4">
           <SparkleMark size={16} className="text-[#FBF5EA]/70 hidden sm:inline-block" />

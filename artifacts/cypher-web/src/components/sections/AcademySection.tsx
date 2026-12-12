@@ -12,13 +12,15 @@ export default function AcademySection() {
   return (
     <section id="academy" className="bg-[#202223] border-b border-white/10">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2">
-        <div className="relative overflow-hidden min-h-[480px]">
+        <div className="relative overflow-hidden min-h-[480px] bg-[#E9C78B]">
           <img
-            src="https://www.bycypher.com/cdn/shop/files/Untitled-1-01_934fb07e-d20e-4f74-ae60-133d7410dc0d.png?v=1629291791"
-            alt="Cypher Academy"
+            src="https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=1400"
+            alt="Cypher Academy — hand-brew class, screen-print illustration"
             className="w-full h-full object-cover object-center absolute inset-0"
             style={{ minHeight: 480 }}
+            loading="lazy"
           />
+          <div className="absolute inset-0 pointer-events-none mix-blend-multiply opacity-[0.12] bg-[radial-gradient(circle_at_center,transparent_55%,#000_100%)]" />
         </div>
 
         <div className="bg-[#202223] px-8 py-16 flex flex-col justify-center md:px-14">
