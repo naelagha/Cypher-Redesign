@@ -10,6 +10,7 @@ import CapsulesMachinesSection from '@/components/sections/CapsulesMachinesSecti
 import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
 import AcademySection from '@/components/sections/AcademySection';
+import BrewGuidesSection from '@/components/sections/BrewGuidesSection';
 import NabtihSection from '@/components/sections/NabtihSection';
 import MerchSection from '@/components/sections/MerchSection';
 import AboutSection from '@/components/sections/AboutSection';
@@ -38,6 +39,7 @@ export default function Home() {
       <SubscriptionSection />
       <ROICalculatorSection />
       <AcademySection />
+      <BrewGuidesSection />
       <MerchSection />
       <AboutSection />
 
