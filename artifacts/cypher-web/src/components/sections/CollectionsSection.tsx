@@ -20,7 +20,7 @@ const collections = [
     priceFrom: 72,
     href: '#tea-matcha',
     accent: '#334FB4',
-    img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80',
+    img: 'https://www.bycypher.com/cdn/shop/files/40G_KEWEL_MATCHA_FRONTVIEW_1.png?width=600',
   },
   {
     id: 3,
