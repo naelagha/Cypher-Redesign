@@ -142,7 +142,7 @@ function ROICard({ result }: { result: ROIResult }) {
         border: '1px solid rgba(255,255,255,0.1)',
         borderRadius: 24,
         padding: '36px 40px',
-        fontFamily: "'Space Grotesk', system-ui, sans-serif",
+        fontFamily: "'Assistant', sans-serif",
         position: 'relative',
         overflow: 'hidden',
       }}

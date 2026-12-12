@@ -1039,13 +1039,13 @@ function Year1ValueTab({
             <CartesianGrid strokeDasharray="3 3" stroke="#0D0D0D10" />
             <XAxis
               dataKey="month"
-              tick={{ fill: '#888', fontSize: 11, fontFamily: 'Space Grotesk' }}
+              tick={{ fill: '#6B6B6B', fontSize: 12, fontFamily: 'Assistant' }}
               tickLine={false}
               axisLine={{ stroke: '#0D0D0D10' }}
-              label={{ value: 'Month', position: 'insideBottom', offset: -2, fill: '#888', fontSize: 11 }}
+              label={{ value: 'Month', position: 'insideBottom', offset: -2, fill: '#6B6B6B', fontSize: 12, fontFamily: 'Assistant' }}
             />
             <YAxis
-              tick={{ fill: '#888', fontSize: 11, fontFamily: 'Space Grotesk' }}
+              tick={{ fill: '#6B6B6B', fontSize: 12, fontFamily: 'Assistant' }}
               tickLine={false}
               axisLine={false}
               tickFormatter={v => `${(v / 1000).toFixed(0)}k`}
@@ -1053,15 +1053,15 @@ function Year1ValueTab({
             />
             <Tooltip content={<ChartTooltip crossoverMonth={crossoverMonth} />} />
             <Legend
-              wrapperStyle={{ fontFamily: 'Space Grotesk', fontSize: '11px', color: '#6B6860', paddingTop: '16px' }}
+              wrapperStyle={{ fontFamily: 'Assistant', fontSize: '12px', color: '#555', paddingTop: '16px' }}
             />
             {crossoverMonth !== null && crossoverMonth <= viewMonths && (
               <ReferenceLine
                 x={crossoverMonth}
-                stroke="#00B18F"
+                stroke="#007A62"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
-                label={{ value: `↑ M${crossoverMonth}`, position: 'top', fill: '#00B18F', fontSize: 11, fontFamily: 'Space Grotesk' }}
+                label={{ value: `↑ M${crossoverMonth}`, position: 'top', fill: '#007A62', fontSize: 12, fontFamily: 'Assistant' }}
               />
             )}
             <Line
@@ -1187,7 +1187,7 @@ export default function ROICalculatorHub() {
           <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#007A62] mb-4">
             Your Investment. Your Returns.
           </p>
-          <h2 className="font-serif text-[44px] md:text-[56px] font-semibold text-[#0D0D0D] leading-tight mb-4">
+          <h2 className="font-serif text-[44px] md:text-[56px] font-bold text-[#0D0D0D] leading-tight mb-4">
             The ROI <em className="text-[#8A6828] italic">Hub</em>
           </h2>
           <p className="font-sans text-[16px] text-[#555] max-w-[560px] mx-auto leading-[1.7]">

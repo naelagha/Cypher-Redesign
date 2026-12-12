@@ -26,7 +26,7 @@ export default function CollectionsSection() {
     <section className="bg-white py-20 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex items-center mb-8">
-          <h2 className="font-serif text-[40px] font-semibold text-[#0D0D0D]">
+          <h2 className="font-serif text-[40px] font-bold text-[#0D0D0D]">
             Shop by <em className="text-[#8A6828] italic">Collection</em>
           </h2>
         </div>

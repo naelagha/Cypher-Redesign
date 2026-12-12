@@ -21,7 +21,7 @@ export default function NabtihSection() {
           <p className="text-[12px] font-bold tracking-[.12em] uppercase text-[#7A5E2E] mb-4">
             Nabtih by Cypher
           </p>
-          <h2 className="font-serif text-[48px] font-semibold text-[#0D0D0D] leading-[1.1] mb-5">
+          <h2 className="font-serif text-[48px] font-bold text-[#0D0D0D] leading-[1.1] mb-5">
             From Farm<br />to <em className="text-[#8A6828] italic">Your Table</em>
           </h2>
           <p className="text-[15px] text-[#555] leading-[1.7] mb-8">

@@ -142,7 +142,7 @@ export default function ROICalculatorSection() {
           <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#007A62] mb-4">
             Your Coffee. Your Savings.
           </p>
-          <h2 className="font-serif text-[44px] md:text-[56px] font-semibold text-[#0D0D0D] leading-tight mb-4">
+          <h2 className="font-serif text-[44px] md:text-[56px] font-bold text-[#0D0D0D] leading-tight mb-4">
             Calculate Your <em className="text-[#8A6828] italic">ROI</em>
           </h2>
           <p className="font-sans text-[16px] text-[#555] max-w-[520px] mx-auto leading-[1.7]">

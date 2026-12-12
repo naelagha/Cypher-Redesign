@@ -145,7 +145,7 @@ export default function SubscriptionPage() {
           <p className="font-space text-[12px] font-bold tracking-[.16em] uppercase text-[#00B18F] mb-6">
             Subscription &amp; Machines
           </p>
-          <h1 className="font-serif text-[52px] md:text-[72px] font-semibold text-white leading-[1.05] mb-6">
+          <h1 className="font-serif text-[52px] md:text-[72px] font-extrabold text-white leading-[1.05] mb-6">
             Your café,<br />
             <em className="text-[#C8A96E] italic">delivered.</em>
           </h1>
@@ -193,7 +193,7 @@ export default function SubscriptionPage() {
             <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#00B18F] mb-3">
               Everything included
             </p>
-            <h2 className="font-serif text-[40px] md:text-[52px] font-semibold text-white">
+            <h2 className="font-serif text-[40px] md:text-[52px] font-bold text-white">
               One flat monthly price
             </h2>
           </div>
@@ -221,7 +221,7 @@ export default function SubscriptionPage() {
             <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#00B18F] mb-3">
               Pricing
             </p>
-            <h2 className="font-serif text-[40px] md:text-[52px] font-semibold text-white leading-tight mb-4">
+            <h2 className="font-serif text-[40px] md:text-[52px] font-bold text-white leading-tight mb-4">
               Choose your <em className="text-[#C8A96E] italic">plan</em>
             </h2>
             <p className="font-sans text-[16px] text-[#B8B4AE] max-w-[480px] mx-auto leading-[1.7]">
@@ -309,7 +309,7 @@ export default function SubscriptionPage() {
             <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#00B18F] mb-3">
               The Machines
             </p>
-            <h2 className="font-serif text-[40px] md:text-[52px] font-semibold text-white leading-tight">
+            <h2 className="font-serif text-[40px] md:text-[52px] font-bold text-white leading-tight">
               JL05 vs <em className="text-[#C8A96E] italic">JL10</em>
             </h2>
           </div>
@@ -420,7 +420,7 @@ export default function SubscriptionPage() {
         <div className="max-w-[720px] mx-auto">
           <div className="text-center mb-12">
             <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#00B18F] mb-3">FAQ</p>
-            <h2 className="font-serif text-[40px] font-semibold text-white">Questions answered</h2>
+            <h2 className="font-serif text-[40px] font-bold text-white">Questions answered</h2>
           </div>
           <div className="flex flex-col gap-3">
             {FAQ.map(item => (
@@ -439,7 +439,7 @@ export default function SubscriptionPage() {
           <p className="font-space text-[12px] font-bold tracking-[.14em] uppercase text-[#00B18F] mb-4">
             Ready to start?
           </p>
-          <h2 className="font-serif text-[44px] md:text-[56px] font-semibold text-white leading-tight mb-4">
+          <h2 className="font-serif text-[44px] md:text-[56px] font-bold text-white leading-tight mb-4">
             Your first cup is<br />
             <em className="text-[#C8A96E] italic">waiting.</em>
           </h2>

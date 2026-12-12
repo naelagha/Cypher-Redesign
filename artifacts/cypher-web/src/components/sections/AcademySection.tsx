@@ -24,7 +24,7 @@ export default function AcademySection() {
           <p className="text-[12px] font-bold tracking-[.12em] uppercase text-[#00B18F] mb-4">
             Cypher Academy
           </p>
-          <h2 className="font-serif text-[52px] font-semibold text-white leading-[1.1] mb-5">
+          <h2 className="font-serif text-[52px] font-bold text-white leading-[1.1] mb-5">
             Master<br />the <em className="text-[#C8A96E] italic">Craft</em>
           </h2>
           <p className="text-[15px] text-[#C4C0BA] leading-[1.7] mb-8">

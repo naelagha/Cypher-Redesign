@@ -61,7 +61,7 @@ export default function ProductsSection() {
     <section className="bg-white py-20 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-          <h2 className="font-serif text-[40px] font-semibold text-[#0D0D0D]">
+          <h2 className="font-serif text-[40px] font-bold text-[#0D0D0D]">
             Shop <em className="text-[#8A6828] italic">Coffee Beans</em>
           </h2>
           <a href="#" className="font-sans text-[13px] font-semibold tracking-[.06em] text-[#007A62] hover:text-[#231712] uppercase">

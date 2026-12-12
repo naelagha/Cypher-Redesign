@@ -12,7 +12,7 @@ export default function SubscriptionSection() {
         <p className="text-[12px] font-bold tracking-[.12em] uppercase text-[#00B18F] mb-4">
           Never Run Out
         </p>
-        <h2 className="font-serif text-[48px] font-semibold text-white mb-4">
+        <h2 className="font-serif text-[48px] font-bold text-white mb-4">
           Fresh Coffee,<br /><em className="text-[#C8A96E] italic">Every Week</em>
         </h2>
         <p className="text-[16px] text-[#C8C4BE] leading-[1.6] mb-4">

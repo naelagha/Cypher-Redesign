@@ -44,7 +44,7 @@ export default function FlavourSection() {
     <section className="bg-[#0D0D0D] py-20 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex items-baseline gap-4 mb-10">
-          <h2 className="font-serif text-[42px] font-semibold text-white">
+          <h2 className="font-serif text-[42px] font-bold text-white">
             Know Your <em className="text-[#C8A96E] italic">Flavour</em>
           </h2>
           <a href="#" className="ml-auto font-sans text-[13px] font-semibold tracking-[.06em] text-[#00B18F] hover:text-[#00C9A2] uppercase shrink-0">

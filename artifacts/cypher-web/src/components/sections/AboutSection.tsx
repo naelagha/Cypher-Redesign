@@ -21,7 +21,7 @@ export default function AboutSection() {
           <p className="text-[12px] font-bold tracking-[.12em] uppercase text-[#007A62] mb-4">
             Our Story
           </p>
-          <h2 className="font-serif text-[44px] font-semibold text-[#0D0D0D] leading-[1.1] mb-5">
+          <h2 className="font-serif text-[44px] font-bold text-[#0D0D0D] leading-[1.1] mb-5">
             Brewing <em className="text-[#8A6828] italic">Culture</em><br />Since 2017
           </h2>
           <p className="text-[15px] text-[#555] leading-[1.7] mb-8">
