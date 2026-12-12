@@ -275,7 +275,7 @@ export const CAPSULES_MACHINES_PRODUCTS: SimpleProduct[] = [
     name: 'Specialty Espresso Capsules',
     category: 'capsules-machines',
     subCategory: 'Nespresso® Compatible · 10 Pods',
-    img: 'https://www.bycypher.com/cdn/shop/files/HOUSEBLEND-3BROZ.png',
+    img: 'https://www.bycypher.com/cdn/shop/files/CAPSULE-BLACKSAVANNAH.png?width=600',
     price: 37,
     rating: 4.8,
     reviewCount: 184,
