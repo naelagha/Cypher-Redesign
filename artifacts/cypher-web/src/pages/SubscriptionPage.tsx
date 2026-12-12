@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowDown, ArrowRight, Check, ChevronDown, Coffee, Package, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Coffee, Package, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
+import { StampButton } from '@/components/StampButton';
 import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
@@ -163,19 +164,15 @@ export default function SubscriptionPage() {
               <span className="font-stamp text-[11px] text-white/75">CANCEL ANYTIME · SEE TERMS</span>
             </div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#choose-plan"
-                data-testid="link-hero-choose-plan"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 bg-[#00B18F] px-6 text-[14px] font-bold text-black transition-colors hover:bg-[#00B18F]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                Build my plan <ArrowRight size={17} />
-              </a>
+              <StampButton href="#choose-plan" data-testid="link-hero-choose-plan" tone="green" className="min-h-[50px]">
+                Build my plan
+              </StampButton>
               <a
                 href="#how-it-works"
                 data-testid="link-how-it-works"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 border border-white/55 px-6 text-[14px] font-bold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-[50px] items-center justify-center px-6 font-stamp text-[13px] uppercase tracking-[.05em] rounded-[3px] border-2 border-white bg-transparent text-white transition-transform duration-100 hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                How it works <ArrowDown size={16} />
+                How it works
               </a>
             </div>
             <div className="mt-11 grid max-w-[550px] grid-cols-3 border-t border-white/25 pt-5">
@@ -217,7 +214,7 @@ export default function SubscriptionPage() {
                   <span className="font-stamp text-[10px] uppercase text-[#45494B]">Your selected plan</span>
                   <div className="font-display text-[25px] leading-tight sm:text-[30px]">{money(selectedPrice)} / mo</div>
                 </div>
-                <a href="#choose-plan" aria-label="Choose a subscription plan" className="flex h-11 w-11 shrink-0 items-center justify-center bg-black text-white transition-colors hover:bg-[#334FB4]">
+                <a href="#choose-plan" aria-label="Choose a subscription plan" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border-2 border-black bg-black text-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform duration-100 hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
                   <ArrowRight size={19} />
                 </a>
               </div>
@@ -292,8 +289,8 @@ export default function SubscriptionPage() {
               <h2 className="font-display text-[39px] uppercase leading-none sm:text-[52px]">Pick your machine. Pick your coffee.</h2>
               <p className="mt-4 max-w-[560px] text-[15px] leading-[1.65] text-[#45494B]">Two simple choices. Your monthly total updates as you build your club plan.</p>
             </div>
-            <a href="#perks" className="inline-flex items-center gap-2 text-[13px] font-bold underline decoration-black/30 underline-offset-4 hover:decoration-black">
-              Explore club perks <ArrowDown size={15} />
+            <a href="#perks" className="inline-flex items-center font-stamp text-[12px] uppercase tracking-[.04em] underline decoration-2 decoration-black/40 underline-offset-4 hover:decoration-black">
+              Explore club perks
             </a>
           </div>
 
@@ -313,7 +310,7 @@ export default function SubscriptionPage() {
                       aria-pressed={active}
                       data-testid={`button-select-machine-${machine.id.toLowerCase()}`}
                       onClick={() => setMachineId(machine.id)}
-                      className={`text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-2 border-black bg-[#00B18F] p-[17px]' : 'border border-black/25 bg-[#F4EBDB] p-[18px] hover:border-black'}`}
+                      className={`rounded-[3px] p-[17px] text-left transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-2 border-black bg-[#00B18F] translate-x-[2px] translate-y-[2px]' : 'border-2 border-black bg-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
@@ -349,7 +346,7 @@ export default function SubscriptionPage() {
                       aria-pressed={active}
                       data-testid={`button-select-tier-${tier.grams}g`}
                       onClick={() => setCoffeeGrams(tier.grams)}
-                      className={`relative min-h-[160px] border p-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-black bg-[#00B18F] text-black' : 'border-black/20 bg-[#F4EBDB] hover:border-black'}`}
+                      className={`relative min-h-[160px] rounded-[3px] border-2 p-5 text-left transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-black bg-[#00B18F] text-black translate-x-[2px] translate-y-[2px]' : 'border-black bg-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
                     >
                       {tier.grams === 2000 && <span className="absolute right-0 top-0 border-b border-l border-black bg-[#F6B50B] px-2 py-1 font-stamp text-[9px] font-bold uppercase tracking-[.04em]">Club favourite</span>}
                       <span className="font-stamp text-[10px] uppercase tracking-[.08em]">{tier.cups}</span>
@@ -402,15 +399,16 @@ export default function SubscriptionPage() {
                     </li>
                   ))}
                 </ul>
-                <a
+                <StampButton
                   href={SUBSCRIBE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  external
                   data-testid="link-subscribe-selected-plan"
-                  className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-2 bg-black px-4 text-[14px] font-bold text-white transition-colors hover:bg-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  tone="ink"
+                  block
+                  className="mt-6 min-h-[50px]"
                 >
-                  Continue with this plan <ArrowRight size={17} />
-                </a>
+                  Continue with this plan
+                </StampButton>
                 <p className="mt-3 text-center text-[11px] leading-[1.5] text-[#45494B]">Machine included · Yours after 12 months · Cancel anytime (see terms).</p>
               </div>
             </aside>
@@ -480,13 +478,9 @@ export default function SubscriptionPage() {
             <p className="mt-5 max-w-[620px] text-[16px] leading-[1.65] text-white/85">Choose your machine and coffee. We’ll roast it fresh, deliver it on your schedule, and help you make it yours.</p>
             <p className="mt-4 font-stamp text-[10px] uppercase tracking-[.07em] text-white/75">12 MONTHLY PAYMENTS · MACHINE YOURS · NO BALLOON PAYMENT</p>
           </div>
-          <a
-            href="#choose-plan"
-            data-testid="link-final-choose-plan"
-            className="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap bg-[#00B18F] px-6 text-[14px] font-bold text-black transition-colors hover:bg-[#00B18F]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            Join The Cypher Club <ArrowRight size={17} />
-          </a>
+          <StampButton href="#choose-plan" data-testid="link-final-choose-plan" tone="green" size="lg" className="min-h-[52px] whitespace-nowrap">
+            Join The Cypher Club
+          </StampButton>
         </div>
       </section>
 

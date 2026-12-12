@@ -3,6 +3,7 @@ import { X, Plus, Minus, Trash2, ShoppingBag, Truck, ShieldCheck, CheckCircle2 }
 import { useCart } from '@/context/CartContext';
 import { formatDhs, FREE_SHIPPING_THRESHOLD } from '@/lib/catalog';
 import { StampTag } from '@/components/RoasterStamp';
+import { StampButton } from '@/components/StampButton';
 
 export default function CartDrawer() {
   const {
@@ -106,12 +107,9 @@ export default function CartDrawer() {
               <p className="text-[14px] text-[#45494B] mb-6 max-w-[260px]">
                 Add freshly roasted specialty beans, teas, capsules, or Nabtih pantry goods to get started.
               </p>
-              <button
-                onClick={closeCart}
-                className="bg-black text-white text-[13px] font-semibold px-6 py-3 rounded-[4px] hover:bg-[#202223] transition-colors"
-              >
+              <StampButton as="button" onClick={closeCart} tone="ink" size="md">
                 Explore best sellers
-              </button>
+              </StampButton>
             </div>
           ) : (
             <div className="flex flex-col divide-y divide-black/10">
@@ -151,7 +149,7 @@ export default function CartDrawer() {
                       </div>
                     )}
                     <div className="flex items-center justify-between mt-3">
-                      <div className="inline-flex items-center border border-black/20 rounded-[4px] overflow-hidden bg-[#FBF5EA]">
+                      <div className="inline-flex items-center border-2 border-black rounded-[3px] overflow-hidden bg-[#FBF5EA]">
                         <button
                           onClick={() => updateQuantity(item.key, -1)}
                           aria-label="Decrease quantity"
@@ -210,13 +208,9 @@ export default function CartDrawer() {
               </div>
             )}
 
-            <button
-              onClick={() => setCheckoutNotice(true)}
-              className="w-full bg-black hover:bg-[#202223] text-white text-[14px] font-semibold py-3.5 rounded-[3px] transition-colors"
-              data-testid="button-checkout"
-            >
+            <StampButton as="button" onClick={() => setCheckoutNotice(true)} tone="ink" size="lg" block data-testid="button-checkout">
               Checkout · {formatDhs(subtotal)}
-            </button>
+            </StampButton>
 
             <div className="mt-3.5 flex items-center justify-center gap-3 text-[12px] text-[#45494B] flex-wrap">
               <span className="inline-flex items-center gap-1.5">

@@ -134,7 +134,7 @@ function MethodGear({ method }: { method: BrewKey }) {
           variantLabel: item.options?.[0] ?? item.subCategory,
           category: item.category,
         })}
-        className="min-h-11 border border-black bg-black px-3 text-xs font-bold text-[#FBF5EA] transition-colors hover:bg-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2"
+        className="min-h-11 rounded-[3px] border-2 border-black bg-black px-3 font-stamp text-xs uppercase tracking-[.03em] text-[#F4EBDB] shadow-[2px_2px_0_rgba(0,0,0,0.9)] transition-transform duration-100 hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2"
       >
         Quick add
       </button>

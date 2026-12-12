@@ -3,6 +3,7 @@ import { Search, User, ShoppingBag, Menu, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { useCart } from '@/context/CartContext';
 import { COFFEE_PRODUCTS, formatDhs } from '@/lib/catalog';
+import { StampButton } from '@/components/StampButton';
 
 export default function SiteHeader() {
   const { totalItems, openCart, addItem } = useCart();
@@ -82,7 +83,7 @@ export default function SiteHeader() {
                             category: 'coffee',
                           })
                         }
-                        className="w-full bg-black text-white border-none rounded-[3px] text-[11.5px] font-semibold py-1.5 px-2.5 transition-colors hover:bg-[#202223]"
+                        className="w-full bg-black text-[#F4EBDB] border-2 border-black rounded-[3px] font-stamp text-[11px] uppercase tracking-[.03em] py-1.5 px-2.5 transition-transform duration-100 hover:-translate-y-[1px] active:translate-x-[1px] active:translate-y-[1px]"
                       >
                         Add to cart
                       </button>
@@ -142,23 +143,20 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">
-          <Link
-            href="/subscription"
-            className="hidden sm:inline-block bg-black text-white rounded-[3px] text-[13px] font-semibold px-4 md:px-5 py-2.5 transition-colors hover:bg-[#202223]"
-          >
+          <StampButton href="/subscription" tone="ink" size="sm" className="hidden sm:inline-flex">
             Join The Club
-          </Link>
+          </StampButton>
           <button
             type="button"
             aria-label="Search"
-            className="hidden sm:inline-flex p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="hidden sm:inline-flex p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             <Search size={18} strokeWidth={1.75} />
           </button>
           <button
             type="button"
             aria-label="Account"
-            className="hidden sm:inline-flex p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="hidden sm:inline-flex p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             <User size={18} strokeWidth={1.75} />
           </button>
@@ -167,13 +165,13 @@ export default function SiteHeader() {
             onClick={openCart}
             aria-label={`Open cart (${totalItems} items)`}
             data-testid="button-open-cart"
-            className="relative p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="relative p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             <ShoppingBag size={19} strokeWidth={1.75} />
             {totalItems > 0 && (
               <span
                 data-testid="cart-badge-count"
-                className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-[4px] bg-[#00B18F] border border-black/20 text-black font-stamp text-[10.5px] font-bold flex items-center justify-center tabular-nums"
+                className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-[3px] bg-[#00B18F] border-2 border-black text-black font-stamp text-[10.5px] font-bold flex items-center justify-center tabular-nums"
               >
                 {totalItems}
               </span>
@@ -183,7 +181,7 @@ export default function SiteHeader() {
             type="button"
             onClick={() => setMobileMenuOpen(o => !o)}
             aria-label="Toggle menu"
-            className="lg:hidden p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="lg:hidden p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             {mobileMenuOpen ? <X size={19} strokeWidth={1.75} /> : <Menu size={19} strokeWidth={1.75} />}
           </button>
@@ -223,13 +221,9 @@ export default function SiteHeader() {
               </a>
             )
           )}
-          <Link
-            href="/subscription"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 bg-black text-white text-center rounded-[3px] text-[14px] font-semibold py-3"
-          >
+          <StampButton href="/subscription" onClick={() => setMobileMenuOpen(false)} tone="ink" block className="mt-2">
             Join The Cypher Club
-          </Link>
+          </StampButton>
         </div>
       )}
     </header>
