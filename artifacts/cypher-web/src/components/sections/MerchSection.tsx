@@ -82,7 +82,7 @@ function MerchCard({ product }: { product: SimpleProduct }) {
           <button
             type="button"
             onClick={handleQuickAdd}
-            className="bg-[#00B18F] text-black text-[12px] font-semibold px-4 py-2 rounded-[8px] hover:bg-[#00C9A2] transition-colors"
+            className="bg-[#00B18F] text-black text-[12px] font-semibold px-4 py-2 rounded-[8px] hover:bg-[#00B18F]/90 transition-colors"
             data-testid={`button-quick-add-${product.id}`}
           >
             Add to cart

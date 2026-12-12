@@ -64,13 +64,14 @@ interface ArabicKickerProps {
   ar: string;
   en?: string;
   dark?: boolean;
+  onColorBlock?: boolean;
   align?: 'left' | 'center';
 }
 
 /**
  * Tasteful bilingual Arabic + English section kicker.
  */
-export function ArabicKicker({ ar, en, dark = false, align = 'left' }: ArabicKickerProps) {
+export function ArabicKicker({ ar, en, dark = false, onColorBlock = false, align = 'left' }: ArabicKickerProps) {
   return (
     <div
       className={`flex items-center gap-2.5 mb-2 ${
@@ -81,17 +82,17 @@ export function ArabicKicker({ ar, en, dark = false, align = 'left' }: ArabicKic
         dir="rtl"
         lang="ar"
         className={`font-arabic text-[15px] font-bold leading-none ${
-          dark ? 'text-[#00B18F]' : 'text-[#334FB4]'
+          onColorBlock ? 'text-white' : dark ? 'text-[#00B18F]' : 'text-[#334FB4]'
         }`}
       >
         {ar}
       </span>
       {en && (
         <>
-          <span className={dark ? 'text-white/25' : 'text-black/25'}>/</span>
+          <span className={dark || onColorBlock ? 'text-white/45' : 'text-black/25'}>/</span>
           <span
             className={`text-[13px] font-semibold ${
-              dark ? 'text-[#FBF5EA]/75' : 'text-[#45494B]'
+              dark || onColorBlock ? 'text-white/80' : 'text-[#45494B]'
             }`}
           >
             {en}

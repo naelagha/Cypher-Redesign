@@ -1,19 +1,18 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { ArabicKicker } from '@/components/RoasterStamp';
 
 export default function SubscriptionSection() {
   const [email, setEmail] = useState('');
 
   return (
-    <section className="py-20 px-6 md:px-12 bg-[#141210] border-y border-white/10">
+    <section className="py-20 px-6 md:px-12 bg-[#202223] border-y border-white/10">
       <div className="max-w-[820px] mx-auto text-center">
-        <p className="text-[14px] font-medium text-[#A8A196] mb-3">
-          Roastery subscription
-        </p>
-        <h2 className="font-display text-[40px] md:text-[50px] font-extrabold text-[#FAF8F4] leading-[1.06] mb-4">
+        <ArabicKicker ar="الاشتراك الشهري" en="Roastery subscription" dark align="center" />
+        <h2 className="font-display text-[40px] md:text-[50px] text-[#FBF5EA] uppercase leading-[1.06] mb-4">
           Fresh coffee, every week
         </h2>
-        <p className="text-[16px] text-[#CFC8BE] leading-[1.65] mb-3">
+        <p className="text-[16px] text-[#FBF5EA]/80 leading-[1.65] mb-3">
           Handpicked specialty roasts delivered to your door — tailored to your taste, delivered on your schedule.
         </p>
         <p className="text-[14px] font-semibold text-[#00B18F] mb-9">
@@ -32,12 +31,12 @@ export default function SubscriptionSection() {
             placeholder="Enter your email"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            className="flex-1 bg-white/[0.06] border border-white/20 rounded-[8px] px-4 py-3.5 text-[#FAF8F4] text-[14px] outline-none placeholder:text-white/55 focus:border-[#00B18F] transition-colors"
+            className="flex-1 bg-white/[0.06] border border-white/20 rounded-[8px] px-4 py-3.5 text-[#FBF5EA] text-[14px] outline-none placeholder:text-white/55 focus:border-[#00B18F] transition-colors"
             data-testid="input-subscription-email"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-[#141210] text-[13px] font-semibold px-6 py-3.5 rounded-[8px] hover:bg-[#00C9A2] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-black text-[13px] font-semibold px-6 py-3.5 rounded-[8px] hover:bg-[#00B18F]/90 transition-colors whitespace-nowrap"
             data-testid="button-subscribe"
           >
             <span>Subscribe</span>
@@ -45,7 +44,7 @@ export default function SubscriptionSection() {
           </button>
         </form>
 
-        <p className="text-[13px] text-[#A8A196]">
+        <p className="text-[13px] text-[#FBF5EA]/65">
           Join 2,000+ subscribers · Freshly roasted to order · Direct trade certified · 4.8/5 rated · Cancel anytime.
         </p>
       </div>

@@ -51,18 +51,18 @@ function CoffeeCard({ result }: { result: CoffeeSavingsResult }) {
       <div style={{ marginBottom: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#00B18F' }}>
         Coffee Savings Calculator
       </div>
-      <div style={{ fontSize: 48, fontWeight: 700, color: isPositive ? '#C8A96E' : '#888', lineHeight: 1, marginBottom: 6 }}>
+      <div style={{ fontSize: 48, fontWeight: 700, color: isPositive ? '#F6B50B' : '#868785', lineHeight: 1, marginBottom: 6 }}>
         {isPositive ? '+' : ''}{fmt(result.annualSaving)}
       </div>
       <div style={{ fontSize: 13, color: '#aaa', marginBottom: 24 }}>saved on coffee per year</div>
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
-        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: '12px 16px' }}>
+        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '12px 16px' }}>
           <div style={{ fontSize: 10, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>Monthly saving</div>
           <div style={{ fontSize: 22, fontWeight: 700, color: '#00B18F' }}>
             {isPositive ? '+' : ''}{fmt(result.monthlySaving)}
           </div>
         </div>
-        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: '12px 16px' }}>
+        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '12px 16px' }}>
           <div style={{ fontSize: 10, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>Cypher beans/mo</div>
           <div style={{ fontSize: 22, fontWeight: 700, color: '#fff' }}>{fmt(result.cypherMonthly)}</div>
         </div>
@@ -80,16 +80,16 @@ function MachineCard({ result }: { result: MachineLeasingResult }) {
       <div style={{ marginBottom: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#00B18F' }}>
         Machine Advantage Calculator
       </div>
-      <div style={{ fontSize: 48, fontWeight: 700, color: '#C8A96E', lineHeight: 1, marginBottom: 6 }}>
+      <div style={{ fontSize: 48, fontWeight: 700, color: '#F6B50B', lineHeight: 1, marginBottom: 6 }}>
         {fmt(result.totalAdvantage)}
       </div>
       <div style={{ fontSize: 13, color: '#aaa', marginBottom: 24 }}>total advantage over {result.months} months</div>
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
-        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: '12px 16px' }}>
+        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '12px 16px' }}>
           <div style={{ fontSize: 10, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>Capital kept free</div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: '#C8A96E' }}>{fmt(result.capitalFree)}</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: '#F6B50B' }}>{fmt(result.capitalFree)}</div>
         </div>
-        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: '12px 16px' }}>
+        <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '12px 16px' }}>
           <div style={{ fontSize: 10, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>Maintenance saved</div>
           <div style={{ fontSize: 22, fontWeight: 700, color: '#00B18F' }}>{fmt(result.maintenanceSaved)}</div>
         </div>
@@ -107,7 +107,7 @@ function ValueCard({ result }: { result: Year1ValueResult }) {
       <div style={{ marginBottom: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#00B18F' }}>
         Year 1+ Value Timeline
       </div>
-      <div style={{ fontSize: 48, fontWeight: 700, color: '#C8A96E', lineHeight: 1, marginBottom: 6 }}>
+      <div style={{ fontSize: 48, fontWeight: 700, color: '#F6B50B', lineHeight: 1, marginBottom: 6 }}>
         {result.netAt36 > 0 ? '+' : ''}{fmt(result.netAt36)}
       </div>
       <div style={{ fontSize: 13, color: '#aaa', marginBottom: 24 }}>net advantage at 36 months</div>
@@ -117,9 +117,9 @@ function ValueCard({ result }: { result: Year1ValueResult }) {
           { label: '24 months', value: result.netAt24 },
           { label: '36 months', value: result.netAt36 },
         ].map(({ label, value }) => (
-          <div key={label} style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: '10px 12px' }}>
+          <div key={label} style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '10px 12px' }}>
             <div style={{ fontSize: 9, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>{label}</div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: value > 0 ? '#C8A96E' : '#888' }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: value > 0 ? '#F6B50B' : '#868785' }}>
               {value > 0 ? '+' : ''}{fmt(value)}
             </div>
           </div>
@@ -138,9 +138,9 @@ function ROICard({ result }: { result: ROIResult }) {
     <div
       style={{
         width: 560,
-        background: '#141210',
+        background: '#202223',
         border: '1px solid rgba(255,255,255,0.12)',
-        borderRadius: 12,
+        borderRadius: 4,
         padding: '36px 40px',
         fontFamily: "'Assistant', sans-serif",
         position: 'relative',
@@ -152,9 +152,9 @@ function ROICard({ result }: { result: ROIResult }) {
         <div style={{
           width: 32,
           height: 32,
-          borderRadius: 6,
+          borderRadius: 4,
           background: '#00B18F',
-          color: '#141210',
+          color: '#000000',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -162,8 +162,8 @@ function ROICard({ result }: { result: ROIResult }) {
           fontWeight: 800,
         }}>CY</div>
         <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#FAF8F4', letterSpacing: '0.04em' }}>CYPHER</div>
-          <div style={{ fontSize: 10, color: '#A8A196', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Urban Roastery · ROI Hub</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#FBF5EA', letterSpacing: '0.04em' }}>CYPHER</div>
+          <div style={{ fontSize: 10, color: '#868785', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Urban Roastery · ROI Hub</div>
         </div>
       </div>
 
@@ -273,7 +273,7 @@ export default function ShareROIButton({ result, className }: ShareROIButtonProp
         disabled={status === 'generating'}
         className={
           className ??
-          'inline-flex items-center gap-2 font-space text-[12px] font-bold tracking-[.06em] uppercase px-6 py-3 rounded-xl border border-[#231712]/30 text-[#231712] hover:bg-[#231712]/[0.06] hover:border-[#231712] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
+          'inline-flex items-center gap-2 font-stamp text-[12px] font-bold tracking-[.06em] uppercase px-6 py-3 rounded-[4px] border border-black/30 text-black hover:bg-black/[0.06] hover:border-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
         }
       >
         {status === 'generating' ? (

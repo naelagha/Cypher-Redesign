@@ -43,7 +43,7 @@ export default function CartDrawer() {
       data-testid="cart-drawer"
     >
       <div
-        className="fixed inset-0 bg-[#141210]/45 transition-opacity"
+        className="fixed inset-0 bg-black/45 transition-opacity"
         onClick={closeCart}
       />
 
@@ -99,29 +99,29 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <div className="w-12 h-12 rounded-[8px] bg-[#EFE9DF] border border-[#231712]/10 flex items-center justify-center mb-4">
-                <ShoppingBag size={20} strokeWidth={1.75} className="text-[#574E45]" />
+              <div className="w-12 h-12 rounded-[4px] bg-[#F4EBDB] border border-black/10 flex items-center justify-center mb-4">
+                <ShoppingBag size={20} strokeWidth={1.75} className="text-[#45494B]" />
               </div>
-              <p className="font-display text-[17px] font-bold text-[#231712] mb-1">Your cart is empty</p>
-              <p className="text-[14px] text-[#574E45] mb-6 max-w-[260px]">
+              <p className="font-display text-[17px] text-black uppercase mb-1">Your cart is empty</p>
+              <p className="text-[14px] text-[#45494B] mb-6 max-w-[260px]">
                 Add freshly roasted specialty beans, teas, capsules, or Nabtih pantry goods to get started.
               </p>
               <button
                 onClick={closeCart}
-                className="bg-[#231712] text-white text-[13px] font-semibold px-6 py-3 rounded-[8px] hover:bg-[#3A271F] transition-colors"
+                className="bg-black text-white text-[13px] font-semibold px-6 py-3 rounded-[4px] hover:bg-[#202223] transition-colors"
               >
                 Explore best sellers
               </button>
             </div>
           ) : (
-            <div className="flex flex-col divide-y divide-[#231712]/10">
+            <div className="flex flex-col divide-y divide-black/10">
               {items.map(item => (
                 <div
                   key={item.key}
                   className="py-4 flex gap-4"
                   data-testid={`cart-item-${item.productId}`}
                 >
-                  <div className="w-[72px] h-[72px] rounded-[8px] bg-[#EFE9DF] border border-[#231712]/10 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+                  <div className="w-[72px] h-[72px] rounded-[4px] bg-[#F4EBDB] border border-black/10 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -130,20 +130,20 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-display text-[15px] font-bold text-[#231712] leading-snug truncate">
+                      <h3 className="font-display text-[15px] text-black uppercase leading-snug truncate">
                         {item.name}
                       </h3>
                       <button
                         onClick={() => removeItem(item.key)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-[#6B645C] hover:text-[#231712] p-1 transition-colors shrink-0"
+                        className="text-[#868785] hover:text-black p-1 transition-colors shrink-0"
                         data-testid={`button-remove-${item.productId}`}
                       >
                         <Trash2 size={15} strokeWidth={1.75} />
                       </button>
                     </div>
                     {item.variantLabel && (
-                      <p className="font-stamp text-[11px] text-[#574E45] mt-0.5">{item.variantLabel}</p>
+                      <p className="font-stamp text-[11px] text-[#45494B] mt-0.5">{item.variantLabel}</p>
                     )}
                     {item.isSubscription && (
                       <div className="mt-1.5">
@@ -151,17 +151,17 @@ export default function CartDrawer() {
                       </div>
                     )}
                     <div className="flex items-center justify-between mt-3">
-                      <div className="inline-flex items-center border border-[#231712]/20 rounded-[6px] overflow-hidden bg-white">
+                      <div className="inline-flex items-center border border-black/20 rounded-[4px] overflow-hidden bg-[#FBF5EA]">
                         <button
                           onClick={() => updateQuantity(item.key, -1)}
                           aria-label="Decrease quantity"
-                          className="px-2.5 py-1.5 text-[#231712] hover:bg-[#EFE9DF] transition-colors"
+                          className="px-2.5 py-1.5 text-black hover:bg-[#F4EBDB] transition-colors"
                           data-testid={`button-dec-${item.productId}`}
                         >
                           <Minus size={13} strokeWidth={1.75} />
                         </button>
                         <span
-                          className="px-3 py-1 text-[13px] font-semibold text-[#231712] tabular-nums"
+                          className="px-3 py-1 text-[13px] font-semibold text-black tabular-nums"
                           data-testid={`qty-${item.productId}`}
                         >
                           {item.quantity}
@@ -169,13 +169,13 @@ export default function CartDrawer() {
                         <button
                           onClick={() => updateQuantity(item.key, 1)}
                           aria-label="Increase quantity"
-                          className="px-2.5 py-1.5 text-[#231712] hover:bg-[#EFE9DF] transition-colors"
+                          className="px-2.5 py-1.5 text-black hover:bg-[#F4EBDB] transition-colors"
                           data-testid={`button-inc-${item.productId}`}
                         >
                           <Plus size={13} strokeWidth={1.75} />
                         </button>
                       </div>
-                      <span className="text-[15px] font-bold text-[#231712] tabular-nums">
+                      <span className="text-[15px] font-bold text-black tabular-nums">
                         {formatDhs(item.unitPrice * item.quantity)}
                       </span>
                     </div>
@@ -188,24 +188,24 @@ export default function CartDrawer() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="border-t border-[#231712]/10 px-6 py-5 bg-[#FAF8F4]">
+          <div className="border-t border-black/10 px-6 py-5 bg-[#FBF5EA]">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[14px] font-medium text-[#574E45]">Subtotal</span>
+              <span className="text-[14px] font-medium text-[#45494B]">Subtotal</span>
               <span
-                className="text-[20px] font-bold text-[#231712] tabular-nums"
+                className="text-[20px] font-bold text-black tabular-nums"
                 data-testid="cart-subtotal"
               >
                 {formatDhs(subtotal)}
               </span>
             </div>
-            <p className="text-[12px] text-[#6B645C] mb-4">
+            <p className="text-[12px] text-[#868785] mb-4">
               {unlockedFreeShipping
                 ? 'Shipping: Free'
                 : 'Shipping & taxes calculated at checkout.'}
             </p>
 
             {checkoutNotice && (
-              <div className="mb-3 p-3 rounded-[8px] bg-[#EFE9DF] border border-[#231712]/15 text-[13px] text-[#231712]">
+              <div className="mb-3 p-3 rounded-[4px] bg-[#F4EBDB] border border-black/15 text-[13px] text-black">
                 Ready for checkout. Redirecting to Cypher checkout is available once connected to Shopify Storefront.
               </div>
             )}
@@ -218,9 +218,9 @@ export default function CartDrawer() {
               Checkout · {formatDhs(subtotal)}
             </button>
 
-            <div className="mt-3.5 flex items-center justify-center gap-3 text-[12px] text-[#574E45] flex-wrap">
+            <div className="mt-3.5 flex items-center justify-center gap-3 text-[12px] text-[#45494B] flex-wrap">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={14} strokeWidth={1.75} className="text-[#231712]" />
+                <ShieldCheck size={14} strokeWidth={1.75} className="text-black" />
                 Freshly roasted to order
               </span>
               <span>·</span>

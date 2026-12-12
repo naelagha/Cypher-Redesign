@@ -95,7 +95,7 @@ function FlavourPanel({ panel }: { panel: CoffeeProduct }) {
           <button
             type="button"
             onClick={handleQuickAdd}
-            className="bg-[#00B18F] text-black border-none rounded-[8px] text-[13px] font-semibold px-5 py-2.5 hover:bg-[#00C9A2] transition-colors"
+            className="bg-[#00B18F] text-black border-none rounded-[8px] text-[13px] font-semibold px-5 py-2.5 hover:bg-[#00B18F]/90 transition-colors"
             data-testid={`button-flavour-add-${panel.id}`}
           >
             Add to cart

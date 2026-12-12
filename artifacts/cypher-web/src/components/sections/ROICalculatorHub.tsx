@@ -27,6 +27,7 @@ import {
 import { useCountUp } from '@/hooks/useCountUp';
 import ShareROIButton from '@/components/ROIShareButton';
 import type { CoffeeSavingsResult, MachineLeasingResult, Year1ValueResult } from '@/components/ROIShareButton';
+import { ArabicKicker } from '@/components/RoasterStamp';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -128,7 +129,7 @@ function CopyLinkButton({ getUrl }: { getUrl: () => string }) {
   return (
     <button
       onClick={handleCopy}
-      className="inline-flex items-center gap-2 text-[13px] font-semibold px-5 py-2.5 rounded-[8px] border border-[#231712]/20 text-[#231712] hover:bg-[#EFE9DF] transition-colors"
+      className="inline-flex items-center gap-2 text-[13px] font-semibold px-5 py-2.5 rounded-[4px] border border-black/20 text-black hover:bg-[#F4EBDB] transition-colors"
     >
       {status === 'copied' ? (
         <>
@@ -159,20 +160,20 @@ interface StatCardProps {
 
 function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) {
   const borderColor =
-    accent === 'teal' ? 'border-[#007A62]/35' :
-    accent === 'gold' ? 'border-[#C8A96E]/50' :
-    'border-[#0D0D0D]/[0.08]';
+    accent === 'teal' ? 'border-[#00B18F]/50' :
+    accent === 'gold' ? 'border-[#F6B50B]/60' :
+    'border-black/12';
   const valueColor =
-    accent === 'teal' ? 'text-[#007A62]' :
-    accent === 'gold' ? 'text-[#8A6828]' :
-    'text-[#0D0D0D]';
+    accent === 'teal' ? 'text-[#334FB4]' :
+    accent === 'gold' ? 'text-[#334FB4]' :
+    'text-black';
   return (
-    <div className={`bg-white border ${borderColor} rounded-2xl p-6 flex flex-col gap-2 transition-all duration-300 shadow-sm`}>
-      <p className="font-space text-[12px] font-semibold tracking-[.08em] uppercase text-[#6B6B6B]">{label}</p>
-      <p className={`font-serif font-semibold leading-none transition-all duration-500 ${large ? 'text-[44px]' : 'text-[32px]'} ${valueColor}`}>
+    <div className={`bg-[#FBF5EA] border ${borderColor} rounded-[4px] p-6 flex flex-col gap-2`}>
+      <p className="font-stamp text-[12px] font-semibold tracking-[.08em] uppercase text-[#868785]">{label}</p>
+      <p className={`font-display leading-none ${large ? 'text-[44px]' : 'text-[32px]'} ${valueColor}`}>
         {value}
       </p>
-      {sub && <p className="font-space text-[12px] text-[#6B6B6B]">{sub}</p>}
+      {sub && <p className="font-stamp text-[12px] text-[#868785]">{sub}</p>}
     </div>
   );
 }
@@ -182,13 +183,10 @@ function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) 
 interface DrinkEntry {
   id: string;
   name: string;
-  emoji: string;
   cupsPerDay: number;
   capsulePrice: number;
   beanPrice: number;
 }
-
-const EMOJI_OPTIONS = ['☕', '🥛', '🍵', '🧋', '🫖', '🍶'];
 
 interface DrinkRowProps {
   drink: DrinkEntry;
@@ -199,30 +197,28 @@ interface DrinkRowProps {
 
 function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
   const [showPrices, setShowPrices] = useState(false);
-  const [emojiOpen, setEmojiOpen] = useState(false);
-
   return (
     <div className="flex flex-col gap-2">
       {/* Top row: emoji picker + name input + cups count + remove */}
       <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <Coffee size={15} strokeWidth={1.75} className="text-[#574E45] shrink-0" />
+            <Coffee size={15} strokeWidth={1.75} className="text-[#334FB4] shrink-0" />
             <input
               value={drink.name}
               onChange={e => onUpdate(drink.id, { name: e.target.value })}
-              className="bg-transparent text-[14px] font-semibold text-[#231712] flex-1 min-w-0 outline-none border-b border-transparent focus:border-[#231712]/30 transition-colors"
+              className="bg-transparent text-[14px] font-semibold text-black flex-1 min-w-0 outline-none border-b border-transparent focus:border-black/30 transition-colors"
               placeholder="Drink name"
             />
           </div>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="font-serif text-[26px] font-semibold text-[#0D0D0D] leading-none">
+          <span className="font-display text-[26px] text-black leading-none">
             {drink.cupsPerDay}
-            <span className="font-space text-[12px] font-normal text-[#6B6B6B] ml-1">/day</span>
+            <span className="font-stamp text-[12px] font-normal text-[#868785] ml-1">/day</span>
           </span>
           {canRemove && (
             <button
               onClick={() => onRemove(drink.id)}
-              className="text-[#6B6B6B] hover:text-[#0D0D0D] text-[14px] w-5 h-5 flex items-center justify-center transition-colors"
+              className="text-[#868785] hover:text-black text-[14px] w-5 h-5 flex items-center justify-center transition-colors"
               title="Remove drink"
             >
               ✕
@@ -242,14 +238,14 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       />
       <div className="flex justify-between mb-0.5">
         {[0,1,2,3,4,5,6,7,8].map(i => (
-          <span key={i} className={`font-space text-[12px] ${i === drink.cupsPerDay ? 'text-[#007A62] font-bold' : 'text-[#6B6B6B]'}`}>{i}</span>
+          <span key={i} className={`font-stamp text-[12px] ${i === drink.cupsPerDay ? 'text-[#334FB4] font-bold' : 'text-[#868785]'}`}>{i}</span>
         ))}
       </div>
 
       {/* Custom price toggle */}
       <button
         onClick={() => setShowPrices(s => !s)}
-        className="self-start font-space text-[12px] text-[#6B6B6B] hover:text-[#0D0D0D] transition-colors"
+        className="self-start font-stamp text-[12px] text-[#868785] hover:text-black transition-colors"
       >
         {showPrices
           ? '▲ hide prices'
@@ -415,8 +411,8 @@ function ComparisonPanel({ label, icon, theirMonthly, cypherMonthly, monthlySavi
 }
 
 const DEFAULT_DRINKS: DrinkEntry[] = [
-  { id: 'esp', name: 'Espresso', emoji: '☕', cupsPerDay: 2, capsulePrice: 3.70, beanPrice: 3.25 },
-  { id: 'cap', name: 'Cappuccino / Latte', emoji: '🥛', cupsPerDay: 1, capsulePrice: 3.70, beanPrice: 3.25 },
+  { id: 'esp', name: 'Espresso', cupsPerDay: 2, capsulePrice: 3.70, beanPrice: 3.25 },
+  { id: 'cap', name: 'Cappuccino / Latte', cupsPerDay: 1, capsulePrice: 3.70, beanPrice: 3.25 },
 ];
 
 function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChange: (kg: number) => void }) {
@@ -430,7 +426,6 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
           return parsed.map((d, i) => ({
             id: `url-${i}`,
             name: String(d.n ?? 'Drink'),
-            emoji: (EMOJI_OPTIONS as string[]).includes(d.e) ? d.e : '☕',
             cupsPerDay: Math.max(0, Math.min(8, Number(d.c ?? 1))),
             capsulePrice: Math.max(0, Number(d.cp ?? CAPSULE_PER_CUP)),
             beanPrice: Math.max(0, Number(d.bp ?? BEANS_PER_CUP)),
@@ -467,7 +462,6 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
     setDrinks(ds => [...ds, {
       id: `${Date.now()}`,
       name: 'Custom Drink',
-      emoji: '🍵',
       cupsPerDay: 1,
       capsulePrice: CAPSULE_PER_CUP,
       beanPrice: BEANS_PER_CUP,
@@ -515,7 +509,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
   };
 
   const getCoffeeUrl = useCallback(() => {
-    const compact = drinks.map(d => ({ n: d.name, e: d.emoji, c: d.cupsPerDay, cp: d.capsulePrice, bp: d.beanPrice }));
+  const compact = drinks.map(d => ({ n: d.name, c: d.cupsPerDay, cp: d.capsulePrice, bp: d.beanPrice }));
     return buildShareUrl({ tab: 'coffee', kg: String(sharedKg), drinks: encodeURIComponent(JSON.stringify(compact)) });
   }, [drinks, sharedKg]);
 
@@ -1068,20 +1062,20 @@ function Year1ValueTab({
             {crossoverMonth !== null && crossoverMonth <= viewMonths && (
               <ReferenceLine
                 x={crossoverMonth}
-                stroke="#007A62"
+              stroke="#334FB4"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
-                label={{ value: `↑ M${crossoverMonth}`, position: 'top', fill: '#007A62', fontSize: 12, fontFamily: 'Assistant' }}
+              label={{ value: `↑ M${crossoverMonth}`, position: 'top', fill: '#334FB4', fontSize: 12, fontFamily: 'Assistant' }}
               />
             )}
             <Line
               type="monotone"
               dataKey="valueReceived"
               name="Value Received"
-              stroke="#C8A96E"
+              stroke="#F6B50B"
               strokeWidth={2.5}
               dot={false}
-              activeDot={{ r: 5, fill: '#C8A96E', stroke: '#F7F4EF', strokeWidth: 2 }}
+              activeDot={{ r: 5, fill: '#F6B50B', stroke: '#FBF5EA', strokeWidth: 2 }}
             />
             <Line
               type="monotone"
@@ -1090,7 +1084,7 @@ function Year1ValueTab({
               stroke="#00B18F"
               strokeWidth={2.5}
               dot={false}
-              activeDot={{ r: 5, fill: '#00B18F', stroke: '#F7F4EF', strokeWidth: 2 }}
+              activeDot={{ r: 5, fill: '#00B18F', stroke: '#FBF5EA', strokeWidth: 2 }}
             />
           </LineChart>
         </ResponsiveContainer>
@@ -1184,23 +1178,21 @@ export default function ROICalculatorHub() {
   }, []);
 
   return (
-    <section id="roi-calculator" className="py-20 md:py-24 px-6 md:px-12 bg-[#F5F1E9]">
+    <section id="roi-calculator" className="cypher-roi py-20 md:py-24 px-6 md:px-12 bg-[#F4EBDB]">
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
         <div className="mb-12 max-w-[600px]">
-          <p className="text-[14px] font-medium text-[#574E45] mb-2">
-            Your investment, your returns
-          </p>
-          <h2 className="font-display text-[38px] md:text-[50px] font-extrabold text-[#231712] leading-[1.06] mb-3">
+          <ArabicKicker ar="حاسبة التوفير" en="Your investment, your returns" />
+          <h2 className="font-display text-[38px] md:text-[50px] text-black uppercase leading-[1.02] mb-3">
             The ROI Hub
           </h2>
-          <p className="text-[15px] text-[#574E45] leading-[1.65]">
+          <p className="text-[15px] text-[#45494B] leading-[1.65]">
             Three calculators. Three ways to see the value of a Cypher subscription — coffee savings, machine value, and long-term returns.
           </p>
         </div>
 
         {/* Quiet underline tab bar — no pills or heavy drop shadows */}
-        <div className="flex items-center gap-6 overflow-x-auto border-b border-[#231712]/12 mb-10" role="tablist">
+        <div className="flex items-center gap-6 overflow-x-auto border-b border-black/12 mb-10" role="tablist">
           {TABS.map(tab => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -1212,8 +1204,8 @@ export default function ROICalculatorHub() {
                 onClick={() => handleTabChange(tab.id)}
                 className={`inline-flex items-center gap-2 pb-3.5 -mb-px border-b-2 text-[14px] font-semibold transition-colors whitespace-nowrap ${
                   active
-                    ? 'border-[#231712] text-[#231712]'
-                    : 'border-transparent text-[#6B645C] hover:text-[#231712]'
+                    ? 'border-black text-black'
+                    : 'border-transparent text-[#868785] hover:text-black'
                 }`}
               >
                 <Icon size={15} strokeWidth={1.75} />
@@ -1246,7 +1238,7 @@ export default function ROICalculatorHub() {
             href="https://www.bycypher.com/collections/machines-coffee-subscription"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#231712] hover:bg-[#3A271F] text-[#FAF8F4] text-[14px] font-semibold px-9 py-4 rounded-[8px] transition-colors"
+            className="inline-flex items-center gap-2 bg-black hover:bg-[#202223] text-white text-[14px] font-semibold px-9 py-4 rounded-[4px] transition-colors"
           >
             <span>Start saving — subscribe now</span>
             <ArrowRight size={16} strokeWidth={1.75} />
@@ -1254,7 +1246,7 @@ export default function ROICalculatorHub() {
         </div>
 
         {/* Footnote */}
-        <p className="text-center font-space text-[12px] text-[#6B6B6B] mt-8">
+        <p className="text-center font-stamp text-[12px] text-[#868785] mt-8">
           Estimates based on 30 days/month. Café prices: espresso Dhs. 18.00, cappuccino Dhs. 25.00 (avg Dhs. 21.50). Beans at Dhs. 280.00/kg (Cypher subscription rate). Maintenance: 2 services/year at Dhs. 150.00 each. Machine retail: JL05 Dhs. 2,899.00 · JL10 Dhs. 4,999.00.
         </p>
       </div>
