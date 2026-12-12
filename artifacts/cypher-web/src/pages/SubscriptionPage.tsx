@@ -27,7 +27,7 @@ const MACHINE_SPECS = [
   {
     key: 'JL05',
     tagline: 'The Everyday Specialist',
-    retailValue: 'AED 2,899',
+    retailValue: 'Dhs. 2,899.00',
     img: 'https://www.bycypher.com/cdn/shop/files/JL05_Machine_600x.jpg',
     color: '#00B18F',
     specs: [
@@ -49,7 +49,7 @@ const MACHINE_SPECS = [
   {
     key: 'JL10',
     tagline: 'The Connoisseur\'s Choice',
-    retailValue: 'AED 4,999',
+    retailValue: 'Dhs. 4,999.00',
     img: 'https://www.bycypher.com/cdn/shop/files/JL10_Machine_600x.jpg',
     color: '#C8A96E',
     specs: [
@@ -173,9 +173,9 @@ export default function SubscriptionPage() {
           <div className="flex items-center justify-center gap-8 mt-14 flex-wrap">
             {[
               { num: '2,000+', label: 'Active Subscribers' },
-              { num: 'AED 0', label: 'Maintenance Fees' },
+              { num: 'Dhs. 0.00', label: 'Maintenance Fees' },
               { num: '48 hrs', label: 'Machine Replacement' },
-              { num: 'Cancel', label: 'Anytime · No Penalty' },
+              { num: '4.8 / 5', label: 'Verified Rating' },
             ].map(({ num, label }) => (
               <div key={label} className="text-center">
                 <div className="font-serif text-[28px] font-semibold text-[#00B18F] leading-none">{num}</div>
@@ -259,22 +259,22 @@ export default function SubscriptionPage() {
                     <td className="py-5 pr-6">
                       <div className="font-space text-[15px] font-bold text-white">{plan.machine}</div>
                       <div className="font-sans text-[13px] text-[#B8B4AE] mt-0.5">
-                        {plan.machine === 'JL05' ? 'Retail AED 2,899' : 'Retail AED 4,999'}
+                        {plan.machine === 'JL05' ? 'Retail Dhs. 2,899.00' : 'Retail Dhs. 4,999.00'}
                       </div>
                     </td>
                     {plan.tiers.map((tier, ti) => (
                       <td key={tier.label} className="py-5 px-4 text-center">
                         <div
-                          className={`inline-flex flex-col items-center gap-3 rounded-2xl px-5 py-4 w-full max-w-[160px] border transition-all ${
+                          className={`inline-flex flex-col items-center gap-3 rounded-2xl px-5 py-4 w-full max-w-[175px] border transition-all ${
                             ti === 1
                               ? 'bg-[#00B18F]/10 border-[#00B18F]/40'
                               : 'bg-white/[0.03] border-white/[0.07] hover:border-white/20'
                           }`}
                         >
-                          <span className={`font-serif text-[28px] font-semibold leading-none ${ti === 1 ? 'text-[#00B18F]' : 'text-white'}`}>
-                            {tier.price.toLocaleString()}
+                          <span className={`font-serif text-[22px] font-bold leading-none tabular-nums ${ti === 1 ? 'text-[#00B18F]' : 'text-white'}`}>
+                            Dhs. {tier.price.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </span>
-                          <span className="font-space text-[12px] text-[#B8B4AE]">AED / month</span>
+                          <span className="font-space text-[12px] text-[#B8B4AE]">per month</span>
                           <a
                             href="https://www.bycypher.com/collections/machines-coffee-subscription"
                             target="_blank"

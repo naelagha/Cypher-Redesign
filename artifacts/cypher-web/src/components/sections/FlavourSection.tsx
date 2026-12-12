@@ -1,54 +1,23 @@
 import { useState } from 'react';
+import { Star } from 'lucide-react';
+import { COFFEE_PRODUCTS, CoffeeProduct, formatDhs } from '@/lib/catalog';
+import { useCart } from '@/context/CartContext';
 
-const panels = [
-  {
-    id: 1,
-    name: "Chanzo",
-    img: "CHANZO_2025_-_250g.png",
-    badge: "SINGLE ORIGIN · LIGHT",
-    origin: "Uganda · Washed",
-    notes: ["Black Tea", "Bergamot", "Lemon"],
-    price: "AED 65"
-  },
-  {
-    id: 2,
-    name: "Guji",
-    img: "GUJI2026.png",
-    badge: "SINGLE ORIGIN · LIGHT-MEDIUM",
-    origin: "Ethiopia · Natural",
-    notes: ["Blueberry", "Jasmine", "Dark Chocolate"],
-    price: "AED 65"
-  },
-  {
-    id: 3,
-    name: "Mesele",
-    img: "MESELE.png",
-    badge: "PREMIUM · LIGHT",
-    origin: "Ethiopia · Natural",
-    notes: ["Raspberry", "Rose", "Caramel"],
-    price: "AED 80"
-  },
-  {
-    id: 4,
-    name: "Il Fenomeno",
-    img: "BRAZIL-ILFENOMENO.png",
-    badge: "SINGLE ORIGIN · MEDIUM",
-    origin: "Brazil · Natural",
-    notes: ["Hazelnut", "Milk Chocolate", "Brown Sugar"],
-    price: "AED 65"
-  }
-];
+const panels = COFFEE_PRODUCTS.slice(0, 4);
 
 export default function FlavourSection() {
   return (
     <section className="bg-[#0D0D0D] py-20 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
-        <div className="flex items-baseline gap-4 mb-10">
-          <h2 className="font-serif text-[42px] font-bold text-white">
+        <div className="flex flex-col sm:flex-row sm:items-baseline gap-4 mb-10">
+          <h2 className="text-[36px] md:text-[42px] font-bold text-white">
             Know Your <em className="text-[#C8A96E] italic">Flavour</em>
           </h2>
-          <a href="#" className="ml-auto font-sans text-[13px] font-semibold tracking-[.06em] text-[#00B18F] hover:text-[#00C9A2] uppercase shrink-0">
-            TAKE THE COFFEE QUIZ ↗
+          <a
+            href="#shop-coffee"
+            className="sm:ml-auto text-[13px] font-bold tracking-[.06em] text-[#00B18F] hover:text-[#00C9A2] uppercase shrink-0"
+          >
+            BROWSE ALL ROASTS ↗
           </a>
         </div>
 
@@ -62,31 +31,53 @@ export default function FlavourSection() {
   );
 }
 
-function FlavourPanel({ panel }: { panel: typeof panels[0] }) {
+function FlavourPanel({ panel }: { panel: CoffeeProduct }) {
   const [hovered, setHovered] = useState(false);
+  const { addItem } = useCart();
+
+  const handleQuickAdd = () => {
+    addItem({
+      key: `${panel.id}-250g-Whole Bean-once`,
+      productId: panel.id,
+      name: panel.name,
+      image: panel.img,
+      unitPrice: panel.basePrice250g,
+      variantLabel: '250g · Whole Bean',
+      category: 'coffee',
+    });
+  };
 
   return (
     <div
-      className="relative overflow-hidden min-h-[400px] cursor-pointer"
+      className="relative overflow-hidden min-h-[380px] sm:min-h-[400px]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-testid={`flavour-panel-${panel.id}`}
     >
       <img
-        src={`https://www.bycypher.com/cdn/shop/files/${panel.img}`}
+        src={panel.img}
         alt={panel.name}
         className="w-full h-full object-contain absolute inset-0 bg-[#111]"
-        style={{ minHeight: 400 }}
+        style={{ minHeight: 380 }}
+        loading="lazy"
       />
       <div
-        className="absolute inset-0 flex flex-col justify-end p-8 transition-all duration-300"
-        style={{ background: hovered ? 'rgba(0,0,0,0.68)' : 'rgba(0,0,0,0.54)' }}
+        className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 transition-all duration-300"
+        style={{ background: hovered ? 'rgba(0,0,0,0.72)' : 'rgba(0,0,0,0.58)' }}
       >
-        <div className="text-[12px] font-bold tracking-[.1em] uppercase text-[#00B18F] mb-2">
-          {panel.badge}
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="text-[12px] font-bold tracking-[.1em] uppercase text-[#00B18F]">
+            {panel.origin}
+          </div>
+          <span className="inline-flex items-center gap-1 text-[12px] font-bold text-white">
+            <Star size={13} className="fill-[#C8A96E] text-[#C8A96E]" />
+            {panel.rating.toFixed(1)} ({panel.reviewCount})
+          </span>
         </div>
-        <div className="font-serif text-[36px] font-semibold text-white mb-1">{panel.name}</div>
-        <div className="text-[14px] text-[#D4D0C8] mb-3">{panel.origin}</div>
+        <div className="text-[32px] sm:text-[36px] font-bold text-white mb-1 leading-tight">
+          {panel.name}
+        </div>
+        <div className="text-[14px] text-[#D4D0C8] mb-3">{panel.process}</div>
         <div className="flex flex-wrap gap-1.5 mb-4">
           {panel.notes.map(note => (
             <span
@@ -97,9 +88,16 @@ function FlavourPanel({ panel }: { panel: typeof panels[0] }) {
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-3">
-          <span className="text-[22px] font-bold text-white">{panel.price}</span>
-          <button className="bg-[#00B18F] text-[#0D0D0D] border-none rounded-md font-space text-[12px] font-bold tracking-[.06em] px-4 py-2.5 uppercase hover:bg-[#00C9A2] transition-colors" data-testid={`button-add-to-cart-${panel.id}`}>
+        <div className="flex items-center gap-4 flex-wrap">
+          <span className="text-[22px] font-extrabold text-white tabular-nums">
+            {formatDhs(panel.basePrice250g)}
+          </span>
+          <button
+            type="button"
+            onClick={handleQuickAdd}
+            className="bg-[#00B18F] text-[#0D0D0D] border-none rounded-lg text-[12px] font-bold tracking-[.06em] px-5 py-2.5 uppercase hover:bg-[#00C9A2] transition-colors"
+            data-testid={`button-flavour-add-${panel.id}`}
+          >
             ADD TO CART
           </button>
         </div>

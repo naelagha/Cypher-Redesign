@@ -2,7 +2,10 @@ import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import HeroSlider from '@/components/sections/HeroSlider';
 import RoastStrip from '@/components/sections/RoastStrip';
+import BestSellersSection from '@/components/sections/BestSellersSection';
 import ProductsSection from '@/components/sections/ProductsSection';
+import TeaMatchaSection from '@/components/sections/TeaMatchaSection';
+import CapsulesMachinesSection from '@/components/sections/CapsulesMachinesSection';
 import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
 import AcademySection from '@/components/sections/AcademySection';
@@ -12,23 +15,33 @@ import AboutSection from '@/components/sections/AboutSection';
 import SubscriptionSection from '@/components/sections/SubscriptionSection';
 import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import SiteFooter from '@/components/sections/SiteFooter';
+import SeoStructuredData from '@/components/SeoStructuredData';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
+      <SeoStructuredData />
       <AnnouncementBar />
       <SiteHeader />
+
+      {/* ── Cypher Urban Roastery World ─────────────────────────────── */}
       <HeroSlider />
       <RoastStrip />
+      <BestSellersSection />
       <ProductsSection />
+      <TeaMatchaSection />
+      <CapsulesMachinesSection />
       <FlavourSection />
       <CollectionsSection />
-      <AcademySection />
-      <NabtihSection />
-      <MerchSection />
-      <AboutSection />
       <SubscriptionSection />
       <ROICalculatorSection />
+      <AcademySection />
+      <MerchSection />
+      <AboutSection />
+
+      {/* ── Nabtih Sister World (Visually Separate) ─────────────────── */}
+      <NabtihSection />
+
       <SiteFooter />
     </div>
   );

@@ -9,7 +9,7 @@ const courses = [
 
 export default function AcademySection() {
   return (
-    <section className="bg-[#0a0a0a]">
+    <section id="academy" className="bg-[#0a0a0a]">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2">
         <div className="relative overflow-hidden min-h-[520px]">
           <img

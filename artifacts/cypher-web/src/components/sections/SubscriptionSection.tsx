@@ -44,7 +44,7 @@ export default function SubscriptionSection() {
         </form>
 
         <p className="text-[13px] text-[#B8B4AE]">
-          Join 2,000+ subscribers. No spam, ever.
+          Join 2,000+ subscribers · Freshly roasted to order · Direct trade certified · 4.8/5 rated · Cancel anytime.
         </p>
       </div>
     </section>

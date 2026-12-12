@@ -47,8 +47,8 @@ const MACHINE_SHORT_NAMES: Record<string, string> = {
   JL10: 'Connoisseur',
 };
 
-const fmt = (n: number, decimals = 0) =>
-  `AED ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+const fmt = (n: number, decimals = 2) =>
+  `Dhs. ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
 
 // ─── URL helpers ────────────────────────────────────────────────────────────
 
@@ -250,7 +250,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       >
         {showPrices
           ? '▲ hide prices'
-          : `▼ set prices · capsule AED ${drink.capsulePrice.toFixed(2)} · beans AED ${drink.beanPrice.toFixed(2)} per cup`}
+          : `▼ set prices · capsule Dhs. ${drink.capsulePrice.toFixed(2)} · beans Dhs. ${drink.beanPrice.toFixed(2)} per cup`}
       </button>
 
       {showPrices && (
@@ -260,7 +260,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
               💊 Capsule / pod
             </span>
             <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#231712] transition-colors">
-              <span className="font-space text-[12px] text-[#6B6B6B]">AED</span>
+              <span className="font-space text-[12px] text-[#6B6B6B]">Dhs.</span>
               <input
                 type="number"
                 step="0.10"
@@ -278,7 +278,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
               ☕ Home beans
             </span>
             <div className="flex items-center gap-1.5 bg-[#F0ECE6] border border-[#0D0D0D]/[0.1] rounded-lg px-3 py-2 focus-within:border-[#231712] transition-colors">
-              <span className="font-space text-[12px] text-[#6B6B6B]">AED</span>
+              <span className="font-space text-[12px] text-[#6B6B6B]">Dhs.</span>
               <input
                 type="number"
                 step="0.10"
@@ -560,13 +560,13 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
                 </div>
                 <div>{k} kg/mo</div>
                 <div className={`text-[13px] mt-0.5 ${sharedKg === k ? 'text-[#0D0D0D]' : 'text-[#6B6B6B]'}`}>
-                  AED {(k * CYPHER_BEAN_COST_PER_KG).toLocaleString()}/mo
+                  {fmt(k * CYPHER_BEAN_COST_PER_KG)}/mo
                 </div>
               </button>
             ))}
           </div>
           <p className="font-space text-[12px] text-[#6B6B6B] mt-2">
-            {sharedKg} kg ≈ {(sharedKg * CUPS_PER_KG).toLocaleString()} cups · AED {cypherPerCup.toFixed(2)}/cup · beans only, machine not included
+            {sharedKg} kg ≈ {(sharedKg * CUPS_PER_KG).toLocaleString()} cups · Dhs. {cypherPerCup.toFixed(2)}/cup · beans only, machine not included
           </p>
         </div>
 
@@ -584,7 +584,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
           </div>
           <div className="flex items-center justify-between">
             <span className="font-space text-[12px] text-[#6B6B6B]">Cypher cost / month</span>
-            <span className="font-space text-[13px] font-semibold text-[#007A62]">AED {calc.cypherBeansMonthly.toLocaleString()}</span>
+            <span className="font-space text-[13px] font-semibold text-[#007A62]">{fmt(calc.cypherBeansMonthly)}</span>
           </div>
         </div>
 
@@ -607,7 +607,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
           cypherMonthly={calc.cypherBeansMonthly}
           monthlySaving={calc.savingVsCapsules}
           annualSaving={calc.annualVsCapsules}
-          perCupHint={`Avg capsule price: AED ${avgCapsulePerCup.toFixed(2)}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
+          perCupHint={`Avg capsule price: Dhs. ${avgCapsulePerCup.toFixed(2)}/cup · Cypher: Dhs. ${cypherPerCup.toFixed(2)}/cup`}
         />
         <ComparisonPanel
           label="Regular Beans"
@@ -616,7 +616,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
           cypherMonthly={calc.cypherBeansMonthly}
           monthlySaving={calc.savingVsBeans}
           annualSaving={calc.annualVsBeans}
-          perCupHint={`Avg bean price: AED ${avgBeanPerCup.toFixed(2)}/cup · Cypher: AED ${cypherPerCup.toFixed(2)}/cup`}
+          perCupHint={`Avg bean price: Dhs. ${avgBeanPerCup.toFixed(2)}/cup · Cypher: Dhs. ${cypherPerCup.toFixed(2)}/cup`}
         />
         <div className="bg-[#F0ECE6] border border-[#0D0D0D]/[0.08] rounded-2xl px-6 py-4">
           <p className="font-space text-[12px] text-[#555] leading-[1.7]">
@@ -717,7 +717,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
                 </div>
                 <div className="text-right">
                   <div className={`font-serif text-[20px] font-semibold ${sharedMachineId === m.id ? 'text-[#007A62]' : 'text-[#555]'}`}>
-                    AED {m.retail.toLocaleString()}
+                    {fmt(m.retail)}
                   </div>
                   <div className="font-space text-[12px] text-[#6B6B6B] mt-0.5">retail value</div>
                 </div>
@@ -741,7 +741,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
                 48-Hour Repair / Replacement Guarantee
               </p>
               <p className="font-space text-[12px] text-[#555] mt-1 leading-[1.6]">
-                If your machine ever breaks down, Cypher repairs or replaces it within 48 hours — at zero cost to you. Typical out-of-warranty repair: AED 300–800.
+                If your machine ever breaks down, Cypher repairs or replaces it within 48 hours — at zero cost to you. Typical out-of-warranty repair: Dhs. 300.00–800.00.
               </p>
             </div>
           </div>
@@ -784,7 +784,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
           <StatCard
             label="Maintenance Saved"
             value={fmt(animMaintenance)}
-            sub={`${Math.floor((MAINTENANCE_SERVICES_PER_YEAR * months) / 12)} services × AED ${MAINTENANCE_COST_PER_SERVICE}`}
+            sub={`${Math.floor((MAINTENANCE_SERVICES_PER_YEAR * months) / 12)} services × ${fmt(MAINTENANCE_COST_PER_SERVICE)}`}
             accent="teal"
           />
         </div>
@@ -800,7 +800,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
             </p>
           </div>
           <div className="text-right">
-            <div className="font-serif text-[52px] font-semibold text-[#007A62] leading-none">AED 0</div>
+            <div className="font-serif text-[40px] sm:text-[48px] font-semibold text-[#007A62] leading-none">Dhs. 0.00</div>
             <div className="font-space text-[12px] text-[#555] mt-1">per month</div>
           </div>
         </div>
@@ -810,7 +810,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
           <p className="font-space text-[12px] text-[#555] leading-[1.7]">
             💰 Keeping <span className="text-[#0D0D0D] font-semibold">{fmt(machine.retail)}</span> in your pocket instead of a machine purchase means you could invest it — at 5% annual return that's{' '}
             <span className="text-[#8A6828] font-semibold">
-              AED {Math.round(machine.retail * 0.05 * (months / 12)).toLocaleString()}
+              {fmt(Math.round(machine.retail * 0.05 * (months / 12)))}
             </span>
             {' '}in interest over {months} months.
           </p>
@@ -848,7 +848,7 @@ function ChartTooltip({ active, payload, label, crossoverMonth }: ChartTooltipPr
         <div key={entry.name} className="flex items-center justify-between gap-4 mb-1">
           <span className="font-space text-[11px]" style={{ color: entry.color }}>{entry.name}</span>
           <span className="font-space text-[12px] font-semibold text-[#0D0D0D]">
-            AED {Math.round(entry.value).toLocaleString()}
+            {fmt(Math.round(entry.value))}
           </span>
         </div>
       ))}
@@ -968,7 +968,7 @@ function Year1ValueTab({
                 </div>
                 <div>{p.kg} kg/mo</div>
                 <div className={`text-[13px] mt-0.5 ${planId === p.id ? 'text-[#0D0D0D]' : 'text-[#6B6B6B]'}`}>
-                  AED {p.price.toLocaleString()}
+                  {fmt(p.price)}
                 </div>
               </button>
             ))}
@@ -1085,7 +1085,7 @@ function Year1ValueTab({
           </LineChart>
         </ResponsiveContainer>
         <p className="font-space text-[12px] text-[#6B6B6B] mt-4">
-          Value received = {machine.id} retail (AED {machine.retail.toLocaleString()}) + maintenance + {plan.kg} kg/mo beans valued at café price (AED {AVG_CAFE_PRICE}/cup avg). Amount paid = AED {plan.price.toLocaleString()}/mo subscription.
+          Value received = {machine.id} retail ({fmt(machine.retail)}) + maintenance + {plan.kg} kg/mo beans valued at café price (Dhs. {AVG_CAFE_PRICE.toFixed(2)}/cup avg). Amount paid = {fmt(plan.price)}/mo subscription.
         </p>
       </div>
 
@@ -1110,7 +1110,7 @@ function Year1ValueTab({
             </p>
             <p className="font-space text-[12px] text-[#6B6B6B] mt-2">
               {m.net > 0
-                ? `AED ${Math.round(m.net / m.month).toLocaleString()} advantage per month`
+                ? `${fmt(Math.round(m.net / m.month))} advantage per month`
                 : 'Value crossover not yet reached'}
             </p>
           </div>
@@ -1249,7 +1249,7 @@ export default function ROICalculatorHub() {
 
         {/* Footnote */}
         <p className="text-center font-space text-[12px] text-[#6B6B6B] mt-8">
-          Estimates based on 30 days/month. Café prices: espresso AED 18, cappuccino AED 25 (avg AED 21.50). Beans at AED 280/kg (Cypher subscription rate). Maintenance: 2 services/year at AED 150 each. Machine retail: JL05 AED 2,899 · JL10 AED 4,999.
+          Estimates based on 30 days/month. Café prices: espresso Dhs. 18.00, cappuccino Dhs. 25.00 (avg Dhs. 21.50). Beans at Dhs. 280.00/kg (Cypher subscription rate). Maintenance: 2 services/year at Dhs. 150.00 each. Machine retail: JL05 Dhs. 2,899.00 · JL10 Dhs. 4,999.00.
         </p>
       </div>
     </section>

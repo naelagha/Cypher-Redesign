@@ -2,7 +2,7 @@ import React from 'react';
 
 const items = [
   { icon: '☕', title: 'Freshly Roasted', sub: 'Never Pre-Packaged' },
-  { icon: '🌍', title: 'Ships Worldwide', sub: 'Free over AED 150' },
+  { icon: '🌍', title: 'Ships Worldwide', sub: 'Free over Dhs. 150.00' },
   { icon: '⭐', title: '4.8/5 Stars', sub: '3,200+ Reviews' },
   { icon: '🌱', title: 'Ethically Sourced', sub: 'Direct Trade' },
   { icon: '🏆', title: 'Specialty Grade', sub: 'Roasting Since 2017' }

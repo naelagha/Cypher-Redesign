@@ -127,7 +127,8 @@ export default function ROICalculatorSection() {
   const animatedAnnual = useCountUp(calc.annualSavings);
   const animatedMonthly = useCountUp(calc.monthlySavings);
 
-  const fmt = (n: number) => `AED ${Math.abs(Math.round(n)).toLocaleString()}`;
+  const fmt = (n: number) =>
+    `Dhs. ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const isPositive = calc.monthlySavings > 0;
 
   return (
@@ -184,9 +185,9 @@ export default function ROICalculatorSection() {
                 ))}
               </div>
               <p className="font-space text-[12px] text-[#6B6B6B] mt-2.5">
-                {method === 'cafe' && `Espresso AED ${CAFE_ESPRESSO} · Cappuccino AED ${CAFE_CAPPUCCINO} per cup`}
-                {method === 'capsules' && `AED 3.70 per capsule (AED 37 box of 10)`}
-                {method === 'beans' && `AED 3.25 per cup (AED 65 / 250g · ~20 shots)`}
+                {method === 'cafe' && `Espresso Dhs. ${CAFE_ESPRESSO.toFixed(2)} · Cappuccino Dhs. ${CAFE_CAPPUCCINO.toFixed(2)} per cup`}
+                {method === 'capsules' && `Dhs. 3.70 per capsule (Dhs. 37.00 box of 10)`}
+                {method === 'beans' && `Dhs. 3.25 per cup (Dhs. 65.00 / 250g · ~20 shots)`}
               </p>
             </div>
 
@@ -213,7 +214,7 @@ export default function ROICalculatorSection() {
                     </div>
                     <div>{p.label.split('·')[1].trim()}</div>
                     <div className={`text-[13px] mt-0.5 ${planId === p.id ? 'text-[#0D0D0D]' : 'text-[#6B6B6B]'}`}>
-                      AED {p.price.toLocaleString()}/mo
+                      Dhs. {p.price.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo
                     </div>
                   </button>
                 ))}
@@ -295,31 +296,32 @@ export default function ROICalculatorSection() {
                   />
                 </div>
                 <p className="font-space text-[12px] text-[#6B6B6B] mt-2">
-                  After {calc.breakEvenMonths} months the {plan.machine} (AED {calc.machinePrice.toLocaleString()}) is effectively paid for — then your coffee is cheaper than {METHODS.find(m => m.id === method)?.label.toLowerCase()} forever.
+                  After {calc.breakEvenMonths} months the {plan.machine} ({fmt(calc.machinePrice)}) is effectively paid for — then your coffee is cheaper than {METHODS.find(m => m.id === method)?.label.toLowerCase()} forever.
                 </p>
               </div>
             ) : (
               <div className="bg-white border border-[#0D0D0D]/[0.08] rounded-2xl px-6 py-4 shadow-sm">
                 <p className="font-space text-[13px] text-[#555]">
-                  💡 Try the Café comparison — most café drinkers save <span className="text-[#007A62] font-semibold">AED 1,000+</span> per year with a Cypher subscription.
+                  💡 Try the Café comparison — most café drinkers save <span className="text-[#007A62] font-semibold">Dhs. 1,000.00+</span> per year with a Cypher subscription.
                 </p>
               </div>
             )}
 
             {/* CTA */}
             <a
-              href="https://www.bycypher.com/collections/machines-coffee-subscription"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/subscription"
               className="block w-full bg-[#231712] hover:bg-[#3A271F] text-white text-center font-space text-[13px] font-bold tracking-[.08em] uppercase py-4 rounded-xl transition-colors mt-2"
             >
               Start Saving — Subscribe Now →
             </a>
+            <p className="text-center text-[12px] text-[#555]">
+              Freshly roasted to order · Direct trade certified · 48-hour machine replacement guarantee
+            </p>
           </div>
         </div>
 
         <p className="text-center font-space text-[12px] text-[#6B6B6B] mt-10">
-          Estimates based on 30 days/month. Café prices: espresso AED 18, cappuccino AED 25. Capsule AED 3.70/cup. Home beans AED 3.25/cup. Subscription includes machine + fresh specialty coffee beans.
+          Estimates based on 30 days/month. Café prices: espresso Dhs. 18.00, cappuccino Dhs. 25.00. Capsule Dhs. 3.70/cup. Home beans Dhs. 3.25/cup. Subscription includes machine + fresh specialty coffee beans.
         </p>
       </div>
     </section>

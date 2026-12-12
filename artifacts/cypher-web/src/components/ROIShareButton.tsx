@@ -40,7 +40,7 @@ export type ROIResult = CoffeeSavingsResult | MachineLeasingResult | Year1ValueR
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const fmt = (n: number) =>
-  `AED ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+  `Dhs. ${Math.abs(n).toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // ─── Branded Card (rendered off-screen, captured by html2canvas) ──────────────
 
@@ -94,8 +94,8 @@ function MachineCard({ result }: { result: MachineLeasingResult }) {
           <div style={{ fontSize: 22, fontWeight: 700, color: '#00B18F' }}>{fmt(result.maintenanceSaved)}</div>
         </div>
       </div>
-      <div style={{ fontSize: 11, color: '#555', lineHeight: 1.6 }}>
-        {result.machineLabel} · {result.months}-month subscription · AED 0/mo machine cost
+      <div style={{ fontSize: 11, color: '#A3A3A3', lineHeight: 1.6 }}>
+        {result.machineLabel} · {result.months}-month subscription · Dhs. 0.00/mo machine cost
       </div>
     </>
   );
