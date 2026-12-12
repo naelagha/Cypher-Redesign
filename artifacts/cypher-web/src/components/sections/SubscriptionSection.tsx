@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { StampButton } from '@/components/StampButton';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { ScallopEdge, SparkleMark } from '@/components/PrintAccents';
 
@@ -49,17 +49,12 @@ export default function SubscriptionSection() {
             placeholder="Enter your email"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            className="flex-1 bg-white/[0.06] border border-white/20 rounded-[3px] px-4 py-3.5 text-[#FBF5EA] text-[14px] outline-none placeholder:text-white/55 focus:border-[#00B18F] transition-colors"
+            className="flex-1 bg-[#FBF5EA]/[0.06] border-2 border-[#FBF5EA]/70 rounded-[3px] px-4 py-3.5 text-[#FBF5EA] text-[14px] outline-none placeholder:text-white/55 focus:border-[#00B18F] focus:shadow-[3px_3px_0_#00B18F] transition-all"
             data-testid="input-subscription-email"
           />
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-black text-[13px] font-semibold px-6 py-3.5 rounded-[3px] hover:bg-[#00B18F]/90 transition-colors whitespace-nowrap"
-            data-testid="button-subscribe"
-          >
-            <span>Subscribe</span>
-            <ArrowRight size={15} strokeWidth={1.75} />
-          </button>
+          <StampButton as="button" type="submit" tone="green" className="whitespace-nowrap" data-testid="button-subscribe">
+            Subscribe
+          </StampButton>
         </form>
 
         <p className="text-[13px] text-[#FBF5EA]/65">

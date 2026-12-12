@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { StampButton } from '@/components/StampButton';
 import { StampTag } from '@/components/RoasterStamp';
 import { SparkleMark } from '@/components/PrintAccents';
 
@@ -138,14 +138,9 @@ export default function HeroSlider() {
 
             {/* Single solid high-contrast primary CTA */}
             <div className="flex items-center gap-4 flex-wrap">
-              <a
-                href={slide.ctaHref}
-                className="inline-flex items-center gap-2.5 bg-black text-white text-[14px] font-semibold px-8 py-4 rounded-[3px] hover:bg-[#202223] transition-colors"
-                data-testid="button-hero-cta"
-              >
-                <span>{slide.ctaLabel}</span>
-                <ArrowRight size={16} strokeWidth={2} />
-              </a>
+              <StampButton href={slide.ctaHref} tone="ink" size="lg" data-testid="button-hero-cta">
+                {slide.ctaLabel}
+              </StampButton>
               <span className="font-stamp text-[11px] uppercase tracking-[0.05em] text-[#45494B]">
                 Free UAE shipping over Dhs. 150.00
               </span>

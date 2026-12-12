@@ -20,6 +20,18 @@ import SubscriptionSection from '@/components/sections/SubscriptionSection';
 import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import SiteFooter from '@/components/sections/SiteFooter';
 import SeoStructuredData from '@/components/SeoStructuredData';
+import { EngravedDivider } from '@/components/EngravedDivider';
+
+/** Printed engraved rule on a cream band — a chapter break across the sheet. */
+function SheetRule({ tone = 'ink' as const }: { tone?: 'ink' | 'green' | 'cobalt' | 'gold' | 'cherry' }) {
+  return (
+    <div className="bg-[#F4EBDB]">
+      <div className="max-w-[1200px] mx-auto px-6 sm:px-10">
+        <EngravedDivider tone={tone} />
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -36,6 +48,7 @@ export default function Home() {
       <BestSellersSection />
       <ProductsSection />
       <ExperienceSeals />
+      <SheetRule tone="green" />
       <TeaMatchaSection />
       <CapsulesMachinesSection />
       <FlavourSection />
@@ -44,10 +57,12 @@ export default function Home() {
       <ROICalculatorSection />
       <AcademySection />
       <BrewGuidesSection />
+      <SheetRule tone="cobalt" />
       <MerchSection />
       <AboutSection />
 
       {/* ── Nabtih Sister World (Visually Separate) ─────────────────── */}
+      <SheetRule tone="cherry" />
       <NabtihSection />
 
       <SiteFooter />

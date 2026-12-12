@@ -209,6 +209,33 @@
   font-family: 'Cairo', 'Assistant', sans-serif;
 }
 
+/* ---- Letterpress control language (see DESIGN.md §4) ---- */
+/* Canonical struck-stamp button base; set fill/text colour with Tailwind utilities. */
+.cypher-stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid #000;
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.9);
+  user-select: none;
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+}
+.cypher-stamp-btn:hover {
+  transform: translateY(-1px);
+}
+/* Pressed-into-the-page active state shared by buttons, chips, tabs and tickets. */
+.cypher-stamp-btn:active,
+.cypher-pressable[data-active="true"],
+.cypher-pressable:active {
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
+}
+
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Star, ShieldCheck } from 'lucide-react';
 import { TEA_MATCHA_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
@@ -160,10 +160,9 @@ export default function TeaMatchaSection() {
           </div>
           <a
             href="#tea-matcha"
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-black hover:text-[#334FB4] shrink-0 underline underline-offset-4"
+            className="inline-flex items-center font-stamp text-[12px] uppercase tracking-[0.04em] text-black hover:text-[#334FB4] shrink-0 underline underline-offset-4 decoration-2"
           >
-            <span>Explore all teas</span>
-            <ArrowRight size={14} strokeWidth={1.75} />
+            Explore all teas
           </a>
         </div>
 

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { formatFromDhs } from '@/lib/catalog';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
@@ -87,9 +86,8 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
         <div className="font-stamp text-[12px] text-[#F6B50B] mb-4">
           {formatFromDhs(col.priceFrom)}
         </div>
-        <span className="inline-flex items-center gap-1.5 bg-black border border-white/20 text-white px-4 py-2 rounded-[3px] text-[13px] font-semibold group-hover:bg-[#202223] transition-colors">
-          <span>Explore</span>
-          <ArrowRight size={14} strokeWidth={1.75} />
+        <span className="inline-flex w-fit items-center bg-black border-2 border-black text-[#F4EBDB] px-4 py-2 rounded-[3px] font-stamp text-[12px] uppercase tracking-[0.04em] shadow-[3px_3px_0_rgba(0,0,0,0.45)] transition-transform duration-100 group-hover:-translate-y-[1px]">
+          Explore
         </span>
       </div>
     </a>

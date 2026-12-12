@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
 const GUIDES = [
@@ -61,9 +60,8 @@ export default function BrewGuidesSection() {
                   <div className="font-display text-[20px] text-black uppercase leading-none">{g.name}</div>
                   <div className="text-[13px] text-[#45494B] mt-1.5">{g.note}</div>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#00B18F] shrink-0">
+                <span className="inline-flex items-center font-stamp text-[12px] uppercase tracking-[0.04em] text-[#00B18F] shrink-0 underline underline-offset-4 decoration-2">
                   View
-                  <ArrowUpRight size={15} strokeWidth={1.75} />
                 </span>
               </div>
             </a>

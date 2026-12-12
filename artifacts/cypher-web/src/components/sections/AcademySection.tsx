@@ -1,5 +1,6 @@
-import { Coffee, GraduationCap, Monitor, Award, ArrowUpRight } from 'lucide-react';
+import { Coffee, GraduationCap, Monitor, Award } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { StampButton } from '@/components/StampButton';
 
 const courses = [
   { icon: Coffee, label: 'Brew & You at Home' },
@@ -47,15 +48,15 @@ export default function AcademySection() {
             ))}
           </div>
 
-          <a
+          <StampButton
             href="https://www.bycypher.com/pages/classes-training"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center justify-center bg-[#00B18F] text-black font-stamp text-[13px] uppercase tracking-[0.05em] py-4 px-8 rounded-[3px] border-2 border-black shadow-[4px_4px_0_rgba(0,0,0,0.55)] transition-transform duration-100 hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+            external
+            tone="green"
+            size="lg"
             data-testid="link-explore-courses"
           >
             Explore courses
-          </a>
+          </StampButton>
         </div>
       </div>
     </section>

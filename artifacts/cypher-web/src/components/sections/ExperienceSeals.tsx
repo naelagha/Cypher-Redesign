@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
 const SEALS = [
@@ -61,11 +60,10 @@ export default function ExperienceSeals() {
                 {seal.blurb}
               </p>
               <span
-                className="inline-flex items-center gap-1 text-[13px] font-semibold transition-colors"
+                className="inline-flex items-center font-stamp text-[12px] uppercase tracking-[0.04em] underline underline-offset-4 decoration-2 transition-colors"
                 style={{ color: seal.accent }}
               >
                 Shop {seal.name}
-                <ArrowUpRight size={15} strokeWidth={1.75} />
               </span>
             </a>
           ))}
