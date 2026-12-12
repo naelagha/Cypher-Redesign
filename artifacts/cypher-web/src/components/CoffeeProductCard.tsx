@@ -89,7 +89,7 @@ export default function CoffeeProductCard({
           className="md:col-span-5 p-6 sm:p-8 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-black/15 min-h-[290px] overflow-hidden"
           style={{ backgroundColor: posterBg }}
         >
-          <div className="absolute -left-12 -right-12 h-[88px] bg-[#F6B50B] -rotate-12 border-y border-black/15 pointer-events-none" />
+          <ProductStage accent="#F6B50B" tone="dark" />
           {product.badge && (
             <div className="absolute top-4 left-4 z-10">
               <StampTag tone={badgeTone}>{product.badge}</StampTag>
@@ -104,7 +104,7 @@ export default function CoffeeProductCard({
             <img
               src={product.img}
               alt={product.name}
-              className="w-full max-w-[215px] h-[235px] object-contain transition-transform duration-300 hover:scale-[1.03]"
+              className="w-full max-w-[215px] h-[235px] object-contain transition-transform duration-300 hover:scale-[1.03] drop-shadow-[0_10px_16px_rgba(0,0,0,0.28)]"
               loading="lazy"
             />
           </Link>
@@ -280,7 +280,9 @@ export default function CoffeeProductCard({
           variant === 'compact' ? 'h-[165px]' : 'h-[195px]'
         } ${imageBg} relative overflow-hidden p-4 flex items-center justify-center border-b border-black/10`}
       >
-        {blockAccent === 'none' && <ProductStage accent={stageAccentFor(product.id)} />}
+        {blockAccent === 'none'
+          ? <ProductStage accent={stageAccentFor(product.id)} />
+          : <ProductStage accent="#F6B50B" tone="dark" />}
         <Link
           href={productPath}
           aria-label={`View ${product.name} coffee details`}
