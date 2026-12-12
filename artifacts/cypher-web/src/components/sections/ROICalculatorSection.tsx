@@ -40,39 +40,40 @@ interface SliderProps {
 
 function Slider({ label, value, min, max, onChange, icon }: SliderProps) {
   const Icon = icon === 'espresso' ? Coffee : CupSoda;
+  const steps = Array.from({ length: max - min + 1 }, (_, i) => i + min);
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-black">
-          <Icon size={16} strokeWidth={1.75} className="text-[#45494B]" />
+        <span className="inline-flex items-center gap-2 font-stamp text-[12px] font-semibold uppercase tracking-[0.04em] text-black">
+          <Icon size={16} strokeWidth={2} className="text-black" />
           <span>{label}</span>
         </span>
         <span className="font-display text-[26px] text-black leading-none tabular-nums">
           {value}
-          <span className="font-sans text-[12px] font-normal text-[#868785] ml-1">/day</span>
+          <span className="font-sans text-[11px] font-normal text-[#868785] ml-1">/day</span>
         </span>
       </div>
-      <div className="relative">
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={value}
-          onChange={e => onChange(Number(e.target.value))}
-          className="cypher-range w-full"
-        />
-        <div className="flex justify-between mt-1.5">
-          {Array.from({ length: max - min + 1 }, (_, i) => (
-            <span
-              key={i}
-              className={`font-stamp text-[11px] ${
-                i === value - min ? 'text-black font-semibold' : 'text-[#868785]'
+      {/* Stamped number steppers — pressed state reads like a rubber stamp */}
+      <div className="grid grid-cols-6 gap-1.5">
+        {steps.map(v => {
+          const active = v === value;
+          return (
+            <button
+              key={v}
+              type="button"
+              aria-label={`${v} per day`}
+              aria-pressed={active}
+              onClick={() => onChange(v)}
+              className={`h-10 rounded-[3px] border-2 border-black font-stamp text-[15px] tabular-nums transition-all duration-100 ${
+                active
+                  ? 'bg-black text-[#F4EBDB] translate-x-[2px] translate-y-[2px] shadow-none'
+                  : 'bg-[#FBF5EA] text-black shadow-[2px_2px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'
               }`}
             >
-              {i + min}
-            </span>
-          ))}
-        </div>
+              {v}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -86,14 +87,11 @@ interface StatCardProps {
 }
 
 function StatCard({ label, value, sub, accent = 'none' }: StatCardProps) {
-  const cardStyle =
-    accent === 'teal'
-      ? 'bg-[#00B18F]/12 border-[#00B18F]/55'
-      : 'bg-[#FBF5EA] border-black/12';
+  const cardStyle = accent === 'teal' ? 'bg-[#00B18F]/18' : 'bg-[#FBF5EA]';
   const valueColor = 'text-black';
 
   return (
-    <div className={`${cardStyle} border rounded-[4px] p-5 flex flex-col gap-1.5`}>
+    <div className={`${cardStyle} border-2 border-black rounded-[4px] shadow-[3px_3px_0_rgba(0,0,0,0.9)] p-5 flex flex-col gap-1.5`}>
       <p className="text-[13px] font-medium text-[#45494B]">{label}</p>
       <p className={`font-display font-extrabold leading-none text-[30px] sm:text-[34px] tabular-nums ${valueColor}`}>
         {value}
@@ -170,7 +168,7 @@ export default function ROICalculatorSection({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           {/* Left — Controls */}
-          <div className="bg-[#FBF5EA] border border-black/12 rounded-[4px] p-6 sm:p-8 flex flex-col gap-7">
+          <div className="bg-[#FBF5EA] border-2 border-black rounded-[4px] shadow-[5px_5px_0_rgba(0,0,0,0.9)] p-6 sm:p-8 flex flex-col gap-7">
             <div className="flex flex-col gap-6">
               <Slider label="Espressos" value={espressos} min={0} max={5} onChange={setEspressos} icon="espresso" />
               <Slider label="Cappuccinos & lattes" value={cappuccinos} min={0} max={5} onChange={setCappuccinos} icon="milk" />
@@ -180,24 +178,28 @@ export default function ROICalculatorSection({
 
             {/* Current method — quiet segmented control (no pills) */}
             <div>
-              <p className="text-[13px] font-semibold text-black mb-2.5">
+              <p className="font-stamp text-[12px] font-semibold uppercase tracking-[0.04em] text-black mb-2.5">
                 Where I currently get coffee
               </p>
-              <div className="grid grid-cols-3 gap-1 bg-[#F4EBDB] p-1 rounded-[4px] border border-black/12">
-                {METHODS.map(m => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setMethod(m.id)}
-                    className={`text-[13px] font-semibold py-2 px-3 rounded-[3px] transition-colors ${
-                      method === m.id
-                        ? 'bg-black text-white'
-                        : 'text-[#45494B] hover:text-black'
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
+              <div className="grid grid-cols-3 gap-2">
+                {METHODS.map(m => {
+                  const active = method === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setMethod(m.id)}
+                      className={`py-2.5 px-2 rounded-[3px] border-2 border-black font-stamp text-[12.5px] uppercase tracking-[0.02em] transition-all duration-100 ${
+                        active
+                          ? 'bg-[#334FB4] text-[#F4EBDB] translate-x-[2px] translate-y-[2px] shadow-none'
+                          : 'bg-[#FBF5EA] text-black shadow-[2px_2px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  );
+                })}
               </div>
               <p className="font-stamp text-[11.5px] text-[#45494B] mt-2.5">
                 {method === 'cafe' && `Espresso Dhs. ${CAFE_ESPRESSO.toFixed(2)} · Cappuccino Dhs. ${CAFE_CAPPUCCINO.toFixed(2)} / cup`}
@@ -211,29 +213,33 @@ export default function ROICalculatorSection({
             {/* Use the page's selected plan when embedded; retain the full selector on the home page. */}
             {showPlanSelector ? (
               <div>
-                <p className="text-[13px] font-semibold text-black mb-2.5">The Cypher Club plan</p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {SUBSCRIPTION_PLANS.map(p => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setPlanId(p.id)}
-                      data-testid={`button-roi-plan-${p.id}`}
-                      className={`text-[12.5px] font-semibold px-3 py-3 rounded-[3px] border transition-colors text-left ${
-                        planId === p.id
-                          ? 'bg-[#F4EBDB] border-black text-black'
-                          : 'bg-[#FBF5EA] border-black/14 text-[#45494B] hover:border-black/40'
-                      }`}
-                    >
-                      <div className={`font-stamp text-[10.5px] uppercase mb-0.5 ${planId === p.id ? 'text-[#334FB4]' : 'text-[#868785]'}`}>
-                        {p.machine === 'JL05' ? 'The Daily' : 'The Barista'}
-                      </div>
-                      <div>{p.label}</div>
-                      <div className="text-[12.5px] mt-0.5 tabular-nums">
-                        Dhs. {p.price.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo
-                      </div>
-                    </button>
-                  ))}
+                <p className="font-stamp text-[12px] font-semibold uppercase tracking-[0.04em] text-black mb-2.5">The Cypher Club plan</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {SUBSCRIPTION_PLANS.map(p => {
+                    const active = planId === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setPlanId(p.id)}
+                        data-testid={`button-roi-plan-${p.id}`}
+                        className={`text-left p-3.5 rounded-[3px] border-2 border-black transition-all duration-100 ${
+                          active
+                            ? 'bg-[#00B18F] text-black translate-x-[2px] translate-y-[2px] shadow-none'
+                            : 'bg-[#FBF5EA] text-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'
+                        }`}
+                      >
+                        <div className="font-stamp text-[10px] uppercase tracking-[0.05em] mb-1 pb-1 border-b border-dashed border-black/40">
+                          {p.machine === 'JL05' ? 'The Daily' : 'The Barista'}
+                        </div>
+                        <div className="font-display text-[14px] uppercase leading-none">{p.label}</div>
+                        <div className="text-[12.5px] mt-1 tabular-nums font-semibold">
+                          Dhs. {p.price.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
                 <p className="text-[12px] text-[#868785] mt-2">Machine + fresh specialty coffee included monthly</p>
               </div>
@@ -253,7 +259,7 @@ export default function ROICalculatorSection({
           {/* Right — Output */}
           <div className="flex flex-col gap-4">
             {/* Hero savings — bold cobalt poster panel */}
-            <div className="rounded-[4px] p-7 bg-[#334FB4] border-2 border-black">
+            <div className="rounded-[4px] p-7 bg-[#334FB4] border-2 border-black shadow-[4px_4px_0_rgba(0,0,0,0.9)]">
               <p className="font-stamp text-[12px] uppercase tracking-[.06em] font-semibold text-white/80 mb-2">
                 {isPositive ? '12-month savings' : '12-month difference'}
               </p>
