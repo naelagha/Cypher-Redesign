@@ -14,7 +14,7 @@ const MACHINES = [
     name: 'The Daily',
     descriptor: 'An approachable espresso machine for the everyday cup.',
     retail: 'Dhs. 2,899.00',
-    image: 'https://www.bycypher.com/cdn/shop/files/JL05_Machine_600x.jpg',
+    image: 'https://www.bycypher.com/cdn/shop/files/JL05BWITHCYPHERLOGOANDCANNISTER.png?v=1775478687&width=720',
     prices: { 500: 366, 1000: 506, 2000: 786 },
   },
   {
@@ -22,7 +22,7 @@ const MACHINES = [
     name: 'The Barista',
     descriptor: 'A pro-grade machine for more control and precision.',
     retail: 'Dhs. 4,999.00',
-    image: 'https://www.bycypher.com/cdn/shop/files/JL10_Machine_600x.jpg',
+    image: 'https://www.bycypher.com/cdn/shop/files/JL10WITHCYPHERLOGOANDCANNISTERV2.png?v=1775214385&width=720',
     prices: { 500: 541, 1000: 681, 2000: 961 },
   },
 ] as const;
@@ -179,14 +179,14 @@ export default function SubscriptionPage() {
                   <span className="font-stamp text-[10px] font-semibold uppercase tracking-[.08em]">THE CYPHER CLUB / 01</span>
                   <span className="font-stamp text-[10px]">12 PAYMENTS · YOURS TO KEEP</span>
               </div>
-              <div className="absolute inset-x-0 top-[49px] bottom-[84px] flex items-center justify-center overflow-hidden bg-[#00B18F]">
+              <div className="absolute inset-x-0 top-[49px] bottom-[84px] flex items-center justify-center overflow-hidden bg-[#00B18F] px-6 py-4">
                 <div aria-hidden="true" className="absolute -left-16 right-[-64px] top-1/2 h-[96px] -translate-y-1/2 rotate-[-12deg] border-y-2 border-black/15 bg-[#F6B50B]" />
                 <img
                   src={selectedMachine.image}
                   alt={`${selectedMachine.name} espresso machine`}
-                  className="relative z-10 h-[250px] w-[310px] object-contain mix-blend-multiply sm:h-[330px] sm:w-[410px]"
+                  className="relative z-10 h-[230px] w-[280px] object-contain drop-shadow-[0_14px_18px_rgba(0,0,0,0.28)] sm:h-[290px] sm:w-[360px]"
                 />
-                <div className="absolute bottom-4 left-4 border border-black bg-[#FBF5EA] px-3 py-2">
+                <div className="absolute bottom-4 left-4 z-20 border border-black bg-[#FBF5EA] px-3 py-2">
                   <span className="font-stamp text-[10px] font-bold uppercase tracking-[.08em]">{selectedMachine.name}</span>
                 </div>
                 <RotatingClubStamp />
