@@ -118,7 +118,7 @@ export default function SiteHeader() {
             href="/subscription"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
           >
-            Subscription
+            The Cypher Club
           </Link>
           <a
             href="#nabtih-world"
@@ -139,7 +139,7 @@ export default function SiteHeader() {
             href="/subscription"
             className="hidden sm:inline-block bg-black text-white rounded-[8px] text-[13px] font-semibold px-4 md:px-5 py-2.5 transition-colors hover:bg-[#202223]"
           >
-            Subscribe
+            Join The Club
           </Link>
           <button
             type="button"
@@ -191,6 +191,7 @@ export default function SiteHeader() {
             { label: 'Shop Coffee Beans', href: '#shop-coffee' },
             { label: 'Teas & Matcha', href: '#tea-matcha' },
             { label: 'Capsules & Machines', href: '#capsules-machines' },
+            { label: 'The Cypher Club', href: '/subscription' },
             { label: 'Nabtih Heritage World', href: '#nabtih-world' },
             { label: 'Cypher Merch', href: '#merch' },
           ].map(item => (
@@ -208,7 +209,7 @@ export default function SiteHeader() {
             onClick={() => setMobileMenuOpen(false)}
             className="mt-2 bg-black text-white text-center rounded-[8px] text-[14px] font-semibold py-3"
           >
-            Subscribe &amp; save
+            Join The Cypher Club
           </Link>
         </div>
       )}

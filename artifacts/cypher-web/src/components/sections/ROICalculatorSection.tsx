@@ -9,12 +9,12 @@ const CAPSULE_PER_CUP = 3.70;
 const BEANS_PER_CUP = 3.25;
 
 const SUBSCRIPTION_PLANS = [
-  { id: 'jl05-1kg', label: 'JL05 · 1 kg/mo', price: 506, machine: 'JL05' },
-  { id: 'jl05-2kg', label: 'JL05 · 2 kg/mo', price: 786, machine: 'JL05' },
-  { id: 'jl05-3kg', label: 'JL05 · 3 kg/mo', price: 1066, machine: 'JL05' },
-  { id: 'jl10-1kg', label: 'JL10 · 1 kg/mo', price: 681, machine: 'JL10' },
-  { id: 'jl10-2kg', label: 'JL10 · 2 kg/mo', price: 961, machine: 'JL10' },
-  { id: 'jl10-3kg', label: 'JL10 · 3 kg/mo', price: 1241, machine: 'JL10' },
+  { id: 'jl05-1kg', label: '1 kg / month', price: 506, machine: 'JL05' },
+  { id: 'jl05-2kg', label: '2 kg / month', price: 786, machine: 'JL05' },
+  { id: 'jl05-3kg', label: '3 kg / month', price: 1066, machine: 'JL05' },
+  { id: 'jl10-1kg', label: '1 kg / month', price: 681, machine: 'JL10' },
+  { id: 'jl10-2kg', label: '2 kg / month', price: 961, machine: 'JL10' },
+  { id: 'jl10-3kg', label: '3 kg / month', price: 1241, machine: 'JL10' },
 ];
 
 const METHODS = [
@@ -101,13 +101,26 @@ function StatCard({ label, value, sub, accent = 'none' }: StatCardProps) {
   );
 }
 
-export default function ROICalculatorSection() {
+interface ROICalculatorSectionProps {
+  monthlyPlanPrice?: number;
+  planName?: string;
+  showPlanSelector?: boolean;
+}
+
+export default function ROICalculatorSection({
+  monthlyPlanPrice,
+  planName,
+  showPlanSelector = monthlyPlanPrice === undefined,
+}: ROICalculatorSectionProps = {}) {
   const [espressos, setEspressos] = useState(2);
   const [cappuccinos, setCappuccinos] = useState(1);
   const [method, setMethod] = useState('cafe');
   const [planId, setPlanId] = useState('jl05-1kg');
 
-  const plan = SUBSCRIPTION_PLANS.find(p => p.id === planId)!;
+  const selectedPlan = SUBSCRIPTION_PLANS.find(p => p.id === planId) ?? SUBSCRIPTION_PLANS[0];
+  const planPrice = monthlyPlanPrice ?? selectedPlan.price;
+  const planMachine = selectedPlan.machine;
+  const resolvedPlanName = planName ?? (planMachine === 'JL05' ? 'The Daily' : 'The Barista');
 
   const calc = useMemo(() => {
     const cupsPerDay = espressos + cappuccinos;
@@ -115,14 +128,9 @@ export default function ROICalculatorSection() {
       espressos * costPerCup(method, 'espresso') +
       cappuccinos * costPerCup(method, 'cappuccino');
     const currentMonthly = dailyCost * 30;
-    const subMonthly = plan.price;
+    const subMonthly = planPrice;
     const monthlySavings = currentMonthly - subMonthly;
     const annualSavings = monthlySavings * 12;
-
-    const machinePrice = plan.machine === 'JL05' ? 2899 : 4999;
-    const extraPerMonth = subMonthly - currentMonthly;
-    const breakEvenMonths: number | null =
-      extraPerMonth > 0 ? Math.ceil(machinePrice / extraPerMonth) : null;
 
     return {
       currentMonthly,
@@ -130,11 +138,8 @@ export default function ROICalculatorSection() {
       monthlySavings,
       annualSavings,
       cupsPerDay,
-      breakEvenMonths,
-      machinePrice,
-      extraPerMonth,
     };
-  }, [espressos, cappuccinos, method, plan]);
+  }, [espressos, cappuccinos, method, planPrice]);
 
   const animatedAnnual = useCountUp(calc.annualSavings);
   const animatedMonthly = useCountUp(calc.monthlySavings);
@@ -145,6 +150,7 @@ export default function ROICalculatorSection() {
       maximumFractionDigits: 2,
     })}`;
   const isPositive = calc.monthlySavings > 0;
+  const signedFmt = (n: number) => `${n < 0 ? '−' : n > 0 ? '+' : ''}${fmt(n)}`;
 
   return (
     <section id="roi-calculator" className="py-20 md:py-24 px-6 md:px-12 bg-[#F4EBDB]">
@@ -153,10 +159,10 @@ export default function ROICalculatorSection() {
         <div className="mb-12 max-w-[600px]">
           <ArabicKicker ar="حاسبة التوفير" en="Your coffee, your savings" />
           <h2 className="font-display text-[38px] md:text-[50px] text-black uppercase leading-[1.02] mb-3">
-            Calculate your ROI
+            See what you could save
           </h2>
           <p className="text-[15px] text-[#45494B] leading-[1.65]">
-            See how much you save each month when you ditch the café queue and brew specialty coffee at home.
+            Set your cups per day and current coffee source to compare it with your selected Cypher Club plan.
           </p>
         </div>
 
@@ -200,37 +206,46 @@ export default function ROICalculatorSection() {
 
             <div className="border-t border-black/12" />
 
-            {/* Subscription plan selector */}
-            <div>
-              <p className="text-[13px] font-semibold text-black mb-2.5">
-                Cypher subscription plan
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {SUBSCRIPTION_PLANS.map(p => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setPlanId(p.id)}
-                    className={`text-[12.5px] font-semibold px-3 py-3 rounded-[8px] border transition-colors text-left ${
-                      planId === p.id
-                        ? 'bg-[#F4EBDB] border-black text-black'
-                        : 'bg-[#FBF5EA] border-black/14 text-[#45494B] hover:border-black/40'
-                    }`}
-                  >
-                    <div className={`font-stamp text-[10.5px] uppercase mb-0.5 ${planId === p.id ? 'text-[#334FB4]' : 'text-[#868785]'}`}>
-                      {p.machine}
-                    </div>
-                    <div>{p.label.split('·')[1].trim()}</div>
-                    <div className="text-[12.5px] mt-0.5 tabular-nums">
-                      Dhs. {p.price.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo
-                    </div>
-                  </button>
-                ))}
+            {/* Use the page's selected plan when embedded; retain the full selector on the home page. */}
+            {showPlanSelector ? (
+              <div>
+                <p className="text-[13px] font-semibold text-black mb-2.5">The Cypher Club plan</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {SUBSCRIPTION_PLANS.map(p => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setPlanId(p.id)}
+                      data-testid={`button-roi-plan-${p.id}`}
+                      className={`text-[12.5px] font-semibold px-3 py-3 rounded-[8px] border transition-colors text-left ${
+                        planId === p.id
+                          ? 'bg-[#F4EBDB] border-black text-black'
+                          : 'bg-[#FBF5EA] border-black/14 text-[#45494B] hover:border-black/40'
+                      }`}
+                    >
+                      <div className={`font-stamp text-[10.5px] uppercase mb-0.5 ${planId === p.id ? 'text-[#334FB4]' : 'text-[#868785]'}`}>
+                        {p.machine === 'JL05' ? 'The Daily' : 'The Barista'}
+                      </div>
+                      <div>{p.label}</div>
+                      <div className="text-[12.5px] mt-0.5 tabular-nums">
+                        Dhs. {p.price.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[12px] text-[#868785] mt-2">Machine + fresh specialty coffee included monthly</p>
               </div>
-              <p className="text-[12px] text-[#868785] mt-2">
-                Machine + fresh specialty coffee included monthly
-              </p>
-            </div>
+            ) : (
+              <div className="flex items-center justify-between gap-4 border border-black/12 bg-[#F4EBDB] rounded-[4px] p-4">
+                <div>
+                  <p className="font-stamp text-[11px] uppercase tracking-[.05em] text-[#868785]">Your selected plan</p>
+                  <p className="font-display text-[16px] uppercase text-black">{planName ?? resolvedPlanName}</p>
+                </div>
+                <p className="font-display text-[19px] text-[#334FB4] tabular-nums">
+                  Dhs. {planPrice.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Right — Output */}
@@ -241,8 +256,7 @@ export default function ROICalculatorSection() {
                 {isPositive ? '12-month savings' : '12-month difference'}
               </p>
               <p className={`font-display leading-none text-[48px] sm:text-[56px] tabular-nums ${isPositive ? 'text-[#334FB4]' : 'text-black'}`}>
-                {isPositive ? '+' : ''}
-                {fmt(animatedAnnual)}
+                {signedFmt(animatedAnnual)}
               </p>
               <p className="text-[14px] text-[#45494B] mt-3 leading-[1.5]">
                 {isPositive
@@ -267,7 +281,7 @@ export default function ROICalculatorSection() {
 
             <StatCard
               label="Monthly savings"
-              value={isPositive ? `+${fmt(animatedMonthly)}` : fmt(animatedMonthly)}
+                value={signedFmt(animatedMonthly)}
               sub={isPositive ? 'Every month, indefinitely' : 'Subscription costs more per month'}
               accent={isPositive ? 'teal' : 'none'}
             />
@@ -285,39 +299,20 @@ export default function ROICalculatorSection() {
                   </p>
                 </div>
               </div>
-            ) : calc.breakEvenMonths !== null ? (
-              <div className="bg-[#FBF5EA] border border-black/12 rounded-[4px] px-5 py-4">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-[13px] font-semibold text-black">Break-even point</p>
-                  <span className="font-display text-[28px] text-black leading-none tabular-nums">
-                    {calc.breakEvenMonths}
-                    <span className="font-sans text-[13px] font-normal text-[#868785] ml-1">months</span>
-                  </span>
-                </div>
-                <div className="h-1.5 bg-black/10 rounded-[2px] overflow-hidden">
-                  <div
-                    className="h-full bg-[#334FB4] rounded-[2px] transition-all duration-500"
-                    style={{ width: `${Math.min(100, (1 / calc.breakEvenMonths) * 100 * 3)}%` }}
-                  />
-                </div>
-                <p className="text-[12px] text-[#45494B] mt-2">
-                  After {calc.breakEvenMonths} months the {plan.machine} ({fmt(calc.machinePrice)}) is effectively paid for.
-                </p>
-              </div>
             ) : (
               <div className="bg-[#FBF5EA] border border-black/12 rounded-[4px] px-5 py-4 flex items-start gap-2.5">
                 <Info size={16} strokeWidth={1.75} className="text-black shrink-0 mt-0.5" />
                 <p className="text-[13px] text-[#45494B]">
-                  Try the Café comparison — most café drinkers save <span className="text-[#334FB4] font-semibold">Dhs. 1,000.00+</span> per year with a Cypher subscription.
+                  At these settings, The Cypher Club is {fmt(Math.abs(calc.monthlySavings))} more per month than {METHODS.find(m => m.id === method)?.label.toLowerCase()}. More daily cups may change the comparison. After 12 monthly payments, your machine is yours.
                 </p>
               </div>
             )}
 
             <a
-              href="/subscription"
+              href="/subscription#choose-plan"
               className="inline-flex items-center justify-center gap-2 w-full bg-black hover:bg-[#202223] text-white text-[14px] font-semibold py-4 rounded-[4px] transition-colors mt-1"
             >
-              <span>Start saving — subscribe now</span>
+              <span>Build my plan</span>
               <ArrowRight size={16} strokeWidth={1.75} />
             </a>
             <p className="text-center text-[12px] text-[#45494B]">

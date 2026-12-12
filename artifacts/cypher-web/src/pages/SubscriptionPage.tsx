@@ -1,428 +1,460 @@
 import { useState } from 'react';
-import { Coffee, Package, Wrench, RefreshCw, ArrowRight, Plus } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, ChevronDown, Coffee, Package, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
 import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
-import ROICalculatorHub from '@/components/sections/ROICalculatorHub';
+import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
 
-const PLANS = [
-  {
-    machine: 'JL05',
-    tiers: [
-      { label: '1 kg / mo', price: 506, popular: false },
-      { label: '2 kg / mo', price: 786, popular: true },
-      { label: '3 kg / mo', price: 1066, popular: false },
-    ],
-  },
-  {
-    machine: 'JL10',
-    tiers: [
-      { label: '1 kg / mo', price: 681, popular: false },
-      { label: '2 kg / mo', price: 961, popular: false },
-      { label: '3 kg / mo', price: 1241, popular: false },
-    ],
-  },
-];
+const SUBSCRIBE_URL = 'https://www.bycypher.com/collections/machines-coffee-subscription';
 
-const MACHINE_SPECS = [
+const MACHINES = [
   {
-    key: 'JL05',
-    tagline: 'The Everyday Specialist',
-    retailValue: 'Dhs. 2,899.00',
-    specs: [
-      { label: 'Boiler', value: 'Thermoblock · 1400 W' },
-      { label: 'Pressure', value: '15 bar pump' },
-      { label: 'Steam wand', value: 'Manual Panarello' },
-      { label: 'Grinder', value: 'Integrated burr grinder' },
-      { label: 'Capacity', value: '1.5 L water tank' },
-      { label: 'Best for', value: 'Espresso, cappuccino, flat white' },
-      { label: 'Footprint', value: 'Compact — fits any counter' },
-    ],
-    bullets: [
-      'Café-quality espresso at home',
-      'Automatic milk frothing',
-      'Programmable cup sizes',
-      'Easy-clean removable parts',
-    ],
+    id: 'JL05',
+    name: 'The Daily',
+    descriptor: 'An approachable espresso machine for the everyday cup.',
+    retail: 'Dhs. 2,899.00',
+    image: 'https://www.bycypher.com/cdn/shop/files/JL05_Machine_600x.jpg',
+    prices: { 500: 366, 1000: 506, 2000: 786 },
   },
   {
-    key: 'JL10',
-    tagline: "The Connoisseur's Choice",
-    retailValue: 'Dhs. 4,999.00',
-    specs: [
-      { label: 'Boiler', value: 'Dual boiler · 1600 W' },
-      { label: 'Pressure', value: '19 bar professional pump' },
-      { label: 'Steam wand', value: 'Pro-steam articulating arm' },
-      { label: 'Grinder', value: 'Commercial-grade burr grinder' },
-      { label: 'Capacity', value: '2.0 L water tank' },
-      { label: 'Best for', value: 'Espresso, latte art, cold brew' },
-      { label: 'Footprint', value: 'Full-width — statement piece' },
-    ],
-    bullets: [
-      'Simultaneous brew + steam',
-      'Precision temperature control (PID)',
-      'Barista-level pressure profiling',
-      'Smart display with presets',
-    ],
+    id: 'JL10',
+    name: 'The Barista',
+    descriptor: 'A pro-grade machine for more control and precision.',
+    retail: 'Dhs. 4,999.00',
+    image: 'https://www.bycypher.com/cdn/shop/files/JL10_Machine_600x.jpg',
+    prices: { 500: 541, 1000: 681, 2000: 961 },
   },
-];
+] as const;
 
-const INCLUDES = [
-  { icon: Coffee, title: 'Premium machine', desc: 'JL05 or JL10 espresso machine — yours for the duration of your subscription.' },
-  { icon: Package, title: 'Fresh specialty beans', desc: "Freshly roasted single origins and blends from Cypher's rotating menu, shipped monthly." },
-  { icon: Wrench, title: 'Full maintenance', desc: 'Machine servicing, descaling kits, and technical support included — zero hidden costs.' },
-  { icon: RefreshCw, title: 'Flexible & cancel anytime', desc: 'Switch plans, pause, or cancel with 30-day notice. No lock-in contracts.' },
-];
+const QUANTITIES = [
+  { grams: 500, label: '500g', cups: 'SOLO DRINKER', use: 'A good daily cup' },
+  { grams: 1000, label: '1kg', cups: 'EVERYDAY', use: 'For your daily ritual' },
+  { grams: 2000, label: '2kg', cups: 'HOUSEHOLD', use: 'For cups shared at home', popular: true },
+] as const;
 
 const FAQ = [
   {
-    q: 'Do I keep the machine?',
-    a: 'The machine is loaned for the duration of your active subscription. If you cancel, Cypher arranges a convenient pickup.',
+    q: 'Do I own the machine?',
+    a: 'Yes. After 12 monthly payments, the machine is yours to keep. There is no balloon payment at the end.',
   },
   {
-    q: 'Can I choose my coffee?',
-    a: "Yes — each month you can select from Cypher's full catalog of single origins, blends, and capsules. Your roaster, your rules.",
+    q: 'What if I cancel early?',
+    a: 'You can cancel anytime. Before month 12, return the machine or pay the remaining balance. The choice is yours.',
   },
   {
-    q: 'What if the machine breaks?',
-    a: "Full servicing is included. Contact us and we'll repair or replace your machine within 48 hours, guaranteed.",
+    q: 'Can I change my beans or pause?',
+    a: 'Yes. Change your coffee, pause, skip, or swap anytime from your account.',
   },
   {
-    q: 'How is the coffee delivered?',
-    a: 'Fresh-roasted beans are shipped within 48 hours of roasting, delivered right to your door anywhere in the UAE.',
-  },
-  {
-    q: 'Can I upgrade or downgrade my plan?',
-    a: 'Absolutely. Upgrade or downgrade your kg tier or machine at any time — changes take effect on your next billing cycle.',
+    q: 'What happens after 12 months?',
+    a: 'The machine is yours. Continue with a lower-priced beans-only plan or upgrade your setup.',
   },
 ];
 
-function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
+const CLUB_PERKS = [
+  { icon: Wrench, title: 'Servicing, sorted', desc: 'Free machine servicing and descaling support while you are a member.' },
+  { icon: Coffee, title: 'Your barista, on call', desc: 'A 1:1 onboarding call helps you get the best from your new setup.' },
+  { icon: Package, title: 'First in line', desc: 'Get priority access to limited and rare coffee lots.' },
+  { icon: ShieldCheck, title: 'A class on us', desc: 'Start with a complimentary Cypher Academy intro class.' },
+  { icon: RefreshCw, title: 'Roasted for you', desc: 'Freshness guarantee: your coffee is roasted to order.' },
+  { icon: Check, title: 'Flexible by design', desc: 'Pause, skip, or swap your coffee whenever life changes.' },
+  { icon: ArrowRight, title: 'Room to grow', desc: 'Move up to another machine or coffee volume as your ritual grows.' },
+];
+
+function money(value: number) {
+  return `Dhs. ${value.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function RotatingClubStamp() {
   return (
-    <div className="border border-white/12 rounded-[4px] overflow-hidden bg-[#202223]">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left"
-      >
-        <span className="text-[15px] font-semibold text-[#FBF5EA]">{q}</span>
-        <Plus
-          size={18}
-          strokeWidth={1.75}
-          className={`text-[#FBF5EA]/60 transition-transform duration-200 ${open ? 'rotate-45 text-[#00B18F]' : ''}`}
-        />
-      </button>
-      {open && (
-        <div className="px-5 pb-5">
-          <p className="text-[14px] text-[#FBF5EA]/80 leading-[1.7]">{a}</p>
-        </div>
-      )}
+    <div className="absolute right-4 top-4 flex h-[94px] w-[94px] items-center justify-center rounded-full border-2 border-black bg-[#FBF5EA] sm:right-6 sm:top-6 sm:h-[112px] sm:w-[112px]">
+      <svg viewBox="0 0 120 120" className="h-[86px] w-[86px] animate-stamp-spin sm:h-[104px] sm:w-[104px]" aria-hidden="true">
+        <defs>
+          <path id="cypherClubStampPath" d="M 60, 60 m -43, 0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0" />
+        </defs>
+        <text fill="#000000" fontSize="8" fontWeight="700" fontFamily="'IBM Plex Mono', monospace" letterSpacing="1.4">
+          <textPath href="#cypherClubStampPath">CYPHER CLUB · YOUR MACHINE · AFTER 12 MONTHS · </textPath>
+        </text>
+      </svg>
+      <span className="absolute font-display text-[12px] uppercase">CC</span>
     </div>
   );
 }
 
-export default function SubscriptionPage() {
-  const [emailCta, setEmailCta] = useState('');
+function FaqItem({ question, answer, index }: { question: string; answer: string; index: number }) {
+  const [open, setOpen] = useState(false);
+  const answerId = `subscription-faq-answer-${index}`;
 
   return (
-    <div className="cypher-subscription min-h-screen bg-[#202223] overflow-x-hidden">
+    <article className="border-t border-black/20">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={answerId}
+        data-testid={`button-faq-${index}`}
+        onClick={() => setOpen(current => !current)}
+        className="flex w-full items-center justify-between gap-6 py-5 text-left"
+      >
+        <span className="font-display text-[17px] uppercase leading-snug sm:text-[19px]">{question}</span>
+        <ChevronDown
+          aria-hidden="true"
+          size={19}
+          className={`shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {open && (
+        <div id={answerId} className="max-w-[640px] pb-5 pr-10 text-[15px] leading-[1.7] text-[#45494B]">
+          {answer}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function SubscriptionPage() {
+  const [machineId, setMachineId] = useState<'JL05' | 'JL10'>('JL05');
+  const [coffeeGrams, setCoffeeGrams] = useState<(typeof QUANTITIES)[number]['grams']>(500);
+  const selectedMachine = MACHINES.find(machine => machine.id === machineId)!;
+  const selectedPrice = selectedMachine.prices[coffeeGrams];
+  const selectedQuantity = QUANTITIES.find(tier => tier.grams === coffeeGrams)!;
+
+  return (
+    <main className="cypher-subscription min-h-[100dvh] overflow-x-hidden bg-[#F4EBDB] text-black">
       <AnnouncementBar />
       <SiteHeader />
 
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="py-20 md:py-24 px-6 md:px-12 bg-[#334FB4] border-b border-white/10">
-        <div className="max-w-[860px] mx-auto text-center">
-          <ArabicKicker ar="الاشتراك الشهري" en="Subscription & espresso machines" onColorBlock align="center" />
-          <h1 className="font-display text-[48px] md:text-[68px] text-[#FBF5EA] uppercase leading-[1.02] mb-6">
-            Your café, delivered.
-          </h1>
-          <p className="text-[17px] text-white/85 leading-[1.7] max-w-[600px] mx-auto mb-10">
-            One subscription. A world-class espresso machine included. Freshly roasted specialty beans every month. No café queues. No capsule waste.
-          </p>
-          <div className="flex gap-3 flex-wrap justify-center">
-            <a
-              href="https://www.bycypher.com/collections/machines-coffee-subscription"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#00B18F] hover:bg-[#00B18F]/90 text-black text-[14px] font-semibold px-7 py-3.5 rounded-[4px] transition-colors"
-            >
-              <span>Get started</span>
-              <ArrowRight size={16} strokeWidth={1.75} />
-            </a>
-            <a
-              href="#plans"
-              className="border border-white/35 text-white hover:border-white text-[14px] font-semibold px-7 py-3.5 rounded-[4px] transition-colors"
-            >
-              Compare plans
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-14 pt-10 border-t border-white/10">
-            {[
-              { num: '2,000+', label: 'Active subscribers' },
-              { num: 'Dhs. 0.00', label: 'Maintenance fees' },
-              { num: '48 hrs', label: 'Machine replacement' },
-              { num: '4.8 / 5', label: 'Verified rating' },
-            ].map(({ num, label }) => (
-              <div key={label} className="text-center">
-                <div className="font-display text-[26px] text-[#FBF5EA] leading-none tabular-nums">
-                  {num}
-                </div>
-                <div className="text-[12.5px] text-white/70 mt-1.5">{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── What's Included ──────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 bg-[#202223] border-b border-white/10">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="mb-12">
-            <ArabicKicker ar="الاشتراك الشهري" en="Everything included" dark />
-            <h2 className="font-display text-[36px] md:text-[46px] text-[#FBF5EA] uppercase">
-              One flat monthly price
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {INCLUDES.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="bg-black/15 border border-white/12 rounded-[4px] p-6 flex flex-col gap-4"
+      <section className="relative border-b border-black/20 bg-[#334FB4] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]">
+        <div className="mx-auto grid max-w-[1320px] items-center gap-11 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
+          <div className="max-w-[700px]">
+            <ArabicKicker ar="نادي سايفر" en="The Cypher Club" onColorBlock />
+            <StampTag tone="gold">YOUR COFFEE CLUB / 12-MONTH OWNERSHIP</StampTag>
+            <h1 className="mt-5 font-display text-[clamp(42px,7vw,82px)] uppercase leading-[.94] tracking-[-.045em]">
+              Your machine.<br />Your coffee.<br />Yours in 12 months.
+            </h1>
+            <p className="mt-6 max-w-[600px] text-[17px] leading-[1.65] text-white/90 sm:text-[19px]">
+              A premium espresso machine plus freshly roasted specialty beans matched to your taste, delivered monthly — for less than your daily café habit.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 text-[14px] sm:flex-row sm:items-center sm:gap-6">
+              <span className="inline-flex items-center gap-2 font-semibold">
+                <Check size={16} className="text-[#00B18F]" /> 12 monthly payments, then the machine is yours
+              </span>
+              <span className="font-stamp text-[11px] text-white/75">CANCEL ANYTIME · SEE TERMS</span>
+            </div>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#choose-plan"
+                data-testid="link-hero-choose-plan"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 bg-[#00B18F] px-6 text-[14px] font-bold text-black transition-colors hover:bg-[#00B18F]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <div className="w-10 h-10 rounded-[4px] border border-white/15 bg-white/[0.04] flex items-center justify-center">
-                  <Icon size={18} strokeWidth={1.75} className="text-[#00B18F]" />
-                </div>
-                <div>
-                  <h3 className="font-display text-[17px] text-[#FBF5EA] uppercase mb-1.5">
-                    {title}
-                  </h3>
-                  <p className="text-[14px] text-[#FBF5EA]/70 leading-[1.65]">{desc}</p>
-                </div>
+                Build my plan <ArrowRight size={17} />
+              </a>
+              <a
+                href="#how-it-works"
+                data-testid="link-how-it-works"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 border border-white/55 px-6 text-[14px] font-bold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                How it works <ArrowDown size={16} />
+              </a>
+            </div>
+            <div className="mt-11 grid max-w-[550px] grid-cols-3 border-t border-white/25 pt-5">
+              <div className="pr-3">
+                <div className="font-display text-[25px] leading-none sm:text-[31px]">12</div>
+                <div className="mt-2 text-[12px] text-white/75">monthly payments</div>
               </div>
-            ))}
+              <div className="border-l border-white/25 px-4">
+                <div className="font-display text-[25px] leading-none sm:text-[31px]">0</div>
+                <div className="mt-2 text-[12px] text-white/75">balloon payment</div>
+              </div>
+              <div className="border-l border-white/25 pl-4">
+                <div className="font-display text-[25px] leading-none sm:text-[31px]">500g</div>
+                <div className="mt-2 text-[12px] text-white/75">solo coffee option</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[570px]">
+            <div className="relative min-h-[340px] overflow-hidden border border-black/20 bg-[#F4EBDB] text-black sm:min-h-[445px]">
+              <div className="absolute inset-x-0 top-0 flex justify-between border-b border-black/20 px-5 py-3.5">
+                  <span className="font-stamp text-[10px] font-semibold uppercase tracking-[.08em]">THE CYPHER CLUB / 01</span>
+                  <span className="font-stamp text-[10px]">12 PAYMENTS · YOURS TO KEEP</span>
+              </div>
+              <div className="absolute inset-x-0 top-[49px] bottom-[84px] flex items-center justify-center overflow-hidden bg-[#00B18F]">
+                <div aria-hidden="true" className="absolute -left-16 right-[-64px] top-1/2 h-[96px] -translate-y-1/2 rotate-[-12deg] border-y-2 border-black/15 bg-[#F6B50B]" />
+                <img
+                  src={selectedMachine.image}
+                  alt={`${selectedMachine.name} espresso machine`}
+                  className="relative z-10 h-[250px] w-[310px] object-contain mix-blend-multiply sm:h-[330px] sm:w-[410px]"
+                />
+                <div className="absolute bottom-4 left-4 border border-black bg-[#FBF5EA] px-3 py-2">
+                  <span className="font-stamp text-[10px] font-bold uppercase tracking-[.08em]">{selectedMachine.name}</span>
+                </div>
+                <RotatingClubStamp />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-5 py-4">
+                <div>
+                  <span className="font-stamp text-[10px] uppercase text-[#45494B]">Your selected plan</span>
+                  <div className="font-display text-[25px] leading-tight sm:text-[30px]">{money(selectedPrice)} / mo</div>
+                </div>
+                <a href="#choose-plan" aria-label="Choose a subscription plan" className="flex h-11 w-11 shrink-0 items-center justify-center bg-black text-white transition-colors hover:bg-[#334FB4]">
+                  <ArrowRight size={19} />
+                </a>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center justify-between font-stamp text-[9px] uppercase tracking-[.07em] text-white/80">
+              <span>12 payments · yours to keep</span><span>Beans roasted in Dubai</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── Plan Comparison ──────────────────────────────────────────── */}
-      <section id="plans" className="py-20 px-6 md:px-12 bg-[#F4EBDB] border-b border-black/12">
-        <div className="max-w-[1000px] mx-auto">
-          <div className="mb-12">
-            <ArabicKicker ar="الاشتراك الشهري" en="Pricing" />
-            <h2 className="font-display text-[36px] md:text-[46px] text-black uppercase leading-tight mb-3">
-              Choose your plan
-            </h2>
-            <p className="text-[15px] text-[#45494B] max-w-[480px] leading-[1.65]">
-              Every plan includes your machine, fresh beans, and full maintenance. Pick the tier that fits your daily cup count.
+      <section id="how-it-works" className="border-b border-black/15 bg-[#F4EBDB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto max-w-[1240px]">
+          <div className="grid gap-8 md:grid-cols-[.75fr_1.25fr] md:items-end">
+            <div>
+              <ArabicKicker ar="قهوة مختصة" en="Four simple steps" />
+              <h2 className="max-w-[480px] font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">How The Cypher Club works.</h2>
+            </div>
+            <p className="max-w-[530px] text-[16px] leading-[1.7] text-[#45494B] md:justify-self-end">
+              Your setup, your coffee, your schedule. And after a year, the machine is yours.
             </p>
           </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr>
-                  <th className="text-left pb-5 pr-6 text-[13px] font-semibold text-[#45494B] w-[180px]">
-                    Plan
-                  </th>
-                  {['1 kg / mo', '2 kg / mo', '3 kg / mo'].map((tier, i) => (
-                    <th key={tier} className="pb-5 px-4 text-center">
-                      <div className="inline-flex flex-col items-center gap-1.5">
-                        {i === 1 && <StampTag tone="gold">Most popular</StampTag>}
-                        <span className="text-[14px] font-semibold text-black">{tier}</span>
-                        <span className="font-stamp text-[11px] text-[#868785]">
-                          ≈ {i === 0 ? '~2' : i === 1 ? '~4' : '~6'} cups/day
-                        </span>
-                      </div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {PLANS.map(plan => (
-                  <tr key={plan.machine} className="border-t border-black/12">
-                    <td className="py-5 pr-6">
-                      <div className="font-display text-[17px] text-black uppercase">{plan.machine}</div>
-                      <div className="font-stamp text-[11.5px] text-[#868785] mt-0.5">
-                        {plan.machine === 'JL05' ? 'Retail Dhs. 2,899.00' : 'Retail Dhs. 4,999.00'}
-                      </div>
-                    </td>
-                    {plan.tiers.map((tier, ti) => (
-                      <td key={tier.label} className="py-5 px-4 text-center">
-                        <div
-                          className={`inline-flex flex-col items-center gap-3 rounded-[4px] px-5 py-4 w-full max-w-[180px] border ${
-                            ti === 1
-                              ? 'bg-[#00B18F]/15 border-[#00B18F]/55'
-                              : 'bg-[#FBF5EA] border-black/12'
-                          }`}
-                        >
-                          <span className={`font-display text-[20px] leading-none tabular-nums ${ti === 1 ? 'text-black' : 'text-black'}`}>
-                            Dhs. {tier.price.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                          </span>
-                          <span className="text-[12px] text-[#45494B]">per month</span>
-                          <a
-                            href="https://www.bycypher.com/collections/machines-coffee-subscription"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                              className={`text-[12.5px] font-semibold px-4 py-2 rounded-[4px] transition-colors w-full text-center ${
-                              ti === 1
-                                ? 'bg-[#00B18F] text-black hover:bg-[#00B18F]/90'
-                                : 'border border-black/20 text-black hover:border-black/50'
-                            }`}
-                          >
-                            Select
-                          </a>
-                        </div>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <p className="text-[12.5px] text-[#45494B] text-center mt-8">
-            All plans include the machine, freshly roasted specialty beans, and full maintenance. Minimum 1 month. Cancel with 30-day notice.
-          </p>
-        </div>
-      </section>
-
-      {/* ── Machine Specs ────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 bg-[#202223] border-b border-white/10">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="mb-12">
-            <ArabicKicker ar="كبسولات ومكائن" en="The machines" dark />
-            <h2 className="font-display text-[36px] md:text-[46px] text-[#FBF5EA] uppercase leading-tight">
-              JL05 vs JL10
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {MACHINE_SPECS.map(machine => (
-              <div
-                key={machine.key}
-                className="bg-[#202223] border border-white/12 rounded-[4px] overflow-hidden"
-              >
-                <div className="h-[180px] bg-[#334FB4] border-b border-white/10 flex flex-col items-center justify-center text-center px-6">
-                  <div className="font-display text-[56px] leading-none text-white uppercase">
-                    {machine.key}
-                  </div>
-                  <div className="font-stamp text-[11px] uppercase tracking-[.06em] text-white/75 mt-2">
-                    Espresso machine · Retail {machine.retailValue}
-                  </div>
-                </div>
-
-                  <div className="p-7">
-                  <div className="mb-6">
-                    <h3 className="font-display text-[24px] text-[#FBF5EA] uppercase mb-1">
-                      {machine.key}
-                    </h3>
-                    <p className="text-[13px] font-medium text-[#00B18F]">
-                      {machine.tagline}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col gap-2 mb-6">
-                    {machine.specs.map(({ label, value }) => (
-                      <div
-                        key={label}
-                        className="flex items-start justify-between gap-4 py-2 border-b border-white/12"
-                      >
-                        <span className="font-stamp text-[11.5px] text-[#FBF5EA]/60 shrink-0">
-                          {label}
-                        </span>
-                        <span className="text-[13.5px] text-[#FBF5EA]/85 text-right">
-                          {value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-col gap-2 mb-7">
-                    {machine.bullets.map(b => (
-                      <div key={b} className="flex items-center gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-[1px] bg-[#F6B50B] shrink-0" />
-                        <span className="text-[14px] text-[#FBF5EA]/80">{b}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <a
-                    href="https://www.bycypher.com/collections/machines-coffee-subscription"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center text-[13px] font-semibold py-3.5 rounded-[4px] transition-colors bg-[#00B18F] text-black hover:bg-[#00B18F]/90"
-                  >
-                    Subscribe with {machine.key}
-                  </a>
-                </div>
+          <div className="mt-10 grid gap-px border border-black/20 bg-black/20 sm:grid-cols-2">
+            <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
+              <div className="flex items-center justify-between">
+                <span className="font-stamp text-[11px] font-bold text-[#334FB4]">01 / PICK YOUR MACHINE</span>
+                <Coffee size={19} />
               </div>
-            ))}
+              <h3 className="mt-8 font-display text-[21px] uppercase">Choose your espresso machine.</h3>
+              <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">Pick your Cypher-spec machine: The Daily or The Barista.</p>
+            </article>
+            <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
+              <div className="flex items-center justify-between">
+                <span className="font-stamp text-[11px] font-bold text-[#334FB4]">02 / WE MATCH YOUR BEANS</span>
+                <Package size={19} />
+              </div>
+              <h3 className="mt-8 font-display text-[21px] uppercase">Find the coffees you love.</h3>
+              <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">
+                Take the <a href="https://www.bycypher.com/collections/coffee#ttquiz-2040" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#334FB4] underline underline-offset-4" data-testid="link-coffee-quiz">Coffee Quiz</a>. We rotate fresh origins around your palate.
+              </p>
+            </article>
+            <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
+              <div className="flex items-center justify-between">
+                <span className="font-stamp text-[11px] font-bold text-[#334FB4]">03 / ROASTED FRESH & SHIPPED</span>
+                <RefreshCw size={19} />
+              </div>
+              <h3 className="mt-8 font-display text-[21px] uppercase">Roasted to order. On your schedule.</h3>
+              <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">Your beans are roasted fresh and delivered when you need them.</p>
+            </article>
+            <article className="relative min-h-[260px] overflow-hidden bg-[#334FB4] p-6 text-white sm:p-8">
+              <div className="absolute right-5 top-5 font-display text-[110px] leading-none text-white/10 sm:text-[140px]">12</div>
+              <div className="relative">
+                <span className="font-stamp text-[11px] font-bold text-[#F6B50B]">04 / THE CYPHER CLUB DIFFERENCE</span>
+                <h3 className="mt-8 max-w-[400px] font-display text-[25px] uppercase leading-[1.05] sm:text-[30px]">After 12 monthly payments, it’s yours.</h3>
+                <p className="mt-3 max-w-[390px] text-[14px] leading-[1.65] text-white/85">Keep the machine. No balloon payment. Just better coffee at home.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* ── ROI Hub ──────────────────────────────────────────────────── */}
-      <ROICalculatorHub />
-
-      {/* ── FAQ ──────────────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 bg-[#202223] border-t border-white/10">
-        <div className="max-w-[720px] mx-auto">
-          <div className="mb-10">
-            <h2 className="font-display text-[36px] text-[#FBF5EA] uppercase">
-              Questions answered
-            </h2>
+      <section id="choose-plan" className="scroll-mt-20 border-b border-black/15 bg-[#FBF5EA] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto max-w-[1240px]">
+          <div className="mb-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <ArabicKicker ar="اختر خطتك" en="Find your fit" />
+              <h2 className="font-display text-[39px] uppercase leading-none sm:text-[52px]">Pick your machine. Pick your coffee.</h2>
+              <p className="mt-4 max-w-[560px] text-[15px] leading-[1.65] text-[#45494B]">Two simple choices. Your monthly total updates as you build your club plan.</p>
+            </div>
+            <a href="#perks" className="inline-flex items-center gap-2 text-[13px] font-bold underline decoration-black/30 underline-offset-4 hover:decoration-black">
+              Explore club perks <ArrowDown size={15} />
+            </a>
           </div>
-          <div className="flex flex-col gap-3">
-            {FAQ.map(item => (
-              <FaqItem key={item.q} q={item.q} a={item.a} />
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ── Final CTA ────────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 bg-[#334FB4] border-t border-white/10">
-        <div className="max-w-[680px] mx-auto text-center">
-          <ArabicKicker ar="الاشتراك الشهري" en="Ready to start?" onColorBlock align="center" />
-          <h2 className="font-display text-[40px] md:text-[52px] text-[#FBF5EA] uppercase leading-[1.02] mb-4">
-            Your first cup is waiting.
-          </h2>
-          <p className="text-[16px] text-white/85 leading-[1.65] mb-9">
-            Join 2,000+ subscribers who&apos;ve swapped the café queue for world-class espresso at home — machine included, beans monthly, cancel anytime.
+          <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
+            <div>
+              <div className="mb-3 flex items-center justify-between border-b border-black/20 pb-3">
+                <h3 className="font-stamp text-[11px] font-bold uppercase tracking-[.08em]">01 / Pick your machine</h3>
+                <span className="font-stamp text-[10px] text-[#45494B]">YOURS AFTER 12 MONTHS</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {MACHINES.map(machine => {
+                  const active = machineId === machine.id;
+                  return (
+                    <button
+                      key={machine.id}
+                      type="button"
+                      aria-pressed={active}
+                      data-testid={`button-select-machine-${machine.id.toLowerCase()}`}
+                      onClick={() => setMachineId(machine.id)}
+                      className={`text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-2 border-black bg-[#00B18F] p-[17px]' : 'border border-black/25 bg-[#F4EBDB] p-[18px] hover:border-black'}`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <span className="font-stamp text-[10px] font-bold uppercase tracking-[.1em]">CYPHER ESPRESSO MACHINE</span>
+                          <h4 className="mt-2 font-display text-[24px] uppercase leading-none">{machine.name}</h4>
+                          <p className="mt-2 text-[13px]">{machine.descriptor}</p>
+                        </div>
+                        <span className={`flex h-6 w-6 items-center justify-center border ${active ? 'border-black bg-black text-white' : 'border-black/35'}`}>
+                          {active && <Check size={14} />}
+                        </span>
+                      </div>
+                      <div className="mt-5 flex items-end justify-between border-t border-black/20 pt-3">
+                        <span className="font-stamp text-[10px] uppercase">Machine value {machine.retail}</span>
+                        <span className="text-[12px] font-bold underline underline-offset-4">Select</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mb-3 mt-9 flex items-center justify-between border-b border-black/20 pb-3">
+                <h3 className="font-stamp text-[11px] font-bold uppercase tracking-[.08em]">02 / Pick your coffee</h3>
+                <span className="font-stamp text-[10px] text-[#45494B]">ROASTED FRESH IN DUBAI</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {QUANTITIES.map(tier => {
+                  const active = coffeeGrams === tier.grams;
+                  const price = selectedMachine.prices[tier.grams];
+                  return (
+                    <button
+                      key={tier.grams}
+                      type="button"
+                      aria-pressed={active}
+                      data-testid={`button-select-tier-${tier.grams}g`}
+                      onClick={() => setCoffeeGrams(tier.grams)}
+                      className={`relative min-h-[160px] border p-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-black bg-[#00B18F] text-black' : 'border-black/20 bg-[#F4EBDB] hover:border-black'}`}
+                    >
+                      {tier.grams === 2000 && <span className="absolute right-0 top-0 border-b border-l border-black bg-[#F6B50B] px-2 py-1 font-stamp text-[9px] font-bold uppercase tracking-[.04em]">Club favourite</span>}
+                      <span className="font-stamp text-[10px] uppercase tracking-[.08em]">{tier.cups}</span>
+                      <div className="mt-3 flex items-baseline gap-1">
+                        <span className="font-display text-[37px] leading-none">{tier.label}</span>
+                        <span className="font-display text-[17px] uppercase">/ mo</span>
+                      </div>
+                      <p className="mt-2 text-[13px] text-black/75">{tier.use}</p>
+                      <div className="mt-4 border-t border-black/20 pt-3 font-stamp text-[10px] uppercase">
+                        {money(price)} <span className="normal-case">/ month</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <aside className="border border-black/25 bg-[#F4EBDB] lg:sticky lg:top-[92px]">
+              <div className="flex items-center justify-between border-b border-black/20 bg-[#334FB4] px-5 py-4 text-white">
+                <span className="font-stamp text-[10px] font-bold uppercase tracking-[.1em]">Your club setup</span>
+                <span className="font-stamp text-[10px]">YOUR PLAN</span>
+              </div>
+              <div className="p-5">
+                <span className="font-stamp text-[10px] uppercase text-[#45494B]">THE CYPHER CLUB · {selectedQuantity.label} MONTHLY</span>
+                <h3 className="mt-2 font-display text-[28px] uppercase leading-[1.05]">{selectedMachine.name}<br />+ fresh coffee</h3>
+                <div className="mt-5 flex items-end justify-between border-y border-black/20 py-4">
+                  <span className="text-[13px] text-[#45494B]">Monthly total</span>
+                  <span className="font-display text-[24px] leading-none">{money(selectedPrice)}</span>
+                </div>
+                <ul className="mt-5 space-y-3 text-[13px]">
+                  {[
+                    `${selectedMachine.name} espresso machine`,
+                    `${selectedQuantity.label} freshly roasted coffee / month`,
+                    'Machine included · yours after 12 months',
+                    'Cancel anytime · see terms',
+                  ].map(item => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check size={15} className="mt-0.5 shrink-0 text-[#006854]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={SUBSCRIBE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-subscribe-selected-plan"
+                  className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-2 bg-black px-4 text-[14px] font-bold text-white transition-colors hover:bg-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                >
+                  Continue with this plan <ArrowRight size={17} />
+                </a>
+                <p className="mt-3 text-center text-[11px] leading-[1.5] text-[#45494B]">Machine included · Yours after 12 months · Cancel anytime (see terms).</p>
+              </div>
+            </aside>
+          </div>
+          <p className="mt-7 text-center font-stamp text-[10px] leading-[1.7] text-[#45494B]">
+            Monthly price in AED, inclusive of VAT. If you cancel before payment 12, return the machine or settle the remaining balance. Full terms apply.
           </p>
+        </div>
+      </section>
 
-          <form
-            className="flex flex-col sm:flex-row gap-3 max-w-[480px] mx-auto mb-5"
-            onSubmit={e => {
-              e.preventDefault();
-              setEmailCta('');
-            }}
+      <div className="cypher-roi scroll-mt-16">
+        <ROICalculatorSection
+          monthlyPlanPrice={selectedPrice}
+          planName={selectedMachine.name}
+          showPlanSelector={false}
+        />
+      </div>
+
+      <section id="perks" className="scroll-mt-20 border-y border-black/15 bg-[#FBF5EA] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto max-w-[1240px]">
+          <div className="mb-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <ArabicKicker ar="نادي سايفر" en="The membership" />
+              <h2 className="max-w-[620px] font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">More than a machine and beans.</h2>
+            </div>
+            <p className="max-w-[410px] text-[15px] leading-[1.65] text-[#45494B]">A proper coffee club should make the whole ritual better. Here’s what comes with your membership.</p>
+          </div>
+          <div className="grid gap-px border border-black/20 bg-black/20 sm:grid-cols-2 lg:grid-cols-4">
+            {CLUB_PERKS.map(({ icon: Icon, title, desc }, index) => (
+              <article key={title} className={`min-h-[205px] bg-[#F4EBDB] p-5 sm:p-6 ${index === 6 ? 'lg:col-span-2' : ''}`}>
+                <div className="flex items-center justify-between">
+                  <StampTag tone={index === 3 ? 'gold' : index === 1 ? 'cobalt' : 'muted'}>
+                    CLUB PERK / 0{index + 1}
+                  </StampTag>
+                  <Icon size={19} strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <h3 className="mt-8 font-display text-[18px] uppercase">{title}</h3>
+                <p className="mt-2 max-w-[270px] text-[14px] leading-[1.6] text-[#45494B]">{desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="scroll-mt-20 bg-[#FBF5EA] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <ArabicKicker ar="أسئلة شائعة" en="The details" />
+            <h2 className="font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">Good to know.</h2>
+            <p className="mt-4 max-w-[340px] text-[15px] leading-[1.7] text-[#45494B]">Everything about your machine, coffee, and membership—plain and simple.</p>
+            <div className="mt-7 flex items-start gap-3 border-l-2 border-[#334FB4] pl-4">
+              <ShieldCheck size={18} className="mt-0.5 shrink-0 text-[#334FB4]" />
+              <p className="text-[13px] leading-[1.6] text-[#45494B]">No surprises: machine, coffee, and maintenance are in your monthly total.</p>
+            </div>
+          </div>
+          <div className="border-b border-black/20">
+            {FAQ.map((item, index) => <FaqItem key={item.q} question={item.q} answer={item.a} index={index} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-black/20 bg-[#334FB4] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto grid max-w-[1240px] gap-9 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <ArabicKicker ar="نادي سايفر" en="A better coffee ritual starts here" onColorBlock />
+            <h2 className="max-w-[760px] font-display text-[42px] uppercase leading-[.98] sm:text-[64px]">Join The Cypher Club.</h2>
+            <p className="mt-5 max-w-[620px] text-[16px] leading-[1.65] text-white/85">Choose your machine and coffee. We’ll roast it fresh, deliver it on your schedule, and help you make it yours.</p>
+            <p className="mt-4 font-stamp text-[10px] uppercase tracking-[.07em] text-white/75">12 MONTHLY PAYMENTS · MACHINE YOURS · NO BALLOON PAYMENT</p>
+          </div>
+          <a
+            href="#choose-plan"
+            data-testid="link-final-choose-plan"
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap bg-[#00B18F] px-6 text-[14px] font-bold text-black transition-colors hover:bg-[#00B18F]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={emailCta}
-              onChange={e => setEmailCta(e.target.value)}
-              className="flex-1 bg-white/[0.06] border border-white/30 rounded-[4px] px-4 py-3.5 text-white text-[14px] outline-none placeholder:text-white/65 focus:border-[#00B18F] transition-colors"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-black text-[13px] font-semibold px-6 py-3.5 rounded-[4px] hover:bg-[#00B18F]/90 transition-colors whitespace-nowrap"
-            >
-              <span>Subscribe</span>
-              <ArrowRight size={15} strokeWidth={1.75} />
-            </button>
-          </form>
-
-          <p className="text-[13px] text-white/70">
-            Freshly roasted to order · 48-hour replacement guarantee · Cancel anytime.
-          </p>
+            Join The Cypher Club <ArrowRight size={17} />
+          </a>
         </div>
       </section>
 
       <SiteFooter />
-    </div>
+    </main>
   );
 }
