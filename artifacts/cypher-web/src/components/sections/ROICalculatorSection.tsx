@@ -187,7 +187,7 @@ export default function ROICalculatorSection({
                     key={m.id}
                     type="button"
                     onClick={() => setMethod(m.id)}
-                    className={`text-[13px] font-semibold py-2 px-3 rounded-[6px] transition-colors ${
+                    className={`text-[13px] font-semibold py-2 px-3 rounded-[3px] transition-colors ${
                       method === m.id
                         ? 'bg-black text-white'
                         : 'text-[#45494B] hover:text-black'
@@ -217,7 +217,7 @@ export default function ROICalculatorSection({
                       type="button"
                       onClick={() => setPlanId(p.id)}
                       data-testid={`button-roi-plan-${p.id}`}
-                      className={`text-[12.5px] font-semibold px-3 py-3 rounded-[8px] border transition-colors text-left ${
+                      className={`text-[12.5px] font-semibold px-3 py-3 rounded-[3px] border transition-colors text-left ${
                         planId === p.id
                           ? 'bg-[#F4EBDB] border-black text-black'
                           : 'bg-[#FBF5EA] border-black/14 text-[#45494B] hover:border-black/40'

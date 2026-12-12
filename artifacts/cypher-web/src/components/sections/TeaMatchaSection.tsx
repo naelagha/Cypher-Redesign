@@ -38,7 +38,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
   return (
     <article
       data-testid={`card-tea-${product.id}`}
-      className={`bg-[#FBF5EA] border border-black/12 rounded-[12px] overflow-hidden relative flex transition-colors hover:border-black/35 ${
+      className={`bg-[#FBF5EA] border border-black/12 rounded-[4px] overflow-hidden relative flex transition-colors hover:border-black/35 ${
         wide ? 'flex-col md:flex-row' : 'flex-col'
       }`}
     >
@@ -58,7 +58,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
         <img
           src={product.img}
           alt={product.name}
-          className={wide ? 'w-full h-full object-cover rounded-[8px] border border-black/15' : 'w-full h-full object-cover'}
+          className={wide ? 'w-full h-full object-cover rounded-[3px] border border-black/15' : 'w-full h-full object-cover'}
           loading="lazy"
         />
       </div>
@@ -99,7 +99,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
                 key={opt}
                 type="button"
                 onClick={() => setSelectedOption(opt)}
-                className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] border transition-colors ${
+                className={`text-[12px] font-semibold py-1.5 px-2 rounded-[3px] border transition-colors ${
                   selectedOption === opt
                     ? 'bg-black border-black text-white'
                     : 'bg-white border-black/18 text-black hover:border-black'
@@ -119,7 +119,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="bg-black text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors"
+              className="bg-black text-white rounded-[3px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors"
               data-testid={`button-quick-add-${product.id}`}
             >
               Add to cart

@@ -34,7 +34,7 @@ export default function AcademySection() {
             {courses.map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="bg-black/20 border border-white/12 rounded-[8px] p-4 flex items-center gap-3 transition-colors hover:border-white/35 cursor-pointer"
+                className="bg-black/20 border border-white/12 rounded-[3px] p-4 flex items-center gap-3 transition-colors hover:border-white/35 cursor-pointer"
                 data-testid={`course-card-${label.replace(/\s+/g, '-').toLowerCase()}`}
               >
                 <Icon size={18} strokeWidth={1.75} className="text-[#00B18F] shrink-0" />
@@ -49,7 +49,7 @@ export default function AcademySection() {
             href="https://www.bycypher.com/pages/classes-training"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-black text-[13px] font-semibold py-3.5 px-7 rounded-[8px] hover:bg-[#00B18F]/90 transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-black text-[13px] font-semibold py-3.5 px-7 rounded-[3px] hover:bg-[#00B18F]/90 transition-colors"
             data-testid="link-explore-courses"
           >
             <span>Explore courses</span>

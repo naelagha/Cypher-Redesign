@@ -31,7 +31,7 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
   return (
     <article
       data-testid={`card-nabtih-${product.id}`}
-      className={`bg-[#FBF5EA] border border-black/14 rounded-[12px] overflow-hidden relative flex transition-colors hover:border-black/40 ${
+      className={`bg-[#FBF5EA] border border-black/14 rounded-[4px] overflow-hidden relative flex transition-colors hover:border-black/40 ${
         wide ? 'flex-col md:flex-row' : 'flex-col'
       }`}
     >
@@ -93,7 +93,7 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="bg-black text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
+              className="bg-black text-white rounded-[3px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
               data-testid={`button-quick-add-${product.id}`}
             >
               Add to cart
@@ -137,7 +137,7 @@ export default function NabtihSection() {
       <div className="py-20 px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">
-            <div className="lg:col-span-5 rounded-[12px] overflow-hidden border border-black/15">
+            <div className="lg:col-span-5 rounded-[4px] overflow-hidden border border-black/15">
               <img
                 src="https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png"
                 alt="Nabtih by Cypher — Artisan Palestinian Olive Oil, Spices, Ceramics and Homeware"

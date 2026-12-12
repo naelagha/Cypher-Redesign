@@ -37,12 +37,12 @@ export default function SubscriptionSection() {
             placeholder="Enter your email"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            className="flex-1 bg-white/[0.06] border border-white/20 rounded-[8px] px-4 py-3.5 text-[#FBF5EA] text-[14px] outline-none placeholder:text-white/55 focus:border-[#00B18F] transition-colors"
+            className="flex-1 bg-white/[0.06] border border-white/20 rounded-[3px] px-4 py-3.5 text-[#FBF5EA] text-[14px] outline-none placeholder:text-white/55 focus:border-[#00B18F] transition-colors"
             data-testid="input-subscription-email"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-black text-[13px] font-semibold px-6 py-3.5 rounded-[8px] hover:bg-[#00B18F]/90 transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 bg-[#00B18F] text-black text-[13px] font-semibold px-6 py-3.5 rounded-[3px] hover:bg-[#00B18F]/90 transition-colors whitespace-nowrap"
             data-testid="button-subscribe"
           >
             <span>Subscribe</span>

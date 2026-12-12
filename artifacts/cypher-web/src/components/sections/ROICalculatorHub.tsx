@@ -259,7 +259,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
               <Package size={13} strokeWidth={1.75} />
               Capsule / pod
             </span>
-            <div className="flex items-center gap-1.5 bg-[#EFE9DF] border border-[#231712]/15 rounded-[6px] px-3 py-2 focus-within:border-[#231712] transition-colors">
+            <div className="flex items-center gap-1.5 bg-[#EFE9DF] border border-[#231712]/15 rounded-[3px] px-3 py-2 focus-within:border-[#231712] transition-colors">
               <span className="text-[12px] text-[#574E45]">Dhs.</span>
               <input
                 type="number"
@@ -278,7 +278,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
               <Coffee size={13} strokeWidth={1.75} />
               Home beans
             </span>
-            <div className="flex items-center gap-1.5 bg-[#EFE9DF] border border-[#231712]/15 rounded-[6px] px-3 py-2 focus-within:border-[#231712] transition-colors">
+            <div className="flex items-center gap-1.5 bg-[#EFE9DF] border border-[#231712]/15 rounded-[3px] px-3 py-2 focus-within:border-[#231712] transition-colors">
               <span className="text-[12px] text-[#574E45]">Dhs.</span>
               <input
                 type="number"
@@ -357,7 +357,7 @@ function ComparisonPanel({ label, icon, theirMonthly, cypherMonthly, monthlySavi
   const isPositive = monthlySaving > 0;
 
   return (
-    <div className={`rounded-[12px] p-6 border flex flex-col gap-4 ${
+    <div className={`rounded-[4px] p-6 border flex flex-col gap-4 ${
       isPositive
         ? 'bg-[#FAF8F4] border-[#007A62]/35'
         : 'bg-[#FAF8F4] border-[#231712]/10'
@@ -622,7 +622,7 @@ function CoffeeSavingsTab({ sharedKg, onKgChange }: { sharedKg: number; onKgChan
           annualSaving={calc.annualVsBeans}
           perCupHint={`Avg bean price: Dhs. ${avgBeanPerCup.toFixed(2)}/cup · Cypher: Dhs. ${cypherPerCup.toFixed(2)}/cup`}
         />
-        <div className="bg-[#EFE9DF] border border-[#231712]/10 rounded-[12px] px-5 py-4 flex items-start gap-2.5">
+        <div className="bg-[#EFE9DF] border border-[#231712]/10 rounded-[4px] px-5 py-4 flex items-start gap-2.5">
           <Info size={16} strokeWidth={1.75} className="text-[#231712] shrink-0 mt-0.5" />
           <p className="text-[13px] text-[#574E45] leading-[1.65]">
             These figures show <span className="text-[#231712] font-semibold">coffee-only savings</span> — no machine cost included. Your Cypher subscription also covers a world-class espresso machine and full maintenance. See the <em>Machine Advantage</em> tab to put a number on that too.
@@ -738,7 +738,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
         <div className="border-t border-[#0D0D0D]/[0.08]" />
 
         {/* 48-hr guarantee callout */}
-        <div className="bg-[#EDF5F2] border border-[#007A62]/30 rounded-[12px] px-5 py-4">
+        <div className="bg-[#EDF5F2] border border-[#007A62]/30 rounded-[4px] px-5 py-4">
           <div className="flex items-start gap-3">
             <Zap size={17} strokeWidth={1.75} className="text-[#007A62] shrink-0 mt-0.5" />
             <div>
@@ -765,7 +765,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
       {/* Outputs */}
       <div className="flex flex-col gap-4">
         {/* Hero total advantage */}
-        <div className="rounded-[12px] p-7 bg-[#FAF8F4] border border-[#231712]/15">
+        <div className="rounded-[4px] p-7 bg-[#FAF8F4] border border-[#231712]/15">
           <p className="text-[13px] font-semibold text-[#007A62] mb-2">
             Total machine advantage over {months} months
           </p>
@@ -809,7 +809,7 @@ function MachineLeasingTab({ sharedMachineId, onMachineChange }: { sharedMachine
         </div>
 
         {/* Investment comparison */}
-        <div className="bg-[#EFE9DF] border border-[#231712]/10 rounded-[12px] px-5 py-4 flex items-start gap-2.5">
+        <div className="bg-[#EFE9DF] border border-[#231712]/10 rounded-[4px] px-5 py-4 flex items-start gap-2.5">
           <Wallet size={16} strokeWidth={1.75} className="text-[#231712] shrink-0 mt-0.5" />
           <p className="text-[13px] text-[#574E45] leading-[1.65]">
             Keeping <span className="text-[#231712] font-semibold">{fmt(machine.retail)}</span> in your pocket instead of a machine purchase means you could invest it — at 5% annual return that&apos;s{' '}
@@ -1003,7 +1003,7 @@ function Year1ValueTab({
           </div>
 
           {crossoverMonth !== null ? (
-            <div className="bg-[#EDF5F2] border border-[#007A62]/30 rounded-[12px] p-5 flex items-start gap-3">
+            <div className="bg-[#EDF5F2] border border-[#007A62]/30 rounded-[4px] p-5 flex items-start gap-3">
               <Award size={18} strokeWidth={1.75} className="text-[#007A62] shrink-0 mt-0.5" />
               <div>
                 <p className="text-[13px] font-semibold text-[#006854]">
@@ -1098,7 +1098,7 @@ function Year1ValueTab({
         {milestones.map((m, i) => (
           <div
             key={m.month}
-            className={`rounded-[12px] p-6 border ${
+            className={`rounded-[4px] p-6 border ${
               m.net > 0
                 ? 'bg-[#FAF8F4] border-[#007A62]/35'
                 : 'bg-[#FAF8F4] border-[#231712]/10'

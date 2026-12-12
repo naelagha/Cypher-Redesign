@@ -44,7 +44,7 @@ export default function SiteHeader() {
                   <a
                     key={cat.label}
                     href={cat.href}
-                    className="text-[13px] font-semibold text-[#45494B] px-3 py-2 rounded-[6px] transition-colors hover:bg-[#F4EBDB] hover:text-black whitespace-nowrap"
+                    className="text-[13px] font-semibold text-[#45494B] px-3 py-2 rounded-[3px] transition-colors hover:bg-[#F4EBDB] hover:text-black whitespace-nowrap"
                   >
                     {cat.label}
                   </a>
@@ -56,7 +56,7 @@ export default function SiteHeader() {
                   {COFFEE_PRODUCTS.slice(0, 8).map(p => (
                     <div
                       key={p.id}
-                      className="text-center p-2.5 rounded-[8px] transition-colors border border-transparent hover:border-black/15 hover:bg-white"
+                      className="text-center p-2.5 rounded-[3px] transition-colors border border-transparent hover:border-black/15 hover:bg-white"
                     >
                       <img
                         src={p.img}
@@ -82,7 +82,7 @@ export default function SiteHeader() {
                             category: 'coffee',
                           })
                         }
-                        className="w-full bg-black text-white border-none rounded-[6px] text-[11.5px] font-semibold py-1.5 px-2.5 transition-colors hover:bg-[#202223]"
+                        className="w-full bg-black text-white border-none rounded-[3px] text-[11.5px] font-semibold py-1.5 px-2.5 transition-colors hover:bg-[#202223]"
                       >
                         Add to cart
                       </button>
@@ -144,21 +144,21 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">
           <Link
             href="/subscription"
-            className="hidden sm:inline-block bg-black text-white rounded-[8px] text-[13px] font-semibold px-4 md:px-5 py-2.5 transition-colors hover:bg-[#202223]"
+            className="hidden sm:inline-block bg-black text-white rounded-[3px] text-[13px] font-semibold px-4 md:px-5 py-2.5 transition-colors hover:bg-[#202223]"
           >
             Join The Club
           </Link>
           <button
             type="button"
             aria-label="Search"
-            className="hidden sm:inline-flex p-2 rounded-[6px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="hidden sm:inline-flex p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
           >
             <Search size={18} strokeWidth={1.75} />
           </button>
           <button
             type="button"
             aria-label="Account"
-            className="hidden sm:inline-flex p-2 rounded-[6px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="hidden sm:inline-flex p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
           >
             <User size={18} strokeWidth={1.75} />
           </button>
@@ -167,7 +167,7 @@ export default function SiteHeader() {
             onClick={openCart}
             aria-label={`Open cart (${totalItems} items)`}
             data-testid="button-open-cart"
-            className="relative p-2 rounded-[8px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="relative p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
           >
             <ShoppingBag size={19} strokeWidth={1.75} />
             {totalItems > 0 && (
@@ -183,7 +183,7 @@ export default function SiteHeader() {
             type="button"
             onClick={() => setMobileMenuOpen(o => !o)}
             aria-label="Toggle menu"
-            className="lg:hidden p-2 rounded-[8px] text-black hover:bg-[#F4EBDB] transition-colors"
+            className="lg:hidden p-2 rounded-[3px] text-black hover:bg-[#F4EBDB] transition-colors"
           >
             {mobileMenuOpen ? <X size={19} strokeWidth={1.75} /> : <Menu size={19} strokeWidth={1.75} />}
           </button>
@@ -208,7 +208,7 @@ export default function SiteHeader() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-[15px] font-semibold text-black px-2 py-2.5 rounded-[6px] hover:bg-[#F4EBDB]"
+                className="text-[15px] font-semibold text-black px-2 py-2.5 rounded-[3px] hover:bg-[#F4EBDB]"
               >
                 {item.label}
               </Link>
@@ -217,7 +217,7 @@ export default function SiteHeader() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-[15px] font-semibold text-black px-2 py-2.5 rounded-[6px] hover:bg-[#F4EBDB]"
+                className="text-[15px] font-semibold text-black px-2 py-2.5 rounded-[3px] hover:bg-[#F4EBDB]"
               >
                 {item.label}
               </a>
@@ -226,7 +226,7 @@ export default function SiteHeader() {
           <Link
             href="/subscription"
             onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 bg-black text-white text-center rounded-[8px] text-[14px] font-semibold py-3"
+            className="mt-2 bg-black text-white text-center rounded-[3px] text-[14px] font-semibold py-3"
           >
             Join The Cypher Club
           </Link>

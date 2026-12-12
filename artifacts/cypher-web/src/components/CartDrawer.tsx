@@ -59,7 +59,7 @@ export default function CartDrawer() {
           <button
             onClick={closeCart}
             aria-label="Close cart"
-            className="p-2 rounded-[8px] text-[#45494B] hover:text-black hover:bg-[#F4EBDB] transition-colors"
+            className="p-2 rounded-[3px] text-[#45494B] hover:text-black hover:bg-[#F4EBDB] transition-colors"
             data-testid="button-close-cart"
           >
             <X size={18} strokeWidth={1.75} />
@@ -212,7 +212,7 @@ export default function CartDrawer() {
 
             <button
               onClick={() => setCheckoutNotice(true)}
-              className="w-full bg-black hover:bg-[#202223] text-white text-[14px] font-semibold py-3.5 rounded-[8px] transition-colors"
+              className="w-full bg-black hover:bg-[#202223] text-white text-[14px] font-semibold py-3.5 rounded-[3px] transition-colors"
               data-testid="button-checkout"
             >
               Checkout · {formatDhs(subtotal)}

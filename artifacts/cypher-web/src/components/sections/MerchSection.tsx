@@ -23,7 +23,7 @@ function MerchCard({ product }: { product: SimpleProduct }) {
   return (
     <article
       data-testid={`card-merch-${product.id}`}
-      className="bg-[#181A1B] border border-white/12 rounded-[12px] overflow-hidden flex flex-col hover:border-white/30 transition-colors"
+      className="bg-[#181A1B] border border-white/12 rounded-[4px] overflow-hidden flex flex-col hover:border-white/30 transition-colors"
     >
       <div className="relative h-[220px] bg-[#26292B] p-4 flex items-center justify-center border-b border-white/10">
         {product.badge && (
@@ -63,7 +63,7 @@ function MerchCard({ product }: { product: SimpleProduct }) {
                 key={opt}
                 type="button"
                 onClick={() => setSize(opt)}
-                className={`text-[12px] font-semibold py-1.5 rounded-[6px] border transition-colors ${
+                className={`text-[12px] font-semibold py-1.5 rounded-[3px] border transition-colors ${
                   size === opt
                     ? 'bg-[#FBF5EA] border-[#FBF5EA] text-black'
                     : 'bg-transparent border-white/20 text-[#FBF5EA]/80 hover:border-white/50'
@@ -82,7 +82,7 @@ function MerchCard({ product }: { product: SimpleProduct }) {
           <button
             type="button"
             onClick={handleQuickAdd}
-            className="bg-[#00B18F] text-black text-[12px] font-semibold px-4 py-2 rounded-[8px] hover:bg-[#00B18F]/90 transition-colors"
+            className="bg-[#00B18F] text-black text-[12px] font-semibold px-4 py-2 rounded-[3px] hover:bg-[#00B18F]/90 transition-colors"
             data-testid={`button-quick-add-${product.id}`}
           >
             Add to cart

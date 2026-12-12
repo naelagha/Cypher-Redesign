@@ -60,7 +60,7 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
   return (
     <a
       href={col.href}
-      className="relative rounded-[12px] overflow-hidden h-[300px] block group border border-black/15"
+      className="relative rounded-[4px] overflow-hidden h-[300px] block group border border-black/15"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-testid={`collection-tile-${col.id}`}
@@ -83,7 +83,7 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
         <div className="font-stamp text-[12px] text-[#F6B50B] mb-4">
           {formatFromDhs(col.priceFrom)}
         </div>
-        <span className="inline-flex items-center gap-1.5 bg-black border border-white/20 text-white px-4 py-2 rounded-[8px] text-[13px] font-semibold group-hover:bg-[#202223] transition-colors">
+        <span className="inline-flex items-center gap-1.5 bg-black border border-white/20 text-white px-4 py-2 rounded-[3px] text-[13px] font-semibold group-hover:bg-[#202223] transition-colors">
           <span>Explore</span>
           <ArrowRight size={14} strokeWidth={1.75} />
         </span>

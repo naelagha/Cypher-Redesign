@@ -124,7 +124,7 @@ export default function HeroSlider() {
             <div className="flex items-center gap-4 flex-wrap">
               <a
                 href={slide.ctaHref}
-                className="inline-flex items-center gap-2.5 bg-black text-white text-[14px] font-semibold px-8 py-4 rounded-[8px] hover:bg-[#202223] transition-colors"
+                className="inline-flex items-center gap-2.5 bg-black text-white text-[14px] font-semibold px-8 py-4 rounded-[3px] hover:bg-[#202223] transition-colors"
                 data-testid="button-hero-cta"
               >
                 <span>{slide.ctaLabel}</span>
@@ -169,7 +169,7 @@ export default function HeroSlider() {
           />
 
           {/* Subtle riso grid hairline frame */}
-          <div className="absolute inset-5 border border-black/15 rounded-[8px] pointer-events-none" />
+          <div className="absolute inset-5 border border-black/15 rounded-[3px] pointer-events-none" />
 
           {/* Product artwork */}
           <div className="relative z-10 flex flex-col items-center">

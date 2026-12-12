@@ -34,7 +34,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
   return (
     <article
       data-testid={`card-capsule-machine-${product.id}`}
-      className={`bg-[#FBF5EA] border border-black/12 rounded-[12px] overflow-hidden relative flex transition-colors hover:border-black/35 ${
+      className={`bg-[#FBF5EA] border border-black/12 rounded-[4px] overflow-hidden relative flex transition-colors hover:border-black/35 ${
         featured ? 'flex-col md:flex-row' : 'flex-col'
       }`}
     >
@@ -92,7 +92,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
                 key={opt}
                 type="button"
                 onClick={() => setSelectedOption(opt)}
-                className={`text-[12px] font-semibold py-1.5 px-2.5 rounded-[6px] border text-left transition-colors ${
+                className={`text-[12px] font-semibold py-1.5 px-2.5 rounded-[3px] border text-left transition-colors ${
                   selectedOption === opt
                     ? 'bg-black border-black text-white'
                     : 'bg-white border-black/18 text-black hover:border-black'
@@ -117,7 +117,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="bg-black text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
+              className="bg-black text-white rounded-[3px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
               data-testid={`button-quick-add-${product.id}`}
             >
               Add to cart

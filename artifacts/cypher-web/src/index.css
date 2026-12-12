@@ -386,6 +386,21 @@
   text-shadow: 2.5px 2.5px 0 rgba(0, 0, 0, 0.36);
 }
 
+/* Lighter silk-screen offset echo on section headlines, so every poster heading reads printed. */
+.cypher-print-home h2,
+.cypher-subscription h2,
+.cypher-print-product h2,
+.cypher-print-quiz h2 {
+  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.14);
+}
+
+.cypher-print-home section[class~="bg-[#202223]"] h2,
+.cypher-print-home section[class~="bg-[#334FB4]"] h2,
+.cypher-print-product [data-testid="section-brew-guide"] h2,
+.cypher-print-product [data-testid="section-reviews"] h2 {
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
 /* Double-line arched engraving frame echoing Cypher's coffee bag artwork. */
 .cypher-print-home > section:first-of-type > div > div:nth-child(2) {
   isolation: isolate;

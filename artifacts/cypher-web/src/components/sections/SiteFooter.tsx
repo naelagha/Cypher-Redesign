@@ -27,7 +27,7 @@ export default function SiteFooter() {
                 <a
                   key={i}
                   href="#"
-                  className="w-9 h-9 rounded-[6px] border border-white/20 flex items-center justify-center text-[#FBF5EA]/75 hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
+                  className="w-9 h-9 rounded-[3px] border border-white/20 flex items-center justify-center text-[#FBF5EA]/75 hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
                   data-testid={`link-social-${i}`}
                 >
                   <Icon size={15} strokeWidth={1.75} />

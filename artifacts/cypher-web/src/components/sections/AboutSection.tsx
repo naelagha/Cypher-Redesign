@@ -12,7 +12,7 @@ export default function AboutSection() {
   return (
     <section className="bg-[#FBF5EA] py-20 px-6 md:px-12 border-t border-black/12">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
-        <div className="rounded-[12px] overflow-hidden border border-black/12">
+        <div className="rounded-[4px] overflow-hidden border border-black/12">
           <img
             src="https://www.bycypher.com/cdn/shop/files/Untitled-1-01_934fb07e-d20e-4f74-ae60-133d7410dc0d.png?v=1629291791"
             alt="Cypher Roastery"
@@ -44,7 +44,7 @@ export default function AboutSection() {
           </div>
 
           <button
-            className="bg-black text-white text-[13px] font-semibold px-7 py-3.5 rounded-[8px] transition-colors hover:bg-[#202223]"
+            className="bg-black text-white text-[13px] font-semibold px-7 py-3.5 rounded-[3px] transition-colors hover:bg-[#202223]"
             data-testid="button-our-story"
           >
             Read our story

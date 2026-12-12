@@ -81,7 +81,7 @@ export default function CoffeeProductCard({
     return (
       <article
         data-testid={`card-product-${product.id}`}
-        className="bg-[#FBF5EA] border border-black/15 rounded-[12px] overflow-hidden grid grid-cols-1 md:grid-cols-12"
+        className="bg-[#FBF5EA] border border-black/15 rounded-[4px] overflow-hidden grid grid-cols-1 md:grid-cols-12"
       >
         {/* Flat saturated colour block with diagonal gold poster stripe */}
         <div
@@ -159,7 +159,7 @@ export default function CoffeeProductCard({
                     key={opt.id}
                     type="button"
                     onClick={() => setWeight(opt.id)}
-                    className={`text-[13px] font-semibold py-2 rounded-[8px] border transition-colors ${
+                    className={`text-[13px] font-semibold py-2 rounded-[3px] border transition-colors ${
                       weight === opt.id
                         ? 'bg-black border-black text-white'
                         : 'bg-white border-black/18 text-black hover:border-black'
@@ -183,7 +183,7 @@ export default function CoffeeProductCard({
                     type="button"
                     aria-pressed={grind === g}
                     onClick={() => setGrind(g)}
-                    className={`text-[12px] font-semibold px-2.5 py-1.5 rounded-[6px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                    className={`text-[12px] font-semibold px-2.5 py-1.5 rounded-[3px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
                       grind === g
                         ? 'bg-black border-black text-white'
                         : 'bg-white border-black/18 text-black hover:border-black'
@@ -197,11 +197,11 @@ export default function CoffeeProductCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-1 bg-[#F4EBDB] p-1 rounded-[8px] mb-5 border border-black/12">
+          <div className="grid grid-cols-2 gap-1 bg-[#F4EBDB] p-1 rounded-[3px] mb-5 border border-black/12">
             <button
               type="button"
               onClick={() => setIsSubscribe(false)}
-              className={`text-[13px] font-semibold py-1.5 px-2.5 rounded-[6px] transition-colors ${
+              className={`text-[13px] font-semibold py-1.5 px-2.5 rounded-[3px] transition-colors ${
                 !isSubscribe
                   ? 'bg-white text-black border border-black/15'
                   : 'text-[#45494B] hover:text-black'
@@ -213,7 +213,7 @@ export default function CoffeeProductCard({
             <button
               type="button"
               onClick={() => setIsSubscribe(true)}
-              className={`text-[13px] font-semibold py-1.5 px-2.5 rounded-[6px] transition-colors inline-flex items-center justify-center gap-1.5 ${
+              className={`text-[13px] font-semibold py-1.5 px-2.5 rounded-[3px] transition-colors inline-flex items-center justify-center gap-1.5 ${
                 isSubscribe
                   ? 'bg-[#00B18F] text-black'
                   : 'text-[#45494B] hover:text-black'
@@ -240,7 +240,7 @@ export default function CoffeeProductCard({
               <button
                 type="button"
                 onClick={handleAdd}
-                className="bg-black text-white rounded-[8px] text-[13px] font-semibold px-6 py-3 hover:bg-[#202223] transition-colors shrink-0"
+                className="bg-black text-white rounded-[3px] text-[13px] font-semibold px-6 py-3 hover:bg-[#202223] transition-colors shrink-0"
                 data-testid={`button-add-to-cart-${product.id}`}
               >
                 {isSubscribe ? 'Subscribe & add to cart' : 'Add to cart'}
@@ -266,7 +266,7 @@ export default function CoffeeProductCard({
   return (
     <article
       data-testid={`card-product-${product.id}`}
-      className="bg-[#FBF5EA] border border-black/12 rounded-[12px] overflow-hidden relative flex flex-col transition-colors hover:border-black/35"
+      className="bg-[#FBF5EA] border border-black/12 rounded-[4px] overflow-hidden relative flex flex-col transition-colors hover:border-black/35"
     >
       {product.badge && (
         <div className="absolute top-3 left-3 z-10">
@@ -339,7 +339,7 @@ export default function CoffeeProductCard({
                   key={opt.id}
                   type="button"
                   onClick={() => setWeight(opt.id)}
-                  className={`text-[12px] font-semibold py-1.5 rounded-[6px] border transition-colors ${
+                  className={`text-[12px] font-semibold py-1.5 rounded-[3px] border transition-colors ${
                     weight === opt.id
                       ? 'bg-black border-black text-white'
                       : 'bg-white border-black/18 text-black hover:border-black'
@@ -363,7 +363,7 @@ export default function CoffeeProductCard({
                   type="button"
                   aria-pressed={grind === g}
                   onClick={() => setGrind(g)}
-                  className={`text-[11px] font-semibold px-2 py-1.5 rounded-[6px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                  className={`text-[11px] font-semibold px-2 py-1.5 rounded-[3px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
                     grind === g
                       ? 'bg-black border-black text-white'
                       : 'bg-white border-black/18 text-black hover:border-black'
@@ -378,11 +378,11 @@ export default function CoffeeProductCard({
         </div>
 
         {/* One-time vs Subscribe & Save 10% */}
-        <div className="grid grid-cols-2 gap-1 bg-[#F4EBDB] p-1 rounded-[8px] mb-3.5 border border-black/10">
+        <div className="grid grid-cols-2 gap-1 bg-[#F4EBDB] p-1 rounded-[3px] mb-3.5 border border-black/10">
           <button
             type="button"
             onClick={() => setIsSubscribe(false)}
-            className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] transition-colors ${
+            className={`text-[12px] font-semibold py-1.5 px-2 rounded-[3px] transition-colors ${
               !isSubscribe
                 ? 'bg-black text-white'
                 : 'text-[#45494B] hover:text-black'
@@ -394,7 +394,7 @@ export default function CoffeeProductCard({
           <button
             type="button"
             onClick={() => setIsSubscribe(true)}
-            className={`text-[12px] font-semibold py-1.5 px-2 rounded-[6px] transition-colors inline-flex items-center justify-center gap-1 ${
+            className={`text-[12px] font-semibold py-1.5 px-2 rounded-[3px] transition-colors inline-flex items-center justify-center gap-1 ${
               isSubscribe
                 ? 'bg-[#00B18F] text-black'
                 : 'text-[#45494B] hover:text-black'
@@ -422,7 +422,7 @@ export default function CoffeeProductCard({
             <button
               type="button"
               onClick={handleAdd}
-              className="bg-black text-white rounded-[8px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
+              className="bg-black text-white rounded-[3px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
               data-testid={`button-add-to-cart-${product.id}`}
             >
               {isSubscribe ? 'Subscribe + Add' : 'Add to cart'}
