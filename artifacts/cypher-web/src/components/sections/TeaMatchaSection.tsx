@@ -3,6 +3,7 @@ import { Star, ShieldCheck, ArrowRight } from 'lucide-react';
 import { TEA_MATCHA_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 
 function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boolean }) {
   const { addItem } = useCart();
@@ -53,12 +54,15 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
           wide ? 'md:w-[44%] h-[240px] md:h-auto bg-[#00B18F] p-5' : 'h-[195px] bg-[#F4EBDB] p-4'
         } overflow-hidden shrink-0 border-b ${
           wide ? 'md:border-b-0 md:border-r' : ''
-        } border-black/12 relative flex items-center justify-center`}
+        } border-black/12 relative overflow-hidden flex items-center justify-center`}
       >
+        {wide
+          ? <ProductStage accent="#F6B50B" tone="dark" />
+          : <ProductStage accent={stageAccentFor(product.id)} />}
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]"
           loading="lazy"
         />
       </div>

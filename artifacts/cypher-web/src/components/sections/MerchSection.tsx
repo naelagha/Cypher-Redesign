@@ -3,6 +3,7 @@ import { Star, ShieldCheck } from 'lucide-react';
 import { MERCH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 
 function MerchCard({ product }: { product: SimpleProduct }) {
   const { addItem } = useCart();
@@ -25,9 +26,10 @@ function MerchCard({ product }: { product: SimpleProduct }) {
       data-testid={`card-merch-${product.id}`}
       className="bg-[#181A1B] border border-white/12 rounded-[4px] overflow-hidden flex flex-col hover:border-white/30 transition-colors"
     >
-      <div className="relative h-[220px] bg-[#26292B] p-4 flex items-center justify-center border-b border-white/10">
+      <div className="relative h-[220px] bg-[#26292B] overflow-hidden p-4 flex items-center justify-center border-b border-white/10">
+        <ProductStage accent={stageAccentFor(product.id)} tone="dark" />
         {product.badge && (
-          <div className="absolute top-3 left-3">
+          <div className="absolute top-3 left-3 z-20">
             <StampTag tone={product.badgeTone === 'best' ? 'gold' : 'purple'}>
               {product.badge}
             </StampTag>
@@ -36,7 +38,7 @@ function MerchCard({ product }: { product: SimpleProduct }) {
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]"
           loading="lazy"
         />
       </div>

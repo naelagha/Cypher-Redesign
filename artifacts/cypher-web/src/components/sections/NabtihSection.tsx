@@ -3,6 +3,7 @@ import { Star, ShieldCheck, Sprout } from 'lucide-react';
 import { NABTIH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 
 const NABTIH_FILTERS = [
   { label: 'All Nabtih', match: 'all' },
@@ -48,12 +49,13 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
           wide ? 'md:w-[44%] h-[230px] md:h-auto' : 'h-[190px]'
         } bg-[#E8DFCE] overflow-hidden shrink-0 border-b ${
           wide ? 'md:border-b-0 md:border-r' : ''
-        } border-black/12 flex items-center justify-center p-4`}
+        } border-black/12 relative flex items-center justify-center p-4`}
       >
+        <ProductStage accent={stageAccentFor(product.id)} />
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]"
           loading="lazy"
         />
       </div>

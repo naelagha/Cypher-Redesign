@@ -3,6 +3,7 @@ import { Star, ShieldCheck } from 'lucide-react';
 import { CAPSULES_MACHINES_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 
 function CapsuleMachineCard({ product, featured = false }: { product: SimpleProduct; featured?: boolean }) {
   const { addItem } = useCart();
@@ -49,14 +50,17 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
       <div
         className={`${
           featured ? 'md:w-[44%] h-[220px] md:h-auto bg-[#334FB4]' : 'h-[185px] bg-[#F4EBDB]'
-        } p-5 flex items-center justify-center shrink-0 border-b ${
+        } relative overflow-hidden p-5 flex items-center justify-center shrink-0 border-b ${
           featured ? 'md:border-b-0 md:border-r' : ''
         } border-black/12`}
       >
+        {featured
+          ? <ProductStage accent="#F6B50B" tone="dark" />
+          : <ProductStage accent={stageAccentFor(product.id)} />}
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.14)]"
           loading="lazy"
         />
       </div>

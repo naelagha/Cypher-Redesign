@@ -11,6 +11,7 @@ import {
 } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { RoasterStamp, StampTag } from '@/components/RoasterStamp';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 
 interface CoffeeProductCardProps {
   product: CoffeeProduct;
@@ -277,18 +278,19 @@ export default function CoffeeProductCard({
       <div
         className={`${
           variant === 'compact' ? 'h-[165px]' : 'h-[195px]'
-        } ${imageBg} p-4 flex items-center justify-center border-b border-black/10`}
+        } ${imageBg} relative overflow-hidden p-4 flex items-center justify-center border-b border-black/10`}
       >
+        {blockAccent === 'none' && <ProductStage accent={stageAccentFor(product.id)} />}
         <Link
           href={productPath}
           aria-label={`View ${product.name} coffee details`}
           data-testid={`link-product-image-${product.id}`}
-          className="w-full h-full"
+          className="relative z-10 w-full h-full"
         >
           <img
             src={product.img}
             alt={product.name}
-            className="w-full h-full object-contain transition-transform duration-300 hover:scale-[1.03]"
+            className="w-full h-full object-contain transition-transform duration-300 hover:scale-[1.03] drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]"
             loading="lazy"
           />
         </Link>
