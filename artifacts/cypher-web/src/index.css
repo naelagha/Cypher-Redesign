@@ -60,7 +60,7 @@
   --font-serif: 'Archivo Black', sans-serif;
   --font-display: 'Archivo Black', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-arabic: 'Cairo', 'Assistant', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Assistant', sans-serif;
   --font-space: 'Assistant', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -206,7 +206,7 @@
 }
 
 .font-arabic {
-  font-family: 'Cairo', 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Assistant', sans-serif;
 }
 
 /* ---- Letterpress control language (see DESIGN.md §4) ---- */
