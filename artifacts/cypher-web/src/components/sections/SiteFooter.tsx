@@ -26,7 +26,7 @@ const clubLinks: FLink[] = [
   { label: 'The Cypher Club', href: '/subscription', route: true },
   { label: 'How it works', href: '/subscription#how-it-works', route: true },
   { label: 'Savings calculator', href: '/#roi-calculator' },
-  { label: 'Shop by experience', href: '/#shop-by-experience' },
+  { label: 'Find your coffee', href: '/#start-here' },
 ];
 
 const paymentBadges = ['VISA', 'MC', 'AMEX', 'APPLE PAY'];

@@ -48,12 +48,13 @@ export default function AboutSection() {
               ))}
             </div>
 
-            <button
-              className="bg-black text-white text-[13px] font-semibold px-7 py-3.5 rounded-[3px] transition-colors hover:bg-[#202223]"
+            <a
+              href="/#the-code"
+              className="inline-block bg-black text-white text-[13px] font-semibold px-7 py-3.5 rounded-[3px] transition-colors hover:bg-[#202223]"
               data-testid="button-our-story"
             >
               Read our story
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:pl-10 md:border-l border-black/12">

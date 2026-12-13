@@ -56,7 +56,7 @@ export default function CypherCode() {
   const line = `${cur.name} · ${cur.origin} · ${cur.note}`;
 
   return (
-    <section className="relative overflow-hidden bg-[#202223] px-6 py-20 md:px-12 md:py-24 text-[#F4EBDB]">
+    <section id="the-code" className="relative overflow-hidden bg-[#202223] px-6 py-20 md:px-12 md:py-24 text-[#F4EBDB] scroll-mt-20">
       {/* faint cipher strip — monospaced glyphs, like a background code */}
       <div
         aria-hidden="true"
