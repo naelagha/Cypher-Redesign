@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Star, ShieldCheck } from 'lucide-react';
+import { Link } from 'wouter';
 import { CAPSULES_MACHINES_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
@@ -76,9 +77,27 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
           </span>
         </div>
 
-        <h3 className={`font-display text-black uppercase mb-1.5 leading-snug ${featured ? 'text-[22px]' : 'text-[18px]'}`}>
-          {product.name}
-        </h3>
+        {featured ? (
+          <Link
+            href={`/machine/${product.id.replace(/^mach-/, '')}`}
+            className="font-display text-black uppercase mb-1 leading-snug text-[22px] block hover:text-[#334FB4] transition-colors"
+            data-testid={`link-machine-${product.id}`}
+          >
+            {product.name}
+          </Link>
+        ) : (
+          <h3 className="font-display text-black uppercase mb-1.5 leading-snug text-[18px]">
+            {product.name}
+          </h3>
+        )}
+        {featured && (
+          <Link
+            href={`/machine/${product.id.replace(/^mach-/, '')}`}
+            className="mb-2 inline-flex items-center gap-1 font-stamp text-[11px] uppercase tracking-[.04em] text-[#334FB4] underline underline-offset-4 decoration-2 hover:text-black"
+          >
+            Full specs &amp; details →
+          </Link>
+        )}
 
         {product.notes && (
           <div className="flex flex-wrap gap-1.5 mb-3.5">

@@ -16,8 +16,11 @@ export default function AboutSection() {
       {/* Full-bleed roastery mural — real Cypher screen-print artwork */}
       <div className="relative w-full border-b-4 border-black bg-[#EFE4CF] overflow-hidden">
         <img
-          src="https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=1900"
+          src="https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=1280"
+          srcSet="https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=600 600w, https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=900 900w, https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=1280 1280w, https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=1900 1900w"
+          sizes="100vw"
           alt="Cypher Urban Roastery since 2017 — roastery mural"
+          loading="lazy"
           className="w-full h-[220px] sm:h-[300px] md:h-[380px] object-cover object-center"
         />
       </div>

@@ -4,6 +4,16 @@ import { useCart } from '@/context/CartContext';
 import { formatDhs, FREE_SHIPPING_THRESHOLD } from '@/lib/catalog';
 import { StampTag } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
+import BnplNote from '@/components/BnplNote';
+
+// Checkout hands off to the existing Cypher store (Shopify). Keep this as the
+// single integration point: once the Shopify Storefront link is wired, build a
+// cart permalink from line-item variant ids here so the bag carries over.
+const SHOPIFY_CHECKOUT_URL = 'https://www.bycypher.com/cart';
+function buildCheckoutUrl(): string {
+  // TODO(storefront): return `https://www.bycypher.com/cart/${variantId}:${qty},...`
+  return SHOPIFY_CHECKOUT_URL;
+}
 
 export default function CartDrawer() {
   const {
@@ -196,19 +206,28 @@ export default function CartDrawer() {
                 {formatDhs(subtotal)}
               </span>
             </div>
-            <p className="text-[12px] text-[#868785] mb-4">
+            <p className="text-[12px] text-[#868785] mb-2">
               {unlockedFreeShipping
                 ? 'Shipping: Free'
                 : 'Shipping & taxes calculated at checkout.'}
             </p>
 
+            {subtotal >= 200 && <BnplNote amount={subtotal} className="mb-3" />}
+
             {checkoutNotice && (
               <div className="mb-3 p-3 rounded-[4px] bg-[#F4EBDB] border border-black/15 text-[13px] text-black">
-                Ready for checkout. Redirecting to Cypher checkout is available once connected to Shopify Storefront.
+                Taking you to the Cypher store checkout. Your bag carries over automatically once the Shopify Storefront link is switched on.
               </div>
             )}
 
-            <StampButton as="button" onClick={() => setCheckoutNotice(true)} tone="ink" size="lg" block data-testid="button-checkout">
+            <StampButton
+              as="button"
+              onClick={() => { setCheckoutNotice(true); window.setTimeout(() => window.open(buildCheckoutUrl(), '_blank', 'noopener'), 150); }}
+              tone="ink"
+              size="lg"
+              block
+              data-testid="button-checkout"
+            >
               Checkout · {formatDhs(subtotal)}
             </StampButton>
 

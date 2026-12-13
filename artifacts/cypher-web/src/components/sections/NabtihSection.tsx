@@ -135,7 +135,9 @@ export default function NabtihSection() {
       {/* Full-bleed Nabtih heritage line-pattern — real Cypher artwork */}
       <div className="w-full overflow-hidden border-b-4 border-black bg-[#F4EBDB]">
         <img
-          src="https://www.bycypher.com/cdn/shop/files/NABTIH_1.jpg?width=1900"
+          src="https://www.bycypher.com/cdn/shop/files/NABTIH_1.jpg?width=1280"
+          srcSet="https://www.bycypher.com/cdn/shop/files/NABTIH_1.jpg?width=900 900w, https://www.bycypher.com/cdn/shop/files/NABTIH_1.jpg?width=1280 1280w, https://www.bycypher.com/cdn/shop/files/NABTIH_1.jpg?width=1900 1900w"
+          sizes="100vw"
           alt="Nabtih by Cypher — heritage pattern"
           className="w-full h-[120px] sm:h-[150px] md:h-[180px] object-cover object-center"
           loading="lazy"

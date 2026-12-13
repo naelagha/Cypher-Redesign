@@ -1,15 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
-import SubscriptionPage from "@/pages/SubscriptionPage";
-import QuizPage from "@/pages/QuizPage";
-import ProductPage from "@/pages/ProductPage";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
+
+// Route-level code-splitting: the landing page stays eager; secondary routes
+// load on demand so the initial bundle stays lean (performance = conversion).
+const NotFound = lazy(() => import("@/pages/not-found"));
+const SubscriptionPage = lazy(() => import("@/pages/SubscriptionPage"));
+const QuizPage = lazy(() => import("@/pages/QuizPage"));
+const ProductPage = lazy(() => import("@/pages/ProductPage"));
+const MachinePage = lazy(() => import("@/pages/MachinePage"));
 
 const queryClient = new QueryClient();
 
@@ -61,13 +65,16 @@ function ScrollToHash() {
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/subscription" component={SubscriptionPage} />
-      <Route path="/quiz" component={QuizPage} />
-      <Route path="/coffee/:slug" component={ProductPage} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<div className="min-h-[60vh] bg-[#F4EBDB]" aria-busy="true" />}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/subscription" component={SubscriptionPage} />
+        <Route path="/quiz" component={QuizPage} />
+        <Route path="/coffee/:slug" component={ProductPage} />
+        <Route path="/machine/:slug" component={MachinePage} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 

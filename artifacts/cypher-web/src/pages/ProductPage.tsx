@@ -12,6 +12,8 @@ import {
 import { useCart } from '@/context/CartContext';
 import CoffeeProductCard from '@/components/CoffeeProductCard';
 import { StampButton } from '@/components/StampButton';
+import BnplNote from '@/components/BnplNote';
+import StickyBuyBar from '@/components/StickyBuyBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import { ArabicKicker, RoasterStamp, StampTag } from '@/components/RoasterStamp';
@@ -298,7 +300,7 @@ export default function ProductPage() {
   };
 
   return (
-    <div className="cypher-print-product min-h-[100dvh] bg-[#F4EBDB] text-black">
+    <div className="cypher-print-product min-h-[100dvh] bg-[#F4EBDB] text-black pb-20 lg:pb-0">
       <SiteHeader />
       <main>
         <div className="border-b border-black/15 bg-[#FBF5EA] px-4 py-3 sm:px-7">
@@ -463,6 +465,7 @@ export default function ProductPage() {
                 <p className="font-stamp text-[10px] uppercase tracking-[.1em] text-[#45494B]">{subscription ? 'Club price · 10% saved' : `${weight} bag`}</p>
                 <p className="mt-0.5 font-display text-[27px] tabular-nums" data-testid="text-current-price">{formatDhs(activePrice)}</p>
                 <p className="text-xs text-[#45494B]" data-testid="text-price-per-kg">{formatDhs(pricePerKg)} per kg</p>
+                <BnplNote amount={activePrice} className="mt-1.5" />
               </div>
               <StampButton as="button" onClick={handleAdd} data-testid="button-product-add-to-cart" tone="ink" size="lg" className="min-h-[52px] flex-1 sm:flex-none sm:min-w-[220px]">
                 {added ? <><Check size={17} /> Added to bag</> : 'Add to cart'}
@@ -716,6 +719,14 @@ export default function ProductPage() {
         </section>
       </main>
       <SiteFooter />
+
+      <StickyBuyBar
+        name={coffee.name}
+        price={activePrice}
+        priceNote={`${weight}${subscription ? ' · Club' : ''}`}
+        onAdd={handleAdd}
+        added={added}
+      />
 
       {demoOpen && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-5" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setDemoOpen(false); }}>

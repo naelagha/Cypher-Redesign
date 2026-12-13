@@ -8,7 +8,9 @@ export default function AcademySection() {
     <section id="academy" className="relative overflow-hidden border-b border-white/10 bg-[#202223]">
       {/* Full-bleed real Cypher screen-print illustration */}
       <img
-        src="https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=1900"
+        src="https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=1280"
+        srcSet="https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=900 900w, https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=1280 1280w, https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=1900 1900w"
+        sizes="100vw"
         alt="Cypher Academy — hand-brew class, screen-print illustration"
         className="absolute inset-0 h-full w-full object-cover object-center"
         loading="lazy"
