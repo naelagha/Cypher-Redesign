@@ -105,7 +105,7 @@ export default function CypherCode() {
 
         <div className="mt-9 flex flex-col items-start gap-4 border-t border-white/15 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-stamp text-[11px] uppercase tracking-[0.08em] text-white/60">
-            Specialty coffee · Dubai · since 2016
+            Specialty coffee · Dubai · since 2017
           </p>
           <Link
             href="/quiz"
