@@ -1,9 +1,24 @@
 import React from 'react';
+import { flagFor } from '@/lib/originFlavour';
 
 interface RoasterStampProps {
   origin: string;
   process: string;
   dark?: boolean;
+}
+
+/** A tiny flat-colour national flag chip — the origin's real flag stripes. */
+export function CountryFlag({ colors, className = '' }: { colors: string[]; className?: string }) {
+  return (
+    <span
+      className={`inline-flex h-[11px] w-[16px] shrink-0 overflow-hidden rounded-[1.5px] border border-black/40 ${className}`}
+      aria-hidden="true"
+    >
+      {colors.map((c, i) => (
+        <span key={i} className="h-full flex-1" style={{ backgroundColor: c }} />
+      ))}
+    </span>
+  );
 }
 
 /**
@@ -13,6 +28,7 @@ interface RoasterStampProps {
 export function RoasterStamp({ origin, process, dark = false }: RoasterStampProps) {
   const cleanOrigin = origin.replace(/^Single Origin\s*·\s*/i, '').trim();
   const cleanProcess = process.split('·')[0].trim();
+  const flag = flagFor(origin);
 
   const base = dark
     ? 'border-white/25 text-[#FBF5EA] bg-white/[0.06]'
@@ -21,8 +37,9 @@ export function RoasterStamp({ origin, process, dark = false }: RoasterStampProp
   return (
     <span className="inline-flex flex-wrap items-center gap-1">
       <span
-        className={`inline-flex items-center font-stamp text-[10px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[4px] border leading-tight ${base}`}
+        className={`inline-flex items-center gap-1.5 font-stamp text-[10px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[4px] border leading-tight ${base}`}
       >
+        {flag && <CountryFlag colors={flag} />}
         {cleanOrigin}
       </span>
       <span
@@ -37,9 +54,11 @@ export function RoasterStamp({ origin, process, dark = false }: RoasterStampProp
 interface StampTagProps {
   children: React.ReactNode;
   tone?: 'muted' | 'ink' | 'green' | 'cobalt' | 'cherry' | 'gold' | 'purple' | 'dark';
+  /** Optional leading colour dot — used for tasting-note swatches. */
+  dotColor?: string;
 }
 
-export function StampTag({ children, tone = 'muted' }: StampTagProps) {
+export function StampTag({ children, tone = 'muted', dotColor }: StampTagProps) {
   const styles: Record<NonNullable<StampTagProps['tone']>, string> = {
     muted: 'border-black/18 text-[#45494B] bg-[#F4EBDB]',
     ink: 'border-black text-white bg-black',
@@ -55,6 +74,13 @@ export function StampTag({ children, tone = 'muted' }: StampTagProps) {
     <span
       className={`inline-flex items-center font-stamp text-[10.5px] font-semibold uppercase tracking-[0.05em] px-2 py-0.5 rounded-[4px] border leading-tight ${styles[tone]}`}
     >
+      {dotColor && (
+        <span
+          className="mr-1.5 h-[7px] w-[7px] shrink-0 rounded-full border border-black/35"
+          style={{ backgroundColor: dotColor }}
+          aria-hidden="true"
+        />
+      )}
       {children}
     </span>
   );

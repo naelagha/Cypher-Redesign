@@ -1,0 +1,96 @@
+/**
+ * Small-but-precise brand details:
+ *  - national flag colours for a coffee's origin
+ *  - a tasting-note → colour system (the specialty-coffee flavour wheel)
+ * Both use flat spot colours, matching Cypher's riso/letterpress identity.
+ */
+
+/** Country → its flag's key stripe colours (2–4 bands). */
+export const COUNTRY_FLAGS: Record<string, string[]> = {
+  Uganda: ['#000000', '#FCDC04', '#D90000'],
+  Ethiopia: ['#078930', '#FCDD09', '#DA121A'],
+  Kenya: ['#000000', '#BB0000', '#006600'],
+  Colombia: ['#FCD116', '#003893', '#CE1126'],
+  Panama: ['#D21034', '#FFFFFF', '#005293'],
+  Brazil: ['#009C3B', '#FFDF00', '#002776'],
+  Burundi: ['#CE1126', '#FFFFFF', '#1EB53A'],
+  Tanzania: ['#1EB53A', '#FCD116', '#000000'],
+  'Costa Rica': ['#002B7F', '#FFFFFF', '#CE1126'],
+  Indonesia: ['#CE1126', '#FFFFFF'],
+  Rwanda: ['#00A1DE', '#FAD201', '#20603D'],
+  Guatemala: ['#4997D0', '#FFFFFF', '#4997D0'],
+  Peru: ['#D91023', '#FFFFFF', '#D91023'],
+  Yemen: ['#CE1126', '#FFFFFF', '#000000'],
+  Honduras: ['#0073CF', '#FFFFFF', '#0073CF'],
+  'El Salvador': ['#0F47AF', '#FFFFFF', '#0F47AF'],
+  Nicaragua: ['#0067C6', '#FFFFFF', '#0067C6'],
+  India: ['#FF9933', '#FFFFFF', '#138808'],
+};
+
+/** Pull the origin country out of a label like "Single Origin · Ethiopia". */
+export function flagFor(origin: string | undefined): string[] | null {
+  if (!origin) return null;
+  const cleaned = origin.replace(/^Single Origin\s*·\s*/i, '').split('·')[0].trim();
+  if (/blend/i.test(cleaned) || !cleaned) return null;
+  return COUNTRY_FLAGS[cleaned] ?? null;
+}
+
+/** Exact-match tasting notes → colour. */
+const FLAVOUR_EXACT: Record<string, string> = {
+  'black tea': '#7A4A24',
+  bergamot: '#C7A33B',
+  lemon: '#E8C63B',
+  blueberry: '#4157A6',
+  jasmine: '#E7CBD6',
+  'dark chocolate': '#4B2E2B',
+  'milk chocolate': '#7B5233',
+  chocolate: '#5A3A2E',
+  caramel: '#C98A3C',
+  toffee: '#A96A2C',
+  'brown sugar': '#9C6B3F',
+  honey: '#E0A32E',
+  almond: '#D8C3A5',
+  nuts: '#C2A878',
+  'dark cherry': '#8B1E3F',
+  cherry: '#A52238',
+  'red apple': '#C62B35',
+  plum: '#6E3A5F',
+  berry: '#7E3B8A',
+  citrus: '#E6B800',
+  orange: '#E8862E',
+  stonefruit: '#E8A04C',
+  'stone fruit': '#E8A04C',
+  apricot: '#E8902E',
+  floral: '#DDA0B4',
+  rose: '#D06A8A',
+  molasses: '#3E2B23',
+  cocoa: '#5A3A2E',
+  vanilla: '#E3D7B0',
+  'dried fruit': '#8A4B3A',
+  'tropical fruit': '#E59A2E',
+  grape: '#5E3A6E',
+  lime: '#8FB63A',
+  peach: '#E8A878',
+  tea: '#8A5A2E',
+};
+
+/** Keyword fallbacks so unseen notes still get a sensible hue. */
+function flavourFallback(note: string): string {
+  const n = note.toLowerCase();
+  if (/choc|cocoa|mocha/.test(n)) return '#5A3A2E';
+  if (/caramel|toffee|sugar|honey|butterscotch/.test(n)) return '#C98A3C';
+  if (/lemon|citrus|lime|grapefruit/.test(n)) return '#E6B800';
+  if (/orange|tangerine|mandarin/.test(n)) return '#E8862E';
+  if (/berry|blueberr|blackcurrant|currant/.test(n)) return '#5E4AA0';
+  if (/cherry|apple|plum|grape|fruit|peach|apricot/.test(n)) return '#A52238';
+  if (/floral|jasmine|rose|lavender|blossom/.test(n)) return '#DDA0B4';
+  if (/nut|almond|hazel|pecan|walnut/.test(n)) return '#C2A878';
+  if (/tea/.test(n)) return '#7A4A24';
+  if (/spice|cinnamon|clove|pepper/.test(n)) return '#9A4B22';
+  if (/vanilla|cream|milk/.test(n)) return '#E3D7B0';
+  return '#8A7A5A';
+}
+
+export function flavourColor(note: string): string {
+  return FLAVOUR_EXACT[note.trim().toLowerCase()] ?? flavourFallback(note);
+}

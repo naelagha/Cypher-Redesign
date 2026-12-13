@@ -12,6 +12,7 @@ import {
 import { useCart } from '@/context/CartContext';
 import { RoasterStamp, StampTag } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { flavourColor } from '@/lib/originFlavour';
 
 interface CoffeeProductCardProps {
   product: CoffeeProduct;
@@ -143,7 +144,7 @@ export default function CoffeeProductCard({
 
           <div className="flex flex-wrap gap-1.5 mb-5">
             {product.notes.map(note => (
-              <StampTag key={note} tone="muted">
+              <StampTag key={note} tone="muted" dotColor={flavourColor(note)}>
                 {note}
               </StampTag>
             ))}
@@ -325,7 +326,7 @@ export default function CoffeeProductCard({
         {/* Squared flavour-note stamps */}
         <div className="flex flex-wrap gap-1.5 mb-3.5">
           {product.notes.map(note => (
-            <StampTag key={note} tone="muted">
+            <StampTag key={note} tone="muted" dotColor={flavourColor(note)}>
               {note}
             </StampTag>
           ))}

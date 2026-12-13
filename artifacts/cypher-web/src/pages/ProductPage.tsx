@@ -32,6 +32,7 @@ import {
   type WeightOption,
 } from '@/lib/catalog';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
+import { flavourColor } from '@/lib/originFlavour';
 
 type BrewKey = 'espresso' | 'v60' | 'french-press';
 
@@ -140,7 +141,7 @@ function StagePanel({
         <div className="mt-5 space-y-2.5">
           {coffee.notes.map(note => (
             <div key={note} className="flex items-center gap-3 border-b border-black/12 pb-2.5">
-              <span className="h-2.5 w-2.5 rounded-full border border-black" style={{ backgroundColor: accent }} aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full border border-black" style={{ backgroundColor: flavourColor(note) }} aria-hidden="true" />
               <span className="font-display text-[18px] uppercase tracking-tight text-black">{note}</span>
             </div>
           ))}
