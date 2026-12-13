@@ -13,6 +13,7 @@ import CypherCode from '@/components/sections/CypherCode';
 import WorldDispatch from '@/components/sections/WorldDispatch';
 import DropBoard from '@/components/sections/DropBoard';
 import AdventCalendar from '@/components/sections/AdventCalendar';
+import SourcingStory from '@/components/sections/SourcingStory';
 import AcademySection from '@/components/sections/AcademySection';
 import BrewGuidesSection from '@/components/sections/BrewGuidesSection';
 import NabtihSection from '@/components/sections/NabtihSection';
@@ -66,6 +67,7 @@ export default function Home() {
       {/* ── Brand soul: the name is a code → the story ──────────────── */}
       <CypherCode />
       <AboutSection />
+      <SourcingStory />
       <WorldDispatch />
 
       {/* ── Learn & retain ──────────────────────────────────────────── */}
