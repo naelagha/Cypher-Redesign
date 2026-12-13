@@ -114,7 +114,7 @@ export default function HeroSlider() {
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 lg:min-h-[600px]">
         {/* Left — Warm Cream Poster Typography Column */}
         <div className="lg:col-span-6 px-6 sm:px-10 md:px-14 py-10 sm:py-12 md:py-16 flex flex-col justify-start lg:justify-between bg-[#F4EBDB] relative z-10">
-          <div>
+          <div key={current} className="cy-hero-text">
             <div className="mb-6 flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-y-1 sm:flex-row sm:items-center sm:gap-x-2.5">
                 <span
@@ -201,12 +201,14 @@ export default function HeroSlider() {
           <div className="absolute inset-5 border border-black/15 rounded-[3px] pointer-events-none" />
 
           {/* Product artwork */}
-          <div className="relative z-10 flex flex-col items-center">
-            <img
-              src={slide.productImg}
-              alt={slide.productAlt}
-              className="w-[230px] sm:w-[290px] md:w-[320px] h-[270px] sm:h-[340px] object-contain"
-            />
+          <div key={current} className="cy-hero-img relative z-10 flex flex-col items-center">
+            <div className="cy-hero-float">
+              <img
+                src={slide.productImg}
+                alt={slide.productAlt}
+                className="w-[230px] sm:w-[290px] md:w-[320px] h-[270px] sm:h-[340px] object-contain"
+              />
+            </div>
             <div className="mt-4 bg-[#FBF5EA] border border-black/20 rounded-[4px] px-3 py-1 font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-black">
               {slide.productCaption}
             </div>
