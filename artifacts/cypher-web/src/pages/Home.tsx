@@ -12,6 +12,7 @@ import CollectionsSection from '@/components/sections/CollectionsSection';
 import CypherCode from '@/components/sections/CypherCode';
 import WorldDispatch from '@/components/sections/WorldDispatch';
 import DropBoard from '@/components/sections/DropBoard';
+import AdventCalendar from '@/components/sections/AdventCalendar';
 import AcademySection from '@/components/sections/AcademySection';
 import BrewGuidesSection from '@/components/sections/BrewGuidesSection';
 import NabtihSection from '@/components/sections/NabtihSection';
@@ -71,6 +72,9 @@ export default function Home() {
       <SheetRule tone="cobalt" />
       <AcademySection />
       <BrewGuidesSection />
+
+      {/* ── Seasonal ritual: the December advent calendar ───────────── */}
+      <AdventCalendar />
 
       {/* ── Discovery extras ────────────────────────────────────────── */}
       <FlavourSection />

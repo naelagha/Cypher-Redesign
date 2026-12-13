@@ -569,3 +569,13 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .cy-hero-text > *, .cy-hero-img, .cy-hero-float { animation: none !important; }
 }
+
+/* ── Advent calendar: today's door gentle pulse ── */
+@keyframes adventPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(246, 181, 11, 0.5); }
+  50% { box-shadow: 0 0 0 5px rgba(246, 181, 11, 0); }
+}
+.cy-advent-today { animation: adventPulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cy-advent-today { animation: none; }
+}
