@@ -17,6 +17,7 @@ import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import { StampButton } from '@/components/StampButton';
 import { ArabicKicker, RoasterStamp, StampTag } from '@/components/RoasterStamp';
+import { flavourColor } from '@/lib/originFlavour';
 import { useCart } from '@/context/CartContext';
 import { formatDhs } from '@/lib/catalog';
 import {
@@ -280,7 +281,7 @@ function QuizResultCard({
 
         <div className="flex flex-wrap gap-1.5 mb-4">
           {coffee.notes.slice(0, 3).map(note => (
-            <StampTag key={note} tone="muted">
+            <StampTag key={note} tone="muted" dotColor={flavourColor(note)}>
               {note}
             </StampTag>
           ))}

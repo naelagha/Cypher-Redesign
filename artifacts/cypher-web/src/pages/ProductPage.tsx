@@ -16,7 +16,7 @@ import BnplNote from '@/components/BnplNote';
 import StickyBuyBar from '@/components/StickyBuyBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
-import { ArabicKicker, RoasterStamp, StampTag } from '@/components/RoasterStamp';
+import { ArabicKicker, RoasterStamp, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import {
   BotanicalCoffeeBranch,
   PrintRosetteSeal,
@@ -32,7 +32,7 @@ import {
   type WeightOption,
 } from '@/lib/catalog';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
-import { flavourColor } from '@/lib/originFlavour';
+import { flavourColor, flagFor } from '@/lib/originFlavour';
 
 type BrewKey = 'espresso' | 'v60' | 'french-press';
 
@@ -503,7 +503,10 @@ export default function ProductPage() {
               </span>
               <span className="text-sm text-[#45494B]">{coffee.reviewCount} ratings</span>
               <span className="h-4 w-px bg-black/20" aria-hidden="true" />
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {flagFor(coffee.origin) && (
+                  <CountryFlag colors={flagFor(coffee.origin)!} className="h-[13px] w-[19px]" />
+                )}
                 <StampTag tone="cobalt">{coffee.origin.replace(/^Single Origin · /, '')}</StampTag>
                 <StampTag tone="green">{coffee.process.split('·')[0].trim()}</StampTag>
                 <StampTag tone="gold">{coffee.process.split('·')[1]?.trim() || 'Roast details'}</StampTag>
@@ -631,7 +634,7 @@ export default function ProductPage() {
                 return (
                   <article key={note} className="min-h-[178px] border border-black/20 bg-[#FBF5EA] p-4" data-testid={`tasting-note-${slugify(note)}`}>
                     <div className="flex items-start justify-between gap-2">
-                      <StampTag tone={meta.tone}>{note}</StampTag>
+                      <StampTag tone="muted" dotColor={flavourColor(note)}>{note}</StampTag>
                       <span className="font-arabic text-base text-[#334FB4]" lang="ar" dir="rtl">نكهة</span>
                     </div>
                     <p className="mt-5 text-sm text-[#45494B]">{meta.detail}</p>

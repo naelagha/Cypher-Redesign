@@ -268,7 +268,7 @@ export default function CoffeeProductCard({
   return (
     <article
       data-testid={`card-product-${product.id}`}
-      className="bg-[#FBF5EA] border border-black/12 rounded-[4px] overflow-hidden relative flex flex-col transition-colors hover:border-black/35"
+      className="bg-[#FBF5EA] border border-black/12 rounded-[4px] overflow-hidden relative flex flex-col transition-all duration-200 hover:border-black/35 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(0,0,0,0.10)]"
     >
       {product.badge && (
         <div className="absolute top-3 left-3 z-10">
