@@ -10,6 +10,7 @@ import CapsulesMachinesSection from '@/components/sections/CapsulesMachinesSecti
 import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
 import CypherCode from '@/components/sections/CypherCode';
+import WorldDispatch from '@/components/sections/WorldDispatch';
 import AcademySection from '@/components/sections/AcademySection';
 import BrewGuidesSection from '@/components/sections/BrewGuidesSection';
 import NabtihSection from '@/components/sections/NabtihSection';
@@ -60,6 +61,7 @@ export default function Home() {
       {/* ── Brand soul: the name is a code → the story ──────────────── */}
       <CypherCode />
       <AboutSection />
+      <WorldDispatch />
 
       {/* ── Learn & retain ──────────────────────────────────────────── */}
       <SheetRule tone="cobalt" />
