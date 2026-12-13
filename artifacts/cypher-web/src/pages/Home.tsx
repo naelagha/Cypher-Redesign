@@ -11,6 +11,7 @@ import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
 import CypherCode from '@/components/sections/CypherCode';
 import WorldDispatch from '@/components/sections/WorldDispatch';
+import HonoursWall from '@/components/sections/HonoursWall';
 import DropBoard from '@/components/sections/DropBoard';
 import AdventCalendar from '@/components/sections/AdventCalendar';
 import SourcingStory from '@/components/sections/SourcingStory';
@@ -69,6 +70,9 @@ export default function Home() {
       <AboutSection />
       <SourcingStory />
       <WorldDispatch />
+
+      {/* ── Recognition: the Nobility Collection honours wall ───────── */}
+      <HonoursWall />
 
       {/* ── Learn & retain ──────────────────────────────────────────── */}
       <SheetRule tone="cobalt" />

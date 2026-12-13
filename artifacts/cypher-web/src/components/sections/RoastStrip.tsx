@@ -1,9 +1,9 @@
-import { Flame, Globe, Star, Sprout, Award } from 'lucide-react';
+import { Flame, Globe, Trophy, Sprout, Award } from 'lucide-react';
 
 const items = [
   { icon: Flame, title: 'Freshly roasted', sub: 'Never pre-packaged' },
   { icon: Globe, title: 'Ships worldwide', sub: 'Free over Dhs. 150.00' },
-  { icon: Star, title: '4.8 / 5 stars', sub: '3,200+ reviews' },
+  { icon: Trophy, title: "World's 100 Best", sub: 'Coffee Shops' },
   { icon: Sprout, title: 'Ethically sourced', sub: 'Direct trade lots' },
   { icon: Award, title: 'Award-winning', sub: 'Gold · GCA MENA 2026' },
 ];

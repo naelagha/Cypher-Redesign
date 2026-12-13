@@ -58,7 +58,7 @@ export default function SubscriptionSection() {
         </form>
 
         <p className="text-[13px] text-[#FBF5EA]/65">
-          Join 2,000+ subscribers · Freshly roasted to order · Direct trade certified · 4.8/5 rated · Cancel anytime.
+          Freshly roasted to order · Direct trade, origin-direct · Shipped worldwide · Cancel anytime.
         </p>
       </div>
     </section>

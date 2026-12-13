@@ -25,6 +25,9 @@ export const COUNTRY_FLAGS: Record<string, string[]> = {
   'El Salvador': ['#0F47AF', '#FFFFFF', '#0F47AF'],
   Nicaragua: ['#0067C6', '#FFFFFF', '#0067C6'],
   India: ['#FF9933', '#FFFFFF', '#138808'],
+  Mexico: ['#006847', '#FFFFFF', '#CE1126'],
+  Bolivia: ['#DA291C', '#F4E400', '#007934'],
+  Thailand: ['#A51931', '#FFFFFF', '#2D2A4A'],
 };
 
 /** Pull the origin country out of a label like "Single Origin · Ethiopia". */
@@ -69,9 +72,24 @@ const FLAVOUR_EXACT: Record<string, string> = {
   'dried fruit': '#8A4B3A',
   'tropical fruit': '#E59A2E',
   grape: '#5E3A6E',
+  grapes: '#5E3A6E',
   lime: '#8FB63A',
   peach: '#E8A878',
   tea: '#8A5A2E',
+  marmalade: '#E8862E',
+  hibiscus: '#C8406A',
+  lavender: '#9F8BC7',
+  strawberry: '#D83A4A',
+  'strawberry jam': '#C22D3E',
+  pineapple: '#E8C23B',
+  'dried berries': '#7E3B8A',
+  'dried fig': '#7A4B3A',
+  'white flowers': '#E7D9E0',
+  'lemon curd': '#E8C63B',
+  'ripe plum': '#6E3A5F',
+  pecan: '#B98A5A',
+  prune: '#5A3340',
+  cheesecake: '#E6D7B8',
 };
 
 /** Keyword fallbacks so unseen notes still get a sensible hue. */

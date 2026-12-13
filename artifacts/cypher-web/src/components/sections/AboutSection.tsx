@@ -3,7 +3,7 @@ import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
 
 const stats = [
   { num: '9+', label: 'Years of roasting' },
-  { num: '3,200+', label: 'Happy customers' },
+  { num: '24.7K', label: 'Community on @by_cypher' },
   { num: '20+', label: 'Origins sourced' },
   { num: 'Gold', label: 'Global Coffee Awards MENA 2026' },
 ];

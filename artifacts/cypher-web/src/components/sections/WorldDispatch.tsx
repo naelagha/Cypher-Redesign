@@ -83,8 +83,8 @@ const STAMPS: Postmark[] = [
 const FACTS = [
   { num: '24,700+', label: 'in the cypher' },
   { num: 'Direct', label: 'trade, origin-direct' },
-  { num: 'CoE', label: 'auction lots sourced' },
-  { num: 'Gold', label: 'GCA MENA 2026' },
+  { num: '3 shows', label: 'Seoul · Baghdad · Jakarta' },
+  { num: 'Worldwide', label: 'shipped to your door' },
 ];
 
 /** A single canceled city postmark. */

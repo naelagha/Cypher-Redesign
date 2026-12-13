@@ -237,7 +237,7 @@ export default function CartDrawer() {
                 Freshly roasted to order
               </span>
               <span>·</span>
-              <span>4.8/5 (3,200+ reviews)</span>
+              <span>Roasted in Dubai · Shipped worldwide</span>
             </div>
           </div>
         )}
