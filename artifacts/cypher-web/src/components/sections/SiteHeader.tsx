@@ -30,31 +30,57 @@ export default function SiteHeader() {
               Shop
             </a>
 
-            {/* Mega Menu — flat paper with hairline border */}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 bg-[#FBF5EA] border border-black/18 border-t-2 border-t-black rounded-b-[12px] min-w-[780px] p-7 hidden group-hover:flex gap-8">
-              <div className="flex flex-col gap-1 min-w-[170px] border-r border-black/10 pr-6">
+            {/* Mega Menu — one taxonomy, three literal columns + featured strip */}
+            <div className="absolute top-full left-0 bg-[#FBF5EA] border border-black/18 border-t-2 border-t-black rounded-b-[12px] min-w-[820px] p-7 hidden group-hover:flex gap-8">
+              <div className="flex gap-7 border-r border-black/10 pr-7">
                 {[
-                  { label: 'Best Sellers', href: '/#best-sellers' },
-                  { label: 'Single Origins', href: '/#shop-coffee' },
-                  { label: 'Blends', href: '/#shop-coffee' },
-                  { label: 'Teas & Matcha', href: '/#tea-matcha' },
-                  { label: 'Capsules & Machines', href: '/#capsules-machines' },
-                  { label: 'Nabtih Pantry', href: '/#nabtih-world' },
-                  { label: 'Cypher Merch', href: '/#merch' },
-                ].map(cat => (
-                  <a
-                    key={cat.label}
-                    href={cat.href}
-                    className="text-[13px] font-semibold text-[#45494B] px-3 py-2 rounded-[3px] transition-colors hover:bg-[#F4EBDB] hover:text-black whitespace-nowrap"
-                  >
-                    {cat.label}
-                  </a>
+                  {
+                    heading: 'Coffee',
+                    links: [
+                      { label: 'Best Sellers', href: '/#best-sellers' },
+                      { label: 'Single Origins', href: '/#coffee-single' },
+                      { label: 'Blends', href: '/#coffee-blend' },
+                    ],
+                  },
+                  {
+                    heading: 'More to drink',
+                    links: [
+                      { label: 'Tea & Matcha', href: '/#tea-matcha' },
+                      { label: 'Capsules', href: '/#capsules-drip' },
+                      { label: 'Drip Boxes', href: '/#capsules-drip' },
+                    ],
+                  },
+                  {
+                    heading: 'Gear & gifts',
+                    links: [
+                      { label: 'Espresso Machines', href: '/#machines' },
+                      { label: 'Cypher Merch', href: '/#merch' },
+                    ],
+                  },
+                ].map(col => (
+                  <div key={col.heading} className="flex flex-col gap-1 min-w-[148px]">
+                    <span className="font-stamp text-[10.5px] uppercase tracking-[.08em] text-[#868785] px-3 mb-1">
+                      {col.heading}
+                    </span>
+                    {col.links.map(cat => (
+                      <a
+                        key={cat.label}
+                        href={cat.href}
+                        className="text-[13px] font-semibold text-[#45494B] px-3 py-1.5 rounded-[3px] transition-colors hover:bg-[#F4EBDB] hover:text-black whitespace-nowrap"
+                      >
+                        {cat.label}
+                      </a>
+                    ))}
+                  </div>
                 ))}
               </div>
 
-              <div className="flex-1">
-                <div className="grid grid-cols-4 gap-3">
-                  {COFFEE_PRODUCTS.slice(0, 8).map(p => (
+              <div className="w-[300px]">
+                <span className="font-stamp text-[10.5px] uppercase tracking-[.08em] text-[#868785] mb-2.5 block">
+                  Best sellers
+                </span>
+                <div className="grid grid-cols-2 gap-3">
+                  {COFFEE_PRODUCTS.slice(0, 4).map(p => (
                     <div
                       key={p.id}
                       className="text-center p-2.5 rounded-[3px] transition-colors border border-transparent hover:border-black/15 hover:bg-white"
@@ -98,23 +124,17 @@ export default function SiteHeader() {
                   >
                     View all coffees
                   </a>
-                  <a
-                    href="/#tea-matcha"
+                  <Link
+                    href="/subscription"
                     className="text-[13px] font-semibold text-black hover:text-[#334FB4] underline underline-offset-4"
                   >
-                    Explore teas &amp; matcha
-                  </a>
+                    Join the Club
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
 
-          <a
-            href="/#tea-matcha"
-            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
-          >
-            Tea &amp; Matcha
-          </a>
           <Link
             href="/subscription"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
@@ -129,16 +149,16 @@ export default function SiteHeader() {
             Coffee Quiz
           </Link>
           <a
-            href="/#nabtih-world"
-            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
-          >
-            Nabtih
-          </a>
-          <a
             href="/#academy"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
           >
             Academy
+          </a>
+          <a
+            href="/#nabtih-world"
+            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
+          >
+            Nabtih
           </a>
         </nav>
 
@@ -192,14 +212,17 @@ export default function SiteHeader() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-black/12 py-4 flex flex-col gap-1 bg-[#FBF5EA]">
           {[
-            { label: 'Best Sellers', href: '/#best-sellers', isRoute: false },
             { label: 'Shop Coffee Beans', href: '/#shop-coffee', isRoute: false },
-            { label: 'Teas & Matcha', href: '/#tea-matcha', isRoute: false },
-            { label: 'Capsules & Machines', href: '/#capsules-machines', isRoute: false },
+            { label: 'Single Origins', href: '/#coffee-single', isRoute: false },
+            { label: 'Blends', href: '/#coffee-blend', isRoute: false },
+            { label: 'Tea & Matcha', href: '/#tea-matcha', isRoute: false },
+            { label: 'Capsules & Drip', href: '/#capsules-drip', isRoute: false },
+            { label: 'Espresso Machines', href: '/#machines', isRoute: false },
+            { label: 'Cypher Merch', href: '/#merch', isRoute: false },
             { label: 'The Cypher Club', href: '/subscription', isRoute: true },
             { label: 'Coffee Quiz', href: '/quiz', isRoute: true },
-            { label: 'Nabtih Heritage World', href: '/#nabtih-world', isRoute: false },
-            { label: 'Cypher Merch', href: '/#merch', isRoute: false },
+            { label: 'Academy', href: '/#academy', isRoute: false },
+            { label: 'Nabtih', href: '/#nabtih-world', isRoute: false },
           ].map(item =>
             item.isRoute ? (
               <Link

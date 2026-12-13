@@ -1,7 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import CoffeeProductCard from '@/components/CoffeeProductCard';
 import { ArabicKicker } from '@/components/RoasterStamp';
+
+// Mega-menu / deep-link hashes that preselect a coffee filter and scroll here.
+const HASH_FILTERS: Record<string, string> = {
+  '#coffee-single': 'single',
+  '#coffee-blend': 'blend',
+  '#coffee-all': 'all',
+};
 
 const tabs = [
   { label: 'All roasts', value: 'all' },
@@ -14,6 +21,19 @@ const tabs = [
 
 export default function ProductsSection() {
   const [activeTab, setActiveTab] = useState('all');
+
+  useEffect(() => {
+    const apply = () => {
+      const filter = HASH_FILTERS[window.location.hash];
+      if (filter) {
+        setActiveTab(filter);
+        document.getElementById('shop-coffee')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    apply();
+    window.addEventListener('hashchange', apply);
+    return () => window.removeEventListener('hashchange', apply);
+  }, []);
 
   const filtered =
     activeTab === 'all'

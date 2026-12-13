@@ -134,37 +134,66 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
 }
 
 export default function CapsulesMachinesSection() {
-  const capsules = CAPSULES_MACHINES_PRODUCTS.slice(0, 2);
-  const machines = CAPSULES_MACHINES_PRODUCTS.slice(2);
+  const capsules = CAPSULES_MACHINES_PRODUCTS.slice(0, 2); // capsules + drip box
+  const machines = CAPSULES_MACHINES_PRODUCTS.slice(2);    // JL05 + JL10 Pro
 
   return (
-    <section id="capsules-machines" className="bg-[#FBF5EA] py-20 px-6 md:px-12 border-b border-black/12">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <ArabicKicker ar="كبسولات ومكائن" en="Convenience & espresso hardware" />
-            <h2 className="font-display text-[36px] md:text-[44px] text-black uppercase leading-[1.02]">
-              Capsules, Drip &amp; Machines
-            </h2>
+    <>
+      {/* Band 1 — Convenience: capsules + drip (same impulse buy, grouped) */}
+      <section id="capsules-drip" className="bg-[#FBF5EA] py-20 px-6 md:px-12 border-b border-black/12">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <ArabicKicker ar="كبسولات ونقط" en="Grab-and-go · zero friction" />
+              <h2 className="font-display text-[36px] md:text-[44px] text-black uppercase leading-[1.02]">
+                Capsules &amp; Drip
+              </h2>
+            </div>
+            <p className="text-[14px] text-[#45494B] max-w-[440px]">
+              The same Cypher roast, single-serve. Nespresso®-compatible pods and pour-over drip sachets — no grinder, no machine, nothing to clean.
+            </p>
           </div>
-          <p className="text-[14px] text-[#45494B] max-w-[440px]">
-            Specialty pods, single-serve drip boxes, and bean-to-cup espresso machines — buy outright or start a monthly subscription.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            {machines.map(product => (
-              <CapsuleMachineCard key={product.id} product={product} featured />
-            ))}
-          </div>
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {capsules.map(product => (
               <CapsuleMachineCard key={product.id} product={product} />
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Band 2 — Machines: durable hardware, tied to The Cypher Club */}
+      <section id="machines" className="bg-[#F4EBDB] py-20 px-6 md:px-12 border-b border-black/12">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <ArabicKicker ar="مكائن الإسبريسو" en="Bean-to-cup hardware" />
+              <h2 className="font-display text-[36px] md:text-[44px] text-black uppercase leading-[1.02]">
+                Espresso Machines
+              </h2>
+            </div>
+            <p className="text-[14px] text-[#45494B] max-w-[460px]">
+              Bean-to-cup machines built for daily specialty espresso at home. Buy outright, or get the machine on a Cypher Club plan and keep it fed.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {machines.map(product => (
+              <CapsuleMachineCard key={product.id} product={product} featured />
+            ))}
+          </div>
+
+          {/* Machine + coffee, one subscription — the strongest story */}
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 border-2 border-black bg-[#FBF5EA] rounded-[4px] p-5 shadow-[4px_4px_0_rgba(0,0,0,0.9)]">
+            <p className="text-[14px] text-black font-semibold flex-1 leading-snug">
+              Machine + coffee, one subscription — pair any machine with a Cypher Club plan and never run out.
+            </p>
+            <StampButton href="/subscription" tone="green" size="sm" className="shrink-0">
+              Explore the Club
+            </StampButton>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

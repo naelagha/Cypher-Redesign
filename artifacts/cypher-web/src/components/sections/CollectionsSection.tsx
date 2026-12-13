@@ -26,7 +26,7 @@ const collections = [
     label: 'Capsules & Drip',
     sub: 'Brew anywhere · Zero friction',
     priceFrom: 37,
-    href: '/#capsules-machines',
+    href: '/#capsules-drip',
     accent: '#F6B50B',
     img: 'https://www.bycypher.com/cdn/shop/files/CYPHERDRIPCOFFEEBOX.png',
   },

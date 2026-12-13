@@ -17,7 +17,7 @@ const PRIMARY: Journey[] = [
   { key: 'quiz', icon: Sparkles, title: 'New to specialty?', sub: 'Take the 60-second coffee quiz', href: '/quiz', route: true, color: '#E23A2E' },
   { key: 'beans', icon: Coffee, title: 'Shop the beans', sub: 'Single origins, blends & roasts', href: '/#shop-coffee', color: '#00B18F' },
   { key: 'club', icon: Repeat, title: 'The Cypher Club', sub: 'A machine + fresh coffee, monthly', href: '/subscription', route: true, color: '#334FB4' },
-  { key: 'gear', icon: Settings2, title: 'Brew at home', sub: 'Machines, capsules & gear', href: '/#capsules-machines', color: '#F6B50B', textDark: true },
+  { key: 'gear', icon: Settings2, title: 'Brew at home', sub: 'Capsules, drip & machines', href: '/#capsules-drip', color: '#F6B50B', textDark: true },
 ];
 
 const SECONDARY: Journey[] = [

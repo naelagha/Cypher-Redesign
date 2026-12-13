@@ -8,7 +8,8 @@ type FLink = { label: string; href: string; route?: boolean };
 const shopLinks: FLink[] = [
   { label: 'Coffee beans', href: '/#shop-coffee' },
   { label: 'Tea & Matcha', href: '/#tea-matcha' },
-  { label: 'Capsules & Machines', href: '/#capsules-machines' },
+  { label: 'Capsules & Drip', href: '/#capsules-drip' },
+  { label: 'Espresso Machines', href: '/#machines' },
   { label: 'Nabtih pantry', href: '/#nabtih-world' },
   { label: 'Cypher merch', href: '/#merch' },
   { label: 'Best sellers', href: '/#best-sellers' },
