@@ -1,126 +1,27 @@
+import { Link } from 'wouter';
 import { ArabicKicker, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
 import { SparkleMark } from '@/components/PrintAccents';
 import { flagFor, flavourColor } from '@/lib/originFlavour';
+import { NOBILITY_LOTS, AWARDS, NOBILITY_SUMMARY, NobilityLot } from '@/lib/nobility';
 
 /**
  * "The Nobility Collection — Award-Winning Coffees" — the honours wall.
  *
  * Every lot, rank, origin, varietal and price here is real, straight from Cypher's
- * own Award-Winning Coffees collection: eight competition lots from six origins —
- * Cup of Excellence rankings, Global Coffee Awards MENA golds, ACT auction winners
- * and a Private Coffee Auction placing. This is the recognition lane (what we've won
- * and what you can buy), distinct from WorldDispatch (where we travel). Letterpress
- * "trophy case" on ink, with competition ribbons colour-coded per award body.
+ * own Award-Winning Coffees collection (see lib/nobility.ts): eight competition lots
+ * from six origins — Cup of Excellence rankings, Global Coffee Awards MENA golds, ACT
+ * auction winners and a Private Coffee Auction placing. This is the recognition lane
+ * (what we've won), and it now links straight to the buyable /nobility collection.
  */
 
-type Award = 'COE' | 'GCA' | 'ACT' | 'PCA';
-
-type Lot = {
-  name: string;
-  origin: string; // Country · Region
-  award: Award;
-  credential: string;
-  notes: string[];
-  spec: string;
-  price: string;
-};
-
-/** Competition → ribbon label + brand colour. */
-const AWARDS: Record<Award, { label: string; bg: string; text: string }> = {
-  COE: { label: 'Cup of Excellence', bg: '#334FB4', text: '#FBF5EA' },
-  GCA: { label: 'GCA MENA · Gold', bg: '#F6B50B', text: '#202223' },
-  ACT: { label: 'ACT Auction Winner', bg: '#00B18F', text: '#202223' },
-  PCA: { label: 'Private Auction', bg: '#9A5FC0', text: '#FBF5EA' },
-};
-
-const LOTS: Lot[] = [
-  {
-    name: 'Cerro Azul Geisha',
-    origin: 'Colombia · Valle del Cauca',
-    award: 'GCA',
-    credential: 'Gold · Filter Geisha · GCA MENA 2026',
-    notes: ['Lavender', 'Strawberry', 'Hibiscus'],
-    spec: 'Geisha · Natural · 1,700–2,000 m',
-    price: 'AED 270',
-  },
-  {
-    name: 'Geisha Suprema',
-    origin: 'Bolivia · Caranavi',
-    award: 'GCA',
-    credential: 'Gold · Filter Geisha · GCA MENA 2026',
-    notes: ['Jasmine', 'Lemon curd', 'Toffee'],
-    spec: 'Geisha · Coco natural · 1,642 m',
-    price: 'AED 200',
-  },
-  {
-    name: 'Finca Los Santos',
-    origin: 'Peru · Amazonas',
-    award: 'COE',
-    credential: 'Cup of Excellence · National Winner',
-    notes: ['Bergamot', 'White flowers', 'Caramel'],
-    spec: 'Geisha · Washed · 1,700 m',
-    price: 'AED 120',
-  },
-  {
-    name: 'Finca Huehuetepan',
-    origin: 'Mexico · Veracruz',
-    award: 'COE',
-    credential: 'Cup of Excellence Mexico 2024 · Rank 10',
-    notes: ['Marmalade', 'Grapes', 'Vanilla', 'Dark cherry'],
-    spec: 'Typica · Experimental natural · 1,300 m',
-    price: 'AED 160',
-  },
-  {
-    name: 'Doi Tung',
-    origin: 'Thailand · Chiang Rai',
-    award: 'COE',
-    credential: 'Cup of Excellence Thailand 2024 · Rank 24',
-    notes: ['Orange', 'Dried berries', 'Stone fruit'],
-    spec: 'Gayo · Natural · 1,150 m',
-    price: 'AED 125',
-  },
-  {
-    name: 'Thageini Supernatural',
-    origin: 'Kenya · Nyeri',
-    award: 'ACT',
-    credential: 'ACT Auction Winner 2026',
-    notes: ['Strawberry jam', 'Pineapple', 'Caramel'],
-    spec: 'SL28 · Supernatural · 1,700–1,800 m',
-    price: 'AED 130',
-  },
-  {
-    name: 'Daki Farm',
-    origin: 'Kenya · Kiambu',
-    award: 'ACT',
-    credential: 'ACT Auction Winner 2026',
-    notes: ['Ripe plum', 'Dried fig', 'Caramel'],
-    spec: 'SL28, SL34 · Fully washed · 1,979 m',
-    price: 'AED 115',
-  },
-  {
-    name: 'El Fuerte',
-    origin: 'Bolivia · Samaipata',
-    award: 'PCA',
-    credential: 'Los Rodriguez Col. No. 3 · Rank 6',
-    notes: ['Cheesecake', 'Caramel', 'Pecan', 'Prune'],
-    spec: 'SL34 · Natural lactic · 1,600 m',
-    price: 'AED 200',
-  },
-];
-
-const SUMMARY: { award: Award; count: number }[] = [
-  { award: 'COE', count: 3 },
-  { award: 'GCA', count: 2 },
-  { award: 'ACT', count: 2 },
-  { award: 'PCA', count: 1 },
-];
-
-function LotCard({ lot, i }: { lot: Lot; i: number }) {
+function LotCard({ lot, i }: { lot: NobilityLot; i: number }) {
   const ribbon = AWARDS[lot.award];
   const flag = flagFor(lot.origin);
   return (
-    <article
+    <Link
+      href="/nobility"
+      aria-label={`${lot.name} — ${lot.credential}, shop the Nobility collection`}
       data-reveal
       data-reveal-delay={`${80 + i * 60}`}
       className="group relative flex flex-col overflow-hidden rounded-[5px] border-2 border-black bg-[#FBF5EA] text-[#202223] shadow-[3px_3px_0_rgba(0,0,0,0.3)] transition-transform duration-200 hover:-translate-y-[3px]"
@@ -162,12 +63,12 @@ function LotCard({ lot, i }: { lot: Lot; i: number }) {
             {lot.spec}
           </span>
           <span className="shrink-0 font-display text-[15px] leading-none text-[#334FB4]">
-            {lot.price}
+            AED {lot.price}
             <span className="ml-0.5 font-stamp text-[8px] text-black/45">/200g</span>
           </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
 
@@ -207,7 +108,7 @@ export default function HonoursWall() {
 
         {/* award-body summary */}
         <div data-reveal data-reveal-delay="80" className="mb-10 flex flex-wrap gap-2.5">
-          {SUMMARY.map(({ award, count }) => {
+          {NOBILITY_SUMMARY.map(({ award, count }) => {
             const a = AWARDS[award];
             return (
               <span
@@ -230,8 +131,8 @@ export default function HonoursWall() {
 
         {/* lots grid */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {LOTS.map((lot, i) => (
-            <LotCard key={lot.name} lot={lot} i={i} />
+          {NOBILITY_LOTS.map((lot, i) => (
+            <LotCard key={lot.slug} lot={lot} i={i} />
           ))}
         </div>
 
@@ -254,8 +155,8 @@ export default function HonoursWall() {
               </div>
             ))}
           </div>
-          <StampButton href="/#shop-coffee" tone="gold" size="md">
-            Explore the Nobility collection
+          <StampButton href="/nobility" tone="gold" size="md">
+            Shop the Nobility collection
           </StampButton>
         </div>
       </div>

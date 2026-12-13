@@ -7,6 +7,7 @@ type FLink = { label: string; href: string; route?: boolean };
 
 const shopLinks: FLink[] = [
   { label: 'Coffee beans', href: '/#shop-coffee' },
+  { label: 'Award-winning (Nobility)', href: '/nobility', route: true },
   { label: 'Tea & Matcha', href: '/#tea-matcha' },
   { label: 'Capsules & Drip', href: '/#capsules-drip' },
   { label: 'Espresso Machines', href: '/#machines' },
