@@ -910,7 +910,7 @@ export default function QuizPage() {
                 disabled={!canProceed}
                 data-testid="button-quiz-next"
                 className={`inline-flex min-h-[48px] items-center px-7 font-stamp text-[13px] uppercase tracking-[.05em] rounded-[3px] border-2 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
-                  canProceed ? `${theme.nextBtn} shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]` : 'bg-black/30 text-white/65 border-black/30 cursor-not-allowed'
+                  canProceed ? 'bg-[#F6B50B] text-black border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]' : 'bg-black/30 text-white/65 border-black/30 cursor-not-allowed'
                 }`}
               >
                 {step === TOTAL_STEPS - 1 ? 'See my 3 matches' : 'Next'}

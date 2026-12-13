@@ -1,6 +1,6 @@
 export default function AnnouncementBar() {
   const ticker =
-    'FRESHLY ROASTED WEEKLY IN DUBAI  /  SPECIALTY GRADE ARABICA  /  FREE UAE SHIPPING OVER DHS. 150.00  /  SHIPS WORLDWIDE  /  DIRECT TRADE SINCE 2017';
+    'NOT YOUR EVERYDAY COFFEE  /  FRESHLY ROASTED WEEKLY IN DUBAI  /  GOLD · GLOBAL COFFEE AWARDS MENA 2026  /  FREE UAE SHIPPING OVER DHS. 150.00  /  SHIPS WORLDWIDE  /  DIRECT TRADE SINCE 2016';
 
   return (
     <div className="bg-black text-[#FBF5EA] py-2 overflow-hidden whitespace-nowrap border-b border-black">

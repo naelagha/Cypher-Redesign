@@ -69,7 +69,7 @@ export default function SiteFooter() {
       <div className="relative z-10 border-b border-white/12 px-6 md:px-12 py-14">
         <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-[620px]">
-            <ArabicKicker ar="محمصة سايفر الحضرية" en="Dubai, UAE · Since 2017" dark />
+            <ArabicKicker ar="محمصة سايفر الحضرية" en="Dubai, UAE · Since 2016" dark />
             <h2
               className="font-display text-[34px] sm:text-[44px] md:text-[52px] uppercase leading-[0.98] text-[#F4EBDB]"
               style={{ textShadow: '2px 2px 0 rgba(0,0,0,0.3)' }}

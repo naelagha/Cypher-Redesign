@@ -9,6 +9,7 @@ import TeaMatchaSection from '@/components/sections/TeaMatchaSection';
 import CapsulesMachinesSection from '@/components/sections/CapsulesMachinesSection';
 import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
+import CypherCode from '@/components/sections/CypherCode';
 import AcademySection from '@/components/sections/AcademySection';
 import BrewGuidesSection from '@/components/sections/BrewGuidesSection';
 import NabtihSection from '@/components/sections/NabtihSection';
@@ -56,7 +57,8 @@ export default function Home() {
       <TeaMatchaSection />
       <CapsulesMachinesSection />
 
-      {/* ── Brand story (consolidated) ──────────────────────────────── */}
+      {/* ── Brand soul: the name is a code → the story ──────────────── */}
+      <CypherCode />
       <AboutSection />
 
       {/* ── Learn & retain ──────────────────────────────────────────── */}

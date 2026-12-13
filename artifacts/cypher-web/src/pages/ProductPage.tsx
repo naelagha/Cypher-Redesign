@@ -94,6 +94,23 @@ function asGrind(value: string): GrindOption {
   return value as GrindOption;
 }
 
+/**
+ * Map a coffee to Cypher's real three-line system (founder interview):
+ * Headstart (84–86, entry) · Coffisticated (85–88) · Nobility (nano lots, auction,
+ * experimental fermentations). Keeps each PDP tied to the authentic range.
+ */
+function cypherLine(coffee: { tags?: string[]; badge?: string | null; origin?: string }) {
+  const badge = (coffee.badge ?? '').toUpperCase();
+  const tags = coffee.tags ?? [];
+  if (/AWARD|MICRO|EXPERIMENTAL|LIMITED|NANO|AUCTION/.test(badge)) {
+    return { name: 'Nobility', detail: 'Nano lots · auction · experimental', accent: '#9A5FC0' };
+  }
+  if (tags.includes('single')) {
+    return { name: 'Coffisticated', detail: 'Cup score 85–88', accent: '#334FB4' };
+  }
+  return { name: 'Headstart', detail: 'Cup score 84–86', accent: '#00B18F' };
+}
+
 function MethodGear({ method }: { method: BrewKey }) {
   const { addItem } = useCart();
   const item = method === 'espresso'
@@ -270,6 +287,7 @@ export default function ProductPage() {
   ];
   const related = QUIZ_COFFEES.filter(item => item.id !== coffee.id).slice(0, 3);
   const brew = BREW_GUIDES[activeBrew];
+  const line = cypherLine(coffee);
 
   const handleAdd = () => {
     addItem({
@@ -375,7 +393,12 @@ export default function ProductPage() {
 
           <div className="order-1 px-5 pb-8 pt-7 sm:px-8 lg:order-2 lg:px-0 lg:py-3">
             <ArabicKicker ar="من المحمصة" en="Dubai roasted · single origin" />
-            <div className="mt-2 flex items-start justify-between gap-4">
+            <div className="mt-2.5 inline-flex items-center gap-2 border-2 border-black bg-[#FBF5EA] px-2.5 py-1 shadow-[2px_2px_0_rgba(0,0,0,0.9)]" data-testid="cypher-line-badge">
+              <span className="h-2.5 w-2.5 rounded-full border border-black" style={{ backgroundColor: line.accent }} aria-hidden="true" />
+              <span className="font-stamp text-[10.5px] uppercase tracking-[.06em] text-black">Cypher line · {line.name}</span>
+              <span className="font-stamp text-[10.5px] uppercase tracking-[.04em] text-[#45494B]">· {line.detail}</span>
+            </div>
+            <div className="mt-3 flex items-start justify-between gap-4">
               <div>
                 <h1 className="text-[38px] leading-[.95] sm:text-[56px]" data-testid="text-product-title">{coffee.name}</h1>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#303333]">{coffee.description}</p>

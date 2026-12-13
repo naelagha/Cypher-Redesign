@@ -2,10 +2,10 @@ import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
 import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
 
 const stats = [
-  { num: '7+', label: 'Years of roasting' },
+  { num: '9+', label: 'Years of roasting' },
   { num: '3,200+', label: 'Happy customers' },
   { num: '20+', label: 'Origins sourced' },
-  { num: '4.8 / 5', label: 'Average rating' },
+  { num: 'Gold', label: 'Global Coffee Awards MENA 2026' },
 ];
 
 const MARKS = ['Direct trade', 'Roasted fresh weekly', 'Specialty grade', 'Shipped worldwide'];
@@ -19,7 +19,7 @@ export default function AboutSection() {
           src="https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=1280"
           srcSet="https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=600 600w, https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=900 900w, https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=1280 1280w, https://www.bycypher.com/cdn/shop/files/ABOUT_US.jpg?width=1900 1900w"
           sizes="100vw"
-          alt="Cypher Urban Roastery since 2017 — roastery mural"
+          alt="Cypher Urban Roastery since 2016 — roastery mural"
           loading="lazy"
           className="w-full h-[220px] sm:h-[300px] md:h-[380px] object-cover object-center"
         />
@@ -31,14 +31,15 @@ export default function AboutSection() {
             <ArabicKicker ar="قصتنا" en="Our story" />
             <div className="flex items-center gap-3 mb-5">
               <h2 className="font-display text-[38px] md:text-[46px] text-black uppercase leading-[1.02]">
-                Brewing culture since 2017
+                Brewing culture since 2016
               </h2>
               <BotanicalCoffeeBranch variant="sprig" className="w-12 h-6 text-[#334FB4]/80 hidden sm:inline-block" />
             </div>
             <p className="text-[16px] text-[#45494B] leading-[1.6] mb-6 max-w-[460px]">
-              Where craft meets culture — world-class specialty coffee roasted in the UAE since 2017.
-              Single-origin Arabica, sourced direct and roasted fresh every week. More than a roastery:
-              a community that believes every cup tells a story.
+              Where craft meets culture — specialty coffee sourced, graded and roasted in Dubai
+              since 2016. A coffee company first: half of what we do is trading green coffee direct
+              from producers who come back year after year. Precision, passion and personality — in
+              every cup.
             </p>
 
             <div className="mb-8 flex flex-wrap gap-2">

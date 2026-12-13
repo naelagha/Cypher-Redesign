@@ -5,7 +5,7 @@ const items = [
   { icon: Globe, title: 'Ships worldwide', sub: 'Free over Dhs. 150.00' },
   { icon: Star, title: '4.8 / 5 stars', sub: '3,200+ reviews' },
   { icon: Sprout, title: 'Ethically sourced', sub: 'Direct trade lots' },
-  { icon: Award, title: 'Specialty grade', sub: 'Roasting since 2017' },
+  { icon: Award, title: 'Award-winning', sub: 'Gold · GCA MENA 2026' },
 ];
 
 /**
