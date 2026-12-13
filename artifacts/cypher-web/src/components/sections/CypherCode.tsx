@@ -1,5 +1,17 @@
+import { useState } from 'react';
 import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import DecodeText from '@/components/DecodeText';
+import { COFFEE_PRODUCTS } from '@/lib/catalog';
+import { flagFor } from '@/lib/originFlavour';
+import { CountryFlag } from '@/components/RoasterStamp';
+
+/** Real catalogue lines, shown "encrypted" until you decode them. */
+const CIPHERS = COFFEE_PRODUCTS.slice(0, 8).map(c => ({
+  name: c.name.toUpperCase(),
+  origin: c.origin.replace(/^Single Origin · /i, '').split('·')[0].trim(),
+  note: c.notes.slice(0, 2).join(' / ').toUpperCase(),
+}));
 
 /**
  * "The name is a code" — the brand's own origin story, straight from founder
@@ -38,6 +50,11 @@ const MEANINGS = [
 ];
 
 export default function CypherCode() {
+  const [idx, setIdx] = useState(0);
+  const cur = CIPHERS[idx];
+  const flag = flagFor(cur.origin);
+  const line = `${cur.name} · ${cur.origin} · ${cur.note}`;
+
   return (
     <section className="relative overflow-hidden bg-[#202223] px-6 py-20 md:px-12 md:py-24 text-[#F4EBDB]">
       {/* faint cipher strip — monospaced glyphs, like a background code */}
@@ -54,7 +71,8 @@ export default function CypherCode() {
           <div>
             <ArabicKicker ar="ما وراء الاسم" en="What the name means" dark />
             <h2 className="mt-1 font-display text-[36px] uppercase leading-[0.98] sm:text-[52px] md:text-[62px]">
-              One name.<br />Three codes.
+              <DecodeText as="span" text="One name." trigger="view" className="block" />
+              <DecodeText as="span" text="Three codes." trigger="view" duration={1100} className="block" />
             </h2>
           </div>
           <p className="max-w-[360px] text-[15px] leading-[1.7] text-white/70 md:text-right">
@@ -105,7 +123,50 @@ export default function CypherCode() {
           ))}
         </div>
 
-        <div className="mt-9 flex flex-col items-start gap-4 border-t border-white/15 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        {/* ── Interactive: every cup is encrypted. Decode one. ─────────── */}
+        <div
+          data-reveal
+          className="mt-8 overflow-hidden rounded-[5px] border-2 border-white/15 bg-black/30"
+        >
+          <div className="flex items-center gap-2 border-b border-white/12 px-4 py-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#E23A2E]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F6B50B]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#00B18F]" aria-hidden="true" />
+            <span className="ml-2 font-stamp text-[10px] uppercase tracking-[0.14em] text-white/45">
+              cypher · decode
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div className="min-w-0">
+              <span className="font-stamp text-[10.5px] uppercase tracking-[0.1em] text-[#00B18F]">
+                Every cup is encrypted
+              </span>
+              <div className="mt-2 flex items-center gap-2.5">
+                {flag && <CountryFlag colors={flag} className="h-[15px] w-[22px]" />}
+                <DecodeText
+                  key={idx}
+                  as="span"
+                  trigger="change"
+                  text={line}
+                  duration={850}
+                  className="block truncate font-stamp text-[15px] font-semibold uppercase tracking-[0.04em] text-[#F4EBDB] sm:text-[18px]"
+                />
+                <span className="inline-block h-[18px] w-[9px] shrink-0 animate-pulse bg-[#F6B50B]" aria-hidden="true" />
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIdx(i => (i + 1) % CIPHERS.length)}
+              className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-[3px] border-2 border-[#F6B50B] bg-transparent px-5 py-2.5 font-stamp text-[12px] font-semibold uppercase tracking-[0.06em] text-[#F6B50B] transition-colors hover:bg-[#F6B50B] hover:text-black"
+              data-testid="button-decode-cup"
+            >
+              Decode another cup
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-start gap-4 border-t border-white/15 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-stamp text-[11px] uppercase tracking-[0.08em] text-white/60">
             Specialty coffee · Dubai · since 2017
           </p>
