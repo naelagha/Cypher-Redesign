@@ -134,13 +134,7 @@ export default function MachinePage() {
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#303333]">{machine.tagline}</p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2.5 border-y border-black/15 py-3">
-              <span className="inline-flex items-center gap-1.5 font-bold">
-                <Star size={16} className="fill-[#F6B50B] text-black" />
-                <span data-testid="text-machine-rating">{machine.rating.toFixed(1)}</span>
-              </span>
-              <span className="text-sm text-[#45494B]">{machine.reviewCount} ratings</span>
-              <span className="h-4 w-px bg-black/20" aria-hidden="true" />
-              {machine.specs.slice(0, 2).map(([, v]) => <StampTag key={v} tone="cobalt">{v}</StampTag>)}
+              {machine.specs.slice(0, 3).map(([, v]) => <StampTag key={v} tone="cobalt">{v}</StampTag>)}
             </div>
 
             {/* Highlights */}
@@ -277,24 +271,17 @@ export default function MachinePage() {
           <div className="mx-auto max-w-[1240px]">
             <div className="flex flex-col justify-between gap-5 border-b border-white/20 pb-6 sm:flex-row sm:items-end">
               <div>
-                <ArabicKicker ar="آراء العملاء" en="Owner reviews · demo" dark />
-                <h2 className="text-[30px] sm:text-[44px]">WHAT OWNERS SAY.</h2>
-              </div>
-              <div className="flex items-end gap-3">
-                <span className="font-display text-5xl tabular-nums">{machine.rating.toFixed(1)}</span>
-                <div className="pb-1">
-                  <div className="flex gap-0.5 text-[#F6B50B]" aria-label={`${machine.rating} out of 5`}>{[1,2,3,4,5].map(s => <Star key={s} size={14} className="fill-current" />)}</div>
-                  <p className="mt-1 text-xs text-white/70">{machine.reviewCount} ratings · demo aggregate</p>
-                </div>
+                <ArabicKicker ar="لماذا هذه المكينة" en="Why this machine" dark />
+                <h2 className="text-[30px] sm:text-[44px]">THE CASE FOR IT.</h2>
               </div>
             </div>
-            <p className="mt-5 inline-block border border-[#F6B50B] px-2 py-1 font-stamp text-[10px] uppercase tracking-[.12em] text-[#F6B50B]">Demo content only · illustrative, not verified testimonials</p>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/70">What this machine is built to do on your counter. Full specs, pricing and warranty are confirmed at launch.</p>
             <div className="mt-5 grid gap-px border border-white/20 bg-white/20 md:grid-cols-3">
               {machine.reviews.map((r, i) => (
-                <article key={r.title} className="bg-[#202223] p-5 sm:p-6" data-testid={`machine-review-${i + 1}`}>
+                <article key={r.title} className="bg-[#202223] p-5 sm:p-6" data-testid={`machine-note-${i + 1}`}>
                   <p className="font-display text-sm uppercase">{r.title}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/75">“{r.copy}”</p>
-                  <p className="mt-4 font-stamp text-[9px] uppercase tracking-[.1em] text-[#00B18F]">Sample reviewer · demo content</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/75">{r.copy}</p>
+                  <p className="mt-4 font-stamp text-[9px] uppercase tracking-[.1em] text-[#00B18F]">Cypher product note</p>
                 </article>
               ))}
             </div>

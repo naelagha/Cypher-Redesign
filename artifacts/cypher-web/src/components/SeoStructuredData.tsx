@@ -35,11 +35,6 @@ export default function SeoStructuredData() {
             price: p.price.toFixed(2),
             availability: 'https://schema.org/InStock',
           },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: p.rating.toFixed(1),
-            reviewCount: p.reviewCount,
-          },
         },
       })),
     };

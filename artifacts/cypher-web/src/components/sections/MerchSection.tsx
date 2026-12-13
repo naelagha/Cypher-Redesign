@@ -48,10 +48,6 @@ function MerchCard({ product }: { product: SimpleProduct }) {
           <span className="font-stamp text-[11px] text-[#868785] truncate">
             {product.subCategory}
           </span>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FBF5EA] shrink-0">
-            <Star size={12} strokeWidth={1.75} className="fill-[#F6B50B] text-[#F6B50B]" />
-            {product.rating.toFixed(1)}
-          </span>
         </div>
 
         <h3 className="font-display text-[18px] text-[#FBF5EA] uppercase mb-3.5">

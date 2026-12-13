@@ -32,7 +32,7 @@ import {
   type WeightOption,
 } from '@/lib/catalog';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
-import { flavourColor, flagFor } from '@/lib/originFlavour';
+import { flavourColor, flagFor, roastLevel } from '@/lib/originFlavour';
 
 type BrewKey = 'espresso' | 'v60' | 'french-press';
 
@@ -251,7 +251,6 @@ export default function ProductPage() {
   const [saved, setSaved] = useState(false);
   const [demoGrind, setDemoGrind] = useState('Espresso');
   const [demoDose, setDemoDose] = useState('18');
-  const [demoRating, setDemoRating] = useState(0);
   const [added, setAdded] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
@@ -497,12 +496,6 @@ export default function ProductPage() {
               <span className="hidden shrink-0 border border-black/20 bg-[#FBF5EA] px-2 py-1 font-stamp text-[10px] sm:inline-block">CYPHER / {coffee.sku.split('-')[1]}</span>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-2.5 border-y border-black/15 py-3">
-              <span className="inline-flex items-center gap-1.5 font-bold" aria-label={`Rated ${coffee.rating.toFixed(1)} out of 5 from ${coffee.reviewCount} ratings`}>
-                <Star size={16} className="fill-[#F6B50B] text-black" />
-                <span data-testid="text-rating">{coffee.rating.toFixed(1)}</span>
-              </span>
-              <span className="text-sm text-[#45494B]">{coffee.reviewCount} ratings</span>
-              <span className="h-4 w-px bg-black/20" aria-hidden="true" />
               <div className="flex flex-wrap items-center gap-1.5">
                 {flagFor(coffee.origin) && (
                   <CountryFlag colors={flagFor(coffee.origin)!} className="h-[13px] w-[19px]" />
@@ -512,7 +505,6 @@ export default function ProductPage() {
                 <StampTag tone="gold">{coffee.process.split('·')[1]?.trim() || 'Roast details'}</StampTag>
               </div>
             </div>
-            <p className="mt-1 text-[10px] text-[#45494B]">Catalog rating shown as demo aggregate</p>
 
             <div className="mt-5">
               <div className="mb-2 flex items-center justify-between">
@@ -773,28 +765,26 @@ export default function ProductPage() {
           <div className="mx-auto max-w-[1240px]">
             <div className="flex flex-col justify-between gap-5 border-b border-white/20 pb-6 sm:flex-row sm:items-end">
               <div>
-              <ArabicKicker ar="آراء شاربي القهوة" en="Verified review preview · demo" dark />
-                <h2 className="text-[32px] sm:text-[46px]">TASTING NOTES FROM SAMPLE REVIEWS.</h2>
+                <ArabicKicker ar="في الفنجان" en="In the cup" dark />
+                <h2 className="text-[32px] sm:text-[46px]">HOW IT TASTES.</h2>
               </div>
-              <div className="flex items-end gap-3">
-                <span className="font-display text-5xl tabular-nums" data-testid="text-review-aggregate">{coffee.rating.toFixed(1)}</span>
-                <div className="pb-1">
-                  <div className="flex gap-0.5 text-[#F6B50B]" aria-label={`${coffee.rating} out of 5 stars`}>{[1, 2, 3, 4, 5].map(star => <Star key={star} size={14} className="fill-current" />)}</div>
-                  <p className="mt-1 text-xs text-white/70">{coffee.reviewCount} ratings · demo aggregate</p>
-                </div>
+              <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                {coffee.notes.map(note => (
+                  <StampTag key={note} tone="dark" dotColor={flavourColor(note)}>{note}</StampTag>
+                ))}
               </div>
             </div>
-            <p className="mt-5 inline-block border border-[#F6B50B] px-2 py-1 font-stamp text-[10px] uppercase tracking-[.12em] text-[#F6B50B]">Demo content only · illustrative, not verified testimonials</p>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/70">How this lot behaves across the ways people actually brew it — straight from the roastery, not a review score.</p>
             <div className="mt-5 grid gap-px border border-white/20 bg-white/20 md:grid-cols-3">
               {[
-                [`A bright start to the day`, `${coffee.notes[0]} comes through as a lively aroma, then settles into a clean finish.`],
-                [`A cup with a little lift`, `On V60, ${coffee.notes[1] ?? coffee.notes[0]} leads; let it cool a little and the sweetness opens up.`],
-                [`An espresso worth slowing down for`, `Pulled a little longer than usual. ${coffee.notes[0]} first, ${coffee.notes[2] ?? coffee.notes[1] ?? 'sweetness'} on the finish.`],
-              ].map(([title, copy], index) => (
-                <article key={title} className="bg-[#202223] p-5 sm:p-6" data-testid={`demo-review-${index + 1}`}>
+                ['Brewed hot', 'On filter', `${coffee.notes[0]} comes through as a lively aroma, then settles into a clean finish.`],
+                ['On the V60', 'Pour-over', `${coffee.notes[1] ?? coffee.notes[0]} leads; let it cool a little and the sweetness opens up.`],
+                ['As espresso', 'Short & long', `Pulled a little longer than usual — ${coffee.notes[0]} first, ${coffee.notes[2] ?? coffee.notes[1] ?? 'sweetness'} on the finish.`],
+              ].map(([title, tag, copy], index) => (
+                <article key={title} className="bg-[#202223] p-5 sm:p-6" data-testid={`tasting-note-${index + 1}`}>
                   <p className="font-display text-sm uppercase">{title}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/75">“{copy}”</p>
-                  <p className="mt-4 font-stamp text-[9px] uppercase tracking-[.1em] text-[#00B18F]">Sample reviewer · demo content</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/75">{copy}</p>
+                  <p className="mt-4 font-stamp text-[9px] uppercase tracking-[.1em] text-[#00B18F]">{tag} · Cypher tasting note</p>
                 </article>
               ))}
             </div>
@@ -875,13 +865,6 @@ export default function ProductPage() {
             <button type="button" onClick={() => setSaved(true)} data-testid="button-save-brew-log" className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 border border-black bg-[#00B18F] text-sm font-bold hover:bg-[#F6B50B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">
               {saved ? <><Check size={16} /> Saved on this device</> : <><Heart size={16} /> Save my grind &amp; dose</>}
             </button>
-            <div className="mt-5 border-t border-black/20 pt-4">
-              <p className="font-stamp text-[10px] uppercase tracking-[.1em]">Rate this coffee · local demo</p>
-              <div className="mt-2 flex gap-1" role="group" aria-label="Rate this coffee">
-                {[1, 2, 3, 4, 5].map(value => <button key={value} type="button" aria-label={`Rate ${value} out of 5`} aria-pressed={demoRating === value} data-testid={`button-demo-rating-${value}`} onClick={() => setDemoRating(value)} className="flex h-10 w-10 items-center justify-center border border-black/25 bg-[#FBF5EA] text-black hover:bg-[#F6B50B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]"><Star size={18} className={value <= demoRating ? 'fill-[#F6B50B]' : ''} /></button>)}
-              </div>
-              {demoRating > 0 && <p className="mt-2 text-xs text-[#45494B]" role="status" data-testid="status-demo-rating">Your sample rating: {demoRating}/5. Stored only in this page demo.</p>}
-            </div>
             <button type="button" onClick={reorderDemo} data-testid="button-demo-reorder" className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 bg-black text-sm font-bold text-[#FBF5EA] hover:bg-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2">
               <RotateCcw size={16} /> Reorder 250g · {formatDhs(coffee.basePrice250g)}
             </button>

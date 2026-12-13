@@ -64,11 +64,6 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
       <div className="p-4 sm:p-5 flex flex-col flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <StampTag tone="muted">{product.subCategory.split('·')[0].trim()}</StampTag>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-black shrink-0">
-            <Star size={13} strokeWidth={1.75} className="fill-black text-black" />
-            {product.rating.toFixed(1)}
-            <span className="font-normal text-[#45494B]">({product.reviewCount})</span>
-          </span>
         </div>
 
         <h3 className={`font-display text-black uppercase mb-1.5 leading-snug ${wide ? 'text-[24px]' : 'text-[18px]'}`}>

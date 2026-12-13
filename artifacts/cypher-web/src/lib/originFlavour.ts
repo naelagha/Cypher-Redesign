@@ -112,3 +112,24 @@ function flavourFallback(note: string): string {
 export function flavourColor(note: string): string {
   return FLAVOUR_EXACT[note.trim().toLowerCase()] ?? flavourFallback(note);
 }
+
+/**
+ * Roast level pulled from a process label like "Washed · Light" → the real,
+ * honest signal that replaces invented star ratings on product cards. Returns
+ * null when the label carries no roast word (process only).
+ */
+const ROAST_COLORS: Record<string, string> = {
+  Light: '#C68A4B',
+  'Light-Medium': '#A86A33',
+  'Medium-Light': '#A86A33',
+  Medium: '#7A4A24',
+  'Medium-Dark': '#53320F',
+  Dark: '#3A2110',
+};
+
+export function roastLevel(process: string): { label: string; color: string } | null {
+  const parts = process.split('·').map(s => s.trim()).filter(Boolean);
+  const lvl = parts.length > 1 ? parts[parts.length - 1] : '';
+  if (!lvl || !ROAST_COLORS[lvl]) return null;
+  return { label: lvl, color: ROAST_COLORS[lvl] };
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { Star, ShieldCheck, Repeat } from 'lucide-react';
+import { ShieldCheck, Repeat } from 'lucide-react';
 import {
   CoffeeProduct,
   GRIND_OPTIONS,
@@ -12,7 +12,27 @@ import {
 import { useCart } from '@/context/CartContext';
 import { RoasterStamp, StampTag } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
-import { flavourColor } from '@/lib/originFlavour';
+import { flavourColor, roastLevel } from '@/lib/originFlavour';
+
+/** Honest roast-level chip — replaces the old invented star rating. */
+function RoastChip({ process, dark = false }: { process: string; dark?: boolean }) {
+  const r = roastLevel(process);
+  if (!r) return null;
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 font-stamp text-[9.5px] font-semibold uppercase tracking-[0.07em] ${
+        dark ? 'text-[#FBF5EA]/80' : 'text-[#45494B]'
+      }`}
+    >
+      <span
+        className="h-[9px] w-[9px] rounded-full border border-black/30"
+        style={{ backgroundColor: r.color }}
+        aria-hidden="true"
+      />
+      {r.label} roast
+    </span>
+  );
+}
 
 interface CoffeeProductCardProps {
   product: CoffeeProduct;
@@ -119,14 +139,7 @@ export default function CoffeeProductCard({
             <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-[#334FB4]">
               #1 Roaster&apos;s Pick
             </span>
-            <span
-              className="inline-flex items-center gap-1 text-[13px] font-semibold text-black"
-              aria-label={`Rated ${product.rating} out of 5 from ${product.reviewCount} reviews`}
-            >
-              <Star size={14} strokeWidth={1.75} className="fill-black text-black" />
-              {product.rating.toFixed(1)}
-              <span className="font-normal text-[#45494B]">({product.reviewCount})</span>
-            </span>
+            <RoastChip process={product.process} />
           </div>
 
           <h3 className="font-display text-[30px] sm:text-[34px] text-black uppercase leading-[1.04] mb-2">
@@ -303,14 +316,7 @@ export default function CoffeeProductCard({
         {/* Signature Cypher Roaster Stamp + Rating */}
         <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
           <RoasterStamp origin={product.origin} process={product.process} />
-          <span
-            className="inline-flex items-center gap-1 text-[12px] font-semibold text-black shrink-0"
-            aria-label={`Rated ${product.rating} out of 5 from ${product.reviewCount} reviews`}
-          >
-            <Star size={13} strokeWidth={1.75} className="fill-black text-black" />
-            {product.rating.toFixed(1)}
-            <span className="font-normal text-[#45494B]">({product.reviewCount})</span>
-          </span>
+          <RoastChip process={product.process} />
         </div>
 
         <h3 className="font-display text-[20px] text-black uppercase mb-2 leading-snug">

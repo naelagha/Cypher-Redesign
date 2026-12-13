@@ -70,11 +70,6 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
       <div className="p-5 flex flex-col flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <StampTag tone="muted">{product.subCategory}</StampTag>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-black shrink-0">
-            <Star size={13} strokeWidth={1.75} className="fill-black text-black" />
-            {product.rating.toFixed(1)}
-            <span className="font-normal text-[#45494B]">({product.reviewCount})</span>
-          </span>
         </div>
 
         {featured ? (

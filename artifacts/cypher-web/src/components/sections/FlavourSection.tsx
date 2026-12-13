@@ -81,10 +81,6 @@ function FlavourPanel({ panel }: { panel: CoffeeProduct }) {
       >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <RoasterStamp origin={panel.origin} process={panel.process} dark />
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FBF5EA]">
-            <Star size={13} strokeWidth={1.75} className="fill-[#F6B50B] text-[#F6B50B]" />
-            {panel.rating.toFixed(1)} ({panel.reviewCount})
-          </span>
         </div>
         <div className="font-display text-[32px] sm:text-[36px] text-[#FBF5EA] uppercase mb-1 leading-tight">
           {panel.name}
