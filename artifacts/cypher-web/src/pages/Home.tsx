@@ -11,6 +11,7 @@ import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
 import CypherCode from '@/components/sections/CypherCode';
 import WorldDispatch from '@/components/sections/WorldDispatch';
+import DropBoard from '@/components/sections/DropBoard';
 import AcademySection from '@/components/sections/AcademySection';
 import BrewGuidesSection from '@/components/sections/BrewGuidesSection';
 import NabtihSection from '@/components/sections/NabtihSection';
@@ -48,6 +49,9 @@ export default function Home() {
 
       {/* ── Orient the undecided (one merged wayfinding module) ──────── */}
       <JourneyRouter />
+
+      {/* ── Drop culture: fresh releases, every week ─────────────────── */}
+      <DropBoard />
 
       {/* ── The flagship offer: The Cypher Club ─────────────────────── */}
       <SheetRule tone="green" />

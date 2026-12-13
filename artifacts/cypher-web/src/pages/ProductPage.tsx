@@ -111,6 +111,77 @@ function cypherLine(coffee: { tags?: string[]; badge?: string | null; origin?: s
   return { name: 'Headstart', detail: 'Cup score 84–86', accent: '#00B18F' };
 }
 
+/**
+ * Designed gallery panels — give every coffee the same multi-view depth as the
+ * flagship, built from its real data (notes, origin, process) instead of stock
+ * photos we don't have. Clearly designed cards, never faux photography.
+ */
+function StagePanel({
+  kind,
+  coffee,
+  accent,
+}: {
+  kind: 'flavour' | 'brew';
+  coffee: { name: string; notes: string[]; origin: string; process: string };
+  accent: string;
+}) {
+  const origin = coffee.origin.replace(/^Single Origin · /, '');
+  const roast = coffee.process.split('·')[1]?.trim() ?? 'Specialty';
+  if (kind === 'flavour') {
+    return (
+      <div className="relative z-[1] w-full max-w-[430px] border-2 border-black bg-[#FBF5EA] p-6 shadow-[8px_10px_0_rgba(0,0,0,.15)] sm:p-7">
+        <div className="flex items-center justify-between">
+          <span className="font-stamp text-[10px] uppercase tracking-[.14em] text-[#45494B]">In the cup</span>
+          <SparkleMark size={16} color={accent} className="text-black" />
+        </div>
+        <h3 className="mt-3 font-display text-[26px] uppercase leading-[0.98] text-black sm:text-[30px]">
+          Flavour notes
+        </h3>
+        <div className="mt-5 space-y-2.5">
+          {coffee.notes.map(note => (
+            <div key={note} className="flex items-center gap-3 border-b border-black/12 pb-2.5">
+              <span className="h-2.5 w-2.5 rounded-full border border-black" style={{ backgroundColor: accent }} aria-hidden="true" />
+              <span className="font-display text-[18px] uppercase tracking-tight text-black">{note}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 font-stamp text-[10px] uppercase tracking-[.1em] text-[#45494B]">
+          {origin} · {roast} roast
+        </p>
+      </div>
+    );
+  }
+  const recipe = [
+    ['Ratio', '1 : 16'],
+    ['Dose', '15 g coffee'],
+    ['Water', '240 g · 94°C'],
+    ['Grind', 'Medium'],
+    ['Time', '2:30 – 3:00'],
+  ];
+  return (
+    <div className="relative z-[1] w-full max-w-[430px] border-2 border-black bg-[#FBF5EA] p-6 shadow-[8px_10px_0_rgba(0,0,0,.15)] sm:p-7">
+      <div className="flex items-center justify-between">
+        <span className="font-stamp text-[10px] uppercase tracking-[.14em] text-[#45494B]">Pour-over</span>
+        <Coffee className="h-5 w-5" style={{ color: accent }} strokeWidth={2.2} />
+      </div>
+      <h3 className="mt-3 font-display text-[26px] uppercase leading-[0.98] text-black sm:text-[30px]">
+        How we brew it
+      </h3>
+      <div className="mt-5 divide-y divide-black/12 border-y border-black/15">
+        {recipe.map(([k, v]) => (
+          <div key={k} className="flex items-center justify-between py-2.5">
+            <span className="font-stamp text-[10.5px] uppercase tracking-[.1em] text-[#45494B]">{k}</span>
+            <span className="font-display text-[17px] uppercase tracking-tight text-black">{v}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 text-[12.5px] leading-[1.5] text-[#45494B]">
+        A starting point — dial grind and time to taste.
+      </p>
+    </div>
+  );
+}
+
 function MethodGear({ method }: { method: BrewKey }) {
   const { addItem } = useCart();
   const item = method === 'espresso'
@@ -262,7 +333,11 @@ export default function ProductPage() {
           alt: 'Guji Ethiopia brewing guide card',
         },
       ]
-    : [{ src: coffee.img, label: 'Coffee bag', alt: `${coffee.name} coffee bag` }];
+    : [
+        { src: coffee.img, label: 'Coffee bag', alt: `${coffee.name} coffee bag` },
+        { panel: 'flavour' as const, label: 'Flavour notes', alt: '' },
+        { panel: 'brew' as const, label: 'How to brew', alt: '' },
+      ];
   const activeImage = gallery[activeImageIndex] ?? gallery[0];
   const details = isGuji ? [
     ['Origin', 'Ethiopia'],
@@ -348,12 +423,16 @@ export default function ProductPage() {
               </g>
             </svg>
             <div className="relative flex flex-1 items-center justify-center px-8 pb-7 pt-16">
-              <img
-                src={activeImage.src}
-                alt={activeImage.alt}
-                className="relative z-[1] max-h-[390px] w-full max-w-[430px] object-contain drop-shadow-[8px_10px_0_rgba(0,0,0,.15)]"
-                data-testid="img-product-main"
-              />
+              {'panel' in activeImage && activeImage.panel ? (
+                <StagePanel kind={activeImage.panel} coffee={coffee} accent={line.accent} />
+              ) : (
+                <img
+                  src={activeImage.src}
+                  alt={activeImage.alt}
+                  className="relative z-[1] max-h-[390px] w-full max-w-[430px] object-contain drop-shadow-[8px_10px_0_rgba(0,0,0,.15)]"
+                  data-testid="img-product-main"
+                />
+              )}
               <div className="absolute bottom-5 left-5 z-10 hidden sm:block">
                 <RoasterStamp origin={coffee.origin} process={coffee.process} />
               </div>
@@ -370,7 +449,7 @@ export default function ProductPage() {
               <div className="flex flex-wrap items-center gap-2" aria-label="Product image gallery">
                 {gallery.map((image, index) => (
                   <button
-                    key={image.src}
+                    key={image.label}
                     type="button"
                     aria-label={`Show ${image.label}`}
                     aria-pressed={activeImageIndex === index}
@@ -380,7 +459,18 @@ export default function ProductPage() {
                       activeImageIndex === index ? 'border-black bg-[#00B18F]' : 'border-black/25 bg-[#FBF5EA] hover:border-black'
                     }`}
                   >
-                    <img src={image.src} alt="" className="h-7 w-7 object-contain" loading="lazy" />
+                    {'panel' in image && image.panel ? (
+                      <span
+                        className="flex h-7 w-7 items-center justify-center border border-black/30 bg-[#F4EBDB]"
+                        aria-hidden="true"
+                      >
+                        {image.panel === 'flavour'
+                          ? <SparkleMark size={13} color={line.accent} className="text-black" />
+                          : <Coffee className="h-3.5 w-3.5 text-black" strokeWidth={2.2} />}
+                      </span>
+                    ) : (
+                      <img src={image.src} alt="" className="h-7 w-7 object-contain" loading="lazy" />
+                    )}
                     <span>{image.label}</span>
                   </button>
                 ))}
