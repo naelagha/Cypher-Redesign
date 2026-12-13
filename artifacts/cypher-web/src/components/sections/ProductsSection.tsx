@@ -3,10 +3,13 @@ import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import CoffeeProductCard from '@/components/CoffeeProductCard';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
-// Mega-menu / deep-link hashes that preselect a coffee filter and scroll here.
+// Mega-menu / wayfinding deep-link hashes that preselect a coffee filter and scroll here.
 const HASH_FILTERS: Record<string, string> = {
   '#coffee-single': 'single',
   '#coffee-blend': 'blend',
+  '#coffee-light': 'light',
+  '#coffee-medium': 'medium',
+  '#coffee-specialty': 'specialty',
   '#coffee-all': 'all',
 };
 

@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { Sparkles, Coffee, Repeat, Settings2, ArrowUpRight, Leaf, Sprout, Shirt } from 'lucide-react';
+import { Sparkles, Coffee, Repeat, Settings2, ArrowUpRight } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
 type Journey = {
@@ -13,6 +13,7 @@ type Journey = {
   textDark?: boolean;
 };
 
+// Row 1 — by intent (what do you want to do)
 const PRIMARY: Journey[] = [
   { key: 'quiz', icon: Sparkles, title: 'New to specialty?', sub: 'Take the 60-second coffee quiz', href: '/quiz', route: true, color: '#E23A2E' },
   { key: 'beans', icon: Coffee, title: 'Shop the beans', sub: 'Single origins, blends & roasts', href: '/#shop-coffee', color: '#00B18F' },
@@ -20,10 +21,32 @@ const PRIMARY: Journey[] = [
   { key: 'gear', icon: Settings2, title: 'Brew at home', sub: 'Capsules, drip & machines', href: '/#capsules-drip', color: '#F6B50B', textDark: true },
 ];
 
-const SECONDARY: Journey[] = [
-  { key: 'tea', icon: Leaf, title: 'Tea & Matcha', sub: '', href: '/#tea-matcha', color: '#00B18F' },
-  { key: 'nabtih', icon: Sprout, title: 'Nabtih pantry', sub: '', href: '/#nabtih-world', color: '#F6B50B' },
-  { key: 'merch', icon: Shirt, title: 'Wear the culture', sub: '', href: '/#merch', color: '#9A5FC0' },
+// Row 2 — by palate (how experienced are you); each seal preselects a roast filter
+const SEALS = [
+  {
+    key: 'headstart',
+    name: 'Headstart',
+    img: 'https://www.bycypher.com/cdn/shop/files/Headstart_c373e279-f965-4aba-93c5-096364f6adb7.png?width=600',
+    blurb: 'New to specialty — approachable, easy-drinking roasts that ease you in.',
+    href: '/#coffee-light',
+    accent: '#E23A2E',
+  },
+  {
+    key: 'coffisticated',
+    name: 'Coffisticated',
+    img: 'https://www.bycypher.com/cdn/shop/files/Coffisticated_2f17f889-29e6-4c81-9310-f273b5888123.png?width=600',
+    blurb: 'You taste the difference — complex, characterful single origins.',
+    href: '/#coffee-single',
+    accent: '#F6B50B',
+  },
+  {
+    key: 'nobility',
+    name: 'Nobility',
+    img: 'https://www.bycypher.com/cdn/shop/files/Nobility_871dba5a-aabc-4de7-a14f-cd23219a5636.png?width=600',
+    blurb: 'A seasoned palate — rare micro-lots and limited-edition beans.',
+    href: '/#coffee-specialty',
+    accent: '#00B18F',
+  },
 ];
 
 function Halftone({ light }: { light?: boolean }) {
@@ -86,34 +109,52 @@ export default function JourneyRouter() {
             </h2>
           </div>
           <p className="text-[14px] text-[#45494B] max-w-[340px] sm:text-right">
-            However you take your coffee — pick a lane and we&apos;ll get you there.
+            However you take your coffee — pick a lane, or choose the palate that sounds like you.
           </p>
         </div>
 
+        {/* Row 1 — by intent */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {PRIMARY.map(j => <PrimaryTile key={j.key} j={j} />)}
         </div>
 
-        {/* Secondary quick links */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-3">
-          <span className="font-stamp text-[11px] uppercase tracking-[0.06em] text-[#45494B]">
-            Also exploring
-          </span>
-          {SECONDARY.map(s => {
-            const Icon = s.icon;
-            return (
+        {/* Row 2 — by palate (the experience seals, wired to roast filters) */}
+        <div className="mt-12 pt-10 border-t border-black/15">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="font-stamp text-[11px] uppercase tracking-[0.07em] text-[#45494B]">
+              Or shop by palate
+            </span>
+            <span className="h-px flex-1 bg-black/12" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SEALS.map(seal => (
               <a
-                key={s.key}
-                href={s.href}
-                data-testid={`journey-secondary-${s.key}`}
-                className="group inline-flex items-center gap-2 rounded-[3px] border border-black/20 bg-[#FBF5EA] px-3.5 py-2 text-[13px] font-semibold text-black transition-colors hover:border-black"
+                key={seal.key}
+                href={seal.href}
+                className="group flex flex-col items-center text-center"
+                data-testid={`seal-${seal.key}`}
               >
-                <Icon size={14} strokeWidth={1.9} style={{ color: s.color }} />
-                {s.title}
-                <ArrowUpRight size={13} strokeWidth={1.9} className="text-[#45494B] group-hover:text-black" />
+                <div className="w-full bg-[#FBF5EA] border-2 border-black rounded-[4px] p-6 sm:p-7 shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform duration-200 group-hover:-translate-y-1 group-hover:shadow-[5px_5px_0_rgba(0,0,0,0.9)]">
+                  <img
+                    src={seal.img}
+                    alt={`${seal.name} — Cypher coffee experience seal`}
+                    className="w-full max-w-[200px] mx-auto h-auto"
+                    loading="lazy"
+                  />
+                </div>
+                <p className="text-[13.5px] text-[#45494B] leading-[1.6] mt-5 mb-2.5 max-w-[300px]">
+                  {seal.blurb}
+                </p>
+                <span
+                  className="inline-flex items-center gap-1.5 font-stamp text-[12px] uppercase tracking-[0.04em] underline underline-offset-4 decoration-2"
+                  style={{ color: seal.accent }}
+                >
+                  Shop {seal.name}
+                  <ArrowUpRight size={13} strokeWidth={2.2} />
+                </span>
               </a>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

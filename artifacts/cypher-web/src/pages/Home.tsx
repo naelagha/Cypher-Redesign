@@ -2,11 +2,9 @@ import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import HeroSlider from '@/components/sections/HeroSlider';
 import RoastStrip from '@/components/sections/RoastStrip';
-import BrandManifesto from '@/components/sections/BrandManifesto';
 import JourneyRouter from '@/components/sections/JourneyRouter';
 import BestSellersSection from '@/components/sections/BestSellersSection';
 import ProductsSection from '@/components/sections/ProductsSection';
-import ExperienceSeals from '@/components/sections/ExperienceSeals';
 import TeaMatchaSection from '@/components/sections/TeaMatchaSection';
 import CapsulesMachinesSection from '@/components/sections/CapsulesMachinesSection';
 import FlavourSection from '@/components/sections/FlavourSection';
@@ -40,26 +38,36 @@ export default function Home() {
       <AnnouncementBar />
       <SiteHeader />
 
-      {/* ── Cypher Urban Roastery World ─────────────────────────────── */}
+      {/* ── Entry: hook → reassure → product-first ──────────────────── */}
       <HeroSlider />
       <RoastStrip />
-      <BrandManifesto />
-      <JourneyRouter />
       <BestSellersSection />
       <ProductsSection />
-      <ExperienceSeals />
+
+      {/* ── Orient the undecided (one merged wayfinding module) ──────── */}
+      <JourneyRouter />
+
+      {/* ── The flagship offer: The Cypher Club ─────────────────────── */}
       <SheetRule tone="green" />
-      <TeaMatchaSection />
-      <CapsulesMachinesSection />
-      <FlavourSection />
-      <CollectionsSection />
       <SubscriptionSection />
       <ROICalculatorSection />
+
+      {/* ── Other ways to drink Cypher ──────────────────────────────── */}
+      <TeaMatchaSection />
+      <CapsulesMachinesSection />
+
+      {/* ── Brand story (consolidated) ──────────────────────────────── */}
+      <AboutSection />
+
+      {/* ── Learn & retain ──────────────────────────────────────────── */}
+      <SheetRule tone="cobalt" />
       <AcademySection />
       <BrewGuidesSection />
-      <SheetRule tone="cobalt" />
+
+      {/* ── Discovery extras ────────────────────────────────────────── */}
+      <FlavourSection />
+      <CollectionsSection />
       <MerchSection />
-      <AboutSection />
 
       {/* ── Nabtih Sister World (Visually Separate) ─────────────────── */}
       <SheetRule tone="cherry" />

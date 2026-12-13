@@ -1,4 +1,4 @@
-import { ArabicKicker } from '@/components/RoasterStamp';
+import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
 import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
 
 const stats = [
@@ -7,6 +7,8 @@ const stats = [
   { num: '20+', label: 'Origins sourced' },
   { num: '4.8 / 5', label: 'Average rating' },
 ];
+
+const MARKS = ['Direct trade', 'Roasted fresh weekly', 'Specialty grade', 'Shipped worldwide'];
 
 export default function AboutSection() {
   return (
@@ -30,9 +32,17 @@ export default function AboutSection() {
               </h2>
               <BotanicalCoffeeBranch variant="sprig" className="w-12 h-6 text-[#334FB4]/80 hidden sm:inline-block" />
             </div>
-            <p className="text-[16px] text-[#45494B] leading-[1.6] mb-8 max-w-[460px]">
-              World-class specialty coffee, roasted in the UAE since 2017. More than a roastery — a community that believes every cup tells a story.
+            <p className="text-[16px] text-[#45494B] leading-[1.6] mb-6 max-w-[460px]">
+              Where craft meets culture — world-class specialty coffee roasted in the UAE since 2017.
+              Single-origin Arabica, sourced direct and roasted fresh every week. More than a roastery:
+              a community that believes every cup tells a story.
             </p>
+
+            <div className="mb-8 flex flex-wrap gap-2">
+              {MARKS.map(m => (
+                <StampTag key={m} tone="ink">{m}</StampTag>
+              ))}
+            </div>
 
             <button
               className="bg-black text-white text-[13px] font-semibold px-7 py-3.5 rounded-[3px] transition-colors hover:bg-[#202223]"
