@@ -565,10 +565,22 @@ body::before {
 .cy-hero-text > *:nth-child(3) { animation-delay: 0.19s; }
 .cy-hero-text > *:nth-child(4) { animation-delay: 0.27s; }
 .cy-hero-img { animation: heroPop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.cy-hero-float { animation: heroFloat 6s ease-in-out infinite; will-change: transform; }
+.cy-hero-float { animation: heroFloat 6s ease-in-out infinite; will-change: transform; filter: drop-shadow(0 18px 16px rgba(0,0,0,0.32)); }
 @media (prefers-reduced-motion: reduce) {
   .cy-hero-text > *, .cy-hero-img, .cy-hero-float { animation: none !important; }
 }
+
+/* ── Product-bag hygiene ──────────────────────────────────────────────
+   The real Cypher bag PNGs carry a baked studio reflection/shadow keyed on
+   white. On saturated or dark blocks that ghost reads as a cheap cutout, so we
+   fade the lower portion of the image and let a real CSS drop-shadow (on the
+   wrapper) cast the contact shadow instead. Apply only where the bag sits on a
+   coloured/dark block — on cream the reflection is already invisible. */
+.cy-bag-clean {
+  -webkit-mask-image: linear-gradient(to bottom, #000 73%, rgba(0,0,0,0) 90%);
+  mask-image: linear-gradient(to bottom, #000 73%, rgba(0,0,0,0) 90%);
+}
+.cy-bag-shadow { filter: drop-shadow(0 14px 14px rgba(0,0,0,0.30)); }
 
 /* ── Advent calendar: today's door gentle pulse ── */
 @keyframes adventPulse {

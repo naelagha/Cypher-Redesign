@@ -11,7 +11,7 @@ const collections = [
     priceFrom: 65,
     href: '/#shop-coffee',
     accent: '#00B18F',
-    img: 'https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png',
+    img: '/bags/chanzo-2025-250g.png',
   },
   {
     id: 2,
@@ -29,7 +29,7 @@ const collections = [
     priceFrom: 37,
     href: '/#capsules-drip',
     accent: '#F6B50B',
-    img: 'https://www.bycypher.com/cdn/shop/files/CYPHERDRIPCOFFEEBOX.png',
+    img: '/bags/cypherdripcoffeebox.png',
   },
 ];
 

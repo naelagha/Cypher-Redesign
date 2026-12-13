@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { StampButton } from '@/components/StampButton';
 import { StampTag } from '@/components/RoasterStamp';
 import { SparkleMark } from '@/components/PrintAccents';
-import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 const slides = [
   {
@@ -17,7 +16,7 @@ const slides = [
     bandColor: '#F6B50B',
     badgeText: 'NEW HARVEST',
     badgeTone: 'cherry' as const,
-    productImg: 'https://www.bycypher.com/cdn/shop/files/CHANZO_2025_-_250g.png',
+    productImg: '/bags/chanzo.png',
     productAlt: 'Chanzo Single Origin Uganda 250g coffee bag by Cypher Urban Roastery',
     productCaption: 'CHANZO · UGANDA · WASHED',
   },
@@ -33,7 +32,7 @@ const slides = [
     bandColor: '#F6B50B',
     badgeText: 'SUBSCRIPTION',
     badgeTone: 'gold' as const,
-    productImg: 'https://www.bycypher.com/cdn/shop/files/CYPHERDRIPCOFFEEBOX.png',
+    productImg: '/bags/dripbox.png',
     productAlt: 'Cypher Specialty Drip Coffee Box',
     productCaption: 'DRIP BOX · 10 SINGLE SERVES',
   },
@@ -49,7 +48,7 @@ const slides = [
     bandColor: '#F6B50B',
     badgeText: 'LIMITED LOT',
     badgeTone: 'cherry' as const,
-    productImg: 'https://www.bycypher.com/cdn/shop/files/GUJIJUNE2025.png',
+    productImg: '/bags/guji.png',
     productAlt: 'Guji Ethiopia single origin coffee by Cypher Urban Roastery',
     productCaption: 'GUJI · ETHIOPIA · NATURAL',
   },
@@ -98,7 +97,7 @@ export default function HeroSlider() {
   // otherwise the caption updates before the new image loads and you briefly
   // see the previous bag under the new label.
   useEffect(() => {
-    slides.forEach(s => { const img = new Image(); img.src = cdnImg(s.productImg, 640); });
+    slides.forEach(s => { const img = new Image(); img.src = s.productImg; });
   }, []);
 
   useEffect(() => {
@@ -201,13 +200,13 @@ export default function HeroSlider() {
           {/* Subtle riso grid hairline frame */}
           <div className="absolute inset-5 border border-black/15 rounded-[3px] pointer-events-none" />
 
-          {/* Product artwork */}
+          {/* Product artwork — cleaned bag PNGs (baked studio reflection removed in
+              /public/bags), so the bag sits clean on the colour block with a real
+              CSS contact shadow. */}
           <div key={current} className="cy-hero-img relative z-10 flex flex-col items-center">
-            <div className="cy-hero-float">
+            <div className="cy-hero-float cy-bag-shadow">
               <img
-                src={cdnImg(slide.productImg, 640)}
-                srcSet={cdnSrcSet(slide.productImg, [320, 480, 640])}
-                sizes="(max-width: 640px) 230px, 320px"
+                src={slide.productImg}
                 width={320}
                 height={340}
                 alt={slide.productAlt}
