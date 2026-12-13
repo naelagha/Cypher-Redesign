@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { Sparkles, Coffee, Repeat, Settings2, ArrowUpRight } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 type Journey = {
   key: string;
@@ -136,7 +137,9 @@ export default function JourneyRouter() {
               >
                 <div className="w-full bg-[#FBF5EA] border-2 border-black rounded-[4px] p-6 sm:p-7 shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform duration-200 group-hover:-translate-y-1 group-hover:shadow-[5px_5px_0_rgba(0,0,0,0.9)]">
                   <img
-                    src={seal.img}
+                    src={cdnImg(seal.img, 400)}
+                    srcSet={cdnSrcSet(seal.img, [200, 300, 400])}
+                    sizes="200px"
                     alt={`${seal.name} — Cypher coffee experience seal`}
                     className="w-full max-w-[200px] mx-auto h-auto"
                     loading="lazy"

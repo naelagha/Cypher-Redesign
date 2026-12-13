@@ -4,6 +4,7 @@ import { Link } from 'wouter';
 import { useCart } from '@/context/CartContext';
 import { COFFEE_PRODUCTS, formatDhs } from '@/lib/catalog';
 import { StampButton } from '@/components/StampButton';
+import { cdnImg } from '@/lib/img';
 
 export default function SiteHeader() {
   const { totalItems, openCart, addItem } = useCart();
@@ -86,9 +87,12 @@ export default function SiteHeader() {
                       className="text-center p-2.5 rounded-[3px] transition-colors border border-transparent hover:border-black/15 hover:bg-white"
                     >
                       <img
-                        src={p.img}
+                        src={cdnImg(p.img, 160)}
+                        width={64}
+                        height={64}
                         alt={p.name}
                         className="w-16 h-16 object-contain mx-auto mb-1.5"
+                        loading="lazy"
                       />
                       <div className="text-[13px] font-semibold text-black mb-0.5 truncate">
                         {p.name}

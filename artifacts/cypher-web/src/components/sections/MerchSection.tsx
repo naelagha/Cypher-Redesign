@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 import { Star, ShieldCheck } from 'lucide-react';
 import { MERCH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
@@ -36,7 +37,9 @@ function MerchCard({ product }: { product: SimpleProduct }) {
           </div>
         )}
         <img
-          src={product.img}
+          src={cdnImg(product.img, 480)}
+          srcSet={cdnSrcSet(product.img, [240, 360, 480])}
+          sizes="(max-width: 640px) 90vw, 280px"
           alt={product.name}
           className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]"
           loading="lazy"

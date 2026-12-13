@@ -10,7 +10,9 @@ export default function SubscriptionSection() {
     <section className="relative py-20 px-6 md:px-12 bg-[#202223] border-y border-white/10 overflow-hidden">
       {/* Full-bleed Cypher harvest mural behind a dark scrim */}
       <img
-        src="https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=1900"
+        src="https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=1280"
+        srcSet="https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=768 768w, https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=1280 1280w, https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=1900 1900w"
+        sizes="100vw"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-45"

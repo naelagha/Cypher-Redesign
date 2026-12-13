@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 import { Star, ShieldCheck } from 'lucide-react';
 import { Link } from 'wouter';
 import { CAPSULES_MACHINES_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
@@ -60,7 +61,9 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
           ? <ProductStage accent="#F6B50B" tone="dark" />
           : <ProductStage accent={stageAccentFor(product.id)} />}
         <img
-          src={product.img}
+          src={cdnImg(product.img, 480)}
+          srcSet={cdnSrcSet(product.img, [240, 360, 480])}
+          sizes="(max-width: 640px) 90vw, 280px"
           alt={product.name}
           className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.14)]"
           loading="lazy"

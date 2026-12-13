@@ -13,6 +13,7 @@ import { useCart } from '@/context/CartContext';
 import { RoasterStamp, StampTag } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 import { flavourColor, roastLevel } from '@/lib/originFlavour';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 /** Honest roast-level chip — replaces the old invented star rating. */
 function RoastChip({ process, dark = false }: { process: string; dark?: boolean }) {
@@ -123,7 +124,11 @@ export default function CoffeeProductCard({
             className="relative z-10"
           >
             <img
-              src={product.img}
+              src={cdnImg(product.img, 480)}
+              srcSet={cdnSrcSet(product.img, [240, 360, 480])}
+              sizes="215px"
+              width={215}
+              height={235}
               alt={product.name}
               className="w-full max-w-[215px] h-[235px] object-contain transition-transform duration-300 hover:scale-[1.03] drop-shadow-[0_10px_16px_rgba(0,0,0,0.28)]"
               loading="lazy"
@@ -304,7 +309,11 @@ export default function CoffeeProductCard({
           className="relative z-10 w-full h-full"
         >
           <img
-            src={product.img}
+            src={cdnImg(product.img, 560)}
+            srcSet={cdnSrcSet(product.img, [280, 420, 560])}
+            sizes="(max-width: 640px) 90vw, 300px"
+            width={300}
+            height={195}
             alt={product.name}
             className="w-full h-full object-contain transition-transform duration-300 hover:scale-[1.03] drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]"
             loading="lazy"

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Star, ArrowUpRight } from 'lucide-react';
 import { COFFEE_PRODUCTS, CoffeeProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 import { RoasterStamp, StampTag, ArabicKicker } from '@/components/RoasterStamp';
 
 const panels = COFFEE_PRODUCTS.slice(0, 4);
@@ -69,7 +70,9 @@ function FlavourPanel({ panel }: { panel: CoffeeProduct }) {
       data-testid={`flavour-panel-${panel.id}`}
     >
       <img
-        src={panel.img}
+        src={cdnImg(panel.img, 640)}
+        srcSet={cdnSrcSet(panel.img, [360, 520, 640])}
+        sizes="(max-width: 768px) 100vw, 50vw"
         alt={panel.name}
         className="w-full h-full object-contain absolute inset-0 bg-[#181A1B]"
         style={{ minHeight: 380 }}

@@ -33,6 +33,7 @@ import {
 } from '@/lib/catalog';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
 import { flavourColor, flagFor, roastLevel } from '@/lib/originFlavour';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 type BrewKey = 'espresso' | 'v60' | 'french-press';
 
@@ -427,8 +428,14 @@ export default function ProductPage() {
                 <StagePanel kind={activeImage.panel} coffee={coffee} accent={line.accent} />
               ) : (
                 <img
-                  src={activeImage.src}
+                  src={cdnImg(activeImage.src, 860)}
+                  srcSet={cdnSrcSet(activeImage.src, [430, 640, 860])}
+                  sizes="(max-width: 640px) 90vw, 430px"
+                  width={430}
+                  height={390}
                   alt={activeImage.alt}
+                  loading="eager"
+                  fetchPriority="high"
                   className="relative z-[1] max-h-[390px] w-full max-w-[430px] object-contain drop-shadow-[8px_10px_0_rgba(0,0,0,.15)]"
                   data-testid="img-product-main"
                 />

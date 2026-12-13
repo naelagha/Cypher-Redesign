@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { StampButton } from '@/components/StampButton';
 import { StampTag } from '@/components/RoasterStamp';
 import { SparkleMark } from '@/components/PrintAccents';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 const slides = [
   {
@@ -97,7 +98,7 @@ export default function HeroSlider() {
   // otherwise the caption updates before the new image loads and you briefly
   // see the previous bag under the new label.
   useEffect(() => {
-    slides.forEach(s => { const img = new Image(); img.src = s.productImg; });
+    slides.forEach(s => { const img = new Image(); img.src = cdnImg(s.productImg, 640); });
   }, []);
 
   useEffect(() => {
@@ -204,8 +205,14 @@ export default function HeroSlider() {
           <div key={current} className="cy-hero-img relative z-10 flex flex-col items-center">
             <div className="cy-hero-float">
               <img
-                src={slide.productImg}
+                src={cdnImg(slide.productImg, 640)}
+                srcSet={cdnSrcSet(slide.productImg, [320, 480, 640])}
+                sizes="(max-width: 640px) 230px, 320px"
+                width={320}
+                height={340}
                 alt={slide.productAlt}
+                loading="eager"
+                fetchPriority={current === 0 ? 'high' : 'auto'}
                 className="w-[230px] sm:w-[290px] md:w-[320px] h-[270px] sm:h-[340px] object-contain"
               />
             </div>

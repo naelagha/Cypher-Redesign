@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { formatFromDhs } from '@/lib/catalog';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 const collections = [
   {
@@ -65,7 +66,9 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
       data-testid={`collection-tile-${col.id}`}
     >
       <img
-        src={col.img}
+        src={cdnImg(col.img, 560)}
+        srcSet={cdnSrcSet(col.img, [280, 420, 560])}
+        sizes="(max-width: 640px) 90vw, 360px"
         alt={col.label}
         className="w-full h-full object-contain object-[center_38%] bg-[#FBF5EA] p-6"
         loading="lazy"

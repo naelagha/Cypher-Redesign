@@ -5,6 +5,7 @@ import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 const NABTIH_FILTERS = [
   { label: 'All Nabtih', match: 'all' },
@@ -54,7 +55,9 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
       >
         <ProductStage accent={stageAccentFor(product.id)} />
         <img
-          src={product.img}
+          src={cdnImg(product.img, 560)}
+          srcSet={cdnSrcSet(product.img, [280, 420, 560])}
+          sizes="(max-width: 640px) 90vw, 320px"
           alt={product.name}
           className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]"
           loading="lazy"
@@ -144,7 +147,9 @@ export default function NabtihSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">
             <div className="lg:col-span-5 rounded-[4px] overflow-hidden border-2 border-black bg-[#E3D8C0] shadow-[4px_4px_0_rgba(0,0,0,0.9)]">
               <img
-                src="https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png"
+                src={cdnImg('https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png', 900)}
+                srcSet={cdnSrcSet('https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png', [600, 900, 1200])}
+                sizes="(max-width: 1024px) 100vw, 560px"
                 alt="Nabtih by Cypher — Artisan Palestinian Olive Oil, Spices, Ceramics and Homeware"
                 className="w-full h-auto object-contain"
                 loading="lazy"
