@@ -3,6 +3,7 @@ import { Star, ShieldCheck, Sprout } from 'lucide-react';
 import { NABTIH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
+import { StampButton } from '@/components/StampButton';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 
 const NABTIH_FILTERS = [
@@ -92,14 +93,9 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
             <span className="text-[18px] font-bold text-black tabular-nums">
               {formatDhs(product.price)}
             </span>
-            <button
-              type="button"
-              onClick={handleQuickAdd}
-              className="bg-black text-white rounded-[3px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
-              data-testid={`button-quick-add-${product.id}`}
-            >
+            <StampButton as="button" onClick={handleQuickAdd} tone="ink" size="sm" className="shrink-0" data-testid={`button-quick-add-${product.id}`}>
               Add to cart
-            </button>
+            </StampButton>
           </div>
           <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
             <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
@@ -149,11 +145,11 @@ export default function NabtihSection() {
       <div className="py-20 px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">
-            <div className="lg:col-span-5 rounded-[4px] overflow-hidden border border-black/15">
+            <div className="lg:col-span-5 rounded-[4px] overflow-hidden border-2 border-black bg-[#E3D8C0] shadow-[4px_4px_0_rgba(0,0,0,0.9)]">
               <img
                 src="https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png"
                 alt="Nabtih by Cypher — Artisan Palestinian Olive Oil, Spices, Ceramics and Homeware"
-                className="w-full h-[300px] sm:h-[340px] object-cover"
+                className="w-full h-auto object-contain"
                 loading="lazy"
               />
             </div>

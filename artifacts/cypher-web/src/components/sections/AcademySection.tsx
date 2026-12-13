@@ -1,50 +1,48 @@
-import { Coffee, GraduationCap, Monitor, Award } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
 
-const courses = [
-  { icon: Coffee, label: 'Brew & You at Home' },
-  { icon: GraduationCap, label: 'Brew School Solo' },
-  { icon: Monitor, label: 'Group In-House Training' },
-  { icon: Award, label: 'Private Sessions' },
-];
+const courses = ['Brew & You at Home', 'Brew School Solo', 'Group In-House Training', 'Private Sessions'];
 
 export default function AcademySection() {
   return (
-    <section id="academy" className="bg-[#202223] border-b border-white/10">
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2">
-        <div className="relative overflow-hidden min-h-[480px] bg-[#E9C78B]">
-          <img
-            src="https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=1400"
-            alt="Cypher Academy — hand-brew class, screen-print illustration"
-            className="w-full h-full object-cover object-center absolute inset-0"
-            style={{ minHeight: 480 }}
-            loading="lazy"
-          />
-          <div className="absolute inset-0 pointer-events-none mix-blend-multiply opacity-[0.12] bg-[radial-gradient(circle_at_center,transparent_55%,#000_100%)]" />
-        </div>
+    <section id="academy" className="relative overflow-hidden border-b border-white/10 bg-[#202223]">
+      {/* Full-bleed real Cypher screen-print illustration */}
+      <img
+        src="https://www.bycypher.com/cdn/shop/files/BREWING_GADGETS_1.jpg?width=1900"
+        alt="Cypher Academy — hand-brew class, screen-print illustration"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        loading="lazy"
+      />
+      {/* Ink scrim so the poster type stays legible over the art */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#202223] from-25% via-[#202223]/85 to-[#202223]/35 md:via-[#202223]/70 md:to-transparent" />
+      {/* Halftone tooth */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-screen"
+        style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1.4px)', backgroundSize: '7px 7px' }}
+      />
 
-        <div className="bg-[#202223] px-8 py-16 flex flex-col justify-center md:px-14">
+      <div className="relative z-10 mx-auto flex min-h-[520px] max-w-[1400px] flex-col justify-center px-6 py-20 md:px-12 md:py-28">
+        <div className="max-w-[580px]">
           <ArabicKicker ar="أكاديمية سايفر" en="Cypher Academy" dark />
-          <h2 className="font-display text-[42px] md:text-[50px] text-[#FBF5EA] uppercase leading-[1.02] mb-5">
-            Master the craft
+          <h2
+            className="mb-5 font-display text-[46px] uppercase leading-[0.96] text-[#FBF5EA] md:text-[64px]"
+            style={{ textShadow: '3px 3px 0 rgba(0,0,0,0.55)' }}
+          >
+            Master<br className="hidden sm:block" /> the craft
           </h2>
-          <p className="text-[16px] text-[#FBF5EA]/80 leading-[1.6] mb-8 max-w-[460px]">
+          <p className="mb-7 max-w-[440px] text-[16px] leading-[1.6] text-[#FBF5EA]/85 md:text-[17px]">
             First pour-over to pro barista. Hands-on courses for every level — at home or in person.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-9">
-            {courses.map(({ icon: Icon, label }) => (
-              <div
+          {/* Course types as printed ticket stubs, not a feature grid */}
+          <div className="mb-8 flex flex-wrap gap-2.5">
+            {courses.map(label => (
+              <span
                 key={label}
-                className="bg-black/25 border-2 border-[#F4EBDB]/80 rounded-[3px] p-4 flex items-center gap-3 shadow-[3px_3px_0_#00B18F] transition-transform duration-100 hover:-translate-y-[1px] cursor-pointer"
-                data-testid={`course-card-${label.replace(/\s+/g, '-').toLowerCase()}`}
+                className="rounded-[3px] border-2 border-[#F4EBDB]/75 bg-black/35 px-3 py-2 font-stamp text-[11px] uppercase tracking-[0.04em] text-[#F4EBDB] shadow-[2px_2px_0_#00B18F]"
               >
-                <Icon size={18} strokeWidth={2} className="text-[#00B18F] shrink-0" />
-                <span className="font-stamp text-[12px] uppercase tracking-[0.03em] text-[#F4EBDB]">
-                  {label}
-                </span>
-              </div>
+                {label}
+              </span>
             ))}
           </div>
 

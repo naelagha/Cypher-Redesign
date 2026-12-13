@@ -8,18 +8,26 @@ const items = [
   { icon: Award, title: 'Specialty grade', sub: 'Roasting since 2017' },
 ];
 
+/**
+ * Printed spec strip — the roastery's "stamped guarantees" row.
+ * Inked icon stamps + mono labels + dashed ticket-perforation dividers,
+ * framed by heavy rules. See DESIGN.md — not a SaaS trust bar.
+ */
 export default function RoastStrip() {
   return (
-    <div className="bg-[#FBF5EA] border-b border-black/12 py-4 px-6 md:px-12">
-      <div className="max-w-[1400px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div className="bg-[#FBF5EA] border-y-2 border-black py-4 px-6 md:px-12">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-2 sm:grid-cols-3 gap-y-5 lg:grid-cols-5 lg:gap-0 lg:divide-x-2 lg:divide-dashed lg:divide-black/30">
         {items.map(({ icon: Icon, title, sub }) => (
-          <div key={title} className="flex items-center gap-3 text-black">
-            <div className="w-8 h-8 rounded-[4px] border border-black/15 bg-[#F4EBDB] flex items-center justify-center shrink-0">
-              <Icon size={16} strokeWidth={1.75} className="text-black" />
+          <div key={title} className="flex items-center gap-3 text-black lg:justify-center lg:px-5">
+            {/* inked stamp */}
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border-2 border-black bg-black shadow-[2px_2px_0_rgba(0,0,0,0.25)]">
+              <Icon size={16} strokeWidth={2.25} className="text-[#F4EBDB]" />
             </div>
             <div className="min-w-0">
-              <div className="text-[13px] font-semibold leading-tight truncate">{title}</div>
-              <div className="text-[12px] text-[#45494B] leading-tight truncate">{sub}</div>
+              <div className="font-stamp text-[11.5px] uppercase tracking-[0.04em] leading-tight truncate">
+                {title}
+              </div>
+              <div className="text-[11.5px] text-[#45494B] leading-tight truncate">{sub}</div>
             </div>
           </div>
         ))}

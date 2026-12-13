@@ -3,6 +3,7 @@ import { Star, ShieldCheck } from 'lucide-react';
 import { CAPSULES_MACHINES_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
+import { StampButton } from '@/components/StampButton';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 
 function CapsuleMachineCard({ product, featured = false }: { product: SimpleProduct; featured?: boolean }) {
@@ -96,10 +97,10 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
                 key={opt}
                 type="button"
                 onClick={() => setSelectedOption(opt)}
-                className={`text-[12px] font-semibold py-1.5 px-2.5 rounded-[3px] border text-left transition-colors ${
+                className={`text-[12px] font-semibold py-2 px-2.5 rounded-[3px] border-2 border-black text-left transition-transform duration-100 ${
                   selectedOption === opt
-                    ? 'bg-black border-black text-white'
-                    : 'bg-white border-black/18 text-black hover:border-black'
+                    ? 'bg-black text-[#F4EBDB] translate-x-[2px] translate-y-[2px] shadow-none'
+                    : 'bg-[#FBF5EA] text-black shadow-[2px_2px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'
                 }`}
               >
                 {opt}
@@ -118,14 +119,9 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
                 <span className="text-[12px] font-medium text-[#45494B] ml-1">/mo</span>
               )}
             </div>
-            <button
-              type="button"
-              onClick={handleQuickAdd}
-              className="bg-black text-white rounded-[3px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
-              data-testid={`button-quick-add-${product.id}`}
-            >
+            <StampButton as="button" onClick={handleQuickAdd} tone="ink" size="sm" className="shrink-0" data-testid={`button-quick-add-${product.id}`}>
               Add to cart
-            </button>
+            </StampButton>
           </div>
           <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
             <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
