@@ -93,6 +93,13 @@ function RotatingStampBadge() {
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
 
+  // Preload every slide's product image so a slide change swaps instantly —
+  // otherwise the caption updates before the new image loads and you briefly
+  // see the previous bag under the new label.
+  useEffect(() => {
+    slides.forEach(s => { const img = new Image(); img.src = s.productImg; });
+  }, []);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent(prev => (prev + 1) % slides.length);
@@ -104,26 +111,26 @@ export default function HeroSlider() {
 
   return (
     <section className="relative bg-[#F4EBDB] border-b border-black/15 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[540px] md:min-h-[600px]">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 lg:min-h-[600px]">
         {/* Left — Warm Cream Poster Typography Column */}
-        <div className="lg:col-span-6 px-6 sm:px-10 md:px-14 py-12 md:py-16 flex flex-col justify-between bg-[#F4EBDB] relative z-10">
+        <div className="lg:col-span-6 px-6 sm:px-10 md:px-14 py-10 sm:py-12 md:py-16 flex flex-col justify-start lg:justify-between bg-[#F4EBDB] relative z-10">
           <div>
-            <div className="flex items-center justify-between gap-3 mb-6">
-              <div className="flex items-center gap-2.5">
+            <div className="mb-6 flex items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-col gap-y-1 sm:flex-row sm:items-center sm:gap-x-2.5">
                 <span
                   dir="rtl"
                   lang="ar"
-                  className="font-arabic text-[16px] font-bold text-[#334FB4]"
+                  className="font-arabic text-[15px] sm:text-[16px] font-bold leading-tight text-[#334FB4]"
                 >
                   {slide.arabic}
                 </span>
-                <span className="text-black/25">/</span>
+                <span className="hidden text-black/25 sm:inline">/</span>
                 <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-[#45494B]">
                   {slide.kicker}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <SparkleMark size={15} className="text-black" />
+              <div className="flex shrink-0 items-center gap-2">
+                <SparkleMark size={15} className="hidden text-black sm:inline" />
                 <StampTag tone={slide.badgeTone}>{slide.badgeText}</StampTag>
               </div>
             </div>
