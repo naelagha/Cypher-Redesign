@@ -104,8 +104,14 @@ function asGrind(value: string): GrindOption {
 function cypherLine(coffee: { tags?: string[]; badge?: string | null; origin?: string }) {
   const badge = (coffee.badge ?? '').toUpperCase();
   const tags = coffee.tags ?? [];
-  if (/AWARD|MICRO|EXPERIMENTAL|LIMITED|NANO|AUCTION/.test(badge)) {
+  if (tags.includes('nobility') || /AWARD|MICRO|EXPERIMENTAL|LIMITED|NANO|AUCTION|NOBILITY/.test(badge)) {
     return { name: 'Nobility', detail: 'Nano lots · auction · experimental', accent: '#9A5FC0' };
+  }
+  if (tags.includes('coffisticated')) {
+    return { name: 'Coffisticated', detail: 'Cup score 85–88', accent: '#334FB4' };
+  }
+  if (tags.includes('headstart')) {
+    return { name: 'Headstart', detail: 'Cup score 84–86', accent: '#00B18F' };
   }
   if (tags.includes('single')) {
     return { name: 'Coffisticated', detail: 'Cup score 85–88', accent: '#334FB4' };
