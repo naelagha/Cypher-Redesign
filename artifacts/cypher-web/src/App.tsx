@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
+import ScrollReveal from "@/components/ScrollReveal";
 
 // Route-level code-splitting: the landing page stays eager; secondary routes
 // load on demand so the initial bundle stays lean (performance = conversion).
@@ -85,6 +86,7 @@ function App() {
         <TooltipProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <ScrollToHash />
+            <ScrollReveal />
             <Router />
           </WouterRouter>
           <CartDrawer />

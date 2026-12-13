@@ -13,7 +13,7 @@ export default function BestSellersSection() {
       className="bg-[#F4EBDB] py-16 md:py-20 px-6 md:px-12 border-b border-black/12"
     >
       <div className="max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <ArabicKicker ar="الأكثر مبيعاً" en="Most loved roasts & new harvests" />
             <div className="flex items-center gap-3">

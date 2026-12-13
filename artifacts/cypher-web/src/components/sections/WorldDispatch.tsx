@@ -183,7 +183,7 @@ export default function WorldDispatch() {
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-24">
         {/* header */}
-        <div className="mb-14 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="mb-14 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <ArabicKicker ar="من دبي إلى العالم" en="From Dubai to the world" />
             <h2 className="mt-1 font-display text-[36px] uppercase leading-[0.96] text-[#202223] sm:text-[52px] md:text-[64px]">
@@ -198,7 +198,7 @@ export default function WorldDispatch() {
         </div>
 
         {/* passport page of postmarks */}
-        <div className="relative rounded-[6px] border-2 border-black/15 bg-[#FBF5EA]/60 p-7 sm:p-10">
+        <div data-reveal data-reveal-delay="90" className="relative rounded-[6px] border-2 border-black/15 bg-[#FBF5EA]/60 p-7 sm:p-10">
           {/* dotted flight paths */}
           <svg
             viewBox="0 0 1000 300"
@@ -216,7 +216,7 @@ export default function WorldDispatch() {
 
           <div className="relative grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 md:gap-y-12">
             {STAMPS.map((s, i) => (
-              <div key={s.city} className="flex justify-center">
+              <div key={s.city} data-reveal data-reveal-delay={`${120 + i * 80}`} className="flex justify-center">
                 <CityPostmark s={s} i={i} />
               </div>
             ))}
@@ -224,7 +224,7 @@ export default function WorldDispatch() {
         </div>
 
         {/* stats ribbon + CTA */}
-        <div className="mt-12 flex flex-col gap-8 border-t-2 border-black/15 pt-9 lg:flex-row lg:items-center lg:justify-between">
+        <div data-reveal className="mt-12 flex flex-col gap-8 border-t-2 border-black/15 pt-9 lg:flex-row lg:items-center lg:justify-between">
           <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
             {FACTS.map(f => (
               <div key={f.label}>

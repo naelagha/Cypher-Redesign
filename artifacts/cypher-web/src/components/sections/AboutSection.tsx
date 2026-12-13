@@ -27,7 +27,7 @@ export default function AboutSection() {
 
       <div className="py-20 px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
-          <div>
+          <div data-reveal>
             <ArabicKicker ar="قصتنا" en="Our story" />
             <div className="flex items-center gap-3 mb-5">
               <h2 className="font-display text-[38px] md:text-[46px] text-black uppercase leading-[1.02]">

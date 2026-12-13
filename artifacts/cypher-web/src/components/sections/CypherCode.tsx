@@ -50,7 +50,7 @@ export default function CypherCode() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <ArabicKicker ar="ما وراء الاسم" en="What the name means" dark />
             <h2 className="mt-1 font-display text-[36px] uppercase leading-[0.98] sm:text-[52px] md:text-[62px]">
@@ -64,9 +64,11 @@ export default function CypherCode() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {MEANINGS.map(m => (
+          {MEANINGS.map((m, i) => (
             <article
               key={m.key}
+              data-reveal
+              data-reveal-delay={`${i * 110}`}
               className="group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[4px] border-2 border-white/15 bg-white/[0.03] p-6 transition-colors hover:border-white/40"
             >
               <div className="flex items-start justify-between">

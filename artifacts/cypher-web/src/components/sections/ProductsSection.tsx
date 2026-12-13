@@ -46,7 +46,7 @@ export default function ProductsSection() {
   return (
     <section id="shop-coffee" className="bg-[#FBF5EA] py-20 px-6 md:px-12 border-b border-black/12">
       <div className="max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-7 gap-4">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-7 gap-4">
           <div>
             <ArabicKicker ar="قهوة مختصة" en="Fresh from the roastery in Dubai" />
             <h2 className="font-display text-[36px] md:text-[44px] text-black uppercase leading-[1.02]">
