@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowRight, Check, ChevronDown, Coffee, Package, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { CyCheck, CyCup, CyBox, CyLoop, CyShield, CyWrench } from '@/components/icons/cypher';
 import { StampButton } from '@/components/StampButton';
 import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
@@ -58,7 +59,7 @@ const FAQ = [
 ];
 
 const CLUB_PERKS = [
-  { icon: Wrench, title: 'Servicing, sorted', desc: 'Free machine servicing and descaling support while you are a member.' },
+  { icon: CyWrench, title: 'Servicing, sorted', desc: 'Free machine servicing and descaling support while you are a member.' },
   { icon: Coffee, title: 'Your barista, on call', desc: 'A 1:1 onboarding call helps you get the best from your new setup.' },
   { icon: Package, title: 'First in line', desc: 'Get priority access to limited and rare coffee lots.' },
   { icon: ShieldCheck, title: 'A class on us', desc: 'Start with a complimentary Cypher Academy intro class.' },
@@ -162,7 +163,7 @@ export default function SubscriptionPage() {
             </p>
             <div className="mt-7 flex flex-col gap-3 text-[14px] sm:flex-row sm:items-center sm:gap-6">
               <span className="inline-flex items-center gap-2 font-semibold">
-                <Check size={16} className="text-[#00B18F]" /> 12 monthly payments, then the machine is yours
+                <CyCheck size={16} className="text-[#00B18F]" /> 12 monthly payments, then the machine is yours
               </span>
               <span className="font-stamp text-[11px] text-white/75">CANCEL ANYTIME · SEE TERMS</span>
             </div>
@@ -258,7 +259,7 @@ export default function SubscriptionPage() {
             <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <span className="font-stamp text-[11px] font-bold text-[#334FB4]">01 / PICK YOUR MACHINE</span>
-                <Coffee size={19} />
+                <CyCup size={19} />
               </div>
               <h3 className="mt-8 font-display text-[21px] uppercase">Choose your espresso machine.</h3>
               <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">Pick your Cypher-spec machine: The Daily or The Barista.</p>
@@ -266,7 +267,7 @@ export default function SubscriptionPage() {
             <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <span className="font-stamp text-[11px] font-bold text-[#334FB4]">02 / WE MATCH YOUR BEANS</span>
-                <Package size={19} />
+                <CyBox size={19} />
               </div>
               <h3 className="mt-8 font-display text-[21px] uppercase">Find the coffees you love.</h3>
               <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">
@@ -276,7 +277,7 @@ export default function SubscriptionPage() {
             <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <span className="font-stamp text-[11px] font-bold text-[#334FB4]">03 / ROASTED FRESH & SHIPPED</span>
-                <RefreshCw size={19} />
+                <CyLoop size={19} />
               </div>
               <h3 className="mt-8 font-display text-[21px] uppercase">Roasted to order. On your schedule.</h3>
               <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">Your beans are roasted fresh and delivered when you need them.</p>
@@ -331,7 +332,7 @@ export default function SubscriptionPage() {
                           <p className="mt-2 text-[13px]">{machine.descriptor}</p>
                         </div>
                         <span className={`flex h-6 w-6 items-center justify-center border ${active ? 'border-black bg-black text-white' : 'border-black/35'}`}>
-                          {active && <Check size={14} />}
+                          {active && <CyCheck size={14} />}
                         </span>
                       </div>
                       <div className="mt-5 flex items-end justify-between border-t border-black/20 pt-3">
@@ -406,7 +407,7 @@ export default function SubscriptionPage() {
                     'Cancel anytime · see terms',
                   ].map(item => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <Check size={15} className="mt-0.5 shrink-0 text-[#006854]" />
+                      <CyCheck size={15} className="mt-0.5 shrink-0 text-[#006854]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -473,7 +474,7 @@ export default function SubscriptionPage() {
             <h2 className="font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">Good to know.</h2>
             <p className="mt-4 max-w-[340px] text-[15px] leading-[1.7] text-[#45494B]">Everything about your machine, coffee, and membership—plain and simple.</p>
             <div className="mt-7 flex items-start gap-3 border-l-2 border-[#334FB4] pl-4">
-              <ShieldCheck size={18} className="mt-0.5 shrink-0 text-[#334FB4]" />
+              <CyShield size={18} className="mt-0.5 shrink-0 text-[#334FB4]" />
               <p className="text-[13px] leading-[1.6] text-[#45494B]">No surprises: machine, coffee, and maintenance are in your monthly total.</p>
             </div>
           </div>

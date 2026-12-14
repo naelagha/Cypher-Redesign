@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
-import { Star, ShieldCheck } from 'lucide-react';
+import { CyShield } from '@/components/icons/cypher';
 import { MERCH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
@@ -114,7 +114,7 @@ export default function MerchSection() {
             </p>
           </div>
           <div className="flex items-center gap-2 text-[13px] text-[#FBF5EA]/75">
-            <ShieldCheck size={16} strokeWidth={1.75} className="text-[#00B18F] shrink-0" />
+            <CyShield size={16} className="text-[#00B18F] shrink-0" />
             <span>Free UAE exchanges · Ships worldwide</span>
           </div>
         </div>

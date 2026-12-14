@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { Coffee, CupSoda, Award, Info } from 'lucide-react';
+import { Coffee, CupSoda, Info } from 'lucide-react';
+import { CyMedal } from '@/components/icons/cypher';
 import { useCountUp } from '@/hooks/useCountUp';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
@@ -300,7 +301,7 @@ export default function ROICalculatorSection({
             {/* Break-even */}
             {isPositive ? (
               <div className="bg-[#00B18F]/15 border border-[#00B18F]/45 rounded-[4px] px-5 py-4 flex items-start gap-3">
-                <Award size={18} strokeWidth={1.75} className="text-black shrink-0 mt-0.5" />
+                <CyMedal size={18} className="text-black shrink-0 mt-0.5" />
                 <div>
                   <p className="text-[13px] font-semibold text-[#006854]">
                     Saving from month 1 — no break-even wait

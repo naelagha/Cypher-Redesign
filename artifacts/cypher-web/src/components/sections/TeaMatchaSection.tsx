@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
-import { Star, ShieldCheck } from 'lucide-react';
+import { CyShield } from '@/components/icons/cypher';
 import { TEA_MATCHA_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
@@ -128,7 +128,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
             </button>
           </div>
           <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
-            <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
+            <CyShield size={13} className="text-black shrink-0" />
             <span>
               {product.id.startsWith('drink-')
                 ? 'Freshly made · Chilled & ready'

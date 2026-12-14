@@ -2,7 +2,7 @@ import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import CoffeeProductCard from '@/components/CoffeeProductCard';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { BotanicalCoffeeBranch, SparkleMark } from '@/components/PrintAccents';
-import { Award, Flame } from 'lucide-react';
+import { CyMedal, CyFlame } from '@/components/icons/cypher';
 
 export default function BestSellersSection() {
   const featuredItems = COFFEE_PRODUCTS.filter(p => p.featured);
@@ -27,11 +27,11 @@ export default function BestSellersSection() {
 
           <div className="flex flex-wrap items-center gap-5 text-[13px] text-[#45494B]">
             <span className="inline-flex items-center gap-1.5 font-semibold">
-              <Award size={15} strokeWidth={1.75} className="text-black" />
+              <CyMedal size={15} className="text-black" />
               SCA 85+ specialty grade
             </span>
             <span className="inline-flex items-center gap-1.5 font-semibold">
-              <Flame size={15} strokeWidth={1.75} className="text-black" />
+              <CyFlame size={15} className="text-black" />
               Roasted in Dubai weekly
             </span>
           </div>

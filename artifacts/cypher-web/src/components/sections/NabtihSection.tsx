@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star, ShieldCheck, Sprout } from 'lucide-react';
+import { CyShield, CySprout } from '@/components/icons/cypher';
 import { NABTIH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
@@ -96,7 +96,7 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
             </StampButton>
           </div>
           <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
-            <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
+            <CyShield size={13} className="text-black shrink-0" />
             <span>Direct from Palestinian farms &amp; artisans</span>
           </div>
         </div>
@@ -121,7 +121,7 @@ export default function NabtihSection() {
       <div className="bg-[#202223] text-[#FBF5EA] py-3 px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3 text-[12px] font-stamp uppercase tracking-[.06em]">
           <span className="inline-flex items-center gap-2">
-            <Sprout size={14} strokeWidth={1.75} className="text-[#F6B50B]" />
+            <CySprout size={14} className="text-[#F6B50B]" />
             <span>Sister world · Nabtih by Cypher</span>
           </span>
           <span className="text-[#FBF5EA]/70">

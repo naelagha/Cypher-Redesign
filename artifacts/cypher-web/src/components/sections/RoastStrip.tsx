@@ -1,11 +1,11 @@
-import { Flame, Globe, Trophy, Sprout, Award } from 'lucide-react';
+import { CyFlame, CyGlobe, CyTrophy, CySprout, CyMedal } from '@/components/icons/cypher';
 
 const items = [
-  { icon: Flame, title: 'Freshly roasted', sub: 'Never pre-packaged' },
-  { icon: Globe, title: 'Ships worldwide', sub: 'Free over Dhs. 150.00' },
-  { icon: Trophy, title: "World's 100 Best", sub: 'Coffee Shops' },
-  { icon: Sprout, title: 'Ethically sourced', sub: 'Direct trade lots' },
-  { icon: Award, title: 'Award-winning', sub: 'Gold · GCA MENA 2026' },
+  { icon: CyFlame, title: 'Freshly roasted', sub: 'Never pre-packaged' },
+  { icon: CyGlobe, title: 'Ships worldwide', sub: 'Free over Dhs. 150.00' },
+  { icon: CyTrophy, title: "World's 100 Best", sub: 'Coffee Shops' },
+  { icon: CySprout, title: 'Ethically sourced', sub: 'Direct trade lots' },
+  { icon: CyMedal, title: 'Award-winning', sub: 'Gold · GCA MENA 2026' },
 ];
 
 /**

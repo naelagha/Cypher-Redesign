@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
-import { Star, ShieldCheck } from 'lucide-react';
+import { CyShield } from '@/components/icons/cypher';
 import { Link } from 'wouter';
 import { CAPSULES_MACHINES_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
@@ -141,7 +141,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
             </StampButton>
           </div>
           <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
-            <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
+            <CyShield size={13} className="text-black shrink-0" />
             <span>UAE warranty &amp; 48-hour service guarantee</span>
           </div>
         </div>

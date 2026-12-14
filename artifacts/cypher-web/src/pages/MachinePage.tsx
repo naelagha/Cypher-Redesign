@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'wouter';
-import { Check, ShieldCheck, Star, Repeat } from 'lucide-react';
+import { CyCheck, CyShield, CyLoop } from '@/components/icons/cypher';
 import { useCart } from '@/context/CartContext';
 import { StampButton } from '@/components/StampButton';
 import SiteHeader from '@/components/sections/SiteHeader';
@@ -141,7 +141,7 @@ export default function MachinePage() {
             <ul className="mt-4 grid gap-2">
               {machine.highlights.map(h => (
                 <li key={h} className="flex items-start gap-2.5 text-[14px] leading-snug text-[#303333]">
-                  <Check size={16} className="mt-0.5 shrink-0 text-[#006854]" />
+                  <CyCheck size={16} className="mt-0.5 shrink-0 text-[#006854]" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -181,17 +181,17 @@ export default function MachinePage() {
                 {!isClub && <BnplNote amount={machine.price} className="mt-1" />}
               </div>
               <StampButton as="button" onClick={handleAdd} tone="ink" size="lg" className="min-h-[52px] flex-1 sm:flex-none sm:min-w-[210px]" data-testid="button-machine-add">
-                {added ? <><Check size={17} /> Added to bag</> : isClub ? 'Start Club plan' : 'Add to cart'}
+                {added ? <><CyCheck size={17} /> Added to bag</> : isClub ? 'Start Club plan' : 'Add to cart'}
               </StampButton>
             </div>
 
             <div className="mt-3 flex items-center gap-1.5 border-t border-black/15 pt-3 text-xs text-[#303333]">
-              <ShieldCheck size={14} className="shrink-0 text-black" />
+              <CyShield size={14} className="shrink-0 text-black" />
               <span>{machine.warranty}</span>
             </div>
 
             <Link href="/subscription" data-testid="link-machine-club" className="mt-4 flex min-h-11 items-center justify-between gap-2 border-b-2 border-black pb-2 font-stamp text-xs uppercase tracking-[.04em] hover:text-[#334FB4]">
-              <span className="inline-flex items-center gap-2"><Repeat size={14} /> Machine + coffee, one subscription</span>
+              <span className="inline-flex items-center gap-2"><CyLoop size={14} /> Machine + coffee, one subscription</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
