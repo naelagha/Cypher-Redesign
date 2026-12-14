@@ -4,6 +4,8 @@ import SiteFooter from '@/components/sections/SiteFooter';
 import { StampButton } from '@/components/StampButton';
 import { ArabicKicker, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { SparkleMark, ScallopEdge } from '@/components/PrintAccents';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { CipherWatermark, SunRayBurst } from '@/components/BrandArtwork';
 import { useCart } from '@/context/CartContext';
 import { flagFor, flavourColor } from '@/lib/originFlavour';
 import { formatDhs } from '@/lib/catalog';
@@ -34,15 +36,16 @@ function GeishaCard({ lot }: { lot: GeishaLot }) {
 
       {/* box image */}
       <div className="relative flex h-[230px] items-center justify-center overflow-hidden border-b border-black/12 bg-[#EFE6D4] p-5">
+        <ProductStage accent={stageAccentFor(lot.slug)} />
         <img
           src={lot.img}
           width={300}
           height={300}
           alt={`${lot.name} — ${lot.origin}`}
           loading="lazy"
-          className="h-full w-full object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.22)]"
+          className="relative z-10 h-full w-full object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.22)]"
         />
-        <span className="absolute left-3 top-3">
+        <span className="absolute left-3 top-3 z-20">
           <StampTag tone="dark">100g micro-lot</StampTag>
         </span>
       </div>
@@ -97,11 +100,8 @@ export default function GeishaPage() {
         {/* Hero band — deep botanical green */}
         <section className="relative overflow-hidden bg-[#0E3B2E] text-[#FBF5EA]">
           <div aria-hidden="true" className="h-[3px] w-full bg-[#E7D8A8]" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
-            style={{ backgroundImage: 'radial-gradient(#FBF5EA 1px, transparent 1px)', backgroundSize: '26px 26px' }}
-          />
+          <SunRayBurst color="#E7D8A8" opacity={0.16} anchor={[0.8, 1]} />
+          <CipherWatermark color="#E7D8A8" opacity={0.06} size={170} />
           <div className="relative z-10 mx-auto max-w-[1400px] px-6 py-16 md:px-12 md:py-20">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>

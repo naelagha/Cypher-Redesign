@@ -4,6 +4,8 @@ import SiteFooter from '@/components/sections/SiteFooter';
 import { StampButton } from '@/components/StampButton';
 import { ArabicKicker, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { SparkleMark, ScallopEdge } from '@/components/PrintAccents';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { CipherWatermark, SunRayBurst } from '@/components/BrandArtwork';
 import { useCart } from '@/context/CartContext';
 import { flagFor, flavourColor } from '@/lib/originFlavour';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
@@ -39,15 +41,16 @@ function LotCard({ lot }: { lot: NobilityLot }) {
 
       {/* box image */}
       <div className="relative flex h-[210px] items-center justify-center overflow-hidden border-b border-black/12 bg-[#F4EBDB] p-4">
+        <ProductStage accent={stageAccentFor(lot.slug)} />
         <img
           src={cdnImg(lot.img, 480)}
           srcSet={cdnSrcSet(lot.img, [240, 360, 480])}
           sizes="(max-width: 640px) 90vw, 300px"
           alt={`${lot.name} — ${lot.origin}`}
           loading="lazy"
-          className="h-full w-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]"
+          className="relative z-10 h-full w-full object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]"
         />
-        <span className="absolute left-3 top-3">
+        <span className="absolute left-3 top-3 z-20">
           <StampTag tone="dark">200g micro-lot</StampTag>
         </span>
       </div>
@@ -101,11 +104,8 @@ export default function NobilityPage() {
         {/* Hero band — ink, prestige */}
         <section className="relative overflow-hidden bg-[#202223] text-[#FBF5EA]">
           <div aria-hidden="true" className="h-[3px] w-full bg-[#F6B50B]" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
-            style={{ backgroundImage: 'radial-gradient(#FBF5EA 1px, transparent 1px)', backgroundSize: '26px 26px' }}
-          />
+          <SunRayBurst color="#F6B50B" opacity={0.2} anchor={[0.85, 1]} />
+          <CipherWatermark color="#FBF5EA" opacity={0.05} size={170} />
           <div className="relative z-10 mx-auto max-w-[1400px] px-6 py-16 md:px-12 md:py-20">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
