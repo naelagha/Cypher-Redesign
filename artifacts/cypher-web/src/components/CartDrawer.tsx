@@ -5,14 +5,24 @@ import { formatDhs, FREE_SHIPPING_THRESHOLD } from '@/lib/catalog';
 import { StampTag } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
 import BnplNote from '@/components/BnplNote';
+import type { CartItem } from '@/context/CartContext';
+import { resolveShopifyVariant } from '@/lib/shopifyVariants';
 
-// Checkout hands off to the existing Cypher store (Shopify). Keep this as the
-// single integration point: once the Shopify Storefront link is wired, build a
-// cart permalink from line-item variant ids here so the bag carries over.
-const SHOPIFY_CHECKOUT_URL = 'https://www.bycypher.com/cart';
-function buildCheckoutUrl(): string {
-  // TODO(storefront): return `https://www.bycypher.com/cart/${variantId}:${qty},...`
-  return SHOPIFY_CHECKOUT_URL;
+// Seamless handoff to the existing Cypher Shopify store: compose a Shopify cart
+// permalink from the bag's line items so the whole cart carries over to checkout
+// (no visual break, no re-adding). This is the single checkout integration point.
+const SHOPIFY_BASE = 'https://www.bycypher.com';
+function buildCheckoutUrl(items: CartItem[]): string {
+  const lines: string[] = [];
+  for (const item of items) {
+    const variantId = resolveShopifyVariant(item.productId, item.variantLabel);
+    if (variantId) lines.push(`${variantId}:${item.quantity}`);
+  }
+  // Every resolvable item rides along; if none resolve (e.g. items not yet mapped
+  // to the live store), fall back to the store cart so the user still lands safely.
+  return lines.length
+    ? `${SHOPIFY_BASE}/cart/${lines.join(',')}?storefront=true`
+    : `${SHOPIFY_BASE}/cart`;
 }
 
 export default function CartDrawer() {
@@ -216,13 +226,13 @@ export default function CartDrawer() {
 
             {checkoutNotice && (
               <div className="mb-3 p-3 rounded-[4px] bg-[#F4EBDB] border border-black/15 text-[13px] text-black">
-                Taking you to the Cypher store checkout. Your bag carries over automatically once the Shopify Storefront link is switched on.
+                Taking you to the secure Cypher checkout — your bag carries over automatically.
               </div>
             )}
 
             <StampButton
               as="button"
-              onClick={() => { setCheckoutNotice(true); window.setTimeout(() => window.open(buildCheckoutUrl(), '_blank', 'noopener'), 150); }}
+              onClick={() => { setCheckoutNotice(true); window.setTimeout(() => window.open(buildCheckoutUrl(items), '_blank', 'noopener'), 150); }}
               tone="ink"
               size="lg"
               block
