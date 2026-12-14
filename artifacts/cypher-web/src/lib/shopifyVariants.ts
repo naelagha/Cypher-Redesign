@@ -42,6 +42,41 @@ export const SHOPIFY_SIMPLE_VARIANTS: Record<string, string> = {
   'gift-med-box': '50038230810942',
   'gift-card-100': '39663550300235',
   'gift-card-barista': '52110004846910',
+  // tea
+  'tea-yuzu-black': '53904971039038',
+  'tea-high-mountain-oolong': '55032914968894',
+  'tea-roasted-tieguanyin': '55032873419070',
+  'tea-japanese-black': '53904969040190',
+  // caps
+  'cap-drip-box': '53947576779070',
+  // merch
+  'merch-utility-beige': '54609921868094',
+  'merch-acid-mayel': '54507000168766',
+  'merch-black-og': '54507016487230',
+  'merch-kabayan': '54507028873534',
+  'merch-blue-logo': '54507842076990',
+  'merch-nabtih-arab': '54507029496126',
+  'merch-beige-soufi': '54677247000894',
+  // nabtih
+  'nabtih-olive-oil': '55072406765886',
+  'nabtih-zaatar': '53061710217534',
+  'nabtih-molasses': '51035899461950',
+  'nabtih-vinegar': '53061710610750',
+  'nabtih-oil-lebanese': '55239974519102',
+  'nabtih-zaatar-pal': '39667875446859',
+  'nabtih-zaatar-pom': '53061672206654',
+  'nabtih-sumaq': '53061575803198',
+  'nabtih-duqqa': '50495987024190',
+  'nabtih-pickles': '53061687935294',
+  'nabtih-cer-hummus': '51163553300798',
+  'nabtih-cer-knafeh': '51149970669886',
+  'nabtih-cer-fruit': '51164039840062',
+  'nabtih-cer-round': '51179172462910',
+  'nabtih-home-tissue': '45246915379518',
+  'nabtih-gift-harmony': '52562252529982',
+  'nabtih-skin-rose': '51391589974334',
+  'nabtih-skin-lav': '51391604392254',
+  'nabtih-skin-shower': '51391729336638',
 };
 
 /** Resolve a Shopify variant id from a product id + a weight-bearing label (e.g. '250g · Whole bean'). */
