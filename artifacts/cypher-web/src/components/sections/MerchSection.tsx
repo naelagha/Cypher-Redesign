@@ -120,7 +120,7 @@ export default function MerchSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {MERCH_PRODUCTS.map(product => (
+          {MERCH_PRODUCTS.slice(0, 9).map(product => (
             <MerchCard key={product.id} product={product} />
           ))}
         </div>

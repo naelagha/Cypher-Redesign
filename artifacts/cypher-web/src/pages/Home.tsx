@@ -21,7 +21,6 @@ import NabtihSection from '@/components/sections/NabtihSection';
 import MerchSection from '@/components/sections/MerchSection';
 import AboutSection from '@/components/sections/AboutSection';
 import SubscriptionSection from '@/components/sections/SubscriptionSection';
-import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import SiteFooter from '@/components/sections/SiteFooter';
 import SeoStructuredData from '@/components/SeoStructuredData';
 import { EngravedDivider } from '@/components/EngravedDivider';
@@ -59,7 +58,6 @@ export default function Home() {
       {/* ── The flagship offer: The Cypher Club ─────────────────────── */}
       <SheetRule tone="green" />
       <SubscriptionSection />
-      <ROICalculatorSection />
 
       {/* ── Other ways to drink Cypher ──────────────────────────────── */}
       <TeaMatchaSection />

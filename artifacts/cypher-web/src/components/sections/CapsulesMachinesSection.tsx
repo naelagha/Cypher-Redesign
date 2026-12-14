@@ -93,7 +93,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
             href={`/machine/${product.id.replace(/^mach-/, '')}`}
             className="mb-2 inline-flex items-center gap-1 font-stamp text-[11px] uppercase tracking-[.04em] text-[#334FB4] underline underline-offset-4 decoration-2 hover:text-black"
           >
-            Full specs &amp; details →
+            Full specs &amp; details
           </Link>
         )}
 

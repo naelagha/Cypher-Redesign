@@ -1,11 +1,11 @@
 import { Link } from 'wouter';
-import { Sparkles, Coffee, Repeat, Settings2, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 type Journey = {
   key: string;
-  icon: typeof Coffee;
+  index: string;
   title: string;
   sub: string;
   href: string;
@@ -16,10 +16,10 @@ type Journey = {
 
 // Row 1 — by intent (what do you want to do)
 const PRIMARY: Journey[] = [
-  { key: 'quiz', icon: Sparkles, title: 'New to specialty?', sub: 'Take the 60-second coffee quiz', href: '/quiz', route: true, color: '#E23A2E' },
-  { key: 'beans', icon: Coffee, title: 'Shop the beans', sub: 'Single origins, blends & roasts', href: '/#shop-coffee', color: '#00B18F' },
-  { key: 'club', icon: Repeat, title: 'The Cypher Club', sub: 'A machine + fresh coffee, monthly', href: '/subscription', route: true, color: '#334FB4' },
-  { key: 'gear', icon: Settings2, title: 'Brew at home', sub: 'Capsules, drip & machines', href: '/#capsules-drip', color: '#F6B50B', textDark: true },
+  { key: 'quiz', index: '01', title: 'New to specialty?', sub: 'Take the 60-second coffee quiz', href: '/quiz', route: true, color: '#E23A2E' },
+  { key: 'beans', index: '02', title: 'Shop the beans', sub: 'Single origins, blends & roasts', href: '/#shop-coffee', color: '#00B18F' },
+  { key: 'club', index: '03', title: 'The Cypher Club', sub: 'A machine + fresh coffee, monthly', href: '/subscription', route: true, color: '#334FB4' },
+  { key: 'gear', index: '04', title: 'Brew at home', sub: 'Capsules, drip & machines', href: '/#capsules-drip', color: '#F6B50B', textDark: true },
 ];
 
 // Row 2 — by palate (how experienced are you); each seal preselects a roast filter
@@ -65,7 +65,6 @@ function Halftone({ light }: { light?: boolean }) {
 }
 
 function PrimaryTile({ j }: { j: Journey }) {
-  const Icon = j.icon;
   const dark = j.textDark;
   const body = (
     <div
@@ -73,9 +72,13 @@ function PrimaryTile({ j }: { j: Journey }) {
       style={{ backgroundColor: j.color, minHeight: 190 }}
     >
       <Halftone light={!dark} />
-      <div className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-[3px] border-2 border-black ${dark ? 'bg-black/10' : 'bg-white/15'}`}>
-        <Icon size={22} strokeWidth={1.9} className={dark ? 'text-black' : 'text-[#F4EBDB]'} />
-      </div>
+      <span
+        aria-hidden="true"
+        className={`relative z-10 font-display leading-none text-[40px] tabular-nums ${dark ? 'text-black/80' : 'text-[#F4EBDB]'}`}
+        style={{ textShadow: dark ? 'none' : '2px 2px 0 rgba(0,0,0,0.28)' }}
+      >
+        {j.index}
+      </span>
       <div className="relative z-10 mt-5">
         <div className={`font-display text-[21px] uppercase leading-[1.05] ${dark ? 'text-black' : 'text-[#F4EBDB]'}`}>
           {j.title}

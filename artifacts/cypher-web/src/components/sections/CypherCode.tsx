@@ -176,7 +176,7 @@ export default function CypherCode() {
             href="/quiz"
             className="inline-flex items-center gap-2 font-stamp text-[12px] uppercase tracking-[0.06em] text-[#F6B50B] underline underline-offset-4 decoration-2 hover:text-white"
           >
-            Decode your cup → take the quiz
+            Decode your cup · take the quiz
           </Link>
         </div>
       </div>
