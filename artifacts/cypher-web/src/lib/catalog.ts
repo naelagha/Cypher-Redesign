@@ -1163,6 +1163,41 @@ export const PANTRY_GEAR_PRODUCTS: SimpleProduct[] = [
   },
 ];
 
+export const GIFT_PRODUCTS: SimpleProduct[] = [
+  {
+    id: 'gift-harmony', sku: 'CYP-GF-HARMONY', name: 'The Gift of Harmony',
+    category: 'pantry-gear', subCategory: 'Gift Set',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/harmonywhite_ccbf5e47-c182-4e5f-9ae4-0763801e2037.png?v=1763552008',
+    price: 120,
+    rating: 0, reviewCount: 0,
+    description: 'Celebrate the festive season with our exclusive “The Gift of Harmony” Limited Edition Ho',
+  },
+  {
+    id: 'gift-med-box', sku: 'CYP-GF-MED-BOX', name: 'Mediterranean Harmony Box',
+    category: 'pantry-gear', subCategory: 'Gift Box',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/MEDITERRANEANHARMONYBOX.png?v=1771498878',
+    price: 125,
+    rating: 0, reviewCount: 0,
+    description: 'Delight in the rich flavors of the Mediterranean with our Mediterranean Harmony Box. Thi',
+  },
+  {
+    id: 'gift-card-100', sku: 'CYP-GF-CARD-100', name: 'Cypher Roastery Gift Card',
+    category: 'pantry-gear', subCategory: 'Gift Card',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/products/Cypher_GiftCards_100.png?v=1697308407',
+    price: 100,
+    rating: 0, reviewCount: 0,
+    description: 'Cypher Gift Cards.',
+  },
+  {
+    id: 'gift-card-barista', sku: 'CYP-GF-CARD-BARIS', name: 'Home Barista - Gift Card',
+    category: 'pantry-gear', subCategory: 'Gift Card',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/HOMEBARISTAREVISED.jpg?v=1704717270',
+    price: 500,
+    rating: 0, reviewCount: 0,
+    description: 'Give the coffee lover in your life a hands-on experience they’ll never forget. Learn how',
+  },
+];
+
 export const ALL_CATALOG_PRODUCTS_FOR_SEO = [
   ...COFFEE_PRODUCTS.map(p => ({
     name: p.name,

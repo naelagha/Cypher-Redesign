@@ -20,6 +20,7 @@ import AcademySection from '@/components/sections/AcademySection';
 import BrewGuidesSection from '@/components/sections/BrewGuidesSection';
 import NabtihSection from '@/components/sections/NabtihSection';
 import MerchSection from '@/components/sections/MerchSection';
+import GiftsSection from '@/components/sections/GiftsSection';
 import AboutSection from '@/components/sections/AboutSection';
 import SubscriptionSection from '@/components/sections/SubscriptionSection';
 import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
@@ -88,6 +89,7 @@ export default function Home() {
       <FlavourSection />
       <CollectionsSection />
       <MerchSection />
+      <GiftsSection />
 
       {/* ── Nabtih Sister World (Visually Separate) ─────────────────── */}
       <SheetRule tone="cherry" />

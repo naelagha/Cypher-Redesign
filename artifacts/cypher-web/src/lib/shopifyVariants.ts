@@ -38,6 +38,10 @@ export const SHOPIFY_SIMPLE_VARIANTS: Record<string, string> = {
   'gear-brewista': '39620383932491',
   'pantry-decaf-colombia': '51149909393726',
   'pantry-cascara': '39646638407755',
+  'gift-harmony': '52562252529982',
+  'gift-med-box': '50038230810942',
+  'gift-card-100': '39663550300235',
+  'gift-card-barista': '52110004846910',
 };
 
 /** Resolve a Shopify variant id from a product id + a weight-bearing label (e.g. '250g · Whole bean'). */

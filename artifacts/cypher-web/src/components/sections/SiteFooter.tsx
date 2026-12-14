@@ -22,7 +22,9 @@ const learnLinks: FLink[] = [
   { label: 'Coffee quiz', href: '/quiz', route: true },
   { label: 'Cypher Academy', href: '/#academy' },
   { label: 'Free brew guides', href: '/#brew-guides' },
-  { label: 'Our story', href: '/#our-story' },
+  { label: 'Our story', href: '/our-story', route: true },
+  { label: 'Wholesale & green coffee', href: '/wholesale', route: true },
+  { label: 'Contact', href: '/contact', route: true },
 ];
 
 const clubLinks: FLink[] = [
