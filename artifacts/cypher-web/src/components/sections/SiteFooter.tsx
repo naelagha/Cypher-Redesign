@@ -2,6 +2,7 @@ import { Instagram, Facebook, Youtube, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { PrintRosetteSeal } from '@/components/PrintAccents';
+import { CipherWatermark } from '@/components/BrandArtwork';
 
 type FLink = { label: string; href: string; route?: boolean };
 
@@ -66,6 +67,7 @@ export default function SiteFooter() {
           backgroundSize: '7px 7px',
         }}
       />
+      <CipherWatermark color="#FBF5EA" opacity={0.045} size={150} />
 
       {/* Poster colophon band */}
       <div className="relative z-10 border-b border-white/12 px-6 md:px-12 py-14">

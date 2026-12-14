@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import DecodeText from '@/components/DecodeText';
+import { CipherWatermark } from '@/components/BrandArtwork';
 import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import { flagFor } from '@/lib/originFlavour';
 import { CountryFlag } from '@/components/RoasterStamp';
@@ -65,6 +66,7 @@ export default function CypherCode() {
       >
         {'01000011 01011001 01010000 01001000 01000101 01010010 · صفر · DECODE · '.repeat(60)}
       </div>
+      <CipherWatermark color="#00B18F" opacity={0.06} size={165} />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
         <div data-reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

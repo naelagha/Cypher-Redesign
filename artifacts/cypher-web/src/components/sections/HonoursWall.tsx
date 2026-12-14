@@ -2,6 +2,7 @@ import { Link } from 'wouter';
 import { ArabicKicker, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
 import { SparkleMark } from '@/components/PrintAccents';
+import { CipherWatermark } from '@/components/BrandArtwork';
 import { flagFor, flavourColor } from '@/lib/originFlavour';
 import { NOBILITY_LOTS, AWARDS, NOBILITY_SUMMARY, NobilityLot } from '@/lib/nobility';
 
@@ -87,6 +88,7 @@ export default function HonoursWall() {
           backgroundSize: '26px 26px',
         }}
       />
+      <CipherWatermark color="#F6B50B" opacity={0.05} size={160} />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-24">
         {/* header */}
