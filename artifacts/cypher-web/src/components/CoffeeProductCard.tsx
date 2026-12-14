@@ -10,9 +10,9 @@ import {
   formatDhs,
 } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
-import { RoasterStamp, StampTag } from '@/components/RoasterStamp';
+import { RoasterStamp, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
-import { flavourColor, roastLevel } from '@/lib/originFlavour';
+import { flavourColor, roastLevel, flagFor } from '@/lib/originFlavour';
 import { palateOf } from '@/lib/palate';
 import { PalateSeal, PalateLabel } from '@/components/PalateSeal';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
@@ -101,6 +101,10 @@ export default function CoffeeProductCard({
   const badgeTone = mapBadgeTone(product.badgeTone);
   const palate = palateOf(product);
   const productPath = `/coffee/${product.id.replace(/^coffee-/, '')}`;
+  const specOrigin = product.origin.replace(/^Single Origin\s*·\s*/i, '').trim();
+  const specProcess = product.process.split('·')[0].trim();
+  const specRoast = roastLevel(product.process);
+  const specFlag = flagFor(product.origin);
 
   if (variant === 'hero') {
     const posterBg = blockAccent === 'cobalt' ? '#334FB4' : '#00B18F';
@@ -336,14 +340,9 @@ export default function CoffeeProductCard({
           />
         </Link>
 
-        {/* info printed over the lower part of the image */}
+        {/* info — spec strip: name, one data line, flavour dots */}
         <div className="relative z-10 px-4 pb-4 pt-1">
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
-            <RoasterStamp origin={product.origin} process={product.process} />
-            <RoastChip process={product.process} />
-          </div>
-
-          <h3 className="font-display text-[21px] text-black uppercase leading-[1.05] mb-2">
+          <h3 className="font-display text-[22px] text-black uppercase leading-[1.02] mb-1.5">
             <Link
               href={productPath}
               data-testid={`link-product-name-${product.id}`}
@@ -353,12 +352,33 @@ export default function CoffeeProductCard({
             </Link>
           </h3>
 
-          {/* taste — stable height so each card's configurator lines up in the grid */}
-          <div className="flex flex-wrap content-start gap-1.5 min-h-[56px]">
+          <div className="mb-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-stamp text-[10.5px] font-medium uppercase tracking-[0.05em] text-[#45494B]">
+            {specFlag && <CountryFlag colors={specFlag} className="mr-0.5" />}
+            <span className="font-semibold text-black">{specOrigin}</span>
+            <span className="text-black/30">·</span>
+            <span>{specProcess}</span>
+            {specRoast && (
+              <>
+                <span className="text-black/30">·</span>
+                <span>{specRoast.label} Roast</span>
+              </>
+            )}
+          </div>
+
+          {/* taste — flavour-wheel dots (stable height keeps the grid aligned) */}
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 min-h-[18px]">
             {product.notes.map(note => (
-              <StampTag key={note} tone="muted" dotColor={flavourColor(note)}>
+              <span
+                key={note}
+                className="inline-flex items-center gap-1.5 font-stamp text-[10.5px] uppercase tracking-[0.03em] text-black"
+              >
+                <span
+                  className="h-[8px] w-[8px] shrink-0 rounded-full border border-black/35"
+                  style={{ backgroundColor: flavourColor(note) }}
+                  aria-hidden="true"
+                />
                 {note}
-              </StampTag>
+              </span>
             ))}
           </div>
         </div>

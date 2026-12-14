@@ -10,6 +10,8 @@ export interface Palate {
   color: string;
   /** Vivid brand spot used to tint the product-stage arch (matches the seal's tier). */
   stageColor: string;
+  /** Cypher's own engraved seal artwork for this tier (from their site). */
+  seal: string;
 }
 
 export const PALATES: Record<PalateKey, Palate> = {
@@ -19,6 +21,7 @@ export const PALATES: Record<PalateKey, Palate> = {
     tagline: 'New to specialty',
     color: '#C53327',
     stageColor: '#E23A2E',
+    seal: '/seals/headstart.png',
   },
   coffisticated: {
     key: 'coffisticated',
@@ -26,6 +29,7 @@ export const PALATES: Record<PalateKey, Palate> = {
     tagline: 'You taste the difference',
     color: '#B07A08',
     stageColor: '#F6B50B',
+    seal: '/seals/coffisticated.png',
   },
   nobility: {
     key: 'nobility',
@@ -33,6 +37,7 @@ export const PALATES: Record<PalateKey, Palate> = {
     tagline: 'The seasoned palate',
     color: '#0E7A5F',
     stageColor: '#00B18F',
+    seal: '/seals/nobility.png',
   },
 };
 
