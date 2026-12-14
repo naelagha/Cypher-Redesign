@@ -59,7 +59,7 @@ const slides: Slide[] = [
     arabic: 'من دبي إلى العالم', kicker: 'From Dubai to the world',
     head: [[{ t: 'Award-winning' }], [{ t: 'specialty.', accent: true }]],
     sub: 'Cup of Excellence lots, a GCA MENA Gold, and a place on the World’s 100 Best.',
-    variant: 'awards', bag: '/bags/ruby.png', bagAlt: 'Ruby award-winning coffee bag by Cypher',
+    variant: 'awards',
     awards: [
       { label: 'Cup of Excellence ×3', color: '#334FB4' },
       { label: 'GCA MENA Gold', color: '#F6B50B' },

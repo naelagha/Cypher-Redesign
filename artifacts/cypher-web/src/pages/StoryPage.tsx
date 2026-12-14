@@ -92,8 +92,8 @@ export default function StoryPage() {
             so we keep decoding. <strong className="text-black">Sip · Reflect · Connect.</strong>
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <StampButton as="a" href="/subscription" tone="green" size="lg">Join The Cypher Club</StampButton>
-            <StampButton as="a" href="/#shop-coffee" tone="ink" size="lg">Shop the coffee</StampButton>
+            <StampButton href="/subscription" tone="green" size="lg">Join The Cypher Club</StampButton>
+            <StampButton href="/#shop-coffee" tone="ink" size="lg">Shop the coffee</StampButton>
           </div>
         </div>
       </section>

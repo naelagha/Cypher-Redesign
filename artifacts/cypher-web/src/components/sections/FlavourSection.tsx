@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Star } from 'lucide-react';
 import { COFFEE_PRODUCTS, CoffeeProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { cdnImg, cdnSrcSet } from '@/lib/img';

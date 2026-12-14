@@ -80,11 +80,14 @@ export function StampButton({
   }
 
   const isHash = href.startsWith('#') || href.startsWith('/#');
-  if (external || isHash) {
+  // mailto:, tel:, and absolute http(s) URLs must be plain anchors, never wouter routes.
+  const isProtocol = /^(mailto:|tel:|https?:\/\/)/i.test(href);
+  if (external || isProtocol || isHash) {
+    const newTab = external || /^https?:\/\//i.test(href);
     return (
       <a
         href={href}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         className={cls}
         {...rest}
       >

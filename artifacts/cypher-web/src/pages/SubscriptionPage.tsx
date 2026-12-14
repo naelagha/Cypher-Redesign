@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowRight, ChevronDown } from 'lucide-react';
-import { CyCheck, CyCup, CyBox, CyLoop, CyShield, CyWrench } from '@/components/icons/cypher';
+import { ChevronDown } from 'lucide-react';
+import { CyCheck, CyCup, CyBox, CyLoop, CyShield, CyWrench, CySprout } from '@/components/icons/cypher';
 import { StampButton } from '@/components/StampButton';
 import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
@@ -60,12 +60,12 @@ const FAQ = [
 
 const CLUB_PERKS = [
   { icon: CyWrench, title: 'Servicing, sorted', desc: 'Free machine servicing and descaling support while you are a member.' },
-  { icon: Coffee, title: 'Your barista, on call', desc: 'A 1:1 onboarding call helps you get the best from your new setup.' },
-  { icon: Package, title: 'First in line', desc: 'Get priority access to limited and rare coffee lots.' },
-  { icon: ShieldCheck, title: 'A class on us', desc: 'Start with a complimentary Cypher Academy intro class.' },
-  { icon: RefreshCw, title: 'Roasted for you', desc: 'Freshness guarantee: your coffee is roasted to order.' },
-  { icon: Check, title: 'Flexible by design', desc: 'Pause, skip, or swap your coffee whenever life changes.' },
-  { icon: ArrowRight, title: 'Room to grow', desc: 'Move up to another machine or coffee volume as your ritual grows.' },
+  { icon: CyCup, title: 'Your barista, on call', desc: 'A 1:1 onboarding call helps you get the best from your new setup.' },
+  { icon: CyBox, title: 'First in line', desc: 'Get priority access to limited and rare coffee lots.' },
+  { icon: CyShield, title: 'A class on us', desc: 'Start with a complimentary Cypher Academy intro class.' },
+  { icon: CyLoop, title: 'Roasted for you', desc: 'Freshness guarantee: your coffee is roasted to order.' },
+  { icon: CyCheck, title: 'Flexible by design', desc: 'Pause, skip, or swap your coffee whenever life changes.' },
+  { icon: CySprout, title: 'Room to grow', desc: 'Move up to another machine or coffee volume as your ritual grows.' },
 ];
 
 function money(value: number) {
@@ -227,8 +227,8 @@ export default function SubscriptionPage() {
                   <span className="font-stamp text-[10px] uppercase text-[#45494B]">Your selected plan</span>
                   <div className="font-display text-[25px] leading-tight sm:text-[30px]">{money(selectedPrice)} / mo</div>
                 </div>
-                <a href="#choose-plan" aria-label="Choose a subscription plan" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border-2 border-black bg-black text-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform duration-100 hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
-                  <ArrowRight size={19} />
+                <a href="#choose-plan" aria-label="Choose a subscription plan" className="flex h-11 shrink-0 items-center justify-center rounded-[3px] border-2 border-black bg-black px-4 font-stamp text-[11px] uppercase tracking-[0.05em] text-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform duration-100 hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+                  Choose plan
                 </a>
               </div>
             </div>

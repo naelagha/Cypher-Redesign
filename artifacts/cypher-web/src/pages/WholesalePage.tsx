@@ -28,7 +28,7 @@ export default function WholesalePage() {
             Central Asia and Europe. If you run a café, a roastery or a HORECA programme, let's talk.
           </p>
           <div className="mt-8">
-            <StampButton as="a" href="mailto:hello@bycypher.com?subject=Wholesale%20enquiry" tone="gold" size="lg">Start a wholesale enquiry</StampButton>
+            <StampButton href="mailto:hello@bycypher.com?subject=Wholesale%20enquiry" tone="gold" size="lg">Start a wholesale enquiry</StampButton>
           </div>
         </div>
       </section>
@@ -61,8 +61,8 @@ export default function WholesalePage() {
             pricing, specialty-grade only.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <StampButton as="a" href="mailto:hello@bycypher.com?subject=Wholesale%20enquiry" tone="green" size="lg">Email hello@bycypher.com</StampButton>
-            <StampButton as="a" href="/contact" tone="ink" size="lg">All contact details</StampButton>
+            <StampButton href="mailto:hello@bycypher.com?subject=Wholesale%20enquiry" tone="green" size="lg">Email hello@bycypher.com</StampButton>
+            <StampButton href="/contact" tone="ink" size="lg">All contact details</StampButton>
           </div>
         </div>
       </section>

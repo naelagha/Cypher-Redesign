@@ -35,7 +35,7 @@ export default function ContactPage() {
                 <div className="mt-3 flex-1 space-y-1 text-[13px] text-[#45494B]">
                   {c.lines.map(l => <div key={l}>{l}</div>)}
                 </div>
-                {c.href && <StampButton as="a" href={c.href} tone="ink" size="sm" className="mt-4 self-start">{c.cta}</StampButton>}
+                {c.href && <StampButton href={c.href} tone="ink" size="sm" className="mt-4 self-start">{c.cta}</StampButton>}
               </div>
             ))}
           </div>
