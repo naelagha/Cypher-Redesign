@@ -1,5 +1,4 @@
 import { Link } from 'wouter';
-import { ArrowUpRight } from 'lucide-react';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
 
@@ -87,11 +86,6 @@ function PrimaryTile({ j }: { j: Journey }) {
           {j.sub}
         </div>
       </div>
-      <span
-        className={`absolute right-5 top-5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-black transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${dark ? 'bg-black text-[#F6B50B]' : 'bg-[#F4EBDB] text-black'}`}
-      >
-        <ArrowUpRight size={16} strokeWidth={2} />
-      </span>
     </div>
   );
   return j.route ? (
@@ -156,7 +150,6 @@ export default function JourneyRouter() {
                   style={{ color: seal.accent }}
                 >
                   Shop {seal.name}
-                  <ArrowUpRight size={13} strokeWidth={2.2} />
                 </span>
               </a>
             ))}

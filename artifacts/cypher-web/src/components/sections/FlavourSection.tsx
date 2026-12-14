@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star, ArrowUpRight } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { COFFEE_PRODUCTS, CoffeeProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
@@ -32,7 +32,6 @@ export default function FlavourSection() {
             className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#00B18F] hover:text-white transition-colors shrink-0"
           >
             <span>Browse all roasts</span>
-            <ArrowUpRight size={15} strokeWidth={1.75} />
           </a>
         </div>
 

@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Youtube, ArrowUpRight } from 'lucide-react';
+import { Instagram, Facebook, Youtube } from 'lucide-react';
 import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { PrintRosetteSeal } from '@/components/PrintAccents';
@@ -85,7 +85,7 @@ export default function SiteFooter() {
                 href="/subscription"
                 className="inline-flex items-center gap-2 bg-[#00B18F] text-black text-[14px] font-bold px-6 py-3.5 rounded-[3px] hover:bg-[#00B18F]/90 transition-colors"
               >
-                Join The Cypher Club <ArrowUpRight size={16} strokeWidth={2} />
+                Join The Cypher Club
               </Link>
               <a
                 href="/#shop-coffee"

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Coffee, CupSoda, Award, Info, ArrowRight } from 'lucide-react';
+import { Coffee, CupSoda, Award, Info } from 'lucide-react';
 import { useCountUp } from '@/hooks/useCountUp';
 import { ArabicKicker } from '@/components/RoasterStamp';
 
@@ -324,7 +324,6 @@ export default function ROICalculatorSection({
               className="inline-flex items-center justify-center gap-2 w-full bg-black hover:bg-[#202223] text-white text-[14px] font-semibold py-4 rounded-[4px] transition-colors mt-1"
             >
               <span>Build my plan</span>
-              <ArrowRight size={16} strokeWidth={1.75} />
             </a>
             <p className="text-center text-[12px] text-[#45494B]">
               Freshly roasted to order · Direct trade certified · 48-hour machine replacement guarantee
