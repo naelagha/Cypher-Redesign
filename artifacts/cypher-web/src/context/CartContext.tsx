@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { FREE_SHIPPING_THRESHOLD } from '@/lib/catalog';
+import { track } from '@/lib/analytics';
 
 export interface CartItem {
   key: string;
@@ -52,7 +53,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items]);
 
-  const openCart = useCallback(() => setIsOpen(true), []);
+  const openCart = useCallback(() => { track('view_cart'); setIsOpen(true); }, []);
   const closeCart = useCallback(() => setIsOpen(false), []);
 
   const addItem = useCallback(
@@ -66,6 +67,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           );
         }
         return [...prev, { ...incoming, quantity: qtyToAdd }];
+      });
+      track('add_to_cart', {
+        product_id: incoming.productId,
+        name: incoming.name,
+        value: incoming.unitPrice,
+        quantity: qtyToAdd,
+        category: incoming.category,
+        subscription: incoming.isSubscription ?? false,
       });
       setIsOpen(true);
     },

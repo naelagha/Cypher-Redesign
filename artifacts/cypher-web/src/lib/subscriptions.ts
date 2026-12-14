@@ -7,6 +7,8 @@
 //   JL10  – Coffee Subscription  (1/2/3 KG)
 //   Both bill on the same Monthly selling plan.
 
+import { withUtm } from '@/lib/analytics';
+
 export const SUB_SELLING_PLAN = '18832621886'; // "Monthly"
 
 export type SubMachineId = 'JL05' | 'JL10';
@@ -29,6 +31,8 @@ const SUB_FALLBACK = 'https://www.bycypher.com/collections/machines-coffee-subsc
 /** Compose a Shopify cart permalink that carries the configured plan + Monthly selling plan. */
 export function buildSubscriptionCheckoutUrl(machineId: SubMachineId, grams: number): string {
   const variantId = SUB_VARIANTS[machineId]?.[grams];
-  if (!variantId) return SUB_FALLBACK;
-  return `https://www.bycypher.com/cart/${variantId}:1?selling_plan=${SUB_SELLING_PLAN}&storefront=true`;
+  const base = variantId
+    ? `https://www.bycypher.com/cart/${variantId}:1?selling_plan=${SUB_SELLING_PLAN}&storefront=true`
+    : SUB_FALLBACK;
+  return withUtm(base, 'club');
 }

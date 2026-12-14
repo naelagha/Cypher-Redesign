@@ -7,6 +7,7 @@ import { StampButton } from '@/components/StampButton';
 import BnplNote from '@/components/BnplNote';
 import type { CartItem } from '@/context/CartContext';
 import { resolveShopifyVariant } from '@/lib/shopifyVariants';
+import { track, withUtm } from '@/lib/analytics';
 
 // Seamless handoff to the existing Cypher Shopify store: compose a Shopify cart
 // permalink from the bag's line items so the whole cart carries over to checkout
@@ -20,9 +21,10 @@ function buildCheckoutUrl(items: CartItem[]): string {
   }
   // Every resolvable item rides along; if none resolve (e.g. items not yet mapped
   // to the live store), fall back to the store cart so the user still lands safely.
-  return lines.length
+  const base = lines.length
     ? `${SHOPIFY_BASE}/cart/${lines.join(',')}?storefront=true`
     : `${SHOPIFY_BASE}/cart`;
+  return withUtm(base, 'cart');
 }
 
 export default function CartDrawer() {
@@ -232,7 +234,7 @@ export default function CartDrawer() {
 
             <StampButton
               as="button"
-              onClick={() => { setCheckoutNotice(true); window.setTimeout(() => window.open(buildCheckoutUrl(items), '_blank', 'noopener'), 150); }}
+              onClick={() => { track('begin_checkout', { value: subtotal, items: totalItems }); setCheckoutNotice(true); window.setTimeout(() => window.open(buildCheckoutUrl(items), '_blank', 'noopener'), 150); }}
               tone="ink"
               size="lg"
               block

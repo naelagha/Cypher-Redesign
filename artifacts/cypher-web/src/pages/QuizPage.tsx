@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { track } from '@/lib/analytics';
 import { Link } from 'wouter';
 import {
   Check,
@@ -452,6 +453,10 @@ export default function QuizPage() {
     () => computeQuizRecommendations(answers, excludedIds),
     [answers, excludedIds]
   );
+
+  useEffect(() => {
+    if (showResults) track('quiz_complete', {});
+  }, [showResults]);
 
   const grindLabel = resolveGrindLabel(answers);
   const theme = STEP_THEMES[step];

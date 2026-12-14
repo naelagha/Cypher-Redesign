@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { track } from '@/lib/analytics';
 import { Link, useParams } from 'wouter';
 import {
   Check,
@@ -263,6 +264,7 @@ export default function ProductPage() {
 
   useEffect(() => {
     setActiveImageIndex(0);
+    if (coffee) track('view_item', { product_id: coffee.id, name: coffee.name });
   }, [coffee?.id]);
 
   useEffect(() => {

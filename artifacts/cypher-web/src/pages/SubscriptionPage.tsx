@@ -11,6 +11,7 @@ import { BotanicalCoffeeBranch, ScallopEdge, SparkleMark } from '@/components/Pr
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
 
 import { SUB_PRICES, buildSubscriptionCheckoutUrl } from '@/lib/subscriptions';
+import { track } from '@/lib/analytics';
 
 const MACHINES = [
   {
@@ -413,6 +414,7 @@ export default function SubscriptionPage() {
                 <StampButton
                   href={buildSubscriptionCheckoutUrl(machineId, coffeeGrams)}
                   external
+                  onClick={() => track('subscribe_click', { machine: machineId, grams: coffeeGrams, value: selectedPrice })}
                   data-testid="link-subscribe-selected-plan"
                   tone="ink"
                   block
