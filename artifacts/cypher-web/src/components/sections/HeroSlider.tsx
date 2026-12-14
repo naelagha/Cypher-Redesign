@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react';
 import { StampButton } from '@/components/StampButton';
 import { PALATES } from '@/lib/palate';
+import { CySparkle, CyStarburst, CyChecker, CyScallop, CyMedal } from '@/components/icons/cypher';
+
+const GOLD = '#F6B50B';
+const CREAM = '#F4EBDB';
+const INK = '#131009';
+const CHERRY = '#C7332A';
 
 type Tok = { t: string; accent?: boolean };
 type Chip = { label: string; color: string };
@@ -27,7 +33,7 @@ interface Slide {
 const slides: Slide[] = [
   {
     id: 'decode',
-    accent: '#0E4D3C', dark: true, accentColor: '#F6B50B',
+    accent: '#0A8A6F', dark: true, accentColor: '#F6B50B',
     arabic: 'شيفرة', kicker: 'The name is a code',
     head: [[{ t: 'Decode' }], [{ t: 'your ' }, { t: 'cup.', accent: true }]],
     sub: 'Specialty coffee as something to crack — terroir, fermentation, roast.',
@@ -76,101 +82,165 @@ const slides: Slide[] = [
 
 const AUTO_MS = 7000;
 
-/* ── Right-panel artwork per slide ─────────────────────────────────────── */
-function SlideArt({ slide }: { slide: Slide }) {
-  const line = slide.dark ? 'rgba(244,235,218,0.85)' : 'rgba(23,22,15,0.3)';
+/* ── Right-panel artwork per slide — authored Cypher posters ──────────────
+   Each panel is composed from the bespoke motif kit (starburst, sparkle,
+   checker, scallop) the way @by_cypher builds its graphics, so the bag sits
+   inside a designed frame instead of floating on a flat tile. */
 
-  if (slide.variant === 'palate') {
-    return (
-      <div className="relative z-10 flex items-end justify-center gap-4 sm:gap-6">
-        {(['headstart', 'coffisticated', 'nobility'] as const).map(k => (
-          <div key={k} className="text-center">
-            <img
-              src={PALATES[k].seal}
-              alt={`${PALATES[k].name} — ${PALATES[k].tagline}`}
-              className="w-[92px] sm:w-[118px] rounded-[4px] border-2 border-black/25"
-              loading="lazy"
-            />
-            <div className="mt-2 font-stamp text-[10.5px] font-semibold uppercase tracking-[0.04em] text-black">
-              {PALATES[k].name}
-            </div>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
+function HeroBag({ bag, alt, w = 'w-[200px] sm:w-[248px] md:w-[266px]' }: { bag: string; alt?: string; w?: string }) {
   return (
-    <div className="relative z-10 flex flex-col items-center">
-      {/* decode → engraved arch; drop → sunburst; awards → flight map */}
+    <div className="cy-hero-float absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-[47%]">
+      <img
+        src={bag}
+        width={300}
+        height={400}
+        alt={alt}
+        loading="eager"
+        className={`${w} h-auto object-contain drop-shadow-[0_18px_26px_rgba(0,0,0,0.48)]`}
+      />
+    </div>
+  );
+}
+
+function SlideArt({ slide }: { slide: Slide }) {
+  return (
+    <div className="absolute inset-0 z-10 overflow-hidden">
+      {/* ── DECODE — engraved arch + starburst halo + cipher sparkles ── */}
       {slide.variant === 'decode' && (
-        <svg aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" className="pointer-events-none absolute -inset-x-10 inset-y-0 m-auto h-[115%] w-[115%]" style={{ color: line }}>
-          <g fill="none" stroke="currentColor">
-            {Array.from({ length: 21 }).map((_, i) => {
-              const a = Math.PI * (i / 20);
-              return <line key={i} x1="200" y1="210" x2={200 - Math.cos(a) * 300} y2={210 - Math.sin(a) * 300} strokeWidth="0.7" opacity="0.55" />;
-            })}
-            <path d="M86 480 L86 206 A114 114 0 0 1 314 206 L314 480" strokeWidth="1.6" />
-            <path d="M104 480 L104 210 A96 96 0 0 1 296 210 L296 480" strokeWidth="0.9" />
-          </g>
-        </svg>
-      )}
-      {slide.variant === 'drop' && (
-        <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 m-auto h-[130%] w-[130%]" style={{ color: 'rgba(246,181,11,0.4)' }}>
-          <g stroke="currentColor" strokeWidth="0.7" fill="none">
-            {Array.from({ length: 72 }).map((_, i) => {
-              const a = (i * 5 * Math.PI) / 180;
-              return <line key={i} x1={100 + Math.cos(a) * 26} y1={100 + Math.sin(a) * 26} x2={100 + Math.cos(a) * 100} y2={100 + Math.sin(a) * 100} />;
-            })}
-          </g>
-        </svg>
-      )}
-      {slide.variant === 'awards' && (
         <>
-          <svg aria-hidden="true" viewBox="0 0 400 480" className="pointer-events-none absolute inset-0 h-full w-full" style={{ color: 'rgba(244,235,218,0.5)' }}>
-            {(() => {
-              const pts = [[60, 90], [340, 170], [50, 360], [350, 420], [200, 250]];
-              const paths = [];
-              for (let i = 0; i < pts.length; i++)
-                for (let j = i + 1; j < pts.length; j++)
-                  paths.push(`M${pts[i][0]} ${pts[i][1]} Q${(pts[i][0] + pts[j][0]) / 2} ${(pts[i][1] + pts[j][1]) / 2 - 30} ${pts[j][0]} ${pts[j][1]}`);
-              return (
-                <>
-                  <g stroke="currentColor" strokeWidth="1" strokeDasharray="4 5" fill="none" opacity="0.6">
-                    {paths.map((d, i) => <path key={i} d={d} />)}
-                  </g>
-                  <g fill="currentColor">{pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="2.4" />)}</g>
-                </>
-              );
-            })()}
+          <CyStarburst
+            size={500} points={22} color="rgba(244,235,218,0.085)"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          />
+          <svg
+            aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet"
+            className="absolute left-1/2 top-[8%] h-[92%] w-[82%] -translate-x-1/2"
+            style={{ color: 'rgba(244,235,218,0.55)' }}
+          >
+            <g fill="none" stroke="currentColor">
+              <path d="M70 480 L70 196 A130 130 0 0 1 330 196 L330 480" strokeWidth="2.2" />
+              <path d="M92 480 L92 202 A108 108 0 0 1 308 202 L308 480" strokeWidth="1" opacity="0.7" />
+            </g>
           </svg>
-          {[['Seoul', 'top-[12%] left-[10%]'], ['Baghdad', 'top-[34%] right-[11%]'], ['Jakarta', 'bottom-[20%] left-[8%]'], ['Dubai HQ', 'bottom-[9%] right-[10%]']].map(([c, pos]) => (
-            <span key={c} className={`absolute z-20 flex items-center gap-1.5 font-stamp text-[9.5px] uppercase tracking-[0.05em] text-[#FBF5EA] ${pos}`}>
-              <span className="h-[7px] w-[7px] rounded-full bg-[#F6B50B]" />{c}
-            </span>
-          ))}
+          {slide.bag && <HeroBag bag={slide.bag} alt={slide.bagAlt} />}
+          <CySparkle size={40} color={GOLD} outline={INK} className="absolute left-[11%] top-[13%]" />
+          <CySparkle size={24} color={CREAM} className="absolute right-[13%] top-[21%]" />
+          <CySparkle size={18} color={GOLD} className="absolute right-[17%] bottom-[24%]" />
+          <CyChecker cells={22} cell={13} color="rgba(246,181,11,0.95)" className="absolute bottom-0 left-0 h-[16px] w-full" />
         </>
       )}
 
-      {slide.dropTag && (
-        <div className="absolute top-2 left-1/2 z-20 -translate-x-1/2 rounded-[2px] bg-[#131009] px-2.5 py-1 font-stamp text-[10px] uppercase tracking-[0.05em] text-white whitespace-nowrap">
-          {slide.dropTag}
-        </div>
+      {/* ── DROP — bold gold starburst behind the featured bag ── */}
+      {slide.variant === 'drop' && (
+        <>
+          <CyStarburst
+            size={560} points={18} color={GOLD}
+            className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2"
+          />
+          <div className="absolute left-1/2 top-[46%] h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C7332A]/70 blur-[2px]" />
+          {slide.bag && <HeroBag bag={slide.bag} alt={slide.bagAlt} />}
+          {slide.dropTag && (
+            <div className="absolute left-1/2 top-[7%] z-20 -translate-x-1/2 rounded-[2px] border-2 border-black bg-[#131009] px-3 py-1.5 font-stamp text-[11px] uppercase tracking-[0.06em] text-white shadow-[2px_2px_0_rgba(0,0,0,0.5)] whitespace-nowrap">
+              {slide.dropTag}
+            </div>
+          )}
+          <CySparkle size={34} color={CREAM} outline={INK} className="absolute left-[13%] top-[20%]" />
+          <CySparkle size={22} color={CREAM} className="absolute right-[15%] bottom-[28%]" />
+          <CyScallop scallops={14} r={13} color={CREAM} className="absolute bottom-0 left-0 h-[18px] w-full" />
+        </>
       )}
 
-      {slide.bag && (
-        <div className="cy-hero-float cy-bag-shadow relative z-10">
-          <img
-            src={slide.bag}
-            width={300}
-            height={400}
-            alt={slide.bagAlt}
-            loading="eager"
-            className="w-[230px] sm:w-[280px] md:w-[300px] h-auto object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.4)]"
+      {/* ── AWARDS — global dispatch map, labels aligned to nodes in-SVG ── */}
+      {slide.variant === 'awards' && <AwardsMap />}
+
+      {/* ── PALATE — the three real seals, enriched with motifs ── */}
+      {slide.variant === 'palate' && (
+        <>
+          <CyStarburst
+            size={460} points={20} color="rgba(19,16,9,0.05)"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           />
-        </div>
+          <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-end justify-center gap-4 sm:gap-6">
+            {(['headstart', 'coffisticated', 'nobility'] as const).map(k => (
+              <div key={k} className="text-center">
+                <img
+                  src={PALATES[k].seal}
+                  alt={`${PALATES[k].name} — ${PALATES[k].tagline}`}
+                  className="w-[88px] drop-shadow-[0_8px_14px_rgba(0,0,0,0.25)] sm:w-[112px]"
+                  loading="lazy"
+                />
+                <div className="mt-2 font-stamp text-[10.5px] font-semibold uppercase tracking-[0.04em] text-black">
+                  {PALATES[k].name}
+                </div>
+              </div>
+            ))}
+          </div>
+          <CySparkle size={32} color={CHERRY} outline={INK} className="absolute left-[12%] top-[15%]" />
+          <CySparkle size={20} color={INK} className="absolute right-[14%] top-[22%]" />
+          <CyChecker cells={22} cell={13} color="rgba(19,16,9,0.85)" className="absolute bottom-0 left-0 h-[16px] w-full" />
+        </>
       )}
     </div>
+  );
+}
+
+/* Dispatch map — nodes, arcs and labels share one SVG coordinate system,
+   so the city names are guaranteed aligned to their pins. */
+function AwardsMap() {
+  const hub = { x: 206, y: 196 };
+  const cities = [
+    { name: 'Seoul', x: 322, y: 66, anchor: 'end' as const, lx: 308, ly: 70 },
+    { name: 'Baghdad', x: 118, y: 120, anchor: 'start' as const, lx: 132, ly: 124 },
+    { name: 'Jakarta', x: 318, y: 286, anchor: 'end' as const, lx: 304, ly: 290 },
+  ];
+  const arc = (c: { x: number; y: number }) =>
+    `M${hub.x} ${hub.y} Q${(hub.x + c.x) / 2} ${(hub.y + c.y) / 2 - 46} ${c.x} ${c.y}`;
+  return (
+    <>
+      <svg aria-hidden="true" viewBox="0 0 400 340" className="absolute inset-0 h-full w-full">
+        {/* dotted world latitude bands */}
+        <g fill="rgba(244,235,218,0.18)">
+          {[70, 140, 210, 280].map(y =>
+            Array.from({ length: 20 }).map((_, i) => <circle key={`${y}-${i}`} cx={14 + i * 19} cy={y} r="1.5" />)
+          )}
+        </g>
+        {/* flight arcs */}
+        <g stroke="rgba(244,235,218,0.6)" strokeWidth="1.4" strokeDasharray="2.5 5" fill="none">
+          {cities.map(c => <path key={c.name} d={arc(c)} />)}
+        </g>
+        {/* city nodes */}
+        {cities.map(c => (
+          <g key={c.name}>
+            <circle cx={c.x} cy={c.y} r="6.5" fill="none" stroke={CREAM} strokeWidth="1.5" opacity="0.85" />
+            <circle cx={c.x} cy={c.y} r="3.4" fill={GOLD} />
+            <text
+              x={c.lx} y={c.ly} textAnchor={c.anchor} dominantBaseline="middle"
+              className="font-stamp" fill={CREAM}
+              style={{ fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase' }}
+            >
+              {c.name}
+            </text>
+          </g>
+        ))}
+        {/* Dubai hub — gold star + bold label */}
+        <path
+          d={`M${hub.x} ${hub.y - 15} q1.8 10 13 13 q-11.2 3 -13 13 q-1.8 -10 -13 -13 q11.2 -3 13 -13 z`}
+          fill={GOLD} stroke={INK} strokeWidth="1.6" strokeLinejoin="round"
+        />
+        <text
+          x={hub.x} y={hub.y + 30} textAnchor="middle" className="font-stamp" fill={CREAM}
+          style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}
+        >
+          Dubai HQ
+        </text>
+      </svg>
+      {/* bespoke award seal, corner */}
+      <div className="absolute right-[9%] top-[9%] flex h-[58px] w-[58px] items-center justify-center rounded-full border-2 border-[#F6B50B]/80 bg-[#131009]/40">
+        <CyMedal size={34} className="text-[#F6B50B]" />
+      </div>
+      <CySparkle size={22} color={GOLD} className="absolute left-[12%] bottom-[16%]" />
+      <CySparkle size={16} color={CREAM} className="absolute right-[16%] bottom-[12%]" />
+    </>
   );
 }
 

@@ -211,3 +211,81 @@ export const CyColdBrew = (p: BrewProps) => (
     <path d="M47 9 q1 4.5 5.5 5.5 q-4.5 1 -5.5 5.5 q-1 -4.5 -5.5 -5.5 q4.5 -1 5.5 -5.5 z" {...spark} />
   </BrewSvg>
 );
+
+/* ------------------------------------------------------------------ */
+/*  MOTIF KIT  — the recolorable ornament pieces from @by_cypher       */
+/*  (sparkle, starburst, twinkle badge, checkerboard, scallop).        */
+/*  Flat, bold, tatreez-rooted geometry. All take a `color` prop so    */
+/*  they recolour per section like the real seasonal kit.              */
+/* ------------------------------------------------------------------ */
+
+type MotifProps = {
+  size?: number | string;
+  color?: string;
+  outline?: string;      // optional ink outline
+  className?: string;
+  style?: React.CSSProperties;
+};
+
+/** 4-point sparkle / twinkle. */
+export const CySparkle = ({ size = 24, color = GOLD, outline, className, style }: MotifProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} style={style} aria-hidden="true">
+    <path
+      d="M12 0 q1.6 8.8 12 12 q-10.4 3.2 -12 12 q-1.6 -8.8 -12 -12 q10.4 -3.2 12 -12 z"
+      fill={color}
+      stroke={outline}
+      strokeWidth={outline ? 1.4 : 0}
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** Spiky starburst sun — a focal backdrop. `points` controls spikiness. */
+export const CyStarburst = ({ size = 120, color = GOLD, outline, points = 16, className, style }: MotifProps & { points?: number }) => {
+  const cx = 60, cy = 60, rO = 58, rI = 40;
+  let d = '';
+  for (let i = 0; i < points * 2; i++) {
+    const r = i % 2 === 0 ? rO : rI;
+    const a = (Math.PI * i) / points - Math.PI / 2;
+    d += `${i === 0 ? 'M' : 'L'}${(cx + Math.cos(a) * r).toFixed(2)} ${(cy + Math.sin(a) * r).toFixed(2)} `;
+  }
+  d += 'Z';
+  return (
+    <svg width={size} height={size} viewBox="0 0 120 120" className={className} style={style} aria-hidden="true">
+      <path d={d} fill={color} stroke={outline} strokeWidth={outline ? 2 : 0} strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+/** Twinkle badge — sparkle cut out of a filled disc (their coffee-cherry glyph root). */
+export const CyTwinkle = ({ size = 28, color = CHERRY, outline = INK, className, style }: MotifProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} style={style} aria-hidden="true">
+    <circle cx="12" cy="12" r="11" fill={color} stroke={outline} strokeWidth={outline ? 1.4 : 0} />
+    <path d="M12 4 q.9 5.3 7 7 q-6.1 1.7 -7 7 q-.9 -5.3 -7 -7 q6.1 -1.7 7 -7 z" fill={outline || '#fff'} />
+  </svg>
+);
+
+/** Checkerboard row — tatreez edge strip. */
+export const CyChecker = ({ cells = 12, cell = 12, color = INK, color2 = 'transparent', className, style }: { cells?: number; cell?: number; color?: string; color2?: string; className?: string; style?: React.CSSProperties }) => (
+  <svg width={cells * cell} height={cell * 2} viewBox={`0 0 ${cells * cell} ${cell * 2}`} className={className} style={style} aria-hidden="true" preserveAspectRatio="none">
+    {Array.from({ length: cells }).map((_, i) => (
+      <g key={i}>
+        <rect x={i * cell} y={0} width={cell} height={cell} fill={i % 2 ? color : color2} />
+        <rect x={i * cell} y={cell} width={cell} height={cell} fill={i % 2 ? color2 : color} />
+      </g>
+    ))}
+  </svg>
+);
+
+/** Scalloped divider — a row of half-circles ("coffee liquid" edge). */
+export const CyScallop = ({ scallops = 10, r = 12, color = CREAM, className, style }: { scallops?: number; r?: number; color?: string; className?: string; style?: React.CSSProperties }) => {
+  const w = scallops * r * 2;
+  let d = `M0 ${r} `;
+  for (let i = 0; i < scallops; i++) d += `a ${r} ${r} 0 0 0 ${r * 2} 0 `;
+  d += `L${w} ${r * 2} L0 ${r * 2} Z`;
+  return (
+    <svg width={w} height={r * 2} viewBox={`0 0 ${w} ${r * 2}`} className={className} style={style} aria-hidden="true" preserveAspectRatio="none">
+      <path d={d} fill={color} />
+    </svg>
+  );
+};
