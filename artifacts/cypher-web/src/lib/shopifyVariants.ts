@@ -26,8 +26,24 @@ export const SHOPIFY_COFFEE_VARIANTS: Record<string, ShopifyVariantEntry> = {
   'coffee-eclipse': { handle: 'eclipse-tanzania', variants: { '250g': '53685084160318', '500g': '53685084193086' } },
 };
 
+
+export const SHOPIFY_SIMPLE_VARIANTS: Record<string, string> = {
+  'pantry-blackout': '54128688202046',
+  'pantry-summer-coldbrew': '50209621410110',
+  'gear-toddy': '39779995746379',
+  'gear-arctic': '51874950381886',
+  'gear-baratza': '51112833220926',
+  'gear-timemore': '53055692603710',
+  'gear-porlex': '39372657950795',
+  'gear-brewista': '39620383932491',
+  'pantry-decaf-colombia': '51149909393726',
+  'pantry-cascara': '39646638407755',
+};
+
 /** Resolve a Shopify variant id from a product id + a weight-bearing label (e.g. '250g · Whole bean'). */
 export function resolveShopifyVariant(productId: string, variantLabel?: string): string | null {
+  const simple = SHOPIFY_SIMPLE_VARIANTS[productId];
+  if (simple) return simple;
   const entry = SHOPIFY_COFFEE_VARIANTS[productId];
   if (!entry) return null;
   const label = (variantLabel || '').toLowerCase();

@@ -50,7 +50,7 @@ export interface SimpleProduct {
   id: string;
   sku: string;
   name: string;
-  category: 'tea' | 'capsules-machines' | 'merch' | 'nabtih';
+  category: 'tea' | 'capsules-machines' | 'merch' | 'nabtih' | 'pantry-gear';
   subCategory: string;
   img: string;
   price: number;
@@ -1077,6 +1077,89 @@ export const NABTIH_PRODUCTS: SimpleProduct[] = [
     reviewCount: 83,
     notes: ['Olive Oil', 'Gentle', 'Nourishing'],
     description: 'A gentle olive-oil shower wash — nourishing, naturally derived body care.',
+  },
+];
+
+export const PANTRY_GEAR_PRODUCTS: SimpleProduct[] = [
+  {
+    id: 'pantry-blackout', sku: 'CYP-P-BLACKOUT', name: 'Blackout · Cold Brew Concentrate',
+    category: 'pantry-gear', subCategory: 'Cold Brew',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/COLD_BREWAUGUST2026_200MLSINGLEFRONT.png?v=1787130443',
+    price: 25,
+    rating: 0, reviewCount: 0,
+    description: 'Specialty coffee, made for the fast pace of life. Blackout is a concentrated cold brew des',
+  },
+  {
+    id: 'pantry-summer-coldbrew', sku: 'CYP-P-SUMMER-COLDB', name: 'Summer Season Cold Brew',
+    category: 'pantry-gear', subCategory: 'Cold Brew',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/COLDBREW2026200ML_MOCKUP.png?v=1784875312',
+    price: 22,
+    rating: 0, reviewCount: 0, badge: 'NEW', badgeTone: 'best',
+    description: 'Our cold brew makes an incredible cup of iced coffee. If you\'re feeling adventurous, fuel ',
+  },
+  {
+    id: 'gear-toddy', sku: 'CYP-G-TODDY', name: 'Toddy - Cold Brew System',
+    category: 'pantry-gear', subCategory: 'Cold Brew Gear',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/products/TODDYCOLDBREWSYSTEM.png?v=1654586481',
+    price: 200,
+    rating: 0, reviewCount: 0,
+    description: 'The Toddy® Cold Brew System is our original cold brew pioneer, a nonelectrical coffee make',
+  },
+  {
+    id: 'gear-arctic', sku: 'CYP-G-ARCTIC', name: 'Arctic Cold Brew Coffee System',
+    category: 'pantry-gear', subCategory: 'Cold Brew Gear',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/ARCTICCOLDBREW.png?v=1750229970',
+    price: 160,
+    rating: 0, reviewCount: 0,
+    description: 'An incredibly easy, hands-off way to make smooth, refreshing cold brew coffee. Unlike hot ',
+  },
+  {
+    id: 'gear-baratza', sku: 'CYP-G-BARATZA', name: 'Baratza Encore ESP Grinder',
+    category: 'pantry-gear', subCategory: 'Grinders & Kettles',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/Baratza-EncoreESPGrinderBlackSKU495BLK-230V-G-2NotForCommercialUse1.png?v=1736771886',
+    price: 799,
+    rating: 0, reviewCount: 0, badge: 'POPULAR', badgeTone: 'best',
+    description: 'Optimized for precision, the Encore™ ESP delivers the grind resolution you need to brew cr',
+  },
+  {
+    id: 'gear-timemore', sku: 'CYP-G-TIMEMORE', name: 'Timemore Chestnut C3S Manual Coffee Grinder',
+    category: 'pantry-gear', subCategory: 'Grinders & Kettles',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/TIMEMORECHESTNUT1.png?v=1772186168',
+    price: 294,
+    rating: 0, reviewCount: 0,
+    description: 'GRIND WITH EASE – The TIMEMORE Chestnut C3S manual coffee grinder features upgraded S2C st',
+  },
+  {
+    id: 'gear-porlex', sku: 'CYP-G-PORLEX', name: 'Porlex Mini Grinder II',
+    category: 'pantry-gear', subCategory: 'Grinders & Kettles',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/products/porlex_be973a03-df9f-4c59-8cec-9e99a430b10c.png?v=1621930087',
+    price: 250,
+    rating: 0, reviewCount: 0,
+    description: 'With its newly designed burr set, the Porlex II can grind beans easier, faster, and more e',
+  },
+  {
+    id: 'gear-brewista', sku: 'CYP-G-BREWISTA', name: 'Brewista Artisan Gooseneck Kettle - Matte Black',
+    category: 'pantry-gear', subCategory: 'Grinders & Kettles',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/BA10VKBS-MB1.png?v=1736771350',
+    price: 603,
+    rating: 0, reviewCount: 0,
+    description: 'Brewista Artisan Variable Digital Kettle combines all the features you want in a kettle fo',
+  },
+  {
+    id: 'pantry-decaf-colombia', sku: 'CYP-P-DECAF-COLOMB', name: 'Decaf - Colombia',
+    category: 'pantry-gear', subCategory: 'Decaf',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/files/DECAF2026.png?v=1777637833',
+    price: 70,
+    rating: 0, reviewCount: 0,
+    description: 'Cyphered Profile Intense sweet aroma with round body and medium acidity, flavors of dark c',
+  },
+  {
+    id: 'pantry-cascara', sku: 'CYP-P-CASCARA', name: 'Bolivia Cascara - Premium Coffee Husk',
+    category: 'pantry-gear', subCategory: 'Cascara',
+    img: 'https://cdn.shopify.com/s/files/1/1857/4371/products/CASCARABOLIVAI200G.png?v=1642767146',
+    price: 36,
+    rating: 0, reviewCount: 0, badge: 'RARE', badgeTone: 'best',
+    description: 'CypherED Profile    Vibrant acidity with a tea-like mouthfeel. Juicy with tamarind sweetne',
   },
 ];
 

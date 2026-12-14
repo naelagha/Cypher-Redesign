@@ -51,12 +51,14 @@ export default function SiteHeader() {
                       { label: 'Tea & Matcha', href: '/#tea-matcha' },
                       { label: 'Capsules', href: '/capsules', route: true },
                       { label: 'Drip Boxes', href: '/#capsules-drip' },
+                      { label: 'Cold Brew & Decaf', href: '/#pantry-gear' },
                     ],
                   },
                   {
                     heading: 'Gear & gifts',
                     links: [
                       { label: 'Brew Gear (machines & gear)', href: '/brew-gear', route: true },
+                      { label: 'Grinders & Kettles', href: '/#pantry-gear' },
                       { label: 'Cypher Merch', href: '/#merch' },
                     ],
                   },

@@ -7,6 +7,7 @@ import BestSellersSection from '@/components/sections/BestSellersSection';
 import ProductsSection from '@/components/sections/ProductsSection';
 import TeaMatchaSection from '@/components/sections/TeaMatchaSection';
 import CapsulesMachinesSection from '@/components/sections/CapsulesMachinesSection';
+import PantryGearSection from '@/components/sections/PantryGearSection';
 import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
 import CypherCode from '@/components/sections/CypherCode';
@@ -64,6 +65,7 @@ export default function Home() {
       {/* ── Other ways to drink Cypher ──────────────────────────────── */}
       <TeaMatchaSection />
       <CapsulesMachinesSection />
+      <PantryGearSection />
 
       {/* ── Brand soul: the name is a code → the story ──────────────── */}
       <CypherCode />
