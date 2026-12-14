@@ -348,84 +348,52 @@ export default function CoffeeProductCard({
           ))}
         </div>
 
-        {/* Inline options: Weight + Grind */}
-        <div className="grid grid-cols-2 gap-2 mb-2.5 pt-3 border-t border-black/10">
-          <div>
-            <span className="block text-[12px] font-semibold text-[#45494B] mb-1">
-              Weight
-            </span>
-            <div className="grid grid-cols-2 gap-1">
-              {WEIGHT_OPTIONS.map(opt => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setWeight(opt.id)}
-                  className={`text-[12px] font-semibold py-1.5 rounded-[3px] border transition-colors ${
-                    weight === opt.id
-                      ? 'bg-black border-black text-white'
-                      : 'bg-white border-black/18 text-black hover:border-black'
-                  }`}
-                  data-testid={`weight-${product.id}-${opt.id}`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <span className="block text-[12px] font-semibold text-[#45494B] mb-1">
-              Grind
-            </span>
-            <div className="flex flex-wrap gap-1" role="group" aria-label="Grind">
-              {GRIND_OPTIONS.map(g => (
-                <button
-                  key={g}
-                  type="button"
-                  aria-pressed={grind === g}
-                  onClick={() => setGrind(g)}
-                  className={`text-[11px] font-semibold px-2 py-1.5 rounded-[3px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
-                    grind === g
-                      ? 'bg-black border-black text-white'
-                      : 'bg-white border-black/18 text-black hover:border-black'
-                  }`}
-                  data-testid={`grind-${product.id}-${grindTestId(g)}`}
-                >
-                  {GRIND_SHORT[g]}
-                </button>
-              ))}
-            </div>
+        {/* Bag size — the one choice worth making on the grid. Grind moves to the
+            product page, where there's room for it, keeping the card calm. */}
+        <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-black/10 mb-2.5">
+          <span className="font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#868785]">
+            Bag size
+          </span>
+          <div className="flex gap-1.5" role="group" aria-label="Bag size">
+            {WEIGHT_OPTIONS.map(opt => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setWeight(opt.id)}
+                className={`text-[12px] font-semibold px-3.5 py-1.5 rounded-[3px] border transition-colors ${
+                  weight === opt.id
+                    ? 'bg-black border-black text-white'
+                    : 'bg-white border-black/18 text-black hover:border-black'
+                }`}
+                data-testid={`weight-${product.id}-${opt.id}`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* One-time vs Subscribe & Save 10% */}
-        <div className="grid grid-cols-2 gap-1 bg-[#F4EBDB] p-1 rounded-[3px] mb-3.5 border border-black/10">
-          <button
-            type="button"
-            onClick={() => setIsSubscribe(false)}
-            className={`text-[12px] font-semibold py-1.5 px-2 rounded-[3px] transition-colors ${
-              !isSubscribe
-                ? 'bg-black text-white'
-                : 'text-[#45494B] hover:text-black'
+        {/* Subscribe & save — one clean toggle instead of a two-button box */}
+        <button
+          type="button"
+          onClick={() => setIsSubscribe(s => !s)}
+          aria-pressed={isSubscribe}
+          className={`mb-3.5 flex w-full items-center gap-2 rounded-[3px] border px-3 py-2 transition-colors ${
+            isSubscribe
+              ? 'border-[#00B18F] bg-[#00B18F]/10'
+              : 'border-black/15 bg-white hover:border-black/40'
+          }`}
+          data-testid={`sub-${product.id}`}
+        >
+          <span
+            className={`flex h-[15px] w-[15px] shrink-0 rounded-[3px] border-2 ${
+              isSubscribe ? 'border-[#00B18F] bg-[#00B18F]' : 'border-black/30 bg-white'
             }`}
-            data-testid={`once-${product.id}`}
-          >
-            One-time
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsSubscribe(true)}
-            className={`text-[12px] font-semibold py-1.5 px-2 rounded-[3px] transition-colors inline-flex items-center justify-center gap-1 ${
-              isSubscribe
-                ? 'bg-[#00B18F] text-black'
-                : 'text-[#45494B] hover:text-black'
-            }`}
-            data-testid={`sub-${product.id}`}
-          >
-            <Repeat size={12} strokeWidth={1.75} />
-            Save 10%
-          </button>
-        </div>
+            aria-hidden="true"
+          />
+          <span className="text-[12.5px] font-semibold text-black">Subscribe &amp; save 10%</span>
+          <Repeat size={13} strokeWidth={1.75} className="ml-auto text-[#45494B]" />
+        </button>
 
         {/* Price + Quick Add */}
         <div className="mt-auto">

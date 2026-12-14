@@ -41,20 +41,22 @@ export default function SiteHeader() {
                       { label: 'Best Sellers', href: '/#best-sellers' },
                       { label: 'Single Origins', href: '/#coffee-single' },
                       { label: 'Blends', href: '/#coffee-blend' },
+                      { label: 'Award-winning (Nobility)', href: '/nobility', route: true },
+                      { label: 'Panama Geisha Reserve', href: '/geisha', route: true },
                     ],
                   },
                   {
                     heading: 'More to drink',
                     links: [
                       { label: 'Tea & Matcha', href: '/#tea-matcha' },
-                      { label: 'Capsules', href: '/#capsules-drip' },
+                      { label: 'Capsules', href: '/capsules', route: true },
                       { label: 'Drip Boxes', href: '/#capsules-drip' },
                     ],
                   },
                   {
                     heading: 'Gear & gifts',
                     links: [
-                      { label: 'Espresso Machines', href: '/#machines' },
+                      { label: 'Brew Gear (machines & gear)', href: '/brew-gear', route: true },
                       { label: 'Cypher Merch', href: '/#merch' },
                     ],
                   },
@@ -64,13 +66,23 @@ export default function SiteHeader() {
                       {col.heading}
                     </span>
                     {col.links.map(cat => (
-                      <a
-                        key={cat.label}
-                        href={cat.href}
-                        className="text-[13px] font-semibold text-[#45494B] px-3 py-1.5 rounded-[3px] transition-colors hover:bg-[#F4EBDB] hover:text-black whitespace-nowrap"
-                      >
-                        {cat.label}
-                      </a>
+                      ('route' in cat && cat.route) ? (
+                        <Link
+                          key={cat.label}
+                          href={cat.href}
+                          className="text-[13px] font-semibold text-[#45494B] px-3 py-1.5 rounded-[3px] transition-colors hover:bg-[#F4EBDB] hover:text-black whitespace-nowrap"
+                        >
+                          {cat.label}
+                        </Link>
+                      ) : (
+                        <a
+                          key={cat.label}
+                          href={cat.href}
+                          className="text-[13px] font-semibold text-[#45494B] px-3 py-1.5 rounded-[3px] transition-colors hover:bg-[#F4EBDB] hover:text-black whitespace-nowrap"
+                        >
+                          {cat.label}
+                        </a>
+                      )
                     ))}
                   </div>
                 ))}
@@ -219,9 +231,11 @@ export default function SiteHeader() {
             { label: 'Shop Coffee Beans', href: '/#shop-coffee', isRoute: false },
             { label: 'Single Origins', href: '/#coffee-single', isRoute: false },
             { label: 'Blends', href: '/#coffee-blend', isRoute: false },
+            { label: 'Award-winning (Nobility)', href: '/nobility', isRoute: true },
+            { label: 'Panama Geisha Reserve', href: '/geisha', isRoute: true },
             { label: 'Tea & Matcha', href: '/#tea-matcha', isRoute: false },
-            { label: 'Capsules & Drip', href: '/#capsules-drip', isRoute: false },
-            { label: 'Espresso Machines', href: '/#machines', isRoute: false },
+            { label: 'Capsules', href: '/capsules', isRoute: true },
+            { label: 'Brew Gear (machines & gear)', href: '/brew-gear', isRoute: true },
             { label: 'Cypher Merch', href: '/#merch', isRoute: false },
             { label: 'The Cypher Club', href: '/subscription', isRoute: true },
             { label: 'Coffee Quiz', href: '/quiz', isRoute: true },
