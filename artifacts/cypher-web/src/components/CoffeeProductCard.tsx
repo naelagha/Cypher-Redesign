@@ -338,8 +338,9 @@ export default function CoffeeProductCard({
           </Link>
         </h3>
 
-        {/* Squared flavour-note stamps */}
-        <div className="flex flex-wrap gap-1.5 mb-3.5">
+        {/* Squared flavour-note stamps — reserve a stable height so cards with
+            longer notes (3 rows) keep their controls aligned with the rest. */}
+        <div className="flex flex-wrap content-start gap-1.5 mb-3.5 min-h-[70px] xl:min-h-[46px]">
           {product.notes.map(note => (
             <StampTag key={note} tone="muted" dotColor={flavourColor(note)}>
               {note}
