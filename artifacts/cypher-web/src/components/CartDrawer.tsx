@@ -10,21 +10,42 @@ import { resolveShopifyVariant } from '@/lib/shopifyVariants';
 import { track, withUtm } from '@/lib/analytics';
 
 // Seamless handoff to the existing Cypher Shopify store: compose a Shopify cart
-// permalink from the bag's line items so the whole cart carries over to checkout
-// (no visual break, no re-adding). This is the single checkout integration point.
+// permalink from the bag's line items so resolvable items carry over to checkout.
+// Items not on the live store (e.g. showcase lots) CANNOT carry over — we surface
+// that honestly rather than claiming an automatic handoff that didn't happen.
 const SHOPIFY_BASE = 'https://www.bycypher.com';
-function buildCheckoutUrl(items: CartItem[]): string {
+
+interface CheckoutPlan {
+  url: string;
+  resolvedCount: number;
+  unresolved: string[]; // names of items that aren't purchasable on the live store
+}
+
+function buildCheckout(items: CartItem[]): CheckoutPlan {
   const lines: string[] = [];
+  const unresolved: string[] = [];
   for (const item of items) {
     const variantId = resolveShopifyVariant(item.productId, item.variantLabel);
     if (variantId) lines.push(`${variantId}:${item.quantity}`);
+    else unresolved.push(item.name);
   }
-  // Every resolvable item rides along; if none resolve (e.g. items not yet mapped
-  // to the live store), fall back to the store cart so the user still lands safely.
-  const base = lines.length
-    ? `${SHOPIFY_BASE}/cart/${lines.join(',')}?storefront=true`
-    : `${SHOPIFY_BASE}/cart`;
-  return withUtm(base, 'cart');
+  // Resolved items ride along via the Shopify cart permalink. If nothing resolves,
+  // send the shopper to the live coffee range rather than an empty cart.
+  const url = lines.length
+    ? withUtm(`${SHOPIFY_BASE}/cart/${lines.join(',')}?storefront=true`, 'cart')
+    : withUtm(`${SHOPIFY_BASE}/collections/coffee`, 'cart');
+  return { url, resolvedCount: lines.length, unresolved };
+}
+
+function checkoutMessage(plan: CheckoutPlan): string {
+  if (plan.unresolved.length === 0) {
+    return 'Taking you to the secure Cypher checkout — your bag carries over automatically.';
+  }
+  const names = plan.unresolved.join(', ');
+  if (plan.resolvedCount > 0) {
+    return `Taking you to checkout. Note: ${names} ${plan.unresolved.length > 1 ? "aren't" : "isn't"} available online yet, so ${plan.unresolved.length > 1 ? 'they' : 'it'} won't carry over.`;
+  }
+  return `${names} ${plan.unresolved.length > 1 ? "aren't" : "isn't"} available for online checkout yet — opening the Cypher coffee range.`;
 }
 
 export default function CartDrawer() {
@@ -39,11 +60,11 @@ export default function CartDrawer() {
     amountToFreeShipping,
     freeShippingProgress,
   } = useCart();
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
+  const [checkoutNotice, setCheckoutNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) {
-      setCheckoutNotice(false);
+      setCheckoutNotice(null);
       return;
     }
     const onKeyDown = (e: KeyboardEvent) => {
@@ -228,13 +249,18 @@ export default function CartDrawer() {
 
             {checkoutNotice && (
               <div className="mb-3 p-3 rounded-[4px] bg-[#F4EBDB] border border-black/15 text-[13px] text-black">
-                Taking you to the secure Cypher checkout — your bag carries over automatically.
+                {checkoutNotice}
               </div>
             )}
 
             <StampButton
               as="button"
-              onClick={() => { track('begin_checkout', { value: subtotal, items: totalItems }); setCheckoutNotice(true); window.setTimeout(() => window.open(buildCheckoutUrl(items), '_blank', 'noopener'), 150); }}
+              onClick={() => {
+                const plan = buildCheckout(items);
+                track('begin_checkout', { value: subtotal, items: totalItems, unresolved: plan.unresolved.length });
+                setCheckoutNotice(checkoutMessage(plan));
+                window.setTimeout(() => window.open(plan.url, '_blank', 'noopener'), 150);
+              }}
               tone="ink"
               size="lg"
               block
