@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { StampButton } from '@/components/StampButton';
 import { StampTag } from '@/components/RoasterStamp';
 import { SparkleMark } from '@/components/PrintAccents';
+import { CipherWatermark } from '@/components/BrandArtwork';
 
 const slides = [
   {
@@ -186,14 +187,23 @@ export default function HeroSlider() {
             style={{ backgroundColor: slide.bandColor }}
           />
 
-          {/* Engraved screen-print sunburst — radiating-sun motif from Cypher's bag labels */}
-          <svg aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full text-black/[0.14]">
+          {/* شيفرة cipher watermark — the brand's own name as engraved texture */}
+          <CipherWatermark color="#FBF5EA" opacity={0.07} size={150} />
+
+          {/* Engraved mihrab arch + radiating sunburst — the arch & sun motif straight
+              off Cypher's bag labels, so the hero frames the bag the way the pack does. */}
+          <svg aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full text-black/[0.16]">
             <g fill="none" stroke="currentColor">
               {Array.from({ length: 25 }).map((_, i) => {
                 const a = Math.PI * (i / 24);
-                return <line key={i} x1="200" y1="260" x2={200 - Math.cos(a) * 400} y2={260 - Math.sin(a) * 400} strokeWidth="0.8" />;
+                return <line key={i} x1="200" y1="200" x2={200 - Math.cos(a) * 420} y2={200 - Math.sin(a) * 420} strokeWidth="0.7" opacity="0.8" />;
               })}
-              <circle cx="200" cy="260" r="150" strokeWidth="1.2" strokeDasharray="1.5 4" />
+              {/* concentric engraved arches */}
+              <path d="M78 480 L78 196 A122 122 0 0 1 322 196 L322 480" strokeWidth="1.4" />
+              <path d="M94 480 L94 200 A106 106 0 0 1 306 200 L306 480" strokeWidth="0.9" />
+              <path d="M110 480 L110 204 A90 90 0 0 1 290 204 L290 480" strokeWidth="0.6" strokeDasharray="1.5 4" />
+              {/* keystone tick */}
+              <line x1="200" y1="74" x2="200" y2="104" strokeWidth="1.2" />
             </g>
           </svg>
 
