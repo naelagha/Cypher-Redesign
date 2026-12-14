@@ -300,81 +300,74 @@ export default function CoffeeProductCard({
       data-testid={`card-product-${product.id}`}
       className="bg-[#FBF5EA] border border-black/12 rounded-[4px] overflow-hidden relative flex flex-col transition-all duration-200 hover:border-black/35 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(0,0,0,0.10)]"
     >
-      {product.badge && (
-        <div className="absolute top-3 left-3 z-20">
-          <StampTag tone={badgeTone}>{product.badge}</StampTag>
-        </div>
-      )}
-
-      {/* Palate crest — pressed onto the arc, opposite the badge */}
-      <div className="absolute top-2.5 right-2.5 z-20 drop-shadow-[2px_2px_0_rgba(0,0,0,0.22)]">
-        <PalateSeal palate={palate} size={variant === 'compact' ? 52 : 58} />
-      </div>
-
-      <div
-        className={`${
-          variant === 'compact' ? 'h-[165px]' : 'h-[195px]'
-        } ${imageBg} relative overflow-hidden p-4 flex items-center justify-center border-b border-black/10`}
-      >
+      {/* ===== MARKETING IMAGE — the arc + bag identify the product, with the
+           origin, roast, taste and palate printed on top of it ===== */}
+      <div className={`relative overflow-hidden ${imageBg} border-b border-black/12`}>
         {blockAccent === 'none'
           ? <ProductStage accent={stageAccentFor(product.id)} />
           : <ProductStage accent="#F6B50B" tone="dark" />}
+
+        {product.badge && (
+          <div className="absolute top-3 left-3 z-20">
+            <StampTag tone={badgeTone}>{product.badge}</StampTag>
+          </div>
+        )}
+        {/* Palate crest — pressed onto the print, opposite the badge */}
+        <div className="absolute top-2.5 right-2.5 z-20 drop-shadow-[2px_2px_0_rgba(0,0,0,0.22)]">
+          <PalateSeal palate={palate} size={variant === 'compact' ? 50 : 58} />
+        </div>
+
+        {/* bag */}
         <Link
           href={productPath}
           aria-label={`View ${product.name} coffee details`}
           data-testid={`link-product-image-${product.id}`}
-          className="relative z-10 w-full h-full"
+          className="relative z-10 block pt-9 pb-2 px-4"
         >
           <img
             src={cdnImg(product.img, 560)}
             srcSet={cdnSrcSet(product.img, [280, 420, 560])}
             sizes="(max-width: 640px) 90vw, 300px"
             width={300}
-            height={195}
+            height={variant === 'compact' ? 150 : 180}
             alt={product.name}
-            className="w-full h-full object-contain transition-transform duration-300 hover:scale-[1.03] drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]"
+            className={`mx-auto w-auto ${variant === 'compact' ? 'h-[150px]' : 'h-[180px]'} object-contain transition-transform duration-300 hover:scale-[1.03] drop-shadow-[0_8px_12px_rgba(0,0,0,0.16)]`}
             loading="lazy"
           />
         </Link>
+
+        {/* info printed over the lower part of the image */}
+        <div className="relative z-10 px-4 pb-4 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
+            <RoasterStamp origin={product.origin} process={product.process} />
+            <RoastChip process={product.process} />
+          </div>
+
+          <h3 className="font-display text-[21px] text-black uppercase leading-[1.05] mb-2">
+            <Link
+              href={productPath}
+              data-testid={`link-product-name-${product.id}`}
+              className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4]"
+            >
+              {product.name}
+            </Link>
+          </h3>
+
+          {/* taste — stable height so each card's configurator lines up in the grid */}
+          <div className="flex flex-wrap content-start gap-1.5 min-h-[56px]">
+            {product.notes.map(note => (
+              <StampTag key={note} tone="muted" dotColor={flavourColor(note)}>
+                {note}
+              </StampTag>
+            ))}
+          </div>
+        </div>
       </div>
 
+      {/* ===== CONFIGURATOR — bag size, grind, subscribe & buy ===== */}
       <div className="p-4 sm:p-5 flex flex-col flex-1">
-        {/* Signature Cypher Roaster Stamp + Rating */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-          <RoasterStamp origin={product.origin} process={product.process} />
-          <RoastChip process={product.process} />
-        </div>
-
-        {/* Palate classification — named alongside the roast + origin */}
-        <div className="mb-2.5 flex items-center gap-2">
-          <PalateLabel palate={palate} />
-          <span className="font-stamp text-[9.5px] uppercase tracking-[0.05em] text-[#8a8b86]">
-            · {palate.tagline}
-          </span>
-        </div>
-
-        <h3 className="font-display text-[20px] text-black uppercase mb-2 leading-snug">
-          <Link
-            href={productPath}
-            data-testid={`link-product-name-${product.id}`}
-            className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4]"
-          >
-            {product.name}
-          </Link>
-        </h3>
-
-        {/* Squared flavour-note stamps — reserve a stable height so cards with
-            longer notes (3 rows) keep their controls aligned with the rest. */}
-        <div className="flex flex-wrap content-start gap-1.5 mb-3.5 min-h-[70px] xl:min-h-[46px]">
-          {product.notes.map(note => (
-            <StampTag key={note} tone="muted" dotColor={flavourColor(note)}>
-              {note}
-            </StampTag>
-          ))}
-        </div>
-
         {/* Bag size */}
-        <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-black/10 mb-3">
+        <div className="flex items-center justify-between gap-3 mb-3">
           <span className="font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#868785]">
             Bag size
           </span>
