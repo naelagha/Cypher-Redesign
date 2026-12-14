@@ -7,6 +7,7 @@ import { ScallopEdge } from '@/components/PrintAccents';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 import { CipherWatermark, SunRayBurst } from '@/components/BrandArtwork';
 import { EngravedDivider } from '@/components/EngravedDivider';
+import DecodeText from '@/components/DecodeText';
 import { useCart } from '@/context/CartContext';
 import { formatDhs } from '@/lib/catalog';
 import { GEAR_MACHINES, GEAR_ITEMS, GEAR_TIERS, GearMachine, GearItem } from '@/lib/brewgear';
@@ -100,8 +101,9 @@ export default function GearPage() {
               <div>
                 <ArabicKicker ar="معدّات التحضير" en="Brew Gear" dark />
                 <h1 className="mt-1 font-display text-[40px] uppercase leading-[0.95] sm:text-[58px] md:text-[68px]">
-                  Machines &amp;
-                  <br className="hidden sm:block" /> equipment.
+                  <DecodeText as="span" text="Machines &" />
+                  <br className="hidden sm:block" />{' '}
+                  <DecodeText as="span" text="equipment." />
                 </h1>
               </div>
               <p className="max-w-[440px] text-[15px] leading-[1.7] text-white/70 md:text-right">

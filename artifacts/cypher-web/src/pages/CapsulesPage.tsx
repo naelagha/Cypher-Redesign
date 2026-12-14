@@ -6,6 +6,7 @@ import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
 import { ScallopEdge } from '@/components/PrintAccents';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 import { CipherWatermark, SunRayBurst } from '@/components/BrandArtwork';
+import DecodeText from '@/components/DecodeText';
 import { useCart } from '@/context/CartContext';
 import { flavourColor } from '@/lib/originFlavour';
 import { formatDhs } from '@/lib/catalog';
@@ -81,8 +82,9 @@ export default function CapsulesPage() {
               <div>
                 <ArabicKicker ar="كبسولات" en="Espresso Capsules" onColorBlock />
                 <h1 className="mt-1 font-display text-[40px] uppercase leading-[0.95] sm:text-[58px] md:text-[68px]">
-                  Specialty,
-                  <br className="hidden sm:block" /> capped.
+                  <DecodeText as="span" text="Specialty," />
+                  <br className="hidden sm:block" />{' '}
+                  <DecodeText as="span" text="capped." />
                 </h1>
               </div>
               <p className="max-w-[440px] text-[15px] leading-[1.7] text-white/75 md:text-right">

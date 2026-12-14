@@ -6,6 +6,7 @@ import { ArabicKicker, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { SparkleMark, ScallopEdge } from '@/components/PrintAccents';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 import { CipherWatermark, SunRayBurst } from '@/components/BrandArtwork';
+import DecodeText from '@/components/DecodeText';
 import { useCart } from '@/context/CartContext';
 import { flagFor, flavourColor } from '@/lib/originFlavour';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
@@ -111,8 +112,11 @@ export default function NobilityPage() {
               <div>
                 <ArabicKicker ar="مجموعة النخبة" en="The Nobility Collection" dark />
                 <h1 className="mt-1 flex items-start gap-3 font-display text-[40px] uppercase leading-[0.95] sm:text-[58px] md:text-[68px]">
-                  Award-winning
-                  <br className="hidden sm:block" /> coffees.
+                  <span>
+                    <DecodeText as="span" text="Award-winning" />
+                    <br className="hidden sm:block" />{' '}
+                    <DecodeText as="span" text="coffees." />
+                  </span>
                   <SparkleMark size={24} className="mt-2 hidden text-[#F6B50B] sm:inline-block" />
                 </h1>
               </div>
