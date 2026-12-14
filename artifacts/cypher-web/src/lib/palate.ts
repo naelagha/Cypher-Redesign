@@ -8,6 +8,8 @@ export interface Palate {
   tagline: string;
   /** Ink-on-paper accent for the seal + label. */
   color: string;
+  /** Vivid brand spot used to tint the product-stage arch (matches the seal's tier). */
+  stageColor: string;
 }
 
 export const PALATES: Record<PalateKey, Palate> = {
@@ -16,18 +18,21 @@ export const PALATES: Record<PalateKey, Palate> = {
     name: 'Headstart',
     tagline: 'New to specialty',
     color: '#C53327',
+    stageColor: '#E23A2E',
   },
   coffisticated: {
     key: 'coffisticated',
     name: 'Coffisticated',
     tagline: 'You taste the difference',
     color: '#B07A08',
+    stageColor: '#F6B50B',
   },
   nobility: {
     key: 'nobility',
     name: 'Nobility',
     tagline: 'The seasoned palate',
     color: '#0E7A5F',
+    stageColor: '#00B18F',
   },
 };
 

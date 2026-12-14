@@ -304,7 +304,7 @@ export default function CoffeeProductCard({
            origin, roast, taste and palate printed on top of it ===== */}
       <div className={`relative overflow-hidden ${imageBg} border-b border-black/12`}>
         {blockAccent === 'none'
-          ? <ProductStage accent={stageAccentFor(product.id)} />
+          ? <ProductStage accent={palate.stageColor} />
           : <ProductStage accent="#F6B50B" tone="dark" />}
 
         {product.badge && (
