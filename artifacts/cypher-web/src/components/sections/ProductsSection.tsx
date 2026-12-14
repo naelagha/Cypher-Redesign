@@ -54,7 +54,7 @@ export default function ProductsSection() {
             </h2>
           </div>
           <p className="text-[14px] text-[#45494B] max-w-[420px]">
-            Pick your bag size and Subscribe &amp; Save 10% on any roast — choose your grind on the product page.
+            Pick your bag size and grind, and Subscribe &amp; Save 10% directly on any roast.
           </p>
         </div>
 

@@ -348,9 +348,8 @@ export default function CoffeeProductCard({
           ))}
         </div>
 
-        {/* Bag size — the one choice worth making on the grid. Grind moves to the
-            product page, where there's room for it, keeping the card calm. */}
-        <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-black/10 mb-2.5">
+        {/* Bag size */}
+        <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-black/10 mb-3">
           <span className="font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#868785]">
             Bag size
           </span>
@@ -368,6 +367,32 @@ export default function CoffeeProductCard({
                 data-testid={`weight-${product.id}-${opt.id}`}
               >
                 {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Grind — an even 3-col grid so the five options read as one tidy block
+            instead of wrapping into ragged rows. */}
+        <div className="mb-3">
+          <span className="mb-1.5 block font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#868785]">
+            Grind
+          </span>
+          <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Grind">
+            {GRIND_OPTIONS.map(g => (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={grind === g}
+                onClick={() => setGrind(g)}
+                className={`rounded-[3px] border py-1.5 text-[11.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                  grind === g
+                    ? 'bg-black border-black text-white'
+                    : 'bg-white border-black/18 text-black hover:border-black'
+                }`}
+                data-testid={`grind-${product.id}-${grindTestId(g)}`}
+              >
+                {GRIND_SHORT[g]}
               </button>
             ))}
           </div>
