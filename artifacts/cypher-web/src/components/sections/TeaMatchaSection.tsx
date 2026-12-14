@@ -129,7 +129,13 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
           </div>
           <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
             <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
-            <span>Single-estate loose leaf · Air-sealed</span>
+            <span>
+              {product.id.startsWith('drink-')
+                ? 'Freshly made · Chilled & ready'
+                : product.subCategory.includes('Matcha') || product.subCategory.includes('Grade')
+                  ? 'Stone-milled · Air-sealed'
+                  : 'Single-estate loose leaf · Air-sealed'}
+            </span>
           </div>
         </div>
       </div>

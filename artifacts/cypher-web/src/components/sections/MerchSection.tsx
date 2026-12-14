@@ -9,6 +9,7 @@ import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 function MerchCard({ product }: { product: SimpleProduct }) {
   const { addItem } = useCart();
   const [size, setSize] = useState(product.options?.[1] ?? 'M');
+  const isPhoto = /\.jpe?g(\?|$)/i.test(product.img);
 
   const handleQuickAdd = () => {
     addItem({
@@ -27,8 +28,8 @@ function MerchCard({ product }: { product: SimpleProduct }) {
       data-testid={`card-merch-${product.id}`}
       className="bg-[#181A1B] border border-white/12 rounded-[4px] overflow-hidden flex flex-col hover:border-white/30 transition-colors"
     >
-      <div className="relative h-[220px] bg-[#26292B] overflow-hidden p-4 flex items-center justify-center border-b border-white/10">
-        <ProductStage accent={stageAccentFor(product.id)} tone="dark" />
+      <div className="relative h-[220px] bg-[#26292B] overflow-hidden flex items-center justify-center border-b border-white/10">
+        {!isPhoto && <ProductStage accent={stageAccentFor(product.id)} tone="dark" />}
         {product.badge && (
           <div className="absolute top-3 left-3 z-20">
             <StampTag tone={product.badgeTone === 'best' ? 'gold' : 'purple'}>
@@ -41,7 +42,11 @@ function MerchCard({ product }: { product: SimpleProduct }) {
           srcSet={cdnSrcSet(product.img, [240, 360, 480])}
           sizes="(max-width: 640px) 90vw, 280px"
           alt={product.name}
-          className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]"
+          className={
+            isPhoto
+              ? 'w-full h-full object-cover relative z-10'
+              : 'w-full h-full object-contain relative z-10 p-4 drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]'
+          }
           loading="lazy"
         />
       </div>

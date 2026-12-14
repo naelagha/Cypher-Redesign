@@ -17,6 +17,8 @@ const ProductPage = lazy(() => import("@/pages/ProductPage"));
 const MachinePage = lazy(() => import("@/pages/MachinePage"));
 const NobilityPage = lazy(() => import("@/pages/NobilityPage"));
 const GeishaPage = lazy(() => import("@/pages/GeishaPage"));
+const GearPage = lazy(() => import("@/pages/GearPage"));
+const CapsulesPage = lazy(() => import("@/pages/CapsulesPage"));
 
 const queryClient = new QueryClient();
 
@@ -77,6 +79,8 @@ function Router() {
         <Route path="/machine/:slug" component={MachinePage} />
         <Route path="/nobility" component={NobilityPage} />
         <Route path="/geisha" component={GeishaPage} />
+        <Route path="/brew-gear" component={GearPage} />
+        <Route path="/capsules" component={CapsulesPage} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
