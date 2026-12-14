@@ -10,7 +10,7 @@ import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
 import { BotanicalCoffeeBranch, ScallopEdge, SparkleMark } from '@/components/PrintAccents';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
 
-const SUBSCRIBE_URL = 'https://www.bycypher.com/collections/machines-coffee-subscription';
+import { SUB_PRICES, buildSubscriptionCheckoutUrl } from '@/lib/subscriptions';
 
 const MACHINES = [
   {
@@ -19,7 +19,7 @@ const MACHINES = [
     descriptor: 'An approachable espresso machine for the everyday cup.',
     retail: 'Dhs. 2,899.00',
     image: 'https://www.bycypher.com/cdn/shop/files/JL05BWITHCYPHERLOGOANDCANNISTER.png?v=1775478687&width=720',
-    prices: { 500: 366, 1000: 506, 2000: 786 },
+    prices: SUB_PRICES.JL05,
   },
   {
     id: 'JL10',
@@ -27,14 +27,14 @@ const MACHINES = [
     descriptor: 'A pro-grade machine for more control and precision.',
     retail: 'Dhs. 4,999.00',
     image: 'https://www.bycypher.com/cdn/shop/files/JL10WITHCYPHERLOGOANDCANNISTERV2.png?v=1775214385&width=720',
-    prices: { 500: 541, 1000: 681, 2000: 961 },
+    prices: SUB_PRICES.JL10,
   },
 ] as const;
 
 const QUANTITIES = [
-  { grams: 500, label: '500g', cups: 'SOLO DRINKER', use: 'A good daily cup' },
   { grams: 1000, label: '1kg', cups: 'EVERYDAY', use: 'For your daily ritual' },
   { grams: 2000, label: '2kg', cups: 'HOUSEHOLD', use: 'For cups shared at home', popular: true },
+  { grams: 3000, label: '3kg', cups: 'HEAVY POUR', use: 'For a busy, coffee-loving home' },
 ] as const;
 
 const FAQ = [
@@ -118,7 +118,7 @@ function FaqItem({ question, answer, index }: { question: string; answer: string
 
 export default function SubscriptionPage() {
   const [machineId, setMachineId] = useState<'JL05' | 'JL10'>('JL05');
-  const [coffeeGrams, setCoffeeGrams] = useState<(typeof QUANTITIES)[number]['grams']>(500);
+  const [coffeeGrams, setCoffeeGrams] = useState<(typeof QUANTITIES)[number]['grams']>(1000);
   const selectedMachine = MACHINES.find(machine => machine.id === machineId)!;
   const selectedPrice = selectedMachine.prices[coffeeGrams];
   const selectedQuantity = QUANTITIES.find(tier => tier.grams === coffeeGrams)!;
@@ -411,7 +411,7 @@ export default function SubscriptionPage() {
                   ))}
                 </ul>
                 <StampButton
-                  href={SUBSCRIBE_URL}
+                  href={buildSubscriptionCheckoutUrl(machineId, coffeeGrams)}
                   external
                   data-testid="link-subscribe-selected-plan"
                   tone="ink"
