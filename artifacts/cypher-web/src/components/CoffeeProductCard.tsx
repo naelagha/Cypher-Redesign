@@ -13,6 +13,8 @@ import { useCart } from '@/context/CartContext';
 import { RoasterStamp, StampTag } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 import { flavourColor, roastLevel } from '@/lib/originFlavour';
+import { palateOf } from '@/lib/palate';
+import { PalateSeal, PalateLabel } from '@/components/PalateSeal';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 /** Honest roast-level chip — replaces the old invented star rating. */
@@ -97,6 +99,7 @@ export default function CoffeeProductCard({
   };
 
   const badgeTone = mapBadgeTone(product.badgeTone);
+  const palate = palateOf(product);
   const productPath = `/coffee/${product.id.replace(/^coffee-/, '')}`;
 
   if (variant === 'hero') {
@@ -117,6 +120,9 @@ export default function CoffeeProductCard({
               <StampTag tone={badgeTone}>{product.badge}</StampTag>
             </div>
           )}
+          <div className="absolute top-3.5 right-3.5 z-10 drop-shadow-[2px_2px_0_rgba(0,0,0,0.25)]">
+            <PalateSeal palate={palate} size={62} />
+          </div>
           <Link
             href={productPath}
             aria-label={`View ${product.name} coffee details`}
@@ -145,6 +151,12 @@ export default function CoffeeProductCard({
               #1 Roaster&apos;s Pick
             </span>
             <RoastChip process={product.process} />
+          </div>
+          <div className="mb-3 flex items-center gap-2">
+            <PalateLabel palate={palate} />
+            <span className="font-stamp text-[10px] uppercase tracking-[0.05em] text-[#8a8b86]">
+              · {palate.tagline}
+            </span>
           </div>
 
           <h3 className="font-display text-[30px] sm:text-[34px] text-black uppercase leading-[1.04] mb-2">
@@ -289,10 +301,15 @@ export default function CoffeeProductCard({
       className="bg-[#FBF5EA] border border-black/12 rounded-[4px] overflow-hidden relative flex flex-col transition-all duration-200 hover:border-black/35 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(0,0,0,0.10)]"
     >
       {product.badge && (
-        <div className="absolute top-3 left-3 z-10">
+        <div className="absolute top-3 left-3 z-20">
           <StampTag tone={badgeTone}>{product.badge}</StampTag>
         </div>
       )}
+
+      {/* Palate crest — pressed onto the arc, opposite the badge */}
+      <div className="absolute top-2.5 right-2.5 z-20 drop-shadow-[2px_2px_0_rgba(0,0,0,0.22)]">
+        <PalateSeal palate={palate} size={variant === 'compact' ? 52 : 58} />
+      </div>
 
       <div
         className={`${
@@ -323,9 +340,17 @@ export default function CoffeeProductCard({
 
       <div className="p-4 sm:p-5 flex flex-col flex-1">
         {/* Signature Cypher Roaster Stamp + Rating */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
           <RoasterStamp origin={product.origin} process={product.process} />
           <RoastChip process={product.process} />
+        </div>
+
+        {/* Palate classification — named alongside the roast + origin */}
+        <div className="mb-2.5 flex items-center gap-2">
+          <PalateLabel palate={palate} />
+          <span className="font-stamp text-[9.5px] uppercase tracking-[0.05em] text-[#8a8b86]">
+            · {palate.tagline}
+          </span>
         </div>
 
         <h3 className="font-display text-[20px] text-black uppercase mb-2 leading-snug">

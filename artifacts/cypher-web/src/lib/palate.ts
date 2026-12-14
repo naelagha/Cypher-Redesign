@@ -1,0 +1,57 @@
+import { CoffeeProduct } from '@/lib/catalog';
+
+export type PalateKey = 'headstart' | 'coffisticated' | 'nobility';
+
+export interface Palate {
+  key: PalateKey;
+  name: string;
+  tagline: string;
+  /** Ink-on-paper accent for the seal + label. */
+  color: string;
+}
+
+export const PALATES: Record<PalateKey, Palate> = {
+  headstart: {
+    key: 'headstart',
+    name: 'Headstart',
+    tagline: 'New to specialty',
+    color: '#C53327',
+  },
+  coffisticated: {
+    key: 'coffisticated',
+    name: 'Coffisticated',
+    tagline: 'You taste the difference',
+    color: '#B07A08',
+  },
+  nobility: {
+    key: 'nobility',
+    name: 'Nobility',
+    tagline: 'The seasoned palate',
+    color: '#0E7A5F',
+  },
+};
+
+/**
+ * Palate classification by product id for the roasts whose catalogue `tags`
+ * don't yet carry a palate key. Keeps the catalogue untouched while every
+ * coffee still resolves to one of the three Cypher palate seals.
+ */
+const OVERRIDES: Record<string, PalateKey> = {
+  'coffee-chanzo': 'headstart',
+  'coffee-guji': 'coffisticated',
+  'coffee-mesele': 'coffisticated',
+  'coffee-il-fenomeno': 'headstart',
+  'coffee-magnifico': 'headstart',
+  'coffee-kief': 'coffisticated',
+  'coffee-3broz': 'headstart',
+  'coffee-nur-blend': 'headstart',
+};
+
+/** Resolve a coffee's palate from its tags, then id override, else Coffisticated. */
+export function palateOf(product: CoffeeProduct): Palate {
+  const tag = product.tags?.find(
+    t => t === 'headstart' || t === 'coffisticated' || t === 'nobility',
+  ) as PalateKey | undefined;
+  const key = tag ?? OVERRIDES[product.id] ?? 'coffisticated';
+  return PALATES[key];
+}
