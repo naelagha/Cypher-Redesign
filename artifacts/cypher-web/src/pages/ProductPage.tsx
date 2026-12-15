@@ -514,7 +514,7 @@ export default function ProductPage() {
             <div className="mt-5 flex flex-wrap items-center gap-2.5 border-y border-black/15 py-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 {flagFor(coffee.origin) && (
-                  <CountryFlag colors={flagFor(coffee.origin)!} className="h-[13px] w-[19px]" />
+                  <CountryFlag flag={flagFor(coffee.origin)!} className="h-[13px] w-[19px]" />
                 )}
                 <StampTag tone="cobalt">{coffee.origin.replace(/^Single Origin · /, '')}</StampTag>
                 <StampTag tone="green">{coffee.process.split('·')[0].trim()}</StampTag>

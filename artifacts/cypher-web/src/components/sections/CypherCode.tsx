@@ -145,7 +145,7 @@ export default function CypherCode() {
                 Every cup is encrypted
               </span>
               <div className="mt-2 flex items-center gap-2.5">
-                {flag && <CountryFlag colors={flag} className="h-[15px] w-[22px]" />}
+                {flag && <CountryFlag flag={flag} className="h-[15px] w-[22px]" />}
                 <DecodeText
                   key={idx}
                   as="span"

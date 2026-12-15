@@ -1,5 +1,5 @@
 import React from 'react';
-import { flagFor } from '@/lib/originFlavour';
+import { flagFor, type FlagSpec } from '@/lib/originFlavour';
 
 interface RoasterStampProps {
   origin: string;
@@ -8,14 +8,35 @@ interface RoasterStampProps {
 }
 
 /** A tiny flat-colour national flag chip — the origin's real flag stripes. */
-export function CountryFlag({ colors, className = '' }: { colors: string[]; className?: string }) {
+export function CountryFlag({ flag, className = '' }: { flag: FlagSpec; className?: string }) {
+  const base = `relative inline-flex h-[11px] w-[16px] shrink-0 overflow-hidden rounded-[1.5px] border border-black/40 ${className}`;
+
+  if (flag.dir === 'brazil') {
+    const [field, diamond, disc] = flag.stripes;
+    return (
+      <span className={base} style={{ backgroundColor: field }} aria-hidden="true">
+        <span className="absolute left-1/2 top-1/2 h-[8px] w-[8px] -translate-x-1/2 -translate-y-1/2 rotate-45" style={{ backgroundColor: diamond }} />
+        <span className="absolute left-1/2 top-1/2 h-[3px] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ backgroundColor: disc }} />
+      </span>
+    );
+  }
+
+  if (flag.dir === 'diag') {
+    const [a, b, c] = flag.stripes;
+    return (
+      <span
+        className={base}
+        style={{ background: `linear-gradient(135deg, ${a} 0 38%, ${b} 38% 62%, ${c ?? b} 62% 100%)` }}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  // horizontal bands stack vertically (flex-col); vertical bands sit side by side (flex-row)
   return (
-    <span
-      className={`inline-flex h-[11px] w-[16px] shrink-0 overflow-hidden rounded-[1.5px] border border-black/40 ${className}`}
-      aria-hidden="true"
-    >
-      {colors.map((c, i) => (
-        <span key={i} className="h-full flex-1" style={{ backgroundColor: c }} />
+    <span className={`${base} ${flag.dir === 'v' ? 'flex-row' : 'flex-col'}`} aria-hidden="true">
+      {flag.stripes.map((c, i) => (
+        <span key={i} className="flex-1 self-stretch" style={{ backgroundColor: c }} />
       ))}
     </span>
   );
@@ -39,7 +60,7 @@ export function RoasterStamp({ origin, process, dark = false }: RoasterStampProp
       <span
         className={`inline-flex items-center gap-1.5 font-stamp text-[10px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[4px] border leading-tight ${base}`}
       >
-        {flag && <CountryFlag colors={flag} />}
+        {flag && <CountryFlag flag={flag} />}
         {cleanOrigin}
       </span>
       <span

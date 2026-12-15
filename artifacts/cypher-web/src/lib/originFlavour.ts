@@ -6,32 +6,42 @@
  */
 
 /** Country → its flag's key stripe colours (2–4 bands). */
-export const COUNTRY_FLAGS: Record<string, string[]> = {
-  Uganda: ['#000000', '#FCDC04', '#D90000'],
-  Ethiopia: ['#078930', '#FCDD09', '#DA121A'],
-  Kenya: ['#000000', '#BB0000', '#006600'],
-  Colombia: ['#FCD116', '#003893', '#CE1126'],
-  Panama: ['#D21034', '#FFFFFF', '#005293'],
-  Brazil: ['#009C3B', '#FFDF00', '#002776'],
-  Burundi: ['#CE1126', '#FFFFFF', '#1EB53A'],
-  Tanzania: ['#1EB53A', '#FCD116', '#000000'],
-  'Costa Rica': ['#002B7F', '#FFFFFF', '#CE1126'],
-  Indonesia: ['#CE1126', '#FFFFFF'],
-  Rwanda: ['#00A1DE', '#FAD201', '#20603D'],
-  Guatemala: ['#4997D0', '#FFFFFF', '#4997D0'],
-  Peru: ['#D91023', '#FFFFFF', '#D91023'],
-  Yemen: ['#CE1126', '#FFFFFF', '#000000'],
-  Honduras: ['#0073CF', '#FFFFFF', '#0073CF'],
-  'El Salvador': ['#0F47AF', '#FFFFFF', '#0F47AF'],
-  Nicaragua: ['#0067C6', '#FFFFFF', '#0067C6'],
-  India: ['#FF9933', '#FFFFFF', '#138808'],
-  Mexico: ['#006847', '#FFFFFF', '#CE1126'],
-  Bolivia: ['#DA291C', '#F4E400', '#007934'],
-  Thailand: ['#A51931', '#FFFFFF', '#2D2A4A'],
+/**
+ * A tiny flag chip. `dir` fixes the orientation that was previously wrong for
+ * every flag (all were rendered as vertical stripes, so Uganda read as Belgium):
+ *   h = horizontal bands · v = vertical bands · diag = diagonal · brazil = field + diamond.
+ * Multi-band or emblem flags are approximated to their dominant colours — enough
+ * to read correctly at 16×11px.
+ */
+export type FlagDir = 'h' | 'v' | 'diag' | 'brazil';
+export interface FlagSpec { stripes: string[]; dir: FlagDir }
+
+export const COUNTRY_FLAGS: Record<string, FlagSpec> = {
+  Uganda: { stripes: ['#000000', '#FCDC04', '#D90000'], dir: 'h' },
+  Ethiopia: { stripes: ['#078930', '#FCDD09', '#DA121A'], dir: 'h' },
+  Kenya: { stripes: ['#000000', '#BB0000', '#006600'], dir: 'h' },
+  Colombia: { stripes: ['#FCD116', '#003893', '#CE1126'], dir: 'h' },
+  Panama: { stripes: ['#D21034', '#FFFFFF', '#005293'], dir: 'v' },
+  Brazil: { stripes: ['#009C3B', '#FFDF00', '#002776'], dir: 'brazil' },
+  Burundi: { stripes: ['#CE1126', '#FFFFFF', '#1EB53A'], dir: 'diag' },
+  Tanzania: { stripes: ['#1EB53A', '#000000', '#00A3DD'], dir: 'diag' },
+  'Costa Rica': { stripes: ['#002B7F', '#FFFFFF', '#CE1126'], dir: 'h' },
+  Indonesia: { stripes: ['#CE1126', '#FFFFFF'], dir: 'h' },
+  Rwanda: { stripes: ['#00A1DE', '#FAD201', '#20603D'], dir: 'h' },
+  Guatemala: { stripes: ['#4997D0', '#FFFFFF', '#4997D0'], dir: 'v' },
+  Peru: { stripes: ['#D91023', '#FFFFFF', '#D91023'], dir: 'v' },
+  Yemen: { stripes: ['#CE1126', '#FFFFFF', '#000000'], dir: 'h' },
+  Honduras: { stripes: ['#0073CF', '#FFFFFF', '#0073CF'], dir: 'h' },
+  'El Salvador': { stripes: ['#0F47AF', '#FFFFFF', '#0F47AF'], dir: 'h' },
+  Nicaragua: { stripes: ['#0067C6', '#FFFFFF', '#0067C6'], dir: 'h' },
+  India: { stripes: ['#FF9933', '#FFFFFF', '#138808'], dir: 'h' },
+  Mexico: { stripes: ['#006847', '#FFFFFF', '#CE1126'], dir: 'v' },
+  Bolivia: { stripes: ['#DA291C', '#F4E400', '#007934'], dir: 'h' },
+  Thailand: { stripes: ['#A51931', '#FFFFFF', '#2D2A4A'], dir: 'h' },
 };
 
 /** Pull the origin country out of a label like "Single Origin · Ethiopia". */
-export function flagFor(origin: string | undefined): string[] | null {
+export function flagFor(origin: string | undefined): FlagSpec | null {
   if (!origin) return null;
   const cleaned = origin.replace(/^Single Origin\s*·\s*/i, '').split('·')[0].trim();
   if (/blend/i.test(cleaned) || !cleaned) return null;

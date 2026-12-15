@@ -357,7 +357,7 @@ export default function CoffeeProductCard({
           </h3>
 
           <div className="mb-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-stamp text-[10.5px] font-medium uppercase tracking-[0.05em] text-[#45494B]">
-            {specFlag && <CountryFlag colors={specFlag} className="mr-0.5" />}
+            {specFlag && <CountryFlag flag={specFlag} className="mr-0.5" />}
             <span className="font-semibold text-black">{specOrigin}</span>
             <span className="text-black/30">·</span>
             <span>{specProcess}</span>
@@ -410,10 +410,10 @@ export default function CoffeeProductCard({
                 type="button"
                 onClick={() => setWeight(opt.id)}
                 aria-pressed={weight === opt.id}
-                className={`rounded-[3px] border-2 px-3.5 py-1 font-stamp text-[11.5px] font-bold uppercase tracking-[0.03em] transition-all ${
+                className={`rounded-[3px] border-2 border-black px-3.5 py-1 font-stamp text-[11.5px] font-bold uppercase tracking-[0.03em] transition-all duration-100 ${
                   weight === opt.id
-                    ? 'border-black bg-black text-[#F4EBDB]'
-                    : 'border-black/20 bg-white text-black hover:border-black'
+                    ? 'bg-black text-[#F4EBDB] translate-x-[1.5px] translate-y-[1.5px] shadow-none'
+                    : 'bg-white text-black shadow-[2px_2px_0_rgba(0,0,0,0.85)] hover:-translate-y-[1px] hover:shadow-[3px_3px_0_rgba(0,0,0,0.85)]'
                 }`}
                 data-testid={`weight-${product.id}-${opt.id}`}
               >
@@ -435,10 +435,10 @@ export default function CoffeeProductCard({
                 type="button"
                 aria-pressed={grind === g}
                 onClick={() => setGrind(g)}
-                className={`rounded-[3px] border-2 px-2.5 py-1 font-stamp text-[11px] font-bold uppercase tracking-[0.03em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                className={`rounded-[3px] border-2 border-black px-2.5 py-1 font-stamp text-[11px] font-bold uppercase tracking-[0.03em] transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
                   grind === g
-                    ? 'border-black bg-black text-[#F4EBDB]'
-                    : 'border-black/20 bg-white text-black hover:border-black'
+                    ? 'bg-black text-[#F4EBDB] translate-x-[1.5px] translate-y-[1.5px] shadow-none'
+                    : 'bg-white text-black shadow-[2px_2px_0_rgba(0,0,0,0.85)] hover:-translate-y-[1px] hover:shadow-[3px_3px_0_rgba(0,0,0,0.85)]'
                 }`}
                 data-testid={`grind-${product.id}-${grindTestId(g)}`}
               >

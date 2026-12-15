@@ -53,7 +53,7 @@ function GeishaCard({ lot }: { lot: GeishaLot }) {
 
       <div className="flex flex-1 flex-col p-4">
         <div className="mb-1 inline-flex items-center gap-1.5 font-stamp text-[10px] uppercase tracking-[0.07em] text-[#45494B]">
-          {flag && <CountryFlag colors={flag} />}
+          {flag && <CountryFlag flag={flag} />}
           <span className="truncate">{lot.origin}</span>
         </div>
 
