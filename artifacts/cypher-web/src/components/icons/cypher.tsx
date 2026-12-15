@@ -14,6 +14,7 @@
  *     Used large (40px+) in the brew-method showcase.
  */
 import type { SVGProps } from 'react';
+import { useId } from 'react';
 
 /* ------------------------------------------------------------------ */
 /*  GLYPHS                                                            */
@@ -121,96 +122,111 @@ function BrewSvg({ size = 48, className, children }: BrewProps & { children: Rea
   );
 }
 
-export const CyPortafilter = (p: BrewProps) => (
-  <BrewSvg {...p}>
-    <g style={shadow}>
-      <rect x="33" y="19" width="23" height="7.5" rx="3.75" fill={TEAL} {...stk} />
-      <path d="M5 16 h29 a3.5 3.5 0 0 1 3.5 3.5 v1.5 a10 10 0 0 1 -10 10 h-16 a10 10 0 0 1 -10 -10 v-1.5 a3.5 3.5 0 0 1 3.5 -3.5 z" fill={CREAM} {...stk} />
-      <path d="M8.5 20 h22 v1 a7.5 7.5 0 0 1 -7.5 7.5 h-7 a7.5 7.5 0 0 1 -7.5 -7.5 z" fill={CHERRY} />
-      <ellipse cx="19.5" cy="20" rx="11" ry="2.4" fill={INK} />
-      <path d="M15 31 l1.5 7" {...out} />
-      <path d="M16 38.5 q4 .5 4 5 q0 3.6 -4 3.6 q-4 0 -4 -3.6 q0 -4.5 4 -5 z" fill={GOLD} {...stk} />
-    </g>
-    <path d="M50 7 q1 4.5 5.5 5.5 q-4.5 1 -5.5 5.5 q-1 -4.5 -5.5 -5.5 q4.5 -1 5.5 -5.5 z" {...spark} />
-  </BrewSvg>
-);
-export const CyPourover = (p: BrewProps) => (
-  <BrewSvg {...p}>
-    <g style={shadow}>
-      <path d="M14 7 h24 l-8 16 a1 1 0 0 0 0 .5 l5 9 a8 8 0 0 1 1 4 v10 a4 4 0 0 1 -4 4 h-14 a4 4 0 0 1 -4 -4 v-10 a8 8 0 0 1 1 -4 l5 -9 a1 1 0 0 0 0 -.5 z" fill={CREAM} {...stk} />
-      <path d="M15 8 h22 l-6.5 13 h-9 z" fill={CREAM2} {...stk} />
-      <path d="M21 8 l1.5 13 M26 8 v13 M31 8 l-1.5 13" {...out} strokeWidth={2.2} />
-      <path d="M20 30 h12 l1.5 4 h-15 z" fill={TEAL} {...stk} />
-      <path d="M18 40 h16 v5 a4 4 0 0 1 -4 4 h-8 a4 4 0 0 1 -4 -4 z" fill={BROWN2} />
-      <rect x="18" y="37" width="16" height="4" fill={BROWN} />
-    </g>
-    <path d="M49 10 q1 4.5 5.5 5.5 q-4.5 1 -5.5 5.5 q-1 -4.5 -5.5 -5.5 q4.5 -1 5.5 -5.5 z" {...spark} />
-  </BrewSvg>
-);
-export const CyFrenchPress = (p: BrewProps) => (
-  <BrewSvg {...p}>
-    <g style={shadow}>
-      <path d="M36 21 h8 a7 7 0 0 1 7 7 v4 a7 7 0 0 1 -7 7 h-8 z" fill={CREAM} {...stk} />
-      <circle cx="41" cy="30" r="4.5" fill={CHERRY} />
-      <rect x="12" y="13" width="24" height="37" rx="5" fill={CREAM} {...stk} />
-      <path d="M14 31 h20 v13 a4 4 0 0 1 -4 4 h-12 a4 4 0 0 1 -4 -4 z" fill={BROWN2} />
-      <rect x="14" y="27" width="20" height="4.5" fill={BROWN} />
+/* Engraved register — fine etched line-work + hatching, brand spot colour kept.
+   DESIGN.md §1: vintage engraving, not bold SaaS stickers. */
+const HAIR = { stroke: INK, strokeWidth: 1.9, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
+const COFFEE_DARK = '#2a1708';
+const TEAL_DARK = '#0c3b32';
+
+export const CyPortafilter = (p: BrewProps) => {
+  const id = useId();
+  return (
+    <BrewSvg {...p}>
+      <defs><clipPath id={`${id}-cup`}><path d="M6 17 h28 a3 3 0 0 1 3 3 v1 a9.5 9.5 0 0 1 -9.5 9.5 h-15 a9.5 9.5 0 0 1 -9.5 -9.5 v-1 a3 3 0 0 1 3 -3 z" /></clipPath></defs>
+      <g stroke={INK} strokeWidth={0.7} opacity={0.2}><line x1="20" y1="22" x2="20" y2="4" /><line x1="20" y1="22" x2="7" y2="8" /><line x1="20" y1="22" x2="33" y2="8" /></g>
+      <rect x="34" y="18.5" width="22" height="5.6" rx="2.6" fill={TEAL} {...HAIR} />
+      <g stroke={TEAL_DARK} strokeWidth={0.8} opacity={0.5}><line x1="39" y1="21.3" x2="53" y2="21.3" /></g>
+      <path d="M6 17 h28 a3 3 0 0 1 3 3 v1 a9.5 9.5 0 0 1 -9.5 9.5 h-15 a9.5 9.5 0 0 1 -9.5 -9.5 v-1 a3 3 0 0 1 3 -3 z" fill={CREAM} {...HAIR} />
+      <g clipPath={`url(#${id}-cup)`} stroke={INK} strokeWidth={0.8} opacity={0.38} fill="none"><path d="M8 24 q12 7 24 0" /><path d="M9.5 27 q10 5.5 20 0" /></g>
+      <ellipse cx="19.5" cy="19.5" rx="12" ry="2.5" fill="none" stroke={INK} strokeWidth={1.9} />
+      <ellipse cx="19.5" cy="19.5" rx="8.5" ry="1.4" fill={CHERRY} />
+      <path d="M15 31 l1 6" stroke={INK} strokeWidth={1.6} strokeLinecap="round" />
+      <path d="M16 37.2 q3.3 .4 3.3 4.1 q0 3 -3.3 3 q-3.3 0 -3.3 -3 q0 -3.7 3.3 -4.1 z" fill={GOLD} stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d="M50 8 q1 4 5 5 q-4 1 -5 5 q-1 -4 -5 -5 q4 -1 5 -5 z" fill={GOLD} stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+    </BrewSvg>
+  );
+};
+export const CyPourover = (p: BrewProps) => {
+  const id = useId();
+  return (
+    <BrewSvg {...p}>
+      <defs><clipPath id={`${id}-car`}><path d="M23 35 q-5 5.5 -5 12 a10 10 0 0 0 10 10 h8 a10 10 0 0 0 10 -10 q0 -6.5 -5 -12 z" /></clipPath></defs>
+      <g stroke={INK} strokeWidth={0.7} opacity={0.22}><line x1="32" y1="30" x2="32" y2="3" /><line x1="32" y1="30" x2="15" y2="9" /><line x1="32" y1="30" x2="49" y2="9" /></g>
+      <path d="M23 35 q-5 5.5 -5 12 a10 10 0 0 0 10 10 h8 a10 10 0 0 0 10 -10 q0 -6.5 -5 -12 z" fill={CREAM} {...HAIR} />
+      <g clipPath={`url(#${id}-car)`}><path d="M18 45 h28 v12 h-28 z" fill={BROWN} /><g stroke={COFFEE_DARK} strokeWidth={0.8} opacity={0.5}><line x1="18" y1="48" x2="46" y2="48" /><line x1="18" y1="51" x2="46" y2="51" /><line x1="18" y1="54" x2="46" y2="54" /></g></g>
+      <path d="M17 19 h30 l-10 15 h-10 z" fill={CREAM} {...HAIR} />
+      <ellipse cx="32" cy="19" rx="15" ry="2.6" fill={CREAM} stroke={INK} strokeWidth={1.9} />
+      <g stroke={INK} strokeWidth={0.9} opacity={0.5} fill="none"><path d="M22 21 l2 12" /><path d="M27 21 l1 12" /><path d="M32 21 v12" /><path d="M37 21 l-1 12" /><path d="M42 21 l-2 12" /></g>
+      <rect x="26" y="33" width="12" height="3.4" rx="1.5" fill={TEAL} stroke={INK} strokeWidth={1.5} />
+      <path d="M32 36.5 v5" stroke={INK} strokeWidth={1.6} strokeLinecap="round" />
+      <path d="M50 9 q1 4 5 5 q-4 1 -5 5 q-1 -4 -5 -5 q4 -1 5 -5 z" fill={GOLD} stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+    </BrewSvg>
+  );
+};
+export const CyFrenchPress = (p: BrewProps) => {
+  const id = useId();
+  return (
+    <BrewSvg {...p}>
+      <defs><clipPath id={`${id}-jar`}><rect x="12" y="13" width="24" height="37" rx="5" /></clipPath></defs>
+      <path d="M36 21 h8 a7 7 0 0 1 7 7 v4 a7 7 0 0 1 -7 7 h-8 z" fill={CREAM} {...HAIR} />
+      <circle cx="41" cy="30" r="4" fill={CHERRY} stroke={INK} strokeWidth={1.4} />
+      <rect x="12" y="13" width="24" height="37" rx="5" fill={CREAM} stroke={INK} strokeWidth={1.9} />
+      <g clipPath={`url(#${id}-jar)`}><path d="M12 31 h24 v19 h-24 z" fill={BROWN} /><g stroke={COFFEE_DARK} strokeWidth={0.8} opacity={0.5}><line x1="13" y1="34" x2="35" y2="34" /><line x1="13" y1="37.5" x2="35" y2="37.5" /><line x1="13" y1="41" x2="35" y2="41" /></g></g>
       <rect x="14.5" y="24" width="19" height="4" rx="1.5" fill={INK} />
-      <path d="M24 24 v-11" {...out} />
-      <rect x="19.5" y="4" width="9" height="10" rx="3" fill={TEAL} {...stk} />
-    </g>
-    <path d="M50 8 q1 4.5 5.5 5.5 q-4.5 1 -5.5 5.5 q-1 -4.5 -5.5 -5.5 q4.5 -1 5.5 -5.5 z" {...spark} />
-  </BrewSvg>
-);
+      <path d="M24 24 v-11" stroke={INK} strokeWidth={1.9} strokeLinecap="round" />
+      <rect x="19.5" y="4" width="9" height="10" rx="3" fill={TEAL} {...HAIR} />
+      <path d="M50 8 q1 4 5 5 q-4 1 -5 5 q-1 -4 -5 -5 q4 -1 5 -5 z" fill={GOLD} stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+    </BrewSvg>
+  );
+};
 export const CyAeropress = (p: BrewProps) => (
   <BrewSvg {...p}>
-    <g style={shadow}>
-      <rect x="16" y="5" width="22" height="6" rx="2" fill={TEAL} {...stk} />
-      <rect x="17" y="10" width="20" height="27" rx="3" fill={CREAM} {...stk} />
-      <circle cx="21.5" cy="16" r="1.4" fill={INK} />
-      <circle cx="21.5" cy="21" r="1.4" fill={INK} />
-      <circle cx="21.5" cy="26" r="1.4" fill={INK} />
-      <circle cx="21.5" cy="31" r="1.4" fill={INK} />
-      <path d="M14 37 h26 l-3.5 7 h-19 z" fill={CREAM2} {...stk} />
-      <path d="M18 44 h18 v5 a4 4 0 0 1 -4 4 h-10 a4 4 0 0 1 -4 -4 z" fill={CREAM} {...stk} />
-      <path d="M18 47 h18 v2 a4 4 0 0 1 -4 4 h-10 a4 4 0 0 1 -4 -4 z" fill={BROWN} />
-    </g>
-    <path d="M48 12 q1 4.5 5.5 5.5 q-4.5 1 -5.5 5.5 q-1 -4.5 -5.5 -5.5 q4.5 -1 5.5 -5.5 z" {...spark} />
+    <rect x="16" y="5" width="22" height="6" rx="2" fill={TEAL} {...HAIR} />
+    <rect x="17" y="10" width="20" height="27" rx="3" fill={CREAM} {...HAIR} />
+    <g stroke={INK} strokeWidth={1.1} opacity={0.6} strokeLinecap="round"><line x1="20" y1="16" x2="26" y2="16" /><line x1="20" y1="21" x2="26" y2="21" /><line x1="20" y1="26" x2="26" y2="26" /><line x1="20" y1="31" x2="26" y2="31" /></g>
+    <g stroke={INK} strokeWidth={0.8} opacity={0.35}><line x1="31" y1="12" x2="31" y2="35" /></g>
+    <path d="M14 37 h26 l-3.5 7 h-19 z" fill={CREAM2} {...HAIR} />
+    <path d="M18 44 h18 v5 a4 4 0 0 1 -4 4 h-10 a4 4 0 0 1 -4 -4 z" fill={CREAM} {...HAIR} />
+    <path d="M18 47.5 h18 v1.5 a4 4 0 0 1 -4 4 h-10 a4 4 0 0 1 -4 -4 z" fill={BROWN} />
+    <path d="M50 8 q1 4 5 5 q-4 1 -5 5 q-1 -4 -5 -5 q4 -1 5 -5 z" fill={GOLD} stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
   </BrewSvg>
 );
-export const CyMoka = (p: BrewProps) => (
-  <BrewSvg {...p}>
-    <g style={shadow}>
-      <path d="M13 29 h22 l-2.5 21 a3 3 0 0 1 -3 2.7 h-8 a3 3 0 0 1 -3 -2.7 z" fill={CREAM} {...stk} />
-      <path d="M14.5 19 h19 l1 10 h-21 z" fill={TEAL} {...stk} />
-      <path d="M16 7 h15 l2.5 10 a1.5 1.5 0 0 1 -1.5 2 h-17 a1.5 1.5 0 0 1 -1.5 -2 z" fill={CREAM} {...stk} />
-      <circle cx="23.5" cy="5" r="3" fill={CHERRY} {...stk} />
-      <path d="M34 22 q9 0 9 8 q0 8 -9 8" {...out} strokeWidth={5} />
-      <path d="M34 22 q9 0 9 8 q0 8 -9 8" fill="none" stroke={TEAL} strokeWidth={2.4} strokeLinecap="round" />
-      <circle cx="23.5" cy="44" r="1.8" fill={INK} />
-    </g>
-    <path d="M48 9 q1 4.5 5.5 5.5 q-4.5 1 -5.5 5.5 q-1 -4.5 -5.5 -5.5 q4.5 -1 5.5 -5.5 z" {...spark} />
-  </BrewSvg>
-);
-export const CyColdBrew = (p: BrewProps) => (
-  <BrewSvg {...p}>
-    <g style={shadow}>
-      <rect x="11" y="7" width="4.5" height="44" rx="2" fill={TEAL} {...stk} />
-      <rect x="30.5" y="7" width="4.5" height="44" rx="2" fill={TEAL} {...stk} />
-      <rect x="7" y="5" width="32" height="5" rx="2.5" fill={CREAM} {...stk} />
-      <rect x="9" y="47" width="28" height="5" rx="2.5" fill={CREAM} {...stk} />
-      <rect x="17.5" y="11" width="11" height="15" rx="3" fill={CREAM} {...stk} />
-      <rect x="19.5" y="14" width="3.6" height="3.6" rx="1" fill={ICE} />
-      <rect x="23.5" y="17.5" width="3.6" height="3.6" rx="1" fill={ICE} />
-      <path d="M23 26 v4.5" {...out} strokeWidth={2.4} />
-      <circle cx="23" cy="32.5" r="1.7" fill={GOLD} />
-      <path d="M16.5 33 h12 v9 a4 4 0 0 1 -4 4 h-4 a4 4 0 0 1 -4 -4 z" fill={CREAM} {...stk} />
-      <path d="M16.5 40 h12 v2 a4 4 0 0 1 -4 4 h-4 a4 4 0 0 1 -4 -4 z" fill={BROWN2} />
-      <rect x="16.5" y="37" width="12" height="3.5" fill={BROWN} />
-    </g>
-    <path d="M47 9 q1 4.5 5.5 5.5 q-4.5 1 -5.5 5.5 q-1 -4.5 -5.5 -5.5 q4.5 -1 5.5 -5.5 z" {...spark} />
-  </BrewSvg>
-);
+export const CyMoka = (p: BrewProps) => {
+  const id = useId();
+  return (
+    <BrewSvg {...p}>
+      <defs><clipPath id={`${id}-base`}><path d="M13 29 h22 l-2.5 21 a3 3 0 0 1 -3 2.7 h-8 a3 3 0 0 1 -3 -2.7 z" /></clipPath></defs>
+      <path d="M13 29 h22 l-2.5 21 a3 3 0 0 1 -3 2.7 h-8 a3 3 0 0 1 -3 -2.7 z" fill={CREAM} {...HAIR} />
+      <g clipPath={`url(#${id}-base)`} stroke={INK} strokeWidth={0.8} opacity={0.38}><line x1="19" y1="29" x2="18" y2="53" /><line x1="24" y1="29" x2="24" y2="53" /><line x1="29" y1="29" x2="30" y2="53" /></g>
+      <path d="M14.5 19 h19 l1 10 h-21 z" fill={TEAL} {...HAIR} />
+      <path d="M16 7 h15 l2.5 10 a1.5 1.5 0 0 1 -1.5 2 h-17 a1.5 1.5 0 0 1 -1.5 -2 z" fill={CREAM} {...HAIR} />
+      <circle cx="23.5" cy="5" r="3" fill={CHERRY} stroke={INK} strokeWidth={1.6} />
+      <path d="M34 22 q9 0 9 8 q0 8 -9 8" fill="none" stroke={INK} strokeWidth={3.6} strokeLinecap="round" />
+      <path d="M34 22 q9 0 9 8 q0 8 -9 8" fill="none" stroke={TEAL} strokeWidth={2} strokeLinecap="round" />
+      <path d="M48 9 q1 4 5 5 q-4 1 -5 5 q-1 -4 -5 -5 q4 -1 5 -5 z" fill={GOLD} stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+    </BrewSvg>
+  );
+};
+export const CyColdBrew = (p: BrewProps) => {
+  const id = useId();
+  return (
+    <BrewSvg {...p}>
+      <defs><clipPath id={`${id}-cup`}><path d="M16.5 33 h12 v9 a4 4 0 0 1 -4 4 h-4 a4 4 0 0 1 -4 -4 z" /></clipPath></defs>
+      <rect x="11" y="7" width="4.5" height="44" rx="2" fill={TEAL} {...HAIR} />
+      <rect x="30.5" y="7" width="4.5" height="44" rx="2" fill={TEAL} {...HAIR} />
+      <rect x="7" y="5" width="32" height="5" rx="2.5" fill={CREAM} {...HAIR} />
+      <rect x="9" y="47" width="28" height="5" rx="2.5" fill={CREAM} {...HAIR} />
+      <rect x="17.5" y="11" width="11" height="15" rx="3" fill={CREAM} {...HAIR} />
+      <rect x="19.5" y="14" width="3.6" height="3.6" rx="1" fill={ICE} stroke={INK} strokeWidth={1} />
+      <rect x="23.5" y="17.5" width="3.6" height="3.6" rx="1" fill={ICE} stroke={INK} strokeWidth={1} />
+      <path d="M23 26 v4" stroke={INK} strokeWidth={1.5} strokeLinecap="round" />
+      <circle cx="23" cy="32" r="1.7" fill={GOLD} stroke={INK} strokeWidth={1} />
+      <path d="M16.5 33 h12 v9 a4 4 0 0 1 -4 4 h-4 a4 4 0 0 1 -4 -4 z" fill={CREAM} {...HAIR} />
+      <g clipPath={`url(#${id}-cup)`}><path d="M16.5 39 h12 v8 h-12 z" fill={BROWN} /><g stroke={COFFEE_DARK} strokeWidth={0.7} opacity={0.5}><line x1="16.5" y1="41.5" x2="28.5" y2="41.5" /><line x1="16.5" y1="44" x2="28.5" y2="44" /></g></g>
+      <path d="M47 9 q1 4 5 5 q-4 1 -5 5 q-1 -4 -5 -5 q4 -1 5 -5 z" fill={GOLD} stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+    </BrewSvg>
+  );
+};
 
 /* ------------------------------------------------------------------ */
 /*  ROAST BEAN  — a single engraved coffee bean used to build the      */

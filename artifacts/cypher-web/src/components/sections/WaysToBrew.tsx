@@ -50,13 +50,9 @@ export default function WaysToBrew() {
             <div
               key={m.key}
               data-testid={`brew-method-${m.key}`}
-              className="group flex flex-col items-center text-center gap-2.5 px-3 py-7 bg-white transition-colors hover:bg-[#F4EBDB]"
+              className="group flex flex-col items-center text-center gap-2 px-3 py-7 bg-white transition-colors hover:bg-[#F4EBDB]"
             >
-              {/* struck Cypher stamp — cream coin, ink rule, dashed print ring */}
-              <div className="relative h-[78px] w-[78px] shrink-0 rounded-full bg-[#FBF5EA] border-2 border-black flex items-center justify-center shadow-[2px_2px_0_rgba(0,0,0,0.18)] transition-transform duration-200 group-hover:-translate-y-[2px] group-hover:shadow-[3px_3px_0_rgba(0,0,0,0.22)]">
-                <span className="absolute inset-[5px] rounded-full border border-dashed border-black/30 pointer-events-none" />
-                <m.Icon size={44} />
-              </div>
+              <m.Icon size={56} className="transition-transform duration-200 group-hover:-translate-y-[2px]" />
               <div className="font-display text-[14px] md:text-[15px] text-black uppercase leading-[1.05] mt-1">
                 {m.name}
               </div>
