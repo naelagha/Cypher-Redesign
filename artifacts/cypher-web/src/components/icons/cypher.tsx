@@ -213,6 +213,45 @@ export const CyColdBrew = (p: BrewProps) => (
 );
 
 /* ------------------------------------------------------------------ */
+/*  ROAST BEAN  — a single engraved coffee bean used to build the      */
+/*  roast-depth register on product cards. `filled` strikes it solid   */
+/*  in the roast colour; empty beans are a hairline outline.           */
+/* ------------------------------------------------------------------ */
+
+type BeanProps = {
+  size?: number | string;
+  className?: string;
+  filled?: boolean;
+  color?: string;        // roast colour when filled
+};
+
+/** One coffee bean — ellipse body + centre crease, tilted like a struck mark. */
+export const CyBean = ({ size = 11, className, filled = false, color = '#7A4A24' }: BeanProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <g transform="rotate(-24 12 12)">
+      <ellipse
+        cx="12"
+        cy="12"
+        rx="6.4"
+        ry="9.2"
+        fill={filled ? color : '#F4EBDB'}
+        stroke={filled ? '#15120E' : color}
+        strokeWidth={filled ? 1.4 : 1.3}
+        strokeOpacity={filled ? 0.9 : 0.55}
+      />
+      <path
+        d="M12 3.4 C 8.6 7, 15.4 9.2, 12 12 C 8.6 14.8, 15.4 17, 12 20.6"
+        fill="none"
+        stroke={filled ? '#15120E' : color}
+        strokeWidth={1.2}
+        strokeOpacity={filled ? 0.85 : 0.5}
+        strokeLinecap="round"
+      />
+    </g>
+  </svg>
+);
+
+/* ------------------------------------------------------------------ */
 /*  MOTIF KIT  — the recolorable ornament pieces from @by_cypher       */
 /*  (sparkle, starburst, twinkle badge, checkerboard, scallop).        */
 /*  Flat, bold, tatreez-rooted geometry. All take a `color` prop so    */

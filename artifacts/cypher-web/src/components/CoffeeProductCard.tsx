@@ -12,27 +12,34 @@ import { useCart } from '@/context/CartContext';
 import { RoasterStamp, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 import { StampButton } from '@/components/StampButton';
-import { CyLoop, CyShield } from '@/components/icons/cypher';
-import { flavourColor, roastLevel, flagFor } from '@/lib/originFlavour';
+import { CyLoop, CyShield, CyBean } from '@/components/icons/cypher';
+import { flavourColor, roastLevel, roastDepth, flagFor } from '@/lib/originFlavour';
 import { palateOf } from '@/lib/palate';
 import { PalateSeal, PalateLabel } from '@/components/PalateSeal';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
 
-/** Honest roast-level chip — replaces the old invented star rating. */
-function RoastChip({ process, dark = false }: { process: string; dark?: boolean }) {
+/**
+ * Honest roast register — five engraved beans struck solid up to the roast
+ * depth, the rest left as hairline outlines, with the named level alongside.
+ * Replaces the old invented star rating and the flat colour dot.
+ */
+function RoastMark({ process, dark = false }: { process: string; dark?: boolean }) {
   const r = roastLevel(process);
   if (!r) return null;
+  const depth = roastDepth(process);
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 font-stamp text-[9.5px] font-semibold uppercase tracking-[0.07em] ${
-        dark ? 'text-[#FBF5EA]/80' : 'text-[#45494B]'
+      className={`inline-flex shrink-0 items-center gap-2 font-stamp text-[9.5px] font-semibold uppercase tracking-[0.07em] ${
+        dark ? 'text-[#FBF5EA]/85' : 'text-[#45494B]'
       }`}
+      aria-label={`${r.label} roast — ${depth} of 5`}
+      title={`${r.label} roast`}
     >
-      <span
-        className="h-[9px] w-[9px] rounded-full border border-black/30"
-        style={{ backgroundColor: r.color }}
-        aria-hidden="true"
-      />
+      <span className="inline-flex items-center gap-[2.5px]" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map(i => (
+          <CyBean key={i} size={11} filled={i <= depth} color={r.color} />
+        ))}
+      </span>
       {r.label} roast
     </span>
   );
@@ -157,7 +164,7 @@ export default function CoffeeProductCard({
             <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-[#334FB4]">
               #1 Roaster&apos;s Pick
             </span>
-            <RoastChip process={product.process} />
+            <RoastMark process={product.process} />
           </div>
           <div className="mb-3 flex items-center gap-2">
             <PalateLabel palate={palate} />
@@ -361,13 +368,14 @@ export default function CoffeeProductCard({
             <span className="font-semibold text-black">{specOrigin}</span>
             <span className="text-black/30">·</span>
             <span>{specProcess}</span>
-            {specRoast && (
-              <>
-                <span className="text-black/30">·</span>
-                <span>{specRoast.label} Roast</span>
-              </>
-            )}
           </div>
+
+          {/* roast depth — engraved bean register */}
+          {specRoast && (
+            <div className="mb-2.5 -mt-1">
+              <RoastMark process={product.process} />
+            </div>
+          )}
 
           {/* taste — flavour-wheel dots (stable height keeps the grid aligned) */}
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 min-h-[18px]">

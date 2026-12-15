@@ -132,6 +132,7 @@ const ROAST_COLORS: Record<string, string> = {
   Light: '#C68A4B',
   'Light-Medium': '#A86A33',
   'Medium-Light': '#A86A33',
+  'Light-Med': '#A86A33',
   Medium: '#7A4A24',
   'Medium-Dark': '#53320F',
   Dark: '#3A2110',
@@ -142,4 +143,21 @@ export function roastLevel(process: string): { label: string; color: string } | 
   const lvl = parts.length > 1 ? parts[parts.length - 1] : '';
   if (!lvl || !ROAST_COLORS[lvl]) return null;
   return { label: lvl, color: ROAST_COLORS[lvl] };
+}
+
+/** Roast depth on a 1–5 scale, for the engraved bean register. */
+const ROAST_DEPTH: Record<string, number> = {
+  Light: 1,
+  'Light-Medium': 2,
+  'Medium-Light': 2,
+  'Light-Med': 2,
+  Medium: 3,
+  'Medium-Dark': 4,
+  Dark: 5,
+};
+
+export function roastDepth(process: string): number {
+  const parts = process.split('·').map(s => s.trim()).filter(Boolean);
+  const lvl = parts.length > 1 ? parts[parts.length - 1] : '';
+  return ROAST_DEPTH[lvl] ?? 0;
 }

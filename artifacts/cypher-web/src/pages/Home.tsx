@@ -2,6 +2,7 @@ import AnnouncementBar from '@/components/sections/AnnouncementBar';
 import SiteHeader from '@/components/sections/SiteHeader';
 import HeroSlider from '@/components/sections/HeroSlider';
 import RoastStrip from '@/components/sections/RoastStrip';
+import WaysToBrew from '@/components/sections/WaysToBrew';
 import JourneyRouter from '@/components/sections/JourneyRouter';
 import BestSellersSection from '@/components/sections/BestSellersSection';
 import ProductsSection from '@/components/sections/ProductsSection';
@@ -50,6 +51,7 @@ export default function Home() {
       <HeroSlider />
       <RoastStrip />
       <BestSellersSection />
+      <WaysToBrew />
       <ProductsSection />
 
       {/* ── Orient the undecided (one merged wayfinding module) ──────── */}
