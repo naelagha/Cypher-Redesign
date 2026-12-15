@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ShieldCheck, Repeat } from 'lucide-react';
 import {
   CoffeeProduct,
   GRIND_OPTIONS,
@@ -12,6 +11,8 @@ import {
 import { useCart } from '@/context/CartContext';
 import { RoasterStamp, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { StampButton } from '@/components/StampButton';
+import { CyLoop, CyShield } from '@/components/icons/cypher';
 import { flavourColor, roastLevel, flagFor } from '@/lib/originFlavour';
 import { palateOf } from '@/lib/palate';
 import { PalateSeal, PalateLabel } from '@/components/PalateSeal';
@@ -83,6 +84,7 @@ export default function CoffeeProductCard({
   const weightObj = WEIGHT_OPTIONS.find(w => w.id === weight) ?? WEIGHT_OPTIONS[0];
   const basePrice = Math.round(product.basePrice250g * weightObj.multiplier);
   const finalPrice = isSubscribe ? Number((basePrice * 0.9).toFixed(2)) : basePrice;
+  const perKg = Math.round(finalPrice / (weight === '1kg' ? 1000 : 250) * 1000);
 
   const handleAdd = () => {
     if (product.inStoreOnly) return; // showcase lot — not sold online
@@ -257,7 +259,7 @@ export default function CoffeeProductCard({
               }`}
               data-testid={`sub-${product.id}`}
             >
-              <Repeat size={13} strokeWidth={1.75} />
+              <CyLoop size={13} />
               Subscribe &amp; save 10%
             </button>
           </div>
@@ -285,7 +287,7 @@ export default function CoffeeProductCard({
               </button>
             </div>
             <div className="flex items-center gap-1.5 text-[12px] text-[#45494B] pt-2.5 border-t border-black/10">
-              <ShieldCheck size={14} strokeWidth={1.75} className="text-black shrink-0" />
+              <CyShield size={14} className="text-black shrink-0" />
               <span>Freshly roasted to order · Direct trade certified</span>
             </div>
           </div>
@@ -308,7 +310,7 @@ export default function CoffeeProductCard({
     >
       {/* ===== MARKETING IMAGE — the arc + bag identify the product, with the
            origin, roast, taste and palate printed on top of it ===== */}
-      <div className={`relative overflow-hidden ${imageBg} border-b border-black/12`}>
+      <div className={`relative overflow-hidden ${imageBg}`}>
         {blockAccent === 'none'
           ? <ProductStage accent={palate.stageColor} />
           : <ProductStage accent="#F6B50B" tone="dark" />}
@@ -386,10 +388,18 @@ export default function CoffeeProductCard({
         </div>
       </div>
 
-      {/* ===== CONFIGURATOR — bag size, grind, subscribe & buy ===== */}
-      <div className="p-4 sm:p-5 flex flex-col flex-1">
+      {/* ===== CONFIGURATOR — torn from the poster above like one printed ticket ===== */}
+      <div className="relative flex flex-1 flex-col px-4 pb-4 pt-[18px] sm:px-5">
+        {/* perforation tear-line + stub notches */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-2 right-2 h-[2px] [background-image:radial-gradient(circle,rgba(0,0,0,0.3)_1.1px,transparent_1.3px)] [background-size:8px_2px]"
+        />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-[6px] -left-[7px] h-3 w-3 rounded-full bg-[#FBF5EA] ring-1 ring-black/12" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-[6px] -right-[7px] h-3 w-3 rounded-full bg-[#FBF5EA] ring-1 ring-black/12" />
+
         {/* Bag size */}
-        <div className="flex items-center justify-between gap-3 mb-3">
+        <div className="mb-2.5 flex items-center justify-between gap-3">
           <span className="font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#5f615f]">
             Bag size
           </span>
@@ -399,10 +409,11 @@ export default function CoffeeProductCard({
                 key={opt.id}
                 type="button"
                 onClick={() => setWeight(opt.id)}
-                className={`text-[12px] font-semibold px-3.5 py-1.5 rounded-[3px] border transition-colors ${
+                aria-pressed={weight === opt.id}
+                className={`rounded-[3px] border-2 px-3.5 py-1 font-stamp text-[11.5px] font-bold uppercase tracking-[0.03em] transition-all ${
                   weight === opt.id
-                    ? 'bg-black border-black text-white'
-                    : 'bg-white border-black/18 text-black hover:border-black'
+                    ? 'border-black bg-black text-[#F4EBDB]'
+                    : 'border-black/20 bg-white text-black hover:border-black'
                 }`}
                 data-testid={`weight-${product.id}-${opt.id}`}
               >
@@ -412,23 +423,22 @@ export default function CoffeeProductCard({
           </div>
         </div>
 
-        {/* Grind — an even 3-col grid so the five options read as one tidy block
-            instead of wrapping into ragged rows. */}
+        {/* Grind — compact chips that wrap evenly, no empty grid cell */}
         <div className="mb-3">
           <span className="mb-1.5 block font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#5f615f]">
             Grind
           </span>
-          <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Grind">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Grind">
             {GRIND_OPTIONS.map(g => (
               <button
                 key={g}
                 type="button"
                 aria-pressed={grind === g}
                 onClick={() => setGrind(g)}
-                className={`rounded-[3px] border py-1.5 text-[11.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                className={`rounded-[3px] border-2 px-2.5 py-1 font-stamp text-[11px] font-bold uppercase tracking-[0.03em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
                   grind === g
-                    ? 'bg-black border-black text-white'
-                    : 'bg-white border-black/18 text-black hover:border-black'
+                    ? 'border-black bg-black text-[#F4EBDB]'
+                    : 'border-black/20 bg-white text-black hover:border-black'
                 }`}
                 data-testid={`grind-${product.id}-${grindTestId(g)}`}
               >
@@ -438,55 +448,69 @@ export default function CoffeeProductCard({
           </div>
         </div>
 
-        {/* Subscribe & save — one clean toggle instead of a two-button box */}
+        {/* Subscribe & save — toggle with a teal SAVE stamp so the offer reads */}
         <button
           type="button"
           onClick={() => setIsSubscribe(s => !s)}
           aria-pressed={isSubscribe}
-          className={`mb-3.5 flex w-full items-center gap-2 rounded-[3px] border px-3 py-2 transition-colors ${
+          className={`mb-4 flex w-full items-center gap-2 rounded-[3px] border-2 px-3 py-2 transition-colors ${
             isSubscribe
-              ? 'border-[#00B18F] bg-[#00B18F]/10'
+              ? 'border-[#00B18F] bg-[#00B18F]/12'
               : 'border-black/15 bg-white hover:border-black/40'
           }`}
           data-testid={`sub-${product.id}`}
         >
           <span
-            className={`flex h-[15px] w-[15px] shrink-0 rounded-[3px] border-2 ${
+            className={`flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-[3px] border-2 ${
               isSubscribe ? 'border-[#00B18F] bg-[#00B18F]' : 'border-black/30 bg-white'
             }`}
             aria-hidden="true"
-          />
-          <span className="text-[12.5px] font-semibold text-black">Subscribe &amp; save 10%</span>
-          <Repeat size={13} strokeWidth={1.75} className="ml-auto text-[#45494B]" />
+          >
+            {isSubscribe && <CyLoop size={10} className="text-black" />}
+          </span>
+          <span className="text-[12.5px] font-semibold text-black">Subscribe</span>
+          <span className="ml-auto rounded-[2px] bg-[#00B18F] px-1.5 py-0.5 font-stamp text-[9.5px] font-bold uppercase tracking-[0.05em] text-black">
+            Save 10%
+          </span>
         </button>
 
-        {/* Price + Quick Add */}
+        {/* Price + letterpress stamp CTA */}
         <div className="mt-auto">
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <div>
-              <div className="text-[18px] font-bold text-black tabular-nums leading-tight">
-                {formatDhs(finalPrice)}
-              </div>
-              {isSubscribe && (
-                <div className="text-[12px] text-[#5f615f] line-through tabular-nums">
-                  {formatDhs(basePrice)}
-                </div>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={handleAdd}
-              disabled={product.inStoreOnly}
-              className={`rounded-[3px] text-[12px] font-semibold px-4 py-2.5 shrink-0 transition-colors ${product.inStoreOnly ? 'bg-[#E7DFCD] text-[#45494B] cursor-not-allowed' : 'bg-black text-white hover:bg-[#202223]'}`}
-              data-testid={`button-add-to-cart-${product.id}`}
-            >
-              {product.inStoreOnly ? 'In-store only' : isSubscribe ? 'Subscribe + Add' : 'Add to cart'}
-            </button>
+          <div className="mb-2.5 flex items-baseline justify-between gap-2">
+            <span className="font-display text-[22px] tabular-nums leading-none text-black">
+              {formatDhs(finalPrice)}
+            </span>
+            {isSubscribe ? (
+              <span className="font-stamp text-[11px] uppercase tracking-[0.04em] text-[#5f615f]">
+                <span className="line-through">{formatDhs(basePrice)}</span> · club price
+              </span>
+            ) : (
+              <span className="font-stamp text-[10.5px] uppercase tracking-[0.04em] text-[#5f615f] tabular-nums">
+                {formatDhs(perKg)}/kg
+              </span>
+            )}
           </div>
 
-          <div className="flex items-center gap-1.5 text-[11.5px] text-[#45494B] pt-2 border-t border-black/10">
-            <ShieldCheck size={13} strokeWidth={1.75} className="text-black shrink-0" />
-            <span>Freshly roasted to order · Direct trade</span>
+          {product.inStoreOnly ? (
+            <StampButton href="/contact" tone="green" size="md" block data-testid={`button-add-to-cart-${product.id}`}>
+              Find at the roastery
+            </StampButton>
+          ) : (
+            <StampButton
+              as="button"
+              onClick={handleAdd}
+              tone="ink"
+              size="md"
+              block
+              data-testid={`button-add-to-cart-${product.id}`}
+            >
+              {isSubscribe ? 'Subscribe + add to bag' : 'Add to bag'}
+            </StampButton>
+          )}
+
+          <div className="mt-3 flex items-center gap-1.5 border-t border-black/10 pt-2.5 text-[11.5px] text-[#45494B]">
+            <CyShield size={13} className="shrink-0 text-black" />
+            <span>{product.inStoreOnly ? 'Available in-store · Al Quoz roastery' : 'Freshly roasted to order · Direct trade'}</span>
           </div>
         </div>
       </div>
