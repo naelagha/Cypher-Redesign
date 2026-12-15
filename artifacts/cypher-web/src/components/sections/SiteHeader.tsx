@@ -5,10 +5,12 @@ import { useCart } from '@/context/CartContext';
 import { COFFEE_PRODUCTS, formatDhs } from '@/lib/catalog';
 import { StampButton } from '@/components/StampButton';
 import { cdnImg } from '@/lib/img';
+import SearchOverlay from '@/components/SearchOverlay';
 
 export default function SiteHeader() {
   const { totalItems, openCart, addItem } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <header className="bg-[#FBF5EA] border-b border-black/12 sticky top-0 z-50 px-4 sm:px-6 md:px-12">
@@ -64,7 +66,7 @@ export default function SiteHeader() {
                   },
                 ].map(col => (
                   <div key={col.heading} className="flex flex-col gap-1 min-w-[148px]">
-                    <span className="font-stamp text-[10.5px] uppercase tracking-[.08em] text-[#868785] px-3 mb-1">
+                    <span className="font-stamp text-[10.5px] uppercase tracking-[.08em] text-[#5f615f] px-3 mb-1">
                       {col.heading}
                     </span>
                     {col.links.map(cat => (
@@ -91,7 +93,7 @@ export default function SiteHeader() {
               </div>
 
               <div className="w-[300px]">
-                <span className="font-stamp text-[10.5px] uppercase tracking-[.08em] text-[#868785] mb-2.5 block">
+                <span className="font-stamp text-[10.5px] uppercase tracking-[.08em] text-[#5f615f] mb-2.5 block">
                   Best sellers
                 </span>
                 <div className="grid grid-cols-2 gap-3">
@@ -186,24 +188,29 @@ export default function SiteHeader() {
           </StampButton>
           <button
             type="button"
+            onClick={() => setSearchOpen(true)}
             aria-label="Search"
-            className="hidden sm:inline-flex p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
+            data-testid="button-search"
+            className="hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             <Search size={18} strokeWidth={1.75} />
           </button>
-          <button
-            type="button"
-            aria-label="Account"
-            className="hidden sm:inline-flex p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
+          <a
+            href="https://www.bycypher.com/account"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Account (opens the Cypher store)"
+            data-testid="link-account"
+            className="hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             <User size={18} strokeWidth={1.75} />
-          </button>
+          </a>
           <button
             type="button"
             onClick={openCart}
             aria-label={`Open cart (${totalItems} items)`}
             data-testid="button-open-cart"
-            className="relative p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
+            className="relative inline-flex h-11 w-11 items-center justify-center rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             <ShoppingBag size={19} strokeWidth={1.75} />
             {totalItems > 0 && (
@@ -219,7 +226,8 @@ export default function SiteHeader() {
             type="button"
             onClick={() => setMobileMenuOpen(o => !o)}
             aria-label="Toggle menu"
-            className="lg:hidden p-2 rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[3px] border-2 border-transparent text-black hover:border-black hover:bg-[#F4EBDB] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-100"
           >
             {mobileMenuOpen ? <X size={19} strokeWidth={1.75} /> : <Menu size={19} strokeWidth={1.75} />}
           </button>
@@ -269,6 +277,7 @@ export default function SiteHeader() {
           </StampButton>
         </div>
       )}
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }

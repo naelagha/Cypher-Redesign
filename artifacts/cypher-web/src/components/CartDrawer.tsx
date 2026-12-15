@@ -177,7 +177,7 @@ export default function CartDrawer() {
                       <button
                         onClick={() => removeItem(item.key)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-[#868785] hover:text-black p-1 transition-colors shrink-0"
+                        className="text-[#5f615f] hover:text-black p-1 transition-colors shrink-0"
                         data-testid={`button-remove-${item.productId}`}
                       >
                         <Trash2 size={15} strokeWidth={1.75} />
@@ -239,7 +239,7 @@ export default function CartDrawer() {
                 {formatDhs(subtotal)}
               </span>
             </div>
-            <p className="text-[12px] text-[#868785] mb-2">
+            <p className="text-[12px] text-[#5f615f] mb-2">
               {unlockedFreeShipping
                 ? 'Shipping: Free'
                 : 'Shipping & taxes calculated at checkout.'}

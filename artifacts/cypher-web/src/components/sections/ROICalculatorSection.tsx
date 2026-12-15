@@ -51,7 +51,7 @@ function Slider({ label, value, min, max, onChange, icon }: SliderProps) {
         </span>
         <span className="font-display text-[26px] text-black leading-none tabular-nums">
           {value}
-          <span className="font-sans text-[11px] font-normal text-[#868785] ml-1">/day</span>
+          <span className="font-sans text-[11px] font-normal text-[#5f615f] ml-1">/day</span>
         </span>
       </div>
       {/* Stamped number steppers — pressed state reads like a rubber stamp */}
@@ -97,7 +97,7 @@ function StatCard({ label, value, sub, accent = 'none' }: StatCardProps) {
       <p className={`font-display font-extrabold leading-none text-[30px] sm:text-[34px] tabular-nums ${valueColor}`}>
         {value}
       </p>
-      {sub && <p className="text-[12px] text-[#868785]">{sub}</p>}
+      {sub && <p className="text-[12px] text-[#5f615f]">{sub}</p>}
     </div>
   );
 }
@@ -242,12 +242,12 @@ export default function ROICalculatorSection({
                     );
                   })}
                 </div>
-                <p className="text-[12px] text-[#868785] mt-2">Machine + fresh specialty coffee included monthly</p>
+                <p className="text-[12px] text-[#5f615f] mt-2">Machine + fresh specialty coffee included monthly</p>
               </div>
             ) : (
               <div className="flex items-center justify-between gap-4 border border-black/12 bg-[#F4EBDB] rounded-[4px] p-4">
                 <div>
-                  <p className="font-stamp text-[11px] uppercase tracking-[.05em] text-[#868785]">Your selected plan</p>
+                  <p className="font-stamp text-[11px] uppercase tracking-[.05em] text-[#5f615f]">Your selected plan</p>
                   <p className="font-display text-[16px] uppercase text-black">{planName ?? resolvedPlanName}</p>
                 </div>
                 <p className="font-display text-[19px] text-[#334FB4] tabular-nums">
@@ -332,7 +332,7 @@ export default function ROICalculatorSection({
           </div>
         </div>
 
-        <p className="text-center text-[12px] text-[#868785] mt-10">
+        <p className="text-center text-[12px] text-[#5f615f] mt-10">
           Estimates based on 30 days/month. Café prices: espresso Dhs. 18.00, cappuccino Dhs. 25.00. Capsule Dhs. 3.70/cup. Home beans Dhs. 3.25/cup. Subscription includes machine + fresh specialty coffee beans.
         </p>
       </div>

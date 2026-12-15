@@ -43,6 +43,8 @@ export interface CoffeeProduct {
   badgeTone: 'green' | 'gold' | 'dark' | 'best' | 'new' | null;
   tags: string[];
   featured?: 'best-seller' | 'new-release' | 'hero-offer';
+  /** True for showcase lots not sold on the live store — shown but not purchasable online. */
+  inStoreOnly?: boolean;
   description: string;
 }
 
@@ -77,11 +79,11 @@ export const COFFEE_PRODUCTS: CoffeeProduct[] = [
     basePrice250g: 65,
     rating: 4.9,
     reviewCount: 142,
-    badge: 'BEST SELLER',
-    badgeTone: 'best',
+    badge: 'IN-STORE ONLY',
+    badgeTone: 'dark',
     tags: ['single', 'light'],
-    featured: 'best-seller',
-    description: 'Bright washed Ugandan single origin with crisp black tea, bergamot, and zesty lemon finish.',
+    inStoreOnly: true,
+    description: 'Bright washed Ugandan single origin with crisp black tea, bergamot, and zesty lemon finish. Available in-store and at the roastery — not currently on the online shop.',
   },
   {
     id: 'coffee-guji',
@@ -329,6 +331,7 @@ export const COFFEE_PRODUCTS: CoffeeProduct[] = [
     id: 'coffee-carnival',
     sku: 'CYP-CAR-250',
     name: 'Carnival',
+    featured: 'best-seller',
     img: '/bags/carnival.png',
     origin: 'Single Origin · Uganda',
     process: 'Washed · Medium',
@@ -336,8 +339,8 @@ export const COFFEE_PRODUCTS: CoffeeProduct[] = [
     basePrice250g: 70,
     rating: 4.7,
     reviewCount: 76,
-    badge: null,
-    badgeTone: null,
+    badge: 'BEST SELLER',
+    badgeTone: 'best',
     tags: ['single', 'medium', 'headstart', 'specialty'],
     description: 'Mt. Elgon washed Ugandan coffee with dark chocolate, smooth vanilla, and buttery toffee.',
   },
@@ -384,10 +387,11 @@ export const COFFEE_PRODUCTS: CoffeeProduct[] = [
     basePrice250g: 85,
     rating: 4.8,
     reviewCount: 144,
-    badge: 'MICRO-LOT',
-    badgeTone: 'gold',
+    badge: 'IN-STORE ONLY',
+    badgeTone: 'dark',
     tags: ['single', 'light', 'nobility', 'specialty'],
-    description: 'Delicate Tanzanian Geisha natural — nectarine, mandarin orange, and ripe blackberry.',
+    inStoreOnly: true,
+    description: 'Delicate Tanzanian Geisha natural — nectarine, mandarin orange, and ripe blackberry. Available in-store and at the roastery — not currently on the online shop.',
   },
 ];
 

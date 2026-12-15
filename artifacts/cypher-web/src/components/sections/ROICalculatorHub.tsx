@@ -169,11 +169,11 @@ function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) 
     'text-black';
   return (
     <div className={`bg-[#FBF5EA] border ${borderColor} rounded-[4px] p-6 flex flex-col gap-2`}>
-      <p className="font-stamp text-[12px] font-semibold tracking-[.08em] uppercase text-[#868785]">{label}</p>
+      <p className="font-stamp text-[12px] font-semibold tracking-[.08em] uppercase text-[#5f615f]">{label}</p>
       <p className={`font-display leading-none ${large ? 'text-[44px]' : 'text-[32px]'} ${valueColor}`}>
         {value}
       </p>
-      {sub && <p className="font-stamp text-[12px] text-[#868785]">{sub}</p>}
+      {sub && <p className="font-stamp text-[12px] text-[#5f615f]">{sub}</p>}
     </div>
   );
 }
@@ -213,12 +213,12 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
         <div className="flex items-center gap-2 shrink-0">
           <span className="font-display text-[26px] text-black leading-none">
             {drink.cupsPerDay}
-            <span className="font-stamp text-[12px] font-normal text-[#868785] ml-1">/day</span>
+            <span className="font-stamp text-[12px] font-normal text-[#5f615f] ml-1">/day</span>
           </span>
           {canRemove && (
             <button
               onClick={() => onRemove(drink.id)}
-              className="text-[#868785] hover:text-black text-[14px] w-5 h-5 flex items-center justify-center transition-colors"
+              className="text-[#5f615f] hover:text-black text-[14px] w-5 h-5 flex items-center justify-center transition-colors"
               title="Remove drink"
             >
               ✕
@@ -238,14 +238,14 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       />
       <div className="flex justify-between mb-0.5">
         {[0,1,2,3,4,5,6,7,8].map(i => (
-          <span key={i} className={`font-stamp text-[12px] ${i === drink.cupsPerDay ? 'text-[#334FB4] font-bold' : 'text-[#868785]'}`}>{i}</span>
+          <span key={i} className={`font-stamp text-[12px] ${i === drink.cupsPerDay ? 'text-[#334FB4] font-bold' : 'text-[#5f615f]'}`}>{i}</span>
         ))}
       </div>
 
       {/* Custom price toggle */}
       <button
         onClick={() => setShowPrices(s => !s)}
-        className="self-start font-stamp text-[12px] text-[#868785] hover:text-black transition-colors"
+        className="self-start font-stamp text-[12px] text-[#5f615f] hover:text-black transition-colors"
       >
         {showPrices
           ? '▲ hide prices'
@@ -1205,7 +1205,7 @@ export default function ROICalculatorHub() {
                 className={`inline-flex items-center gap-2 pb-3.5 -mb-px border-b-2 text-[14px] font-semibold transition-colors whitespace-nowrap ${
                   active
                     ? 'border-black text-black'
-                    : 'border-transparent text-[#868785] hover:text-black'
+                    : 'border-transparent text-[#5f615f] hover:text-black'
                 }`}
               >
                 <Icon size={15} strokeWidth={1.75} />
@@ -1246,7 +1246,7 @@ export default function ROICalculatorHub() {
         </div>
 
         {/* Footnote */}
-        <p className="text-center font-stamp text-[12px] text-[#868785] mt-8">
+        <p className="text-center font-stamp text-[12px] text-[#5f615f] mt-8">
           Estimates based on 30 days/month. Café prices: espresso Dhs. 18.00, cappuccino Dhs. 25.00 (avg Dhs. 21.50). Beans at Dhs. 280.00/kg (Cypher subscription rate). Maintenance: 2 services/year at Dhs. 150.00 each. Machine retail: JL05 Dhs. 2,899.00 · JL10 Dhs. 4,999.00.
         </p>
       </div>

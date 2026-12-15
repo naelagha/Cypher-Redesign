@@ -85,6 +85,7 @@ export default function CoffeeProductCard({
   const finalPrice = isSubscribe ? Number((basePrice * 0.9).toFixed(2)) : basePrice;
 
   const handleAdd = () => {
+    if (product.inStoreOnly) return; // showcase lot — not sold online
     const key = `${product.id}-${weight}-${grind}-${isSubscribe ? 'sub' : 'once'}`;
     addItem({
       key,
@@ -268,7 +269,7 @@ export default function CoffeeProductCard({
                   {formatDhs(finalPrice)}
                 </div>
                 {isSubscribe && (
-                  <div className="text-[12px] text-[#868785] line-through tabular-nums">
+                  <div className="text-[12px] text-[#5f615f] line-through tabular-nums">
                     {formatDhs(basePrice)}
                   </div>
                 )}
@@ -276,10 +277,11 @@ export default function CoffeeProductCard({
               <button
                 type="button"
                 onClick={handleAdd}
-                className="bg-black text-white rounded-[3px] text-[13px] font-semibold px-6 py-3 hover:bg-[#202223] transition-colors shrink-0"
+                disabled={product.inStoreOnly}
+                className={`rounded-[3px] text-[13px] font-semibold px-6 py-3 shrink-0 transition-colors ${product.inStoreOnly ? 'bg-[#E7DFCD] text-[#45494B] cursor-not-allowed' : 'bg-black text-white hover:bg-[#202223]'}`}
                 data-testid={`button-add-to-cart-${product.id}`}
               >
-                {isSubscribe ? 'Subscribe & add to cart' : 'Add to cart'}
+                {product.inStoreOnly ? 'In-store only' : isSubscribe ? 'Subscribe & add to cart' : 'Add to cart'}
               </button>
             </div>
             <div className="flex items-center gap-1.5 text-[12px] text-[#45494B] pt-2.5 border-t border-black/10">
@@ -388,7 +390,7 @@ export default function CoffeeProductCard({
       <div className="p-4 sm:p-5 flex flex-col flex-1">
         {/* Bag size */}
         <div className="flex items-center justify-between gap-3 mb-3">
-          <span className="font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#868785]">
+          <span className="font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#5f615f]">
             Bag size
           </span>
           <div className="flex gap-1.5" role="group" aria-label="Bag size">
@@ -413,7 +415,7 @@ export default function CoffeeProductCard({
         {/* Grind — an even 3-col grid so the five options read as one tidy block
             instead of wrapping into ragged rows. */}
         <div className="mb-3">
-          <span className="mb-1.5 block font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#868785]">
+          <span className="mb-1.5 block font-stamp text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#5f615f]">
             Grind
           </span>
           <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Grind">
@@ -466,7 +468,7 @@ export default function CoffeeProductCard({
                 {formatDhs(finalPrice)}
               </div>
               {isSubscribe && (
-                <div className="text-[12px] text-[#868785] line-through tabular-nums">
+                <div className="text-[12px] text-[#5f615f] line-through tabular-nums">
                   {formatDhs(basePrice)}
                 </div>
               )}
@@ -474,10 +476,11 @@ export default function CoffeeProductCard({
             <button
               type="button"
               onClick={handleAdd}
-              className="bg-black text-white rounded-[3px] text-[12px] font-semibold px-4 py-2.5 hover:bg-[#202223] transition-colors shrink-0"
+              disabled={product.inStoreOnly}
+              className={`rounded-[3px] text-[12px] font-semibold px-4 py-2.5 shrink-0 transition-colors ${product.inStoreOnly ? 'bg-[#E7DFCD] text-[#45494B] cursor-not-allowed' : 'bg-black text-white hover:bg-[#202223]'}`}
               data-testid={`button-add-to-cart-${product.id}`}
             >
-              {isSubscribe ? 'Subscribe + Add' : 'Add to cart'}
+              {product.inStoreOnly ? 'In-store only' : isSubscribe ? 'Subscribe + Add' : 'Add to cart'}
             </button>
           </div>
 

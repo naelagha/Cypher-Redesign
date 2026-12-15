@@ -51,7 +51,7 @@ function CoffeeCard({ result }: { result: CoffeeSavingsResult }) {
       <div style={{ marginBottom: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#00B18F' }}>
         Coffee Savings Calculator
       </div>
-      <div style={{ fontSize: 48, fontWeight: 700, color: isPositive ? '#F6B50B' : '#868785', lineHeight: 1, marginBottom: 6 }}>
+      <div style={{ fontSize: 48, fontWeight: 700, color: isPositive ? '#F6B50B' : '#5f615f', lineHeight: 1, marginBottom: 6 }}>
         {isPositive ? '+' : ''}{fmt(result.annualSaving)}
       </div>
       <div style={{ fontSize: 13, color: '#aaa', marginBottom: 24 }}>saved on coffee per year</div>
@@ -119,7 +119,7 @@ function ValueCard({ result }: { result: Year1ValueResult }) {
         ].map(({ label, value }) => (
           <div key={label} style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '10px 12px' }}>
             <div style={{ fontSize: 9, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>{label}</div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: value > 0 ? '#F6B50B' : '#868785' }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: value > 0 ? '#F6B50B' : '#5f615f' }}>
               {value > 0 ? '+' : ''}{fmt(value)}
             </div>
           </div>
@@ -163,7 +163,7 @@ function ROICard({ result }: { result: ROIResult }) {
         }}>CY</div>
         <div>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#FBF5EA', letterSpacing: '0.04em' }}>CYPHER</div>
-          <div style={{ fontSize: 10, color: '#868785', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Urban Roastery · ROI Hub</div>
+          <div style={{ fontSize: 10, color: '#5f615f', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Urban Roastery · ROI Hub</div>
         </div>
       </div>
 

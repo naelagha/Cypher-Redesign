@@ -53,7 +53,7 @@ function MerchCard({ product }: { product: SimpleProduct }) {
 
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="font-stamp text-[11px] text-[#868785] truncate">
+          <span className="font-stamp text-[11px] text-[#5f615f] truncate">
             {product.subCategory}
           </span>
         </div>

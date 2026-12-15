@@ -85,8 +85,9 @@ export default function DecodeText({
 
   const Tag = as as any;
   return (
-    <Tag ref={ref} className={className} aria-label={text}>
+    <Tag ref={ref} className={className}>
       <span aria-hidden="true">{display}</span>
+      <span className="sr-only">{text}</span>
     </Tag>
   );
 }

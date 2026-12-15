@@ -334,10 +334,15 @@ export default function HeroSlider() {
                 type="button"
                 onClick={() => setCurrent(idx)}
                 aria-label={`Go to slide ${idx + 1}: ${s.id}`}
-                className={`h-[7px] rounded-[2px] transition-all duration-300 ${
-                  idx === current ? 'w-9 bg-black' : 'w-4 bg-black/20 hover:bg-black/45'
-                }`}
-              />
+                aria-current={idx === current}
+                className="flex h-6 items-center -my-2 py-2 group"
+              >
+                <span
+                  className={`block h-[7px] rounded-[2px] transition-all duration-300 ${
+                    idx === current ? 'w-9 bg-black' : 'w-4 bg-black/20 group-hover:bg-black/45'
+                  }`}
+                />
+              </button>
             ))}
             <span className="ml-auto font-stamp text-[11px] uppercase tracking-[0.08em] text-[#45494B]">
               0{current + 1} / 0{slides.length}

@@ -1,4 +1,13 @@
-import { Instagram, Facebook, Youtube } from 'lucide-react';
+import { Instagram, Facebook } from 'lucide-react';
+
+/** TikTok glyph — lucide ships no brand icon for it. */
+function TikTok({ size = 15 }: { size?: number; strokeWidth?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.6 5.8a4.3 4.3 0 0 1-1.1-2.8h-3v12.2a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.78.12V9.6a5.6 5.6 0 1 0 4.82 5.54V8.9a7.2 7.2 0 0 0 4.2 1.35v-3a4.3 4.3 0 0 1-3.1-1.45z" />
+    </svg>
+  );
+}
 import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { PrintRosetteSeal } from '@/components/PrintAccents';
@@ -122,19 +131,21 @@ export default function SiteFooter() {
             </p>
             <div className="flex gap-2.5">
               {[
-                { Icon: Instagram, href: 'https://www.instagram.com/by_cypher/' },
-                { Icon: Facebook, href: 'https://www.bycypher.com' },
-                { Icon: Youtube, href: 'https://www.bycypher.com' },
-              ].map(({ Icon, href }, i) => (
+                { Icon: Instagram, href: 'https://www.instagram.com/by_cypher/', label: 'Cypher on Instagram' },
+                { Icon: Facebook, href: 'https://www.facebook.com/ByCypher/', label: 'Cypher on Facebook' },
+                { Icon: TikTok, href: 'https://www.tiktok.com/@by_cypher', label: 'Cypher on TikTok' },
+              ].map(({ Icon, href, label }, i) => (
                 <a
                   key={i}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-[3px] border border-white/20 flex items-center justify-center text-[#F4EBDB]/75 hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
+                  aria-label={label}
+                  title={label}
+                  className="w-11 h-11 rounded-[3px] border border-white/20 flex items-center justify-center text-[#F4EBDB]/75 hover:border-[#00B18F] hover:text-[#00B18F] transition-colors"
                   data-testid={`link-social-${i}`}
                 >
-                  <Icon size={15} strokeWidth={1.75} />
+                  <Icon size={16} strokeWidth={1.75} />
                 </a>
               ))}
             </div>

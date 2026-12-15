@@ -374,6 +374,7 @@ export default function ProductPage() {
   const line = cypherLine(coffee);
 
   const handleAdd = () => {
+    if (coffee.inStoreOnly) return; // showcase lot — not sold online
     addItem({
       key: `${coffee.id}-${weight}-${grind}-${subscription ? 'sub' : 'once'}`,
       productId: coffee.id,
@@ -591,10 +592,21 @@ export default function ProductPage() {
                 <p className="text-xs text-[#45494B]" data-testid="text-price-per-kg">{formatDhs(pricePerKg)} per kg</p>
                 <BnplNote amount={activePrice} className="mt-1.5" />
               </div>
-              <StampButton as="button" onClick={handleAdd} data-testid="button-product-add-to-cart" tone="ink" size="lg" className="min-h-[52px] flex-1 sm:flex-none sm:min-w-[220px]">
-                {added ? <><Check size={17} /> Added to bag</> : 'Add to cart'}
-              </StampButton>
+              {coffee.inStoreOnly ? (
+                <StampButton href="/contact" data-testid="link-product-in-store" tone="green" size="lg" className="min-h-[52px] flex-1 sm:flex-none sm:min-w-[220px]">
+                  Find at the roastery
+                </StampButton>
+              ) : (
+                <StampButton as="button" onClick={handleAdd} data-testid="button-product-add-to-cart" tone="ink" size="lg" className="min-h-[52px] flex-1 sm:flex-none sm:min-w-[220px]">
+                  {added ? <><Check size={17} /> Added to bag</> : 'Add to cart'}
+                </StampButton>
+              )}
             </div>
+            {coffee.inStoreOnly && (
+              <p className="mt-3 rounded-[4px] border border-black/15 bg-[#F4EBDB] px-3 py-2 text-[13px] text-black" data-testid="text-in-store-only">
+                This lot isn't on the online shop right now — it's available in-store and at the Al Quoz roastery. Message us to check current stock.
+              </p>
+            )}
             <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-black/15 pt-3 text-xs text-[#303333]" data-testid="text-availability-delivery">
               <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 bg-[#00B18F] ring-1 ring-black/30" /> Available to order</span>
               <span>Roasted to order · ships in 1–2 days · free over {formatDhs(FREE_SHIPPING_THRESHOLD)}</span>
