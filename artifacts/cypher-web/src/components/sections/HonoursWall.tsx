@@ -64,7 +64,7 @@ function LotCard({ lot, i }: { lot: NobilityLot; i: number }) {
             {lot.spec}
           </span>
           <span className="shrink-0 font-display text-[15px] leading-none text-[#334FB4]">
-            AED {lot.price}
+            Dhs. {lot.price}
             <span className="ml-0.5 font-stamp text-[8px] text-black/45">/200g</span>
           </span>
         </div>

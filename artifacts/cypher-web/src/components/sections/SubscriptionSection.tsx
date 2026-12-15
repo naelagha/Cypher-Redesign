@@ -36,7 +36,7 @@ export default function SubscriptionSection() {
           Handpicked specialty roasts delivered to your door — tailored to your taste, delivered on your schedule.
         </p>
         <p className="text-[14px] font-semibold text-[#00B18F] mb-9">
-          Save 15% on every order. Cancel anytime.
+          Club members save 15% on every weekly delivery. Cancel anytime.
         </p>
 
         <form

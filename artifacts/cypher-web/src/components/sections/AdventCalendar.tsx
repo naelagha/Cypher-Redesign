@@ -35,7 +35,7 @@ const REWARDS: Reward[] = [
   { kind: 'coffee', label: 'El Grande', sub: 'Colombia · washed', accent: '#E23A2E' },
   { kind: 'tip', label: 'Storage tip', sub: 'Seal, cool, dark', accent: '#334FB4' },
   { kind: 'coffee', label: 'Thageini', sub: 'Kenya · supernatural', accent: '#F6B50B' },
-  { kind: 'perk', label: '15% off', sub: 'Your next subscription', accent: '#00B18F' },
+  { kind: 'perk', label: '15% off', sub: 'Your next Club order', accent: '#00B18F' },
   { kind: 'coffee', label: 'Advent finale', sub: 'A surprise cup', accent: '#9A5FC0' },
 ];
 
