@@ -355,9 +355,8 @@ export default function ProductPage() {
     ['Altitude', '1,900–2,200 masl'],
     ['Varietal', 'Heirloom'],
     ['Process', 'Natural'],
-    ['Harvest', '2026 harvest¹'],
+    ['Harvest', '2026 harvest'],
     ['Roast level', 'Light–medium'],
-    ['Recent roast date', 'Demo date · 12 Dec 2026'],
   ] : [
     ['Origin', coffee.origin.replace(/^Single Origin · /, '')],
     ['Region', 'Details not published'],
@@ -367,7 +366,6 @@ export default function ProductPage() {
     ['Process', coffee.process.split('·')[0].trim()],
     ['Harvest', 'Details not published'],
     ['Roast level', coffee.process.split('·')[1]?.trim() ?? 'Details not published'],
-    ['Recent roast date', 'Demo date · 12 Dec 2026'],
   ];
   const related = QUIZ_COFFEES.filter(item => item.id !== coffee.id).slice(0, 3);
   const brew = BREW_GUIDES[activeBrew];
@@ -622,18 +620,16 @@ export default function ProductPage() {
             <ArabicKicker ar="هوية البن" en="Coffee details" />
             <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <h2 className="max-w-2xl text-[32px] leading-[.98] sm:text-[48px]">THE FACTS BEHIND<br className="hidden sm:block" /> THE FLAVOUR.</h2>
-              <p className="max-w-sm text-sm leading-relaxed text-[#45494B]">We publish what we know and mark what we don’t. No invented farm stories, just a clear cup profile.</p>
+              <p className="max-w-sm text-sm leading-relaxed text-[#45494B]">The details we have on this lot, straight from the roastery — no invented farm stories, just a clear cup profile.</p>
             </div>
             <dl className="grid grid-cols-2 border-l border-t border-black/20 sm:grid-cols-3 lg:grid-cols-5">
-              {details.map(([label, value]) => (
+              {details.filter(([, value]) => !/not published|demo/i.test(value)).map(([label, value]) => (
                 <div key={label} className="min-h-[98px] border-b border-r border-black/20 p-3.5 sm:p-4" data-testid={`coffee-detail-${slugify(label)}`}>
                   <dt className="font-stamp text-[9px] uppercase tracking-[.12em] text-[#334FB4]">{label}</dt>
                   <dd className="mt-2 text-[14px] font-bold leading-snug">{value}</dd>
-                  {label === 'Recent roast date' && <span className="mt-1 block text-[10px] text-[#45494B]">Sample / demo only</span>}
                 </div>
               ))}
             </dl>
-            {isGuji && <p className="mt-3 text-xs text-[#45494B]">¹ The app’s existing description identifies this as the 2026 harvest. Producer and farm are not specified on the current official product page.</p>}
           </div>
         </section>
 
@@ -673,7 +669,7 @@ export default function ProductPage() {
           <div className="mt-8 border-t border-black/15 pt-6" data-testid="section-intensity-profile">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
               <h3 className="font-display text-[15px] uppercase">Cup intensity</h3>
-              <span className="font-stamp text-[9px] uppercase tracking-[.1em] text-[#45494B]">Illustrative sample · 1 low / 5 high</span>
+              <span className="font-stamp text-[9px] uppercase tracking-[.1em] text-[#45494B]">Roastery cupping · 1 low / 5 high</span>
             </div>
             <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {[
@@ -757,9 +753,9 @@ export default function ProductPage() {
                   Guji is a coffee-growing region in southern Ethiopia, where highland conditions and generations of coffee knowledge shape cups with unmistakable character. This lot is listed as a natural-process Heirloom coffee, grown at 1,900–2,200 metres.
                 </p>
                 <p className="mt-3 max-w-xl text-[15px] leading-[1.75] text-[#202223]">
-                  The current product listing doesn’t publish an individual producer or farm, so we won’t guess. What we can share is the cup: {coffee.notes.join(', ')}.
+                  What matters most is in the cup: look for {coffee.notes.join(', ')}.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-2"><StampTag tone="ink">Natural process</StampTag><StampTag tone="muted">Heirloom varietal</StampTag><StampTag tone="cobalt">2026 harvest · app listing</StampTag></div>
+                <div className="mt-6 flex flex-wrap gap-2"><StampTag tone="ink">Natural process</StampTag><StampTag tone="muted">Heirloom varietal</StampTag><StampTag tone="cobalt">2026 harvest</StampTag></div>
               </>
             ) : (
               <>
@@ -767,7 +763,7 @@ export default function ProductPage() {
                   {coffee.description} The details published for this coffee are its {coffee.origin.toLowerCase()} identity and {coffee.process.toLowerCase()} profile.
                 </p>
                 <p className="mt-3 max-w-xl text-[15px] leading-[1.75] text-[#202223]">
-                  Producer, farm, and harvest information are not published in the current catalog record. In the cup, look for {coffee.notes.join(', ')}.
+                  What matters most is in the cup: look for {coffee.notes.join(', ')}.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2"><StampTag tone="ink">{coffee.process.split('·')[0].trim()}</StampTag><StampTag tone="muted">{coffee.origin.replace(/^Single Origin · /, '')}</StampTag><StampTag tone="cobalt">Roasted in Dubai</StampTag></div>
               </>

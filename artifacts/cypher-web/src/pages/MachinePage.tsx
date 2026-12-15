@@ -203,7 +203,7 @@ export default function MachinePage() {
             <ArabicKicker ar="المواصفات" en="The spec sheet" />
             <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <h2 className="max-w-2xl text-[32px] leading-[.98] sm:text-[48px]">BUILT TO PULL<br className="hidden sm:block" /> A PROPER SHOT.</h2>
-              <p className="max-w-sm text-sm leading-relaxed text-[#45494B]">Spec values are indicative for this preview — confirm final figures on the product sheet before you order.</p>
+              <p className="max-w-sm text-sm leading-relaxed text-[#45494B]">Everything that matters for the cup, the counter, and the daily clean-down.</p>
             </div>
             <dl className="grid grid-cols-2 border-l border-t border-black/20 sm:grid-cols-3 lg:grid-cols-4">
               {machine.specs.map(([label, value]) => (
@@ -275,7 +275,7 @@ export default function MachinePage() {
                 <h2 className="text-[30px] sm:text-[44px]">THE CASE FOR IT.</h2>
               </div>
             </div>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/70">What this machine is built to do on your counter. Full specs, pricing and warranty are confirmed at launch.</p>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/70">What this machine is built to do on your counter — day in, day out.</p>
             <div className="mt-5 grid gap-px border border-white/20 bg-white/20 md:grid-cols-3">
               {machine.reviews.map((r, i) => (
                 <article key={r.title} className="bg-[#202223] p-5 sm:p-6" data-testid={`machine-note-${i + 1}`}>
