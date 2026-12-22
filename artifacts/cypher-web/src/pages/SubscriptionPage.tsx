@@ -8,7 +8,7 @@ import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import ROICalculatorSection from '@/components/sections/ROICalculatorSection';
 import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
-import { BotanicalCoffeeBranch, ScallopEdge, SparkleMark } from '@/components/PrintAccents';
+import { BotanicalCoffeeBranch, CoffeeCherrySprig, ScallopEdge, SparkleMark } from '@/components/PrintAccents';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
 
 import { SUB_PRICES, buildSubscriptionCheckoutUrl } from '@/lib/subscriptions';
@@ -248,7 +248,7 @@ export default function SubscriptionPage() {
               <div className="flex items-start gap-2.5">
                 <h2 className="max-w-[480px] font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">How The Cypher Club works.</h2>
                 <SparkleMark size={16} className="text-black mt-2 hidden sm:inline-block" />
-                <BotanicalCoffeeBranch className="w-8 h-9 text-[#0A8A6F]/80 mt-1 hidden sm:inline-block" />
+                <CoffeeCherrySprig size={46} className="mt-1 hidden sm:inline-block" />
               </div>
             </div>
             <p className="max-w-[530px] text-[16px] leading-[1.7] text-[#45494B] md:justify-self-end">

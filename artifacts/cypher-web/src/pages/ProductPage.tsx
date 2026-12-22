@@ -19,7 +19,7 @@ import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import { ArabicKicker, RoasterStamp, StampTag, CountryFlag } from '@/components/RoasterStamp';
 import {
-  BotanicalCoffeeBranch,
+  CoffeeCherrySprig,
   PrintRosetteSeal,
   ScallopEdge,
   SparkleMark,
@@ -639,7 +639,7 @@ export default function ProductPage() {
               <ArabicKicker ar="مذاق" en="In the cup" />
               <div className="flex items-start gap-2.5">
                 <h2 className="text-[34px] leading-[.98] sm:text-[48px]">A LITTLE WILD.<br />A LOT OF CLARITY.</h2>
-                <BotanicalCoffeeBranch className="w-8 h-9 text-[#0A8A6F]/80 mt-1 hidden sm:inline-block" />
+                <CoffeeCherrySprig size={46} className="mt-1 hidden sm:inline-block" />
               </div>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#45494B]">Tasting notes are a map, not a promise. Brew it your way and follow the details that stand out to you.</p>
             </div>

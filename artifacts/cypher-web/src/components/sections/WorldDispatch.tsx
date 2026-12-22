@@ -39,7 +39,7 @@ const STAMPS: Postmark[] = [
     flag: '🇰🇷',
     note: 'Café Show · public cupping',
     ring: 'SEOUL CAFÉ SHOW · PUBLIC CUPPING · KOREA · ✈ · ',
-    accent: '#334FB4',
+    accent: '#3B2140',
     rotate: '4deg',
   },
   {
@@ -228,7 +228,7 @@ export default function WorldDispatch() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
             {FACTS.map(f => (
               <div key={f.label}>
-                <div className="font-display text-[30px] leading-none text-[#334FB4] sm:text-[34px]">
+                <div className="font-display text-[30px] leading-none text-[#0A8A6F] sm:text-[34px]">
                   {f.num}
                 </div>
                 <div className="mt-1.5 font-stamp text-[10px] uppercase tracking-[0.08em] text-black/60">
