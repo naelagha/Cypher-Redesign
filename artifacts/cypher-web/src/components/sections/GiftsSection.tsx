@@ -29,12 +29,13 @@ function GiftCard({ product }: { product: SimpleProduct }) {
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-display text-[15px] uppercase leading-[1.1] text-black">{product.name}</h3>
         <p className="mt-1 line-clamp-2 text-[12px] leading-[1.45] text-[#45494B]">{product.description}</p>
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <span className="font-display text-[18px] text-black">{formatDhs(product.price)}</span>
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4">
+          <span className="font-display text-[18px] text-black tabular-nums whitespace-nowrap">{formatDhs(product.price)}</span>
           <StampButton
             as="button"
             tone="ink"
             size="sm"
+            className="ml-auto shrink-0"
             onClick={() =>
               addItem({
                 key: product.id,
