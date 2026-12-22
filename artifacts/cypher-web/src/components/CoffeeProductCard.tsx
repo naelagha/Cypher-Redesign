@@ -117,7 +117,7 @@ export default function CoffeeProductCard({
   const specFlag = flagFor(product.origin);
 
   if (variant === 'hero') {
-    const posterBg = blockAccent === 'cobalt' ? '#334FB4' : '#00B18F';
+    const posterBg = blockAccent === 'cobalt' ? '#3B2140' : '#00B18F';
     return (
       <article
         data-testid={`card-product-${product.id}`}
@@ -161,7 +161,7 @@ export default function CoffeeProductCard({
 
         <div className="md:col-span-7 p-6 sm:p-7 flex flex-col">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-[#334FB4]">
+            <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0A8A6F]">
               #1 Roaster&apos;s Pick
             </span>
             <RoastMark process={product.process} />
@@ -177,7 +177,7 @@ export default function CoffeeProductCard({
             <Link
               href={productPath}
               data-testid={`link-product-name-${product.id}`}
-              className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4]"
+              className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#0A8A6F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F]"
             >
               {product.name}
             </Link>
@@ -229,7 +229,7 @@ export default function CoffeeProductCard({
                     type="button"
                     aria-pressed={grind === g}
                     onClick={() => setGrind(g)}
-                    className={`text-[12px] font-semibold px-2.5 py-1.5 rounded-[3px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                    className={`text-[12px] font-semibold px-2.5 py-1.5 rounded-[3px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A8A6F] ${
                       grind === g
                         ? 'bg-black border-black text-white'
                         : 'bg-white border-black/18 text-black hover:border-black'
@@ -305,7 +305,7 @@ export default function CoffeeProductCard({
 
   const imageBg =
     blockAccent === 'cobalt'
-      ? 'bg-[#334FB4]'
+      ? 'bg-[#3B2140]'
       : blockAccent === 'green'
       ? 'bg-[#00B18F]'
       : 'bg-[#F4EBDB]';
@@ -319,8 +319,8 @@ export default function CoffeeProductCard({
            origin, roast, taste and palate printed on top of it ===== */}
       <div className={`relative overflow-hidden ${imageBg}`}>
         {blockAccent === 'none'
-          ? <ProductStage accent={palate.stageColor} />
-          : <ProductStage accent="#F3C13C" tone="dark" />}
+          ? <ProductStage accent={palate.stageColor} subtle />
+          : <ProductStage accent="#F3C13C" tone="dark" subtle />}
 
         {product.badge && (
           <div className="absolute top-3 left-3 z-20">
@@ -350,14 +350,16 @@ export default function CoffeeProductCard({
             loading="lazy"
           />
         </Link>
+      </div>
 
-        {/* info — spec strip: name, one data line, flavour dots */}
-        <div className="relative z-10 px-4 pb-4 pt-1">
+      {/* ===== SPEC STRIP — name, origin, roast, flavour on clean cream, lifted
+           off the poster so the engraved bag reads as the hero and text stays crisp ===== */}
+      <div className="px-4 pt-3.5 pb-1">
           <h3 className="font-display text-[22px] text-black uppercase leading-[1.02] mb-1.5">
             <Link
               href={productPath}
               data-testid={`link-product-name-${product.id}`}
-              className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#334FB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4]"
+              className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] hover:decoration-[#0A8A6F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F]"
             >
               {product.name}
             </Link>
@@ -393,7 +395,6 @@ export default function CoffeeProductCard({
               </span>
             ))}
           </div>
-        </div>
       </div>
 
       {/* ===== CONFIGURATOR — torn from the poster above like one printed ticket ===== */}
@@ -443,7 +444,7 @@ export default function CoffeeProductCard({
                 type="button"
                 aria-pressed={grind === g}
                 onClick={() => setGrind(g)}
-                className={`rounded-[3px] border-2 border-black px-2.5 py-1 font-stamp text-[11px] font-bold uppercase tracking-[0.03em] transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] ${
+                className={`rounded-[3px] border-2 border-black px-2.5 py-1 font-stamp text-[11px] font-bold uppercase tracking-[0.03em] transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A8A6F] ${
                   grind === g
                     ? 'bg-black text-[#F4EBDB] translate-x-[1.5px] translate-y-[1.5px] shadow-none'
                     : 'bg-white text-black shadow-[2px_2px_0_rgba(0,0,0,0.85)] hover:-translate-y-[1px] hover:shadow-[3px_3px_0_rgba(0,0,0,0.85)]'
