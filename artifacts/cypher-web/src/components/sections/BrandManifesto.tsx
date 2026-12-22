@@ -23,14 +23,14 @@ export default function BrandManifesto() {
         <ArabicKicker ar="محمصة سايفر الحضرية" en="Est. 2017 · Dubai, UAE" onColorBlock align="center" />
 
         <div className="mt-4 flex items-center justify-center gap-4">
-          <BotanicalCoffeeBranch variant="branch" className="hidden h-10 w-10 text-[#F6B50B] sm:inline-block" />
+          <BotanicalCoffeeBranch variant="branch" className="hidden h-10 w-10 text-[#F3C13C] sm:inline-block" />
           <h2
             className="font-display text-[38px] uppercase leading-[0.98] text-[#F4EBDB] sm:text-[52px] md:text-[62px]"
             style={{ textShadow: '2px 2px 0 rgba(0,0,0,0.28)' }}
           >
             Where craft<br className="hidden sm:block" /> meets culture.
           </h2>
-          <BotanicalCoffeeBranch variant="branch" className="hidden h-10 w-10 -scale-x-100 text-[#F6B50B] sm:inline-block" />
+          <BotanicalCoffeeBranch variant="branch" className="hidden h-10 w-10 -scale-x-100 text-[#F3C13C] sm:inline-block" />
         </div>
 
         <p className="mx-auto mt-6 max-w-[620px] text-[16px] leading-[1.65] text-white/90 sm:text-[17px]">

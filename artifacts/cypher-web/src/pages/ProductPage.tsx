@@ -419,7 +419,7 @@ export default function ProductPage() {
               <StampTag tone="muted">{coffee.process.split('·')[0].trim()}</StampTag>
             </div>
             <div className="absolute right-4 top-4 z-10 font-arabic text-xl font-bold text-black/80 sm:right-6 sm:top-6" lang="ar" dir="rtl">قهوة اليوم</div>
-            <div className="absolute inset-x-0 top-[45%] h-[76px] -rotate-[8deg] border-y border-black/15 bg-[#F6B50B]" />
+            <div className="absolute inset-x-0 top-[45%] h-[76px] -rotate-[8deg] border-y border-black/15 bg-[#F3C13C]" />
             {/* Engraved screen-print sunburst — the radiating-sun motif from Cypher's bag labels */}
             <svg aria-hidden="true" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full text-black/[0.17]">
               <g fill="none" stroke="currentColor">
@@ -703,7 +703,7 @@ export default function ProductPage() {
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85">These are starting-point recommendations, not official roaster specifications. Adjust to your water, grinder and taste.</p>
                 <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Choose a brew method">
                   {(Object.keys(BREW_GUIDES) as BrewKey[]).map(key => (
-                    <button key={key} type="button" role="tab" aria-selected={activeBrew === key} aria-controls="brew-panel" data-testid={`tab-brew-${key}`} onClick={() => setActiveBrew(key)} className={`min-h-11 border px-4 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B50B] ${activeBrew === key ? 'border-[#F6B50B] bg-[#F6B50B] text-black' : 'border-white/50 text-white hover:bg-white/10'}`}>
+                    <button key={key} type="button" role="tab" aria-selected={activeBrew === key} aria-controls="brew-panel" data-testid={`tab-brew-${key}`} onClick={() => setActiveBrew(key)} className={`min-h-11 border px-4 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3C13C] ${activeBrew === key ? 'border-[#F3C13C] bg-[#F3C13C] text-black' : 'border-white/50 text-white hover:bg-white/10'}`}>
                       {BREW_GUIDES[key].label}
                     </button>
                   ))}
@@ -722,14 +722,14 @@ export default function ProductPage() {
                   ))}
                 </div>
                 <ol className="mt-5 grid gap-3 sm:grid-cols-3">
-                  {brew.steps.map((step, index) => <li key={step} className="flex gap-2.5 text-sm leading-relaxed text-white/90"><span className="font-stamp text-xs text-[#F6B50B]">0{index + 1}</span><span>{step}</span></li>)}
+                  {brew.steps.map((step, index) => <li key={step} className="flex gap-2.5 text-sm leading-relaxed text-white/90"><span className="font-stamp text-xs text-[#F3C13C]">0{index + 1}</span><span>{step}</span></li>)}
                 </ol>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="grid bg-[#F6B50B] lg:grid-cols-2" data-testid="section-origin-story">
+        <section className="grid bg-[#F3C13C] lg:grid-cols-2" data-testid="section-origin-story">
           <div className="flex min-h-[300px] items-center justify-center border-b border-black/20 p-8 lg:border-b-0 lg:border-r sm:min-h-[400px]">
             <div className="relative flex h-[240px] w-[240px] items-center justify-center border border-black/40 sm:h-[300px] sm:w-[300px]">
               <div className="absolute inset-4 border border-black/25" />
@@ -866,7 +866,7 @@ export default function ProductPage() {
                 <p className="font-stamp text-[10px] uppercase tracking-[.12em] text-[#334FB4]">Local demo · not connected to a QR service</p>
                 <h2 id="bag-demo-title" className="mt-2 text-[28px] leading-none">{coffee.name} / YOUR BREW LOG</h2>
               </div>
-              <button type="button" aria-label="Close bag demo" data-testid="button-close-bag-demo" onClick={() => setDemoOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center border border-black bg-[#FBF5EA] hover:bg-[#F6B50B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]"><X size={18} /></button>
+              <button type="button" aria-label="Close bag demo" data-testid="button-close-bag-demo" onClick={() => setDemoOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center border border-black bg-[#FBF5EA] hover:bg-[#F3C13C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]"><X size={18} /></button>
             </div>
             <div className="mt-5 border-l-4 border-[#334FB4] bg-[#FBF5EA] p-4" data-testid="demo-recipe">
               <div className="flex items-center gap-2"><Coffee size={17} /><h3 className="font-display text-sm uppercase">{BREW_GUIDES[activeBrew].label} recipe</h3></div>
@@ -885,7 +885,7 @@ export default function ProductPage() {
                 <input id="demo-dose" type="number" min="1" max="60" value={demoDose} onChange={event => setDemoDose(event.target.value)} data-testid="input-demo-dose" className="min-h-11 w-full border border-black/30 bg-[#FBF5EA] px-3 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]" />
               </div>
             </div>
-            <button type="button" onClick={() => setSaved(true)} data-testid="button-save-brew-log" className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 border border-black bg-[#00B18F] text-sm font-bold hover:bg-[#F6B50B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">
+            <button type="button" onClick={() => setSaved(true)} data-testid="button-save-brew-log" className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 border border-black bg-[#00B18F] text-sm font-bold hover:bg-[#F3C13C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4]">
               {saved ? <><Check size={16} /> Saved on this device</> : <><Heart size={16} /> Save my grind &amp; dose</>}
             </button>
             <button type="button" onClick={reorderDemo} data-testid="button-demo-reorder" className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 bg-black text-sm font-bold text-[#FBF5EA] hover:bg-[#334FB4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334FB4] focus-visible:ring-offset-2">

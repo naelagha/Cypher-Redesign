@@ -18,7 +18,7 @@ const PRIMARY: Journey[] = [
   { key: 'quiz', index: '01', title: 'New to specialty?', sub: 'Take the 60-second coffee quiz', href: '/quiz', route: true, color: '#E23A2E' },
   { key: 'beans', index: '02', title: 'Shop the beans', sub: 'Single origins, blends & roasts', href: '/#shop-coffee', color: '#00B18F' },
   { key: 'club', index: '03', title: 'The Cypher Club', sub: 'A machine + fresh coffee, monthly', href: '/subscription', route: true, color: '#334FB4' },
-  { key: 'gear', index: '04', title: 'Brew at home', sub: 'Capsules, drip & machines', href: '/#capsules-drip', color: '#F6B50B', textDark: true },
+  { key: 'gear', index: '04', title: 'Brew at home', sub: 'Capsules, drip & machines', href: '/#capsules-drip', color: '#F3C13C', textDark: true },
 ];
 
 // Row 2 — by palate (how experienced are you); each seal preselects a roast filter
@@ -37,7 +37,7 @@ const SEALS = [
     img: 'https://www.bycypher.com/cdn/shop/files/Coffisticated_2f17f889-29e6-4c81-9310-f273b5888123.png?width=600',
     blurb: 'You taste the difference — complex, characterful single origins.',
     href: '/#coffee-single',
-    accent: '#F6B50B',
+    accent: '#F3C13C',
   },
   {
     key: 'nobility',

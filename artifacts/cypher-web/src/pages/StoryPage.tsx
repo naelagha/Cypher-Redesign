@@ -29,7 +29,7 @@ export default function StoryPage() {
         <div className="mx-auto max-w-[900px] px-6 py-20 sm:px-10 sm:py-28 text-center">
           <ArabicKicker ar="قصتنا" en="Our Story" dark onColorBlock align="center" />
           <h1 className="mt-5 font-display text-[44px] uppercase leading-[0.95] tracking-[-0.01em] sm:text-[66px]">
-            The name is a <DecodeText text="code" className="text-[#F6B50B]" />
+            The name is a <DecodeText text="code" className="text-[#F3C13C]" />
           </h1>
           <p className="mx-auto mt-6 max-w-[620px] text-[16px] leading-[1.6] text-[#CBBE9F]">
             Cypher Urban Roastery sources, grades and roasts specialty coffee in Dubai — and trades green

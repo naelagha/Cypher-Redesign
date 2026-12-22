@@ -103,11 +103,12 @@ const INK = '#15120E';
 const CREAM = '#F7EFDF';
 const CREAM2 = '#E7D7BA';
 const TEAL = '#00B18F';
-const GOLD = '#F5B400';
+const GOLD = '#F3C13C';
 const CHERRY = '#D83A2C';
 const BROWN = '#784627';
 const BROWN2 = '#4A2A13';
 const ICE = '#AFC6F2';
+const MAGENTA = '#D94C9A';
 
 const shadow = { filter: `drop-shadow(1.7px 1.9px 0 ${INK})` } as const;
 const stk = { stroke: INK, strokeWidth: 3.4, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
@@ -344,3 +345,24 @@ export const CyScallop = ({ scallops = 10, r = 12, color = CREAM, className, sty
     </svg>
   );
 };
+
+/** Coffee-cherry blossom — 5 rounded petals + center, from their event/drop scatter.
+ *  Matches the IG blossom motif (magenta petals, gold heart). */
+export const CyBlossom = ({ size = 28, color = MAGENTA, center = GOLD, outline, className, style }: MotifProps & { center?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" className={className} style={style} aria-hidden="true">
+    <g stroke={outline} strokeWidth={outline ? 1.6 : 0} strokeLinejoin="round">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <ellipse
+          key={i}
+          cx="24"
+          cy="10.5"
+          rx="6.2"
+          ry="9.5"
+          fill={color}
+          transform={`rotate(${i * 72} 24 24)`}
+        />
+      ))}
+    </g>
+    <circle cx="24" cy="24" r="5.4" fill={center} stroke={outline} strokeWidth={outline ? 1.6 : 0} />
+  </svg>
+);

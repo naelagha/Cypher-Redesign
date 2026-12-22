@@ -90,7 +90,7 @@ export default function MachinePage() {
         <section className="mx-auto grid max-w-[1360px] grid-cols-1 gap-0 lg:grid-cols-[1.03fr_.97fr] lg:gap-12 lg:px-7 lg:py-9">
           {/* Gallery */}
           <div className="relative order-2 flex min-h-[360px] flex-col overflow-hidden bg-[#334FB4] sm:min-h-[520px] lg:order-1 lg:min-h-[640px]">
-            <ProductStage accent="#F6B50B" tone="dark" />
+            <ProductStage accent="#F3C13C" tone="dark" />
             <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2 sm:left-6 sm:top-6">
               <StampTag tone="gold">{machine.badge}</StampTag>
               <StampTag tone="muted">{machine.kicker}</StampTag>
@@ -116,7 +116,7 @@ export default function MachinePage() {
                     aria-pressed={activeImg === index}
                     onClick={() => setActiveImg(index)}
                     className={`flex min-h-10 items-center gap-2 border px-2 py-1 font-stamp text-[9px] uppercase tracking-[.06em] transition-colors ${
-                      activeImg === index ? 'border-black bg-[#F6B50B]' : 'border-black/25 bg-[#FBF5EA] hover:border-black'
+                      activeImg === index ? 'border-black bg-[#F3C13C]' : 'border-black/25 bg-[#FBF5EA] hover:border-black'
                     }`}
                   >
                     <img src={image.src} alt="" className="h-7 w-7 object-contain" loading="lazy" />
@@ -300,7 +300,7 @@ export default function MachinePage() {
             </div>
             <Link href={`/machine/${other.slug}`} className="mt-5 grid grid-cols-[110px_1fr_auto] items-center gap-4 border-2 border-black bg-[#FBF5EA] p-4 shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform hover:-translate-y-[1px]" data-testid="link-other-machine">
               <div className="relative flex h-[90px] items-center justify-center bg-[#334FB4]">
-                <ProductStage accent="#F6B50B" tone="dark" />
+                <ProductStage accent="#F3C13C" tone="dark" />
                 <img src={other.gallery[0].src} alt={other.name} className="relative z-[1] h-full w-full object-contain p-2" loading="lazy" />
               </div>
               <div>

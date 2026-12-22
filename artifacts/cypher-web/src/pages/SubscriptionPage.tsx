@@ -202,7 +202,7 @@ export default function SubscriptionPage() {
                   <span className="font-stamp text-[10px]">12 PAYMENTS · YOURS TO KEEP</span>
               </div>
               <div className="absolute inset-x-0 top-[49px] bottom-[84px] flex items-center justify-center overflow-hidden bg-[#00B18F] px-6 py-4">
-                <div aria-hidden="true" className="absolute -left-16 right-[-64px] top-1/2 h-[96px] -translate-y-1/2 rotate-[-12deg] border-y-2 border-black/15 bg-[#F6B50B]" />
+                <div aria-hidden="true" className="absolute -left-16 right-[-64px] top-1/2 h-[96px] -translate-y-1/2 rotate-[-12deg] border-y-2 border-black/15 bg-[#F3C13C]" />
                 <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full text-black/[0.16]">
                   <g fill="none" stroke="currentColor">
                     {Array.from({ length: 25 }).map((_, i) => {
@@ -285,7 +285,7 @@ export default function SubscriptionPage() {
             <article className="relative min-h-[260px] overflow-hidden bg-[#334FB4] p-6 text-white sm:p-8">
               <div className="absolute right-5 top-5 font-display text-[110px] leading-none text-white/10 sm:text-[140px]">12</div>
               <div className="relative">
-                <span className="font-stamp text-[11px] font-bold text-[#F6B50B]">04 / THE CYPHER CLUB DIFFERENCE</span>
+                <span className="font-stamp text-[11px] font-bold text-[#F3C13C]">04 / THE CYPHER CLUB DIFFERENCE</span>
                 <h3 className="mt-8 max-w-[400px] font-display text-[25px] uppercase leading-[1.05] sm:text-[30px]">After 12 monthly payments, it’s yours.</h3>
                 <p className="mt-3 max-w-[390px] text-[14px] leading-[1.65] text-white/85">Keep the machine. No balloon payment. Just better coffee at home.</p>
               </div>
@@ -361,7 +361,7 @@ export default function SubscriptionPage() {
                       onClick={() => setCoffeeGrams(tier.grams)}
                       className={`relative min-h-[160px] rounded-[3px] border-2 p-5 text-left transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-black bg-[#00B18F] text-black translate-x-[2px] translate-y-[2px]' : 'border-black bg-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
                     >
-                      {tier.grams === 2000 && <span className="absolute right-0 top-0 border-b border-l border-black bg-[#F6B50B] px-2 py-1 font-stamp text-[9px] font-bold uppercase tracking-[.04em]">Club favourite</span>}
+                      {tier.grams === 2000 && <span className="absolute right-0 top-0 border-b border-l border-black bg-[#F3C13C] px-2 py-1 font-stamp text-[9px] font-bold uppercase tracking-[.04em]">Club favourite</span>}
                       <span className="font-stamp text-[10px] uppercase tracking-[.08em]">{tier.cups}</span>
                       <div className="mt-3 flex items-baseline gap-1">
                         <span className="font-display text-[37px] leading-none">{tier.label}</span>

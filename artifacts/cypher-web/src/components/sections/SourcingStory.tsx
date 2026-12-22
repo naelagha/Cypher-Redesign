@@ -15,7 +15,7 @@ import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
 const PRINCIPLES = [
   { k: 'Patience', en: 'We buy for the long term', ar: 'صبر', accent: '#00B18F' },
   { k: 'Transparency', en: 'Prices and partners, in the open', ar: 'شفافية', accent: '#334FB4' },
-  { k: 'Craft', en: 'Graded, cupped, roasted in Dubai', ar: 'حِرفة', accent: '#F6B50B' },
+  { k: 'Craft', en: 'Graded, cupped, roasted in Dubai', ar: 'حِرفة', accent: '#F3C13C' },
 ];
 
 export default function SourcingStory() {

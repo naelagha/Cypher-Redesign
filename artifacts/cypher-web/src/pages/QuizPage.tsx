@@ -100,7 +100,7 @@ const STEP_THEMES = [
     darkKicker: true,
     ar: 'كيف تشربها',
     en: 'Step 04 · Serving style',
-    activeCard: 'bg-[#F6B50B] text-black border-2 border-white translate-x-[2px] translate-y-[2px]',
+    activeCard: 'bg-[#F3C13C] text-black border-2 border-white translate-x-[2px] translate-y-[2px]',
     idleCard: 'bg-[#17191A] text-[#FBF5EA] border-2 border-[#FBF5EA] shadow-[3px_3px_0_#00B18F] hover:-translate-y-[1px]',
     nextBtn: 'bg-[#00B18F] text-black border-black',
     backBtn: 'bg-transparent border-[#FBF5EA] text-[#FBF5EA] hover:-translate-y-[1px]',
@@ -114,7 +114,7 @@ const STEP_THEMES = [
     darkKicker: false,
     ar: 'روح الاستكشاف',
     en: 'Step 05 · Adventure level',
-    activeCard: 'bg-[#F6B50B] text-black border-2 border-black translate-x-[2px] translate-y-[2px]',
+    activeCard: 'bg-[#F3C13C] text-black border-2 border-black translate-x-[2px] translate-y-[2px]',
     idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
     nextBtn: 'bg-[#00B18F] text-black border-black',
     backBtn: 'bg-transparent border-white text-white hover:-translate-y-[1px]',
@@ -238,7 +238,7 @@ function QuizResultCard({
       <div className={`relative ${posterBg} border-b-2 border-black px-5 pt-14 pb-6 flex flex-col items-center justify-center min-h-[250px] overflow-hidden`}>
         <div
           aria-hidden="true"
-          className="absolute -left-10 -right-10 top-1/2 h-[68px] -translate-y-1/2 -rotate-6 border-y border-black/15 bg-[#F6B50B]/90 pointer-events-none"
+          className="absolute -left-10 -right-10 top-1/2 h-[68px] -translate-y-1/2 -rotate-6 border-y border-black/15 bg-[#F3C13C]/90 pointer-events-none"
         />
         <div className="absolute top-3.5 left-3.5 z-20 bg-[#FBF5EA] p-0.5 border border-black">
           <StampTag tone={badgeTone}>{badgeLabel}</StampTag>
@@ -571,7 +571,7 @@ export default function QuizPage() {
                 <div
                   key={idx}
                   className={`h-2.5 rounded-[1px] border-2 border-black transition-colors ${
-                    idx <= step ? 'bg-[#F6B50B]' : 'bg-[#FBF5EA]/40'
+                    idx <= step ? 'bg-[#F3C13C]' : 'bg-[#FBF5EA]/40'
                   }`}
                 />
               ))}
@@ -916,7 +916,7 @@ export default function QuizPage() {
                 disabled={!canProceed}
                 data-testid="button-quiz-next"
                 className={`inline-flex min-h-[48px] items-center px-7 font-stamp text-[13px] uppercase tracking-[.05em] rounded-[3px] border-2 transition-transform duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${
-                  canProceed ? 'bg-[#F6B50B] text-black border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]' : 'bg-black/30 text-white/65 border-black/30 cursor-not-allowed'
+                  canProceed ? 'bg-[#F3C13C] text-black border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]' : 'bg-black/30 text-white/65 border-black/30 cursor-not-allowed'
                 }`}
               >
                 {step === TOTAL_STEPS - 1 ? 'See my 3 matches' : 'Next'}
@@ -1050,7 +1050,7 @@ export default function QuizPage() {
 
               {/* Gift intent helper note */}
               {answers.intent === 'gift' && (
-                <div className="mt-8 border-2 border-black bg-[#F6B50B] text-black p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="mt-8 border-2 border-black bg-[#F3C13C] text-black p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
                     <Flame size={20} className="mt-0.5 shrink-0" />
                     <div>

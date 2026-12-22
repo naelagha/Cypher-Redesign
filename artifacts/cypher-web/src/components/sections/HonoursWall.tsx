@@ -77,7 +77,7 @@ export default function HonoursWall() {
   return (
     <section className="relative overflow-hidden bg-[#202223] text-[#FBF5EA]">
       {/* gold hairlines top/bottom */}
-      <div aria-hidden="true" className="h-[3px] w-full bg-[#F6B50B]" />
+      <div aria-hidden="true" className="h-[3px] w-full bg-[#F3C13C]" />
 
       {/* faint starfield / dust */}
       <div
@@ -88,7 +88,7 @@ export default function HonoursWall() {
           backgroundSize: '26px 26px',
         }}
       />
-      <CipherWatermark color="#F6B50B" opacity={0.05} size={160} />
+      <CipherWatermark color="#F3C13C" opacity={0.05} size={160} />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-24">
         {/* header */}
@@ -98,7 +98,7 @@ export default function HonoursWall() {
             <h2 className="mt-1 flex items-start gap-3 font-display text-[36px] uppercase leading-[0.95] sm:text-[52px] md:text-[60px]">
               Award-winning
               <br className="hidden sm:block" /> coffees.
-              <SparkleMark size={22} className="mt-2 hidden text-[#F6B50B] sm:inline-block" />
+              <SparkleMark size={22} className="mt-2 hidden text-[#F3C13C] sm:inline-block" />
             </h2>
           </div>
           <p className="max-w-[420px] text-[15px] leading-[1.7] text-white/70 md:text-right">
@@ -148,7 +148,7 @@ export default function HonoursWall() {
               { num: 'Dubai', label: 'Roasted in-house' },
             ].map(f => (
               <div key={f.label}>
-                <div className="font-display text-[30px] leading-none text-[#F6B50B] sm:text-[34px]">
+                <div className="font-display text-[30px] leading-none text-[#F3C13C] sm:text-[34px]">
                   {f.num}
                 </div>
                 <div className="mt-1.5 font-stamp text-[10px] uppercase tracking-[0.08em] text-white/55">
@@ -163,7 +163,7 @@ export default function HonoursWall() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="h-[3px] w-full bg-[#F6B50B]" />
+      <div aria-hidden="true" className="h-[3px] w-full bg-[#F3C13C]" />
     </section>
   );
 }

@@ -121,7 +121,7 @@ export default function NabtihSection() {
       <div className="bg-[#202223] text-[#FBF5EA] py-3 px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3 text-[12px] font-stamp uppercase tracking-[.06em]">
           <span className="inline-flex items-center gap-2">
-            <CySprout size={14} className="text-[#F6B50B]" />
+            <CySprout size={14} className="text-[#F3C13C]" />
             <span>Sister world · Nabtih by Cypher</span>
           </span>
           <span className="text-[#FBF5EA]/70">

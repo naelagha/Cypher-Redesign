@@ -22,7 +22,7 @@ export type NobilityLot = {
 /** Competition → ribbon label + brand colour. */
 export const AWARDS: Record<Award, { label: string; bg: string; text: string }> = {
   COE: { label: 'Cup of Excellence', bg: '#334FB4', text: '#FBF5EA' },
-  GCA: { label: 'GCA MENA · Gold', bg: '#F6B50B', text: '#202223' },
+  GCA: { label: 'GCA MENA · Gold', bg: '#F3C13C', text: '#202223' },
   ACT: { label: 'ACT Auction Winner', bg: '#00B18F', text: '#202223' },
   PCA: { label: 'Private Auction', bg: '#9A5FC0', text: '#FBF5EA' },
 };

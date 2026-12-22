@@ -66,7 +66,7 @@ const STAMPS: Postmark[] = [
     flag: '🌙',
     note: 'Wholesale across the region',
     ring: 'DIRECT TRADE · WHOLESALE ACROSS THE GCC · ',
-    accent: '#F6B50B',
+    accent: '#F3C13C',
     rotate: '-4deg',
   },
   {

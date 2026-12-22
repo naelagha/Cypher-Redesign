@@ -58,7 +58,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
         } border-black/12 relative overflow-hidden flex items-center justify-center`}
       >
         {wide
-          ? <ProductStage accent="#F6B50B" tone="dark" />
+          ? <ProductStage accent="#F3C13C" tone="dark" />
           : <ProductStage accent={stageAccentFor(product.id)} />}
         <img
           src={cdnImg(product.img, 480)}

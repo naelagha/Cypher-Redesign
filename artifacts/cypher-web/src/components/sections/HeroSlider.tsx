@@ -3,7 +3,7 @@ import { StampButton } from '@/components/StampButton';
 import { PALATES } from '@/lib/palate';
 import { CySparkle, CyStarburst, CyChecker, CyScallop, CyMedal } from '@/components/icons/cypher';
 
-const GOLD = '#F6B50B';
+const GOLD = '#F3C13C';
 const CREAM = '#F4EBDB';
 const INK = '#131009';
 const CHERRY = '#C7332A';
@@ -33,7 +33,7 @@ interface Slide {
 const slides: Slide[] = [
   {
     id: 'decode',
-    accent: '#0A8A6F', dark: true, accentColor: '#F6B50B',
+    accent: '#0A8A6F', dark: true, accentColor: '#F3C13C',
     arabic: 'شيفرة', kicker: 'The name is a code',
     head: [[{ t: 'Decode' }], [{ t: 'your ' }, { t: 'cup.', accent: true }]],
     sub: 'Specialty coffee as something to crack — terroir, fermentation, roast.',
@@ -44,7 +44,7 @@ const slides: Slide[] = [
   },
   {
     id: 'drop',
-    accent: '#C7332A', dark: true, accentColor: '#F6B50B',
+    accent: '#C7332A', dark: true, accentColor: '#F3C13C',
     arabic: 'حصاد جديد', kicker: 'New harvest · fresh drop',
     head: [[{ t: 'Not your' }], [{ t: 'everyday' }], [{ t: 'coffee.', accent: true }]],
     sub: 'This week: Guji — Ethiopia, natural process, with blueberry, jasmine and dark chocolate. Roasted to order in Al Quoz.',
@@ -55,14 +55,14 @@ const slides: Slide[] = [
   },
   {
     id: 'awards',
-    accent: '#2E47A6', dark: true, accentColor: '#F6B50B',
+    accent: '#2E47A6', dark: true, accentColor: '#F3C13C',
     arabic: 'من دبي إلى العالم', kicker: 'From Dubai to the world',
     head: [[{ t: 'Award-winning' }], [{ t: 'specialty.', accent: true }]],
     sub: 'Cup of Excellence lots, a GCA MENA Gold, and a place on the World’s 100 Best.',
     variant: 'awards',
     awards: [
       { label: 'Cup of Excellence ×3', color: '#334FB4' },
-      { label: 'GCA MENA Gold', color: '#F6B50B' },
+      { label: 'GCA MENA Gold', color: '#F3C13C' },
       { label: "World's 100 Best", color: '#00B18F' },
     ],
     cta: { label: 'Shop award-winners', href: '/#shop-coffee' },
@@ -235,8 +235,8 @@ function AwardsMap() {
         </text>
       </svg>
       {/* bespoke award seal, corner */}
-      <div className="absolute right-[9%] top-[9%] flex h-[58px] w-[58px] items-center justify-center rounded-full border-2 border-[#F6B50B]/80 bg-[#131009]/40">
-        <CyMedal size={34} className="text-[#F6B50B]" />
+      <div className="absolute right-[9%] top-[9%] flex h-[58px] w-[58px] items-center justify-center rounded-full border-2 border-[#F3C13C]/80 bg-[#131009]/40">
+        <CyMedal size={34} className="text-[#F3C13C]" />
       </div>
       <CySparkle size={22} color={GOLD} className="absolute left-[12%] bottom-[16%]" />
       <CySparkle size={16} color={CREAM} className="absolute right-[16%] bottom-[12%]" />

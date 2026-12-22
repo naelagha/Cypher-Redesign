@@ -51,7 +51,7 @@ function CoffeeCard({ result }: { result: CoffeeSavingsResult }) {
       <div style={{ marginBottom: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#00B18F' }}>
         Coffee Savings Calculator
       </div>
-      <div style={{ fontSize: 48, fontWeight: 700, color: isPositive ? '#F6B50B' : '#5f615f', lineHeight: 1, marginBottom: 6 }}>
+      <div style={{ fontSize: 48, fontWeight: 700, color: isPositive ? '#F3C13C' : '#5f615f', lineHeight: 1, marginBottom: 6 }}>
         {isPositive ? '+' : ''}{fmt(result.annualSaving)}
       </div>
       <div style={{ fontSize: 13, color: '#aaa', marginBottom: 24 }}>saved on coffee per year</div>
@@ -80,14 +80,14 @@ function MachineCard({ result }: { result: MachineLeasingResult }) {
       <div style={{ marginBottom: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#00B18F' }}>
         Machine Advantage Calculator
       </div>
-      <div style={{ fontSize: 48, fontWeight: 700, color: '#F6B50B', lineHeight: 1, marginBottom: 6 }}>
+      <div style={{ fontSize: 48, fontWeight: 700, color: '#F3C13C', lineHeight: 1, marginBottom: 6 }}>
         {fmt(result.totalAdvantage)}
       </div>
       <div style={{ fontSize: 13, color: '#aaa', marginBottom: 24 }}>total advantage over {result.months} months</div>
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
         <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '12px 16px' }}>
           <div style={{ fontSize: 10, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>Capital kept free</div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: '#F6B50B' }}>{fmt(result.capitalFree)}</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: '#F3C13C' }}>{fmt(result.capitalFree)}</div>
         </div>
         <div style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '12px 16px' }}>
           <div style={{ fontSize: 10, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>Maintenance saved</div>
@@ -107,7 +107,7 @@ function ValueCard({ result }: { result: Year1ValueResult }) {
       <div style={{ marginBottom: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#00B18F' }}>
         Year 1+ Value Timeline
       </div>
-      <div style={{ fontSize: 48, fontWeight: 700, color: '#F6B50B', lineHeight: 1, marginBottom: 6 }}>
+      <div style={{ fontSize: 48, fontWeight: 700, color: '#F3C13C', lineHeight: 1, marginBottom: 6 }}>
         {result.netAt36 > 0 ? '+' : ''}{fmt(result.netAt36)}
       </div>
       <div style={{ fontSize: 13, color: '#aaa', marginBottom: 24 }}>net advantage at 36 months</div>
@@ -119,7 +119,7 @@ function ValueCard({ result }: { result: Year1ValueResult }) {
         ].map(({ label, value }) => (
           <div key={label} style={{ flex: 1, background: 'rgba(255,255,255,0.06)', borderRadius: 4, padding: '10px 12px' }}>
             <div style={{ fontSize: 9, color: '#666', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>{label}</div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: value > 0 ? '#F6B50B' : '#5f615f' }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: value > 0 ? '#F3C13C' : '#5f615f' }}>
               {value > 0 ? '+' : ''}{fmt(value)}
             </div>
           </div>

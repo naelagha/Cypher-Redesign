@@ -128,7 +128,7 @@ export default function CoffeeProductCard({
           className="md:col-span-5 p-6 sm:p-8 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-black/15 min-h-[290px] overflow-hidden"
           style={{ backgroundColor: posterBg }}
         >
-          <ProductStage accent="#F6B50B" tone="dark" />
+          <ProductStage accent="#F3C13C" tone="dark" />
           {product.badge && (
             <div className="absolute top-4 left-4 z-10">
               <StampTag tone={badgeTone}>{product.badge}</StampTag>
@@ -320,7 +320,7 @@ export default function CoffeeProductCard({
       <div className={`relative overflow-hidden ${imageBg}`}>
         {blockAccent === 'none'
           ? <ProductStage accent={palate.stageColor} />
-          : <ProductStage accent="#F6B50B" tone="dark" />}
+          : <ProductStage accent="#F3C13C" tone="dark" />}
 
         {product.badge && (
           <div className="absolute top-3 left-3 z-20">

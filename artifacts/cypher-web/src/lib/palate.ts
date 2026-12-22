@@ -28,7 +28,7 @@ export const PALATES: Record<PalateKey, Palate> = {
     name: 'Coffisticated',
     tagline: 'You taste the difference',
     color: '#B07A08',
-    stageColor: '#F6B50B',
+    stageColor: '#F3C13C',
     seal: '/seals/coffisticated.png',
   },
   nobility: {

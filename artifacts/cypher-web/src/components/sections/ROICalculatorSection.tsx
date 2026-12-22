@@ -265,7 +265,7 @@ export default function ROICalculatorSection({
                 {isPositive ? '12-month savings' : '12-month difference'}
               </p>
               <p
-                className={`font-display leading-none text-[48px] sm:text-[58px] tabular-nums ${isPositive ? 'text-[#F6B50B]' : 'text-[#F4EBDB]'}`}
+                className={`font-display leading-none text-[48px] sm:text-[58px] tabular-nums ${isPositive ? 'text-[#F3C13C]' : 'text-[#F4EBDB]'}`}
                 style={{ textShadow: '2px 2px 0 rgba(0,0,0,0.3)' }}
               >
                 {signedFmt(animatedAnnual)}

@@ -28,7 +28,7 @@ const collections = [
     sub: 'Brew anywhere · Zero friction',
     priceFrom: 37,
     href: '/#capsules-drip',
-    accent: '#F6B50B',
+    accent: '#F3C13C',
     img: '/bags/cypherdripcoffeebox.png',
   },
 ];
@@ -86,7 +86,7 @@ function CollectionTile({ col }: { col: (typeof collections)[0] }) {
           {col.label}
         </div>
         <div className="text-[13px] text-[#FBF5EA]/85 mb-1">{col.sub}</div>
-        <div className="font-stamp text-[12px] text-[#F6B50B] mb-4">
+        <div className="font-stamp text-[12px] text-[#F3C13C] mb-4">
           {formatFromDhs(col.priceFrom)}
         </div>
         <span className="inline-flex w-fit items-center bg-black border-2 border-black text-[#F4EBDB] px-4 py-2 rounded-[3px] font-stamp text-[12px] uppercase tracking-[0.04em] shadow-[3px_3px_0_rgba(0,0,0,0.45)] transition-transform duration-100 group-hover:-translate-y-[1px]">

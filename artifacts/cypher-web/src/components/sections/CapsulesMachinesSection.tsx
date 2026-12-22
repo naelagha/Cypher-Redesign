@@ -58,7 +58,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
         } border-black/12`}
       >
         {featured
-          ? <ProductStage accent="#F6B50B" tone="dark" />
+          ? <ProductStage accent="#F3C13C" tone="dark" />
           : <ProductStage accent={stageAccentFor(product.id)} />}
         <img
           src={cdnImg(product.img, 480)}

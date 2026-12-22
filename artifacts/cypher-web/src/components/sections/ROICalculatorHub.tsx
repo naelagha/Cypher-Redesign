@@ -161,7 +161,7 @@ interface StatCardProps {
 function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) {
   const borderColor =
     accent === 'teal' ? 'border-[#00B18F]/50' :
-    accent === 'gold' ? 'border-[#F6B50B]/60' :
+    accent === 'gold' ? 'border-[#F3C13C]/60' :
     'border-black/12';
   const valueColor =
     accent === 'teal' ? 'text-[#334FB4]' :
@@ -1072,10 +1072,10 @@ function Year1ValueTab({
               type="monotone"
               dataKey="valueReceived"
               name="Value Received"
-              stroke="#F6B50B"
+              stroke="#F3C13C"
               strokeWidth={2.5}
               dot={false}
-              activeDot={{ r: 5, fill: '#F6B50B', stroke: '#FBF5EA', strokeWidth: 2 }}
+              activeDot={{ r: 5, fill: '#F3C13C', stroke: '#FBF5EA', strokeWidth: 2 }}
             />
             <Line
               type="monotone"

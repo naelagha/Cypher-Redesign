@@ -5,7 +5,7 @@
  * grids read as a wall of risograph posters instead of flat SaaS cards.
  */
 
-const STAGE_ACCENTS = ['#00B18F', '#334FB4', '#F6B50B', '#E23A2E'];
+const STAGE_ACCENTS = ['#00B18F', '#334FB4', '#F3C13C', '#E23A2E'];
 
 /** Deterministic accent per product id, so each product keeps a stable colour. */
 export function stageAccentFor(id: string): string {

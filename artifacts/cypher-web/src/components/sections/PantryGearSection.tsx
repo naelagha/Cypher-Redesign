@@ -8,7 +8,7 @@ import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 const BADGE_TONE: Record<string, string> = {
   best: 'bg-[#E23A2E] text-white',
   new: 'bg-[#00B18F] text-white',
-  gold: 'bg-[#F6B50B] text-black',
+  gold: 'bg-[#F3C13C] text-black',
   dark: 'bg-black text-white',
 };
 

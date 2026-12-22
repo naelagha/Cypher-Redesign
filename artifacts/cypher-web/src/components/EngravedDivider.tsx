@@ -21,7 +21,7 @@ const COLOR: Record<NonNullable<Props['tone']>, string> = {
   ink: '#202223',
   green: '#00B18F',
   cobalt: '#334FB4',
-  gold: '#F6B50B',
+  gold: '#F3C13C',
   cherry: '#E23A2E',
 };
 

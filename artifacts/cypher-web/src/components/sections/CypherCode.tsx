@@ -37,7 +37,7 @@ const MEANINGS = [
     kicker: 'The zero',
     title: 'Cypher is ṣifr.',
     body: 'Sifr — صفر — is Arabic for zero: the number our part of the world gave to mathematics, and to everyone after. We start from zero and build the cup up.',
-    accent: '#F6B50B',
+    accent: '#F3C13C',
     arabic: 'صِفر',
   },
   {
@@ -132,7 +132,7 @@ export default function CypherCode() {
         >
           <div className="flex items-center gap-2 border-b border-white/12 px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#E23A2E]" aria-hidden="true" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F6B50B]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F3C13C]" aria-hidden="true" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#00B18F]" aria-hidden="true" />
             <span className="ml-2 font-stamp text-[10px] uppercase tracking-[0.14em] text-white/45">
               cypher · decode
@@ -154,13 +154,13 @@ export default function CypherCode() {
                   duration={850}
                   className="block truncate font-stamp text-[15px] font-semibold uppercase tracking-[0.04em] text-[#F4EBDB] sm:text-[18px]"
                 />
-                <span className="inline-block h-[18px] w-[9px] shrink-0 animate-pulse bg-[#F6B50B]" aria-hidden="true" />
+                <span className="inline-block h-[18px] w-[9px] shrink-0 animate-pulse bg-[#F3C13C]" aria-hidden="true" />
               </div>
             </div>
             <button
               type="button"
               onClick={() => setIdx(i => (i + 1) % CIPHERS.length)}
-              className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-[3px] border-2 border-[#F6B50B] bg-transparent px-5 py-2.5 font-stamp text-[12px] font-semibold uppercase tracking-[0.06em] text-[#F6B50B] transition-colors hover:bg-[#F6B50B] hover:text-black"
+              className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-[3px] border-2 border-[#F3C13C] bg-transparent px-5 py-2.5 font-stamp text-[12px] font-semibold uppercase tracking-[0.06em] text-[#F3C13C] transition-colors hover:bg-[#F3C13C] hover:text-black"
               data-testid="button-decode-cup"
             >
               Decode another cup
@@ -174,7 +174,7 @@ export default function CypherCode() {
           </p>
           <Link
             href="/quiz"
-            className="inline-flex items-center gap-2 font-stamp text-[12px] uppercase tracking-[0.06em] text-[#F6B50B] underline underline-offset-4 decoration-2 hover:text-white"
+            className="inline-flex items-center gap-2 font-stamp text-[12px] uppercase tracking-[0.06em] text-[#F3C13C] underline underline-offset-4 decoration-2 hover:text-white"
           >
             Decode your cup · take the quiz
           </Link>

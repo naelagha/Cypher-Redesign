@@ -1,5 +1,6 @@
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
+import { CyBlossom, CySparkle } from '@/components/icons/cypher';
 
 /**
  * "Fresh off the roaster" — the drop-culture beat.
@@ -29,8 +30,8 @@ type Drop = {
 const DROPS: Drop[] = [
   { name: 'Flying Pumas', origin: 'Panama', process: 'Washed', note: 'Floral, tea-like, bergamot lift', tag: 'Just dropped', accent: '#9A5FC0' },
   { name: 'Carnival', origin: 'Uganda', process: 'Natural', note: 'Ripe berry, cocoa, bright finish', tag: 'This week', accent: '#00B18F' },
-  { name: 'Solana', origin: 'Kenya', process: 'Washed', note: 'Blackcurrant, citrus, juicy body', tag: 'New lot', accent: '#F6B50B' },
-  { name: 'Eclipse', origin: 'Tanzania', process: 'Natural', note: 'Dark fruit, molasses, full', tag: 'Limited', accent: '#E23A2E' },
+  { name: 'Solana', origin: 'Kenya', process: 'Washed', note: 'Blackcurrant, citrus, juicy body', tag: 'New lot', accent: '#F3C13C' },
+  { name: 'Eclipse', origin: 'Tanzania', process: 'Natural', note: 'Dark fruit, molasses, full', tag: 'Limited', accent: '#D94C9A' },
 ];
 
 export default function DropBoard() {
@@ -43,6 +44,28 @@ export default function DropBoard() {
         style={{ backgroundImage: 'radial-gradient(#FBF5EA 1px, transparent 1px)', backgroundSize: '18px 18px' }}
       />
 
+      {/* tiled type-as-graphic watermark — Cypher's real slogan, their IG signature
+          move (bold type repeated as the graphic itself). Kept very faint behind. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
+        <div className="absolute -left-10 top-0 flex flex-col gap-0 opacity-[0.05]" style={{ transform: 'rotate(-5deg)' }}>
+          {Array.from({ length: 7 }).map((_, i) => (
+            <div
+              key={i}
+              className="whitespace-nowrap font-display uppercase leading-[0.86] text-[#FBF5EA]"
+              style={{ fontSize: 'clamp(40px, 9vw, 110px)', marginLeft: i % 2 ? '-6vw' : 0 }}
+            >
+              SIP · REFLECT · CONNECT · SIP · REFLECT · CONNECT ·
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* blossom + sparkle scatter — their event/drop decorative motif */}
+      <CyBlossom size={56} color="#D94C9A" center="#F3C13C" className="pointer-events-none absolute left-[3%] top-[20%] hidden rotate-[-12deg] opacity-80 md:block" />
+      <CyBlossom size={40} color="#F3C13C" center="#00B18F" className="pointer-events-none absolute right-[5%] top-[12%] hidden rotate-[14deg] opacity-80 md:block" />
+      <CySparkle size={30} color="#F3C13C" className="pointer-events-none absolute right-[12%] bottom-[16%] hidden opacity-90 md:block" />
+      <CySparkle size={20} color="#FBF5EA" className="pointer-events-none absolute left-[8%] bottom-[22%] hidden opacity-70 md:block" />
+
       {/* release-board ticker */}
       <div className="relative mb-12 overflow-hidden border-y-2 border-[#FBF5EA]/25 py-3">
         <div className="flex w-max" style={{ animation: 'marquee 34s linear infinite' }}>
@@ -51,7 +74,7 @@ export default function DropBoard() {
               {TICKER.map(n => (
                 <span key={n} className="flex items-center gap-6 font-display text-[18px] uppercase tracking-tight text-[#FBF5EA]/90">
                   {n}
-                  <span className="text-[#F6B50B]">✳</span>
+                  <span className="text-[#F3C13C]">✳</span>
                 </span>
               ))}
             </div>
@@ -89,7 +112,7 @@ export default function DropBoard() {
               <div className="mt-2 flex items-start justify-between">
                 <span
                   className="rotate-[-3deg] border-2 border-black px-2 py-0.5 font-stamp text-[8.5px] font-bold uppercase tracking-[0.1em]"
-                  style={{ backgroundColor: d.accent, color: d.accent === '#F6B50B' || d.accent === '#00B18F' ? '#000' : '#FBF5EA' }}
+                  style={{ backgroundColor: d.accent, color: d.accent === '#F3C13C' || d.accent === '#00B18F' ? '#000' : '#FBF5EA' }}
                 >
                   {d.tag}
                 </span>

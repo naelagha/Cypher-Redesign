@@ -13,7 +13,7 @@ const SEALS = [
     name: 'Coffisticated',
     img: 'https://www.bycypher.com/cdn/shop/files/Coffisticated_2f17f889-29e6-4c81-9310-f273b5888123.png?width=600',
     blurb: 'You taste the difference. Step into more complex, characterful single origins.',
-    accent: '#F6B50B',
+    accent: '#F3C13C',
   },
   {
     key: 'nobility',

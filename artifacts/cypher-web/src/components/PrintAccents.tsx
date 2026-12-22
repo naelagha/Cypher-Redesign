@@ -12,7 +12,7 @@ interface SparkleProps {
 export function SparkleMark({
   className = '',
   size = 16,
-  color = '#F6B50B',
+  color = '#F3C13C',
 }: SparkleProps) {
   return (
     <svg

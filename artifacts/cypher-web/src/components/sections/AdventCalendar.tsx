@@ -17,24 +17,24 @@ const REWARDS: Reward[] = [
   { kind: 'perk', label: '10% off', sub: 'Any single origin', accent: '#00B18F' },
   { kind: 'coffee', label: 'Carnival', sub: 'Uganda · natural', accent: '#E23A2E' },
   { kind: 'tip', label: 'Brew tip', sub: 'Bloom 30s, then pour', accent: '#334FB4' },
-  { kind: 'coffee', label: 'Solana', sub: 'Kenya · washed', accent: '#F6B50B' },
+  { kind: 'coffee', label: 'Solana', sub: 'Kenya · washed', accent: '#F3C13C' },
   { kind: 'perk', label: 'Free shipping', sub: 'No minimum today', accent: '#00B18F' },
   { kind: 'coffee', label: 'Eclipse', sub: 'Tanzania · natural', accent: '#9A5FC0' },
   { kind: 'coffee', label: 'Ruby', sub: 'Colombia · honey', accent: '#E23A2E' },
   { kind: 'tip', label: 'Grind tip', sub: 'Coarser = sweeter', accent: '#334FB4' },
   { kind: 'coffee', label: 'Magnolia', sub: 'Colombia · washed', accent: '#00B18F' },
-  { kind: 'perk', label: 'Double points', sub: 'On every bag', accent: '#F6B50B' },
+  { kind: 'perk', label: 'Double points', sub: 'On every bag', accent: '#F3C13C' },
   { kind: 'coffee', label: 'Bongo', sub: 'Burundi · washed', accent: '#334FB4' },
   { kind: 'coffee', label: 'Geisha drop', sub: 'Nano-lot · limited', accent: '#9A5FC0' },
   { kind: 'perk', label: 'Early access', sub: 'January releases', accent: '#00B18F' },
   { kind: 'coffee', label: 'Slingshot', sub: 'Colombia · natural', accent: '#E23A2E' },
   { kind: 'tip', label: 'Water tip', sub: '94°C for filter', accent: '#334FB4' },
-  { kind: 'coffee', label: 'Wired', sub: 'Costa Rica · honey', accent: '#F6B50B' },
+  { kind: 'coffee', label: 'Wired', sub: 'Costa Rica · honey', accent: '#F3C13C' },
   { kind: 'perk', label: 'Gift wrap', sub: 'On the house', accent: '#00B18F' },
   { kind: 'coffee', label: 'Kamunyaka', sub: 'Kenya · washed', accent: '#9A5FC0' },
   { kind: 'coffee', label: 'El Grande', sub: 'Colombia · washed', accent: '#E23A2E' },
   { kind: 'tip', label: 'Storage tip', sub: 'Seal, cool, dark', accent: '#334FB4' },
-  { kind: 'coffee', label: 'Thageini', sub: 'Kenya · supernatural', accent: '#F6B50B' },
+  { kind: 'coffee', label: 'Thageini', sub: 'Kenya · supernatural', accent: '#F3C13C' },
   { kind: 'perk', label: '15% off', sub: 'Your next Club order', accent: '#00B18F' },
   { kind: 'coffee', label: 'Advent finale', sub: 'A surprise cup', accent: '#9A5FC0' },
 ];
@@ -94,7 +94,7 @@ export default function AdventCalendar() {
               Our December ritual — a coffee, a perk or a brew tip for each day to Christmas.
               Doors open one at a time.
             </p>
-            <p className="mt-3 font-stamp text-[11px] uppercase tracking-[0.1em] text-[#F6B50B]">
+            <p className="mt-3 font-stamp text-[11px] uppercase tracking-[0.1em] text-[#F3C13C]">
               Day {current} of 24 · {openedCount} opened
             </p>
           </div>
@@ -122,8 +122,8 @@ export default function AdventCalendar() {
                     ? 'cursor-not-allowed border-white/12 bg-white/[0.03] text-white/30'
                     : isOpen
                     ? 'border-black bg-[#FBF5EA] text-black shadow-[3px_3px_0_rgba(0,0,0,0.5)]'
-                    : 'border-white/25 bg-white/[0.05] text-[#F4EBDB] hover:-translate-y-[2px] hover:border-[#F6B50B]'
-                } ${isToday && !isOpen ? 'cy-advent-today border-[#F6B50B]' : ''}`}
+                    : 'border-white/25 bg-white/[0.05] text-[#F4EBDB] hover:-translate-y-[2px] hover:border-[#F3C13C]'
+                } ${isToday && !isOpen ? 'cy-advent-today border-[#F3C13C]' : ''}`}
               >
                 {isOpen ? (
                   <>
@@ -132,7 +132,7 @@ export default function AdventCalendar() {
                       style={{ backgroundColor: r.accent }}
                       aria-hidden="true"
                     />
-                    <span className="font-stamp text-[8px] uppercase tracking-[0.1em]" style={{ color: r.accent === '#F6B50B' || r.accent === '#00B18F' ? '#6b6b2b' : r.accent }}>
+                    <span className="font-stamp text-[8px] uppercase tracking-[0.1em]" style={{ color: r.accent === '#F3C13C' || r.accent === '#00B18F' ? '#6b6b2b' : r.accent }}>
                       {r.kind === 'coffee' ? 'Coffee' : r.kind === 'perk' ? 'Perk' : 'Tip'}
                     </span>
                     <span className="mt-0.5 font-display text-[13px] uppercase leading-[0.95] sm:text-[15px]">
@@ -142,14 +142,14 @@ export default function AdventCalendar() {
                   </>
                 ) : (
                   <>
-                    <span className={`font-display text-[22px] leading-none sm:text-[26px] ${isToday ? 'text-[#F6B50B]' : ''}`}>
+                    <span className={`font-display text-[22px] leading-none sm:text-[26px] ${isToday ? 'text-[#F3C13C]' : ''}`}>
                       {day}
                     </span>
                     <span className="mt-1 font-stamp text-[7.5px] uppercase tracking-[0.12em] text-white/35">
                       {locked ? `Dec ${day}` : isToday ? 'Today' : 'Open'}
                     </span>
                     {isToday && (
-                      <SparkleMark size={12} color="#F6B50B" className="absolute right-1.5 top-1.5 text-black/0" />
+                      <SparkleMark size={12} color="#F3C13C" className="absolute right-1.5 top-1.5 text-black/0" />
                     )}
                   </>
                 )}

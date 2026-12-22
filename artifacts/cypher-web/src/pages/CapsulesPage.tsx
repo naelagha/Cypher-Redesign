@@ -74,8 +74,8 @@ export default function CapsulesPage() {
       <SiteHeader />
       <main className="flex-1">
         <section className="relative overflow-hidden bg-[#334FB4] text-[#FBF5EA]">
-          <div aria-hidden="true" className="h-[3px] w-full bg-[#F6B50B]" />
-          <SunRayBurst color="#F6B50B" opacity={0.2} anchor={[0.18, 1]} />
+          <div aria-hidden="true" className="h-[3px] w-full bg-[#F3C13C]" />
+          <SunRayBurst color="#F3C13C" opacity={0.2} anchor={[0.18, 1]} />
           <CipherWatermark color="#FBF5EA" opacity={0.055} size={170} />
           <div className="relative z-10 mx-auto max-w-[1400px] px-6 py-16 md:px-12 md:py-20">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
