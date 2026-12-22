@@ -9,7 +9,7 @@
  * tint (never hard ink) so the frame stays soft and the product stays the hero.
  */
 
-const STAGE_ACCENTS = ['#00B18F', '#334FB4', '#F3C13C', '#E23A2E'];
+const STAGE_ACCENTS = ['#00B18F', '#3B2140', '#F3C13C', '#E23A2E'];
 
 /** Deterministic accent per product id, so each product keeps a stable colour. */
 export function stageAccentFor(id: string): string {

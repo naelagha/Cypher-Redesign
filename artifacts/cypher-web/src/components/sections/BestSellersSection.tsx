@@ -21,7 +21,7 @@ export default function BestSellersSection() {
                 Best Sellers &amp; Offers
               </h2>
               <SparkleMark size={16} className="text-black hidden sm:inline-block" />
-              <BotanicalCoffeeBranch className="w-8 h-9 text-[#334FB4]/80 hidden sm:inline-block" />
+              <BotanicalCoffeeBranch className="w-8 h-9 text-[#0A8A6F]/80 hidden sm:inline-block" />
             </div>
           </div>
 

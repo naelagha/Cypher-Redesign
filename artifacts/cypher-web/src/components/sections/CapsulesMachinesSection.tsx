@@ -52,7 +52,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
 
       <div
         className={`${
-          featured ? 'md:w-[44%] h-[220px] md:h-auto bg-[#334FB4]' : 'h-[185px] bg-[#F4EBDB]'
+          featured ? 'md:w-[44%] h-[220px] md:h-auto bg-[#3B2140]' : 'h-[185px] bg-[#F4EBDB]'
         } relative overflow-hidden p-5 flex items-center justify-center shrink-0 border-b ${
           featured ? 'md:border-b-0 md:border-r' : ''
         } border-black/12`}
@@ -78,7 +78,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
         {featured ? (
           <Link
             href={`/machine/${product.id.replace(/^mach-/, '')}`}
-            className="font-display text-black uppercase mb-1 leading-snug text-[22px] block hover:text-[#334FB4] transition-colors"
+            className="font-display text-black uppercase mb-1 leading-snug text-[22px] block hover:text-[#0A8A6F] transition-colors"
             data-testid={`link-machine-${product.id}`}
           >
             {product.name}
@@ -91,7 +91,7 @@ function CapsuleMachineCard({ product, featured = false }: { product: SimpleProd
         {featured && (
           <Link
             href={`/machine/${product.id.replace(/^mach-/, '')}`}
-            className="mb-2 inline-flex items-center gap-1 font-stamp text-[11px] uppercase tracking-[.04em] text-[#334FB4] underline underline-offset-4 decoration-2 hover:text-black"
+            className="mb-2 inline-flex items-center gap-1 font-stamp text-[11px] uppercase tracking-[.04em] text-[#0A8A6F] underline underline-offset-4 decoration-2 hover:text-black"
           >
             Full specs &amp; details
           </Link>

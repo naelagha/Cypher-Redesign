@@ -129,7 +129,7 @@ export function ArabicKicker({ ar, en, dark = false, onColorBlock = false, align
         dir="rtl"
         lang="ar"
         className={`font-arabic text-[15px] font-bold leading-none ${
-          onColorBlock ? 'text-white' : dark ? 'text-[#00B18F]' : 'text-[#334FB4]'
+          onColorBlock ? 'text-white' : dark ? 'text-[#00B18F]' : 'text-[#0A8A6F]'
         }`}
       >
         {ar}
