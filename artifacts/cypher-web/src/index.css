@@ -56,12 +56,12 @@
   --color-sidebar-accent-border: var(--sidebar-accent-border);
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --font-sans: 'Assistant', sans-serif;
-  --font-serif: 'Archivo Black', sans-serif;
-  --font-display: 'Archivo Black', sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', sans-serif;
+  --font-serif: 'Bricolage Grotesque Variable', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-arabic: 'IBM Plex Sans Arabic', 'Assistant', sans-serif;
-  --font-space: 'Assistant', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Hanken Grotesk Variable', sans-serif;
+  --font-space: 'Hanken Grotesk Variable', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -118,9 +118,9 @@
   --chart-3: 0 0% 0%;
   --chart-4: 37 45% 90%;
   --chart-5: 165 100% 35%;
-  --app-font-sans: 'Assistant', sans-serif;
-  --app-font-serif: 'Archivo Black', sans-serif;
-  --app-font-mono: 'Assistant', sans-serif;
+  --app-font-sans: 'Hanken Grotesk Variable', sans-serif;
+  --app-font-serif: 'Bricolage Grotesque Variable', sans-serif;
+  --app-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --radius: 0.5rem;
 }
 .dark {
@@ -167,7 +167,7 @@
 
   html,
   body {
-    font-family: 'Assistant', sans-serif;
+    font-family: 'Hanken Grotesk Variable', sans-serif;
     background-color: var(--cypher-cream);
     color: var(--cypher-ink);
     @apply antialiased;
@@ -184,22 +184,22 @@
 
   h1,
   h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     text-transform: uppercase;
   }
 
   h3 {
-    font-family: 'Archivo Black', sans-serif;
-    font-weight: 400;
+    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-weight: 700;
     letter-spacing: -0.015em;
   }
 }
 
 .font-display {
-  font-family: 'Archivo Black', sans-serif;
-  font-weight: 400;
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-weight: 800;
 }
 
 .font-stamp {
@@ -207,7 +207,7 @@
 }
 
 .font-arabic {
-  font-family: 'IBM Plex Sans Arabic', 'Assistant', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Hanken Grotesk Variable', sans-serif;
 }
 
 /* ---- Letterpress control language (see DESIGN.md §4) ---- */

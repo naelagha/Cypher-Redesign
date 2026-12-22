@@ -264,19 +264,19 @@ export default function HeroSlider() {
         {/* Left — message column (cream, consistent across slides) */}
         <div className="lg:col-span-6 px-6 sm:px-10 md:px-14 py-10 sm:py-12 md:py-14 flex flex-col justify-between bg-[#F4EBDB] relative z-10">
           <div key={current} className="cy-hero-text">
-            {/* bilingual kicker */}
-            <div className="mb-6 flex items-center gap-2.5">
-              <span dir="rtl" lang="ar" className="font-arabic text-[16px] font-bold leading-none text-[#334FB4]">
+            {/* bilingual brand line — Arabic leads, no tracked-caps eyebrow */}
+            <div className="mb-7 flex items-baseline gap-3">
+              <span dir="rtl" lang="ar" className="font-arabic text-[19px] font-bold leading-none text-[#334FB4]">
                 {slide.arabic}
               </span>
-              <span className="text-black/25">/</span>
-              <span className="font-stamp text-[11px] font-semibold uppercase tracking-[0.1em] text-[#45494B]">
+              <span className="h-[14px] w-px bg-black/20" />
+              <span className="text-[14px] font-medium leading-none text-[#45494B]">
                 {slide.kicker}
               </span>
             </div>
 
-            {/* headline */}
-            <h1 className="font-display text-[46px] sm:text-[58px] md:text-[68px] text-black leading-[0.94] uppercase mb-5">
+            {/* headline — the hero moment; type does the work */}
+            <h1 className="font-display text-[56px] sm:text-[78px] md:text-[94px] lg:text-[104px] text-black leading-[0.86] tracking-[-0.03em] uppercase mb-6">
               {slide.head.map((ln, li) => (
                 <span key={li} className="block">
                   {ln.map((tok, ti) => (
@@ -286,23 +286,13 @@ export default function HeroSlider() {
               ))}
             </h1>
 
-            <p className="text-[16px] sm:text-[17px] text-[#45494B] leading-[1.55] max-w-[460px] mb-6">
+            <p className="text-[17px] sm:text-[18px] text-[#45494B] leading-[1.5] max-w-[440px] mb-8">
               {slide.sub}
             </p>
 
-            {/* per-slide extra: decode code-strip / awards chips */}
-            {slide.codes && (
-              <div className="mb-7 flex flex-wrap gap-x-5 gap-y-2">
-                {slide.codes.map(c => (
-                  <span key={c.label} className="inline-flex items-center gap-2 font-stamp text-[11px] font-semibold uppercase tracking-[0.03em] text-black">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full border-[1.5px] border-black font-stamp text-[12px]">{c.n}</span>
-                    {c.label}
-                  </span>
-                ))}
-              </div>
-            )}
+            {/* awards chips (awards slide only) */}
             {slide.awards && (
-              <div className="mb-7 flex flex-wrap gap-2.5">
+              <div className="mb-8 flex flex-wrap gap-2.5">
                 {slide.awards.map(a => (
                   <span key={a.label} className="inline-flex items-center gap-2 rounded-[3px] border-2 border-black bg-[#FBF5EA] px-3 py-2 font-stamp text-[10.5px] font-semibold uppercase tracking-[0.02em] text-black shadow-[2px_2px_0_rgba(0,0,0,0.85)]">
                     <span className="h-[10px] w-[10px] rounded-full" style={{ backgroundColor: a.color }} />
