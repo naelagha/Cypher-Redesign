@@ -1,5 +1,5 @@
 import { ArabicKicker, StampTag } from '@/components/RoasterStamp';
-import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
+import { CoffeeCherrySprig } from '@/components/PrintAccents';
 
 const stats = [
   { num: '9+', label: 'Years of roasting' },
@@ -33,7 +33,7 @@ export default function AboutSection() {
               <h2 className="font-display text-[38px] md:text-[46px] text-black uppercase leading-[1.02]">
                 Brewing culture since 2017
               </h2>
-              <BotanicalCoffeeBranch variant="sprig" className="w-12 h-6 text-[#334FB4]/80 hidden sm:inline-block" />
+              <CoffeeCherrySprig size={50} className="hidden sm:inline-block" />
             </div>
             <p className="text-[16px] text-[#45494B] leading-[1.6] mb-6 max-w-[460px]">
               Where craft meets culture — specialty coffee sourced, graded and roasted in Dubai

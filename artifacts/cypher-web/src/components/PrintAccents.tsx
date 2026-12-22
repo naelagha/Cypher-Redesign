@@ -142,6 +142,58 @@ export function BotanicalCoffeeBranch({
   );
 }
 
+interface CoffeeCherrySprigProps {
+  className?: string;
+  size?: number;
+  flip?: boolean;
+}
+
+/**
+ * Authentic Cypher coffee-cherry sprig — the botanical that frames the roastery's
+ * Arabic-calligraphy artwork on Instagram: an engraved ink branch with teal leaves
+ * and solid red cherries (ripe coffee fruit). Two-spot colour over an ink outline,
+ * in the same register as the bag engravings. Decorative only.
+ */
+export function CoffeeCherrySprig({
+  className = '',
+  size = 46,
+  flip = false,
+}: CoffeeCherrySprigProps) {
+  const INK = '#15120E';
+  const LEAF = '#0A8A6F';
+  const CHERRY = '#D83A2C';
+  return (
+    <svg
+      width={size}
+      height={(size * 34) / 64}
+      viewBox="0 0 64 34"
+      fill="none"
+      aria-hidden="true"
+      className={`inline-block shrink-0 pointer-events-none select-none ${flip ? '-scale-x-100' : ''} ${className}`}
+    >
+      {/* arcing stem */}
+      <path d="M3 26C18 24 33 18 61 6" stroke={INK} strokeWidth="1.5" strokeLinecap="round" />
+      {/* leaves — teal fill, ink keyline + centre vein */}
+      <g stroke={INK} strokeWidth="1.1" strokeLinejoin="round">
+        <path d="M15 23C12.5 16.5 16.5 10.5 24 9.5C25 16 21.5 21 15 23Z" fill={LEAF} />
+        <path d="M19.5 22.2C21 17.5 23.4 13.8 24 9.8" fill="none" strokeWidth="0.8" />
+        <path d="M31 17.5C29 11 33 5 40.5 4C41 10.5 37.5 15.6 31 17.5Z" fill={LEAF} />
+        <path d="M35.2 16.7C36.5 12 38.8 8.3 40.5 4.3" fill="none" strokeWidth="0.8" />
+        <path d="M25 24.5C27.5 29.5 33 31.5 39 30C37 24.8 31.5 22.8 25 24.5Z" fill={LEAF} />
+        <path d="M30 26C33 27.6 36 29 38.6 30" fill="none" strokeWidth="0.8" />
+      </g>
+      {/* ripe cherries — solid red with ink keyline + a struck highlight */}
+      <g stroke={INK} strokeWidth="1.1">
+        <circle cx="47" cy="18" r="4.4" fill={CHERRY} />
+        <circle cx="54.5" cy="14.5" r="4" fill={CHERRY} />
+        <path d="M45.4 16.1a1.6 1.6 0 0 1 2 0.3" fill="none" stroke="#F7EFDF" strokeWidth="0.9" strokeLinecap="round" />
+        <path d="M53 12.8a1.4 1.4 0 0 1 1.8 0.3" fill="none" stroke="#F7EFDF" strokeWidth="0.9" strokeLinecap="round" />
+        <path d="M47 13.6 48 10.4M54.5 10.5 55.6 7.6" stroke={INK} strokeWidth="0.9" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
 interface PrintRosetteSealProps {
   text?: string;
   centerLabel?: string;

@@ -1,6 +1,6 @@
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
-import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
+import { CoffeeCherrySprig } from '@/components/PrintAccents';
 
 /**
  * "A coffee company first" — the direct-trade sourcing beat.
@@ -14,7 +14,7 @@ import { BotanicalCoffeeBranch } from '@/components/PrintAccents';
 
 const PRINCIPLES = [
   { k: 'Patience', en: 'We buy for the long term', ar: 'صبر', accent: '#00B18F' },
-  { k: 'Transparency', en: 'Prices and partners, in the open', ar: 'شفافية', accent: '#334FB4' },
+  { k: 'Transparency', en: 'Prices and partners, in the open', ar: 'شفافية', accent: '#D83A2C' },
   { k: 'Craft', en: 'Graded, cupped, roasted in Dubai', ar: 'حِرفة', accent: '#F3C13C' },
 ];
 
@@ -35,7 +35,7 @@ export default function SourcingStory() {
               A coffee company first.
             </h2>
           </div>
-          <BotanicalCoffeeBranch className="hidden h-12 w-12 text-[#334FB4]/70 md:block" />
+          <CoffeeCherrySprig size={58} className="hidden md:block" />
         </div>
 
         {/* the pull-quote — the soul of the sourcing ethos, in brand voice */}

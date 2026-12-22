@@ -1,7 +1,7 @@
 import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import CoffeeProductCard from '@/components/CoffeeProductCard';
 import { ArabicKicker } from '@/components/RoasterStamp';
-import { BotanicalCoffeeBranch, SparkleMark } from '@/components/PrintAccents';
+import { CoffeeCherrySprig, SparkleMark } from '@/components/PrintAccents';
 import { CyMedal, CyFlame } from '@/components/icons/cypher';
 
 export default function BestSellersSection() {
@@ -21,7 +21,7 @@ export default function BestSellersSection() {
                 Best Sellers &amp; Offers
               </h2>
               <SparkleMark size={16} className="text-black hidden sm:inline-block" />
-              <BotanicalCoffeeBranch className="w-8 h-9 text-[#0A8A6F]/80 hidden sm:inline-block" />
+              <CoffeeCherrySprig size={48} className="hidden sm:inline-block -mt-1" />
             </div>
           </div>
 
