@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { StampButton } from '@/components/StampButton';
+import DecodeText from '@/components/DecodeText';
 import { PALATES } from '@/lib/palate';
 import { CySparkle, CyStarburst, CyChecker, CyScallop, CyMedal } from '@/components/icons/cypher';
 
@@ -187,60 +188,88 @@ function SlideArt({ slide }: { slide: Slide }) {
 /* Dispatch map — nodes, arcs and labels share one SVG coordinate system,
    so the city names are guaranteed aligned to their pins. */
 function AwardsMap() {
-  const hub = { x: 206, y: 196 };
-  const cities = [
-    { name: 'Seoul', x: 322, y: 66, anchor: 'end' as const, lx: 308, ly: 70 },
-    { name: 'Baghdad', x: 118, y: 120, anchor: 'start' as const, lx: 132, ly: 124 },
-    { name: 'Jakarta', x: 318, y: 286, anchor: 'end' as const, lx: 304, ly: 290 },
+  /* Dubai at the centre of a global orbit — the roastery's real reach: origins
+     it sources and cities it has shown in, as stamped nodes on dashed orbit
+     rings around a gold Dubai sun. Engraved/poster language, not a data map. */
+  const cx = 210, cy = 198;
+  const CREAM = '#F4EBDB', GOLD = '#F3C13C', INK = '#131009';
+  const star = (x: number, y: number, s: number) =>
+    `M${x} ${y - s} q${s * 0.12} ${s * 0.66} ${s * 0.8} ${s * 0.8} q${-s * 0.68} ${s * 0.14} ${-s * 0.8} ${s * 0.8} q${-s * 0.12} ${-s * 0.66} ${-s * 0.8} ${-s * 0.8} q${s * 0.68} ${-s * 0.14} ${s * 0.8} ${-s * 0.8} z`;
+  const burst = (x: number, y: number, rO: number, rI: number, pts: number) => {
+    let d = '';
+    for (let i = 0; i < pts * 2; i++) {
+      const r = i % 2 === 0 ? rO : rI;
+      const a = (Math.PI * i) / pts - Math.PI / 2;
+      d += `${i === 0 ? 'M' : 'L'}${(x + Math.cos(a) * r).toFixed(1)} ${(y + Math.sin(a) * r).toFixed(1)} `;
+    }
+    return d + 'Z';
+  };
+  type ReachNode = { label: string; r: number; deg: number; flag?: string[] };
+  const nodes: ReachNode[] = [
+    { label: 'SEOUL', r: 108, deg: -90 },
+    { label: 'JAKARTA', r: 108, deg: 40 },
+    { label: 'BAGHDAD', r: 108, deg: 150 },
+    { label: 'KENYA', r: 172, deg: -32, flag: ['#000000', '#BB0000', '#006600'] },
+    { label: 'COLOMBIA', r: 172, deg: 92, flag: ['#FCD116', '#003893', '#CE1126'] },
+    { label: 'PANAMA', r: 172, deg: 216, flag: ['#D21034', '#005293'] },
   ];
-  const arc = (c: { x: number; y: number }) =>
-    `M${hub.x} ${hub.y} Q${(hub.x + c.x) / 2} ${(hub.y + c.y) / 2 - 46} ${c.x} ${c.y}`;
+  const pt = (r: number, deg: number) => {
+    const a = (deg * Math.PI) / 180;
+    return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, a };
+  };
   return (
-    <>
-      <svg aria-hidden="true" viewBox="0 0 400 340" className="absolute inset-0 h-full w-full">
-        {/* dotted world latitude bands */}
-        <g fill="rgba(244,235,218,0.18)">
-          {[70, 140, 210, 280].map(y =>
-            Array.from({ length: 20 }).map((_, i) => <circle key={`${y}-${i}`} cx={14 + i * 19} cy={y} r="1.5" />)
-          )}
-        </g>
-        {/* flight arcs */}
-        <g stroke="rgba(244,235,218,0.6)" strokeWidth="1.4" strokeDasharray="2.5 5" fill="none">
-          {cities.map(c => <path key={c.name} d={arc(c)} />)}
-        </g>
-        {/* city nodes */}
-        {cities.map(c => (
-          <g key={c.name}>
-            <circle cx={c.x} cy={c.y} r="6.5" fill="none" stroke={CREAM} strokeWidth="1.5" opacity="0.85" />
-            <circle cx={c.x} cy={c.y} r="3.4" fill={GOLD} />
-            <text
-              x={c.lx} y={c.ly} textAnchor={c.anchor} dominantBaseline="middle"
-              className="font-stamp" fill={CREAM}
-              style={{ fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase' }}
-            >
-              {c.name}
-            </text>
-          </g>
-        ))}
-        {/* Dubai hub — gold star + bold label */}
-        <path
-          d={`M${hub.x} ${hub.y - 15} q1.8 10 13 13 q-11.2 3 -13 13 q-1.8 -10 -13 -13 q11.2 -3 13 -13 z`}
-          fill={GOLD} stroke={INK} strokeWidth="1.6" strokeLinejoin="round"
-        />
-        <text
-          x={hub.x} y={hub.y + 30} textAnchor="middle" className="font-stamp" fill={CREAM}
-          style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}
-        >
-          Dubai HQ
-        </text>
+    <div className="absolute inset-0 flex items-center justify-center">
+      <svg viewBox="0 0 420 420" className="relative h-[97%] max-h-[590px] w-auto" aria-hidden="true">
+        {/* orbit rings */}
+        <circle cx={cx} cy={cy} r={108} fill="none" stroke={CREAM} strokeWidth="2" strokeDasharray="1.5 10" opacity="0.5" />
+        <circle cx={cx} cy={cy} r={172} fill="none" stroke={CREAM} strokeWidth="2" strokeDasharray="1.5 10" opacity="0.38" />
+        {/* radial dispatch lines */}
+        {nodes.map(n => {
+          const p = pt(n.r, n.deg);
+          return <line key={'l' + n.label} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke={CREAM} strokeWidth="1.3" strokeDasharray="2 6" opacity="0.3" />;
+        })}
+        {/* nodes + labels */}
+        {nodes.map(n => {
+          const p = pt(n.r, n.deg);
+          const right = Math.cos(p.a) >= -0.2;
+          const lx = p.x + (right ? 14 : -14);
+          return (
+            <g key={n.label}>
+              <circle cx={p.x} cy={p.y} r="7.5" fill={CREAM} stroke={INK} strokeWidth="2" />
+              <circle cx={p.x} cy={p.y} r="3.1" fill={GOLD} />
+              {n.flag && (
+                <g>
+                  {n.flag.map((c, i) => (
+                    <rect key={i} x={(right ? lx : lx - 14) + i * (14 / n.flag!.length)} y={p.y - 15} width={14 / n.flag!.length} height="9.5" fill={c} />
+                  ))}
+                  <rect x={right ? lx : lx - 14} y={p.y - 15} width="14" height="9.5" fill="none" stroke={INK} strokeWidth="0.9" />
+                </g>
+              )}
+              <text
+                x={lx} y={n.flag ? p.y + 7 : p.y + 5}
+                textAnchor={right ? 'start' : 'end'}
+                fill={CREAM}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', fontWeight: 600, letterSpacing: '0.04em' }}
+              >
+                {n.label}
+              </text>
+            </g>
+          );
+        })}
+        {/* Dubai sun halo + hub */}
+        <path d={burst(cx, cy, 52, 34, 16)} fill={GOLD} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+        <circle cx={cx} cy={cy} r="21" fill={GOLD} stroke={INK} strokeWidth="2.4" />
+        <path d={star(cx, cy, 14)} fill={INK} />
+        <text x={cx} y={cy + 76} textAnchor="middle" fill={CREAM} style={{ fontFamily: 'var(--font-display)', fontSize: '19px', letterSpacing: '0.01em' }}>DUBAI</text>
+        <text x={cx} y={cy + 92} textAnchor="middle" fill={CREAM} style={{ fontFamily: 'var(--font-mono)', fontSize: '9.5px', letterSpacing: '0.24em', opacity: 0.75 }}>ROASTED HERE</text>
       </svg>
-      {/* bespoke award seal, corner */}
-      <div className="absolute right-[9%] top-[9%] flex h-[58px] w-[58px] items-center justify-center rounded-full border-2 border-[#F3C13C]/80 bg-[#131009]/40">
-        <CyMedal size={34} className="text-[#F3C13C]" />
+      {/* award medal badge, corner */}
+      <div className="absolute right-[7%] top-[9%] flex h-[62px] w-[62px] items-center justify-center rounded-full border-2 border-[#F3C13C] bg-[#131009]/35 backdrop-blur-[1px]">
+        <CyMedal size={36} className="text-[#F3C13C]" />
       </div>
-      <CySparkle size={22} color={GOLD} className="absolute left-[12%] bottom-[16%]" />
-      <CySparkle size={16} color={CREAM} className="absolute right-[16%] bottom-[12%]" />
-    </>
+      <CySparkle size={22} color={CREAM} outline={INK} className="absolute left-[10%] top-[18%]" />
+      <CySparkle size={15} color={GOLD} className="absolute right-[14%] bottom-[13%]" />
+    </div>
   );
 }
 
@@ -257,67 +286,112 @@ export default function HeroSlider() {
   }, []);
 
   const slide = slides[current];
+  const onDark = slide.dark;
+  const textMain = onDark ? CREAM : INK;
+  const textSub = onDark ? 'rgba(244,235,219,0.82)' : 'rgba(19,16,9,0.74)';
+  const hairline = onDark ? 'rgba(244,235,219,0.26)' : 'rgba(19,16,9,0.20)';
+  const dotCol = onDark ? 'rgba(244,235,219,0.30)' : 'rgba(19,16,9,0.24)';
 
   return (
-    <section className="relative bg-[#F4EBDB] border-b border-black/15 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 lg:min-h-[600px]">
-        {/* Left — message column (cream, consistent across slides) */}
-        <div className="lg:col-span-6 px-6 sm:px-10 md:px-14 py-10 sm:py-12 md:py-14 flex flex-col justify-between bg-[#F4EBDB] relative z-10">
-          <div key={current} className="cy-hero-text">
-            {/* bilingual brand line — Arabic leads, no tracked-caps eyebrow */}
-            <div className="mb-7 flex items-baseline gap-3">
-              <span dir="rtl" lang="ar" className="font-arabic text-[19px] font-bold leading-none text-[#334FB4]">
-                {slide.arabic}
-              </span>
-              <span className="h-[14px] w-px bg-black/20" />
-              <span className="text-[14px] font-medium leading-none text-[#45494B]">
-                {slide.kicker}
-              </span>
-            </div>
+    <section
+      className="relative overflow-hidden border-b border-black/20 transition-colors duration-700"
+      style={{ backgroundColor: slide.accent }}
+    >
+      {/* halftone texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          opacity: onDark ? 0.5 : 0.4,
+          backgroundImage: `radial-gradient(${onDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.10)'} 1px, transparent 1.3px)`,
+          backgroundSize: '7px 7px',
+        }}
+      />
+      {/* printed-poster edge frame */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[4px] sm:inset-5" style={{ border: `1px solid ${hairline}` }} />
 
-            {/* headline — the hero moment; type does the work */}
-            <h1 className="font-display text-[56px] sm:text-[78px] md:text-[94px] lg:text-[104px] text-black leading-[0.86] tracking-[-0.03em] uppercase mb-6">
-              {slide.head.map((ln, li) => (
-                <span key={li} className="block">
-                  {ln.map((tok, ti) => (
-                    <span key={ti} style={tok.accent ? { color: slide.accentColor } : undefined}>{tok.t}</span>
-                  ))}
+      {/* oversized Arabic calligraphy as a hero graphic, stacked behind the headline */}
+      <div
+        key={`ar-${current}`}
+        aria-hidden="true"
+        dir="rtl"
+        lang="ar"
+        className="cy-hero-ar pointer-events-none absolute left-[-4%] top-[4%] select-none sm:top-[0%] lg:left-[-2%]"
+        style={{
+          fontFamily: 'var(--font-arabic)',
+          fontWeight: 700,
+          fontSize: 'clamp(150px, 27vw, 430px)',
+          lineHeight: 0.8,
+          color: textMain,
+          opacity: onDark ? 0.08 : 0.11,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {slide.arabic}
+      </div>
+
+      <div className="relative z-10 mx-auto grid max-w-[1500px] grid-cols-1 items-center gap-8 px-6 py-12 sm:px-10 md:px-14 lg:grid-cols-12 lg:gap-6 lg:py-0 lg:min-h-[86vh] lg:max-h-[880px]">
+        {/* content */}
+        <div key={`txt-${current}`} className="cy-hero-text relative z-10 lg:col-span-6 lg:py-16">
+          {/* bilingual line */}
+          <div className="mb-6 flex items-baseline gap-3">
+            <span dir="rtl" lang="ar" className="font-arabic text-[18px] font-bold leading-none" style={{ color: onDark ? GOLD : CHERRY }}>
+              {slide.arabic}
+            </span>
+            <span className="h-[13px] w-px" style={{ backgroundColor: hairline }} />
+            <span className="text-[13.5px] font-medium leading-none" style={{ color: textSub }}>
+              {slide.kicker}
+            </span>
+          </div>
+
+          {/* headline — decodes on each slide (the brand's own "coded messages") */}
+          <h1
+            className="mb-6 font-display text-[52px] uppercase leading-[0.84] tracking-[-0.035em] sm:text-[72px] md:text-[88px] lg:text-[100px]"
+            style={{ color: textMain, textShadow: onDark ? '3px 3px 0 rgba(0,0,0,0.26)' : '3px 3px 0 rgba(0,0,0,0.12)' }}
+          >
+            {slide.head.map((ln, li) => (
+              <span key={li} className="block">
+                {li === 0
+                  ? ln.map((tok, ti) => (
+                      <DecodeText key={`${current}-${ti}`} as="span" text={tok.t} trigger="view" duration={740} />
+                    ))
+                  : ln.map((tok, ti) => (
+                      <span key={ti} style={tok.accent ? { color: slide.accentColor } : undefined}>{tok.t}</span>
+                    ))}
+              </span>
+            ))}
+          </h1>
+
+          <p className="mb-8 max-w-[440px] text-[16px] leading-[1.5] sm:text-[17.5px]" style={{ color: textSub }}>
+            {slide.sub}
+          </p>
+
+          {slide.awards && (
+            <div className="mb-8 flex flex-wrap gap-2.5">
+              {slide.awards.map(a => (
+                <span key={a.label} className="inline-flex items-center gap-2 rounded-[3px] border-2 border-black bg-[#FBF5EA] px-3 py-2 font-stamp text-[10.5px] font-semibold uppercase tracking-[0.02em] text-black shadow-[2px_2px_0_rgba(0,0,0,0.85)]">
+                  <span className="h-[10px] w-[10px] rounded-full" style={{ backgroundColor: a.color }} />
+                  {a.label}
                 </span>
               ))}
-            </h1>
-
-            <p className="text-[17px] sm:text-[18px] text-[#45494B] leading-[1.5] max-w-[440px] mb-8">
-              {slide.sub}
-            </p>
-
-            {/* awards chips (awards slide only) */}
-            {slide.awards && (
-              <div className="mb-8 flex flex-wrap gap-2.5">
-                {slide.awards.map(a => (
-                  <span key={a.label} className="inline-flex items-center gap-2 rounded-[3px] border-2 border-black bg-[#FBF5EA] px-3 py-2 font-stamp text-[10.5px] font-semibold uppercase tracking-[0.02em] text-black shadow-[2px_2px_0_rgba(0,0,0,0.85)]">
-                    <span className="h-[10px] w-[10px] rounded-full" style={{ backgroundColor: a.color }} />
-                    {a.label}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* CTAs */}
-            <div className="flex items-center gap-4 flex-wrap">
-              <StampButton href={slide.cta.href} tone="ink" size="lg" data-testid="button-hero-cta">
-                {slide.cta.label}
-              </StampButton>
-              <a
-                href={slide.cta2.href}
-                className="font-stamp text-[11.5px] uppercase tracking-[0.06em] text-black border-b-2 border-black pb-0.5 hover:text-[#334FB4] hover:border-[#334FB4] transition-colors"
-              >
-                {slide.cta2.label}
-              </a>
             </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-4">
+            <StampButton href={slide.cta.href} tone={onDark ? 'cream' : 'ink'} size="lg" data-testid="button-hero-cta">
+              {slide.cta.label}
+            </StampButton>
+            <a
+              href={slide.cta2.href}
+              className="font-stamp text-[11.5px] uppercase tracking-[0.06em] pb-0.5 transition-opacity hover:opacity-70"
+              style={{ color: textMain, borderBottom: `2px solid ${textMain}` }}
+            >
+              {slide.cta2.label}
+            </a>
           </div>
 
           {/* slide switcher */}
-          <div className="flex items-center gap-2 mt-10 pt-6 border-t border-black/10">
+          <div className="mt-10 flex items-center gap-2 border-t pt-6" style={{ borderColor: hairline }}>
             {slides.map((s, idx) => (
               <button
                 key={s.id}
@@ -325,38 +399,22 @@ export default function HeroSlider() {
                 onClick={() => setCurrent(idx)}
                 aria-label={`Go to slide ${idx + 1}: ${s.id}`}
                 aria-current={idx === current}
-                className="flex h-6 items-center -my-2 py-2 group"
+                className="group flex h-6 items-center -my-2 py-2"
               >
                 <span
-                  className={`block h-[7px] rounded-[2px] transition-all duration-300 ${
-                    idx === current ? 'w-9 bg-black' : 'w-4 bg-black/20 group-hover:bg-black/45'
-                  }`}
+                  className="block h-[7px] rounded-[2px] transition-all duration-300"
+                  style={idx === current ? { width: 36, backgroundColor: textMain } : { width: 16, backgroundColor: dotCol }}
                 />
               </button>
             ))}
-            <span className="ml-auto font-stamp text-[11px] uppercase tracking-[0.08em] text-[#45494B]">
+            <span className="ml-auto font-stamp text-[11px] uppercase tracking-[0.08em]" style={{ color: textSub }}>
               0{current + 1} / 0{slides.length}
             </span>
           </div>
         </div>
 
-        {/* Right — artwork panel (accent per slide) */}
-        <div
-          key={current}
-          className="cy-hero-img lg:col-span-6 relative min-h-[380px] sm:min-h-[440px] lg:min-h-full flex items-center justify-center p-8 sm:p-12 overflow-hidden border-t lg:border-t-0 lg:border-l border-black/15 transition-colors duration-500"
-          style={{ backgroundColor: slide.accent }}
-        >
-          {/* halftone */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              opacity: slide.dark ? 0.5 : 0.45,
-              backgroundImage: `radial-gradient(${slide.dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.11)'} 1px, transparent 1.3px)`,
-              backgroundSize: '7px 7px',
-            }}
-          />
-          <div className="absolute inset-5 border border-black/15 rounded-[3px] pointer-events-none" />
+        {/* art — the Cypher poster panel, now on the full-bleed colour field */}
+        <div key={`art-${current}`} className="cy-hero-img relative min-h-[340px] overflow-hidden sm:min-h-[420px] lg:col-span-6 lg:min-h-[620px]">
           <SlideArt slide={slide} />
         </div>
       </div>
