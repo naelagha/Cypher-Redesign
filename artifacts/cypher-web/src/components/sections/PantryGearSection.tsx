@@ -66,8 +66,8 @@ function PantryCard({ product }: { product: SimpleProduct }) {
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4">
           <span className="font-display text-[18px] text-black tabular-nums whitespace-nowrap">{formatDhs(product.price)}</span>
-          <StampButton as="button" onClick={handleAdd} tone="ink" size="sm" className="ml-auto shrink-0" data-testid={`add-pantry-${product.id}`}>
-            Add
+          <StampButton as="button" onClick={handleAdd} tone="ink" size="sm" className="ml-auto shrink-0 whitespace-nowrap" data-testid={`add-pantry-${product.id}`}>
+            Add to cart
           </StampButton>
         </div>
       </div>

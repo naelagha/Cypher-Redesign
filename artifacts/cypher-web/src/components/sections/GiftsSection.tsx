@@ -35,7 +35,7 @@ function GiftCard({ product }: { product: SimpleProduct }) {
             as="button"
             tone="ink"
             size="sm"
-            className="ml-auto shrink-0"
+            className="ml-auto shrink-0 whitespace-nowrap"
             onClick={() =>
               addItem({
                 key: product.id,
@@ -49,7 +49,7 @@ function GiftCard({ product }: { product: SimpleProduct }) {
             }
             data-testid={`add-gift-${product.id}`}
           >
-            Add
+            Add to cart
           </StampButton>
         </div>
       </div>
