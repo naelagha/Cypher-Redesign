@@ -1,11 +1,11 @@
-import { CyFlame, CyGlobe, CyTrophy, CySprout, CyMedal } from '@/components/icons/cypher';
+import { EmRoasted, EmGlobe, EmTrophy, EmSourced, EmAward } from '@/components/icons/stamps';
 
 const items = [
-  { icon: CyFlame, title: 'Freshly roasted', sub: 'Never pre-packaged' },
-  { icon: CyGlobe, title: 'Ships worldwide', sub: 'Free over Dhs. 150.00' },
-  { icon: CyTrophy, title: "World's 100 Best", sub: 'Coffee Shops' },
-  { icon: CySprout, title: 'Ethically sourced', sub: 'Direct trade lots' },
-  { icon: CyMedal, title: 'Award-winning', sub: 'Gold · GCA MENA 2026' },
+  { icon: EmRoasted, title: 'Freshly roasted', sub: 'Never pre-packaged' },
+  { icon: EmGlobe, title: 'Ships worldwide', sub: 'Free over Dhs. 150.00' },
+  { icon: EmTrophy, title: "World's 100 Best", sub: 'Coffee Shops' },
+  { icon: EmSourced, title: 'Ethically sourced', sub: 'Direct trade lots' },
+  { icon: EmAward, title: 'Award-winning', sub: 'Gold · GCA MENA 2026' },
 ];
 
 /**
@@ -19,9 +19,9 @@ export default function RoastStrip() {
       <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-center gap-x-7 gap-y-5 lg:flex-nowrap lg:gap-0 lg:divide-x-2 lg:divide-dashed lg:divide-black/30">
         {items.map(({ icon: Icon, title, sub }) => (
           <div key={title} className="flex items-center justify-center gap-3 text-black basis-[44%] sm:basis-[28%] lg:basis-0 lg:flex-1 lg:px-5">
-            {/* inked stamp */}
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border-2 border-black bg-black shadow-[2px_2px_0_rgba(0,0,0,0.25)]">
-              <Icon size={16} strokeWidth={2.25} className="text-[#F4EBDB]" />
+            {/* engraved guarantee stamp — Cypher's illustration voice */}
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border-2 border-black bg-[#F7EFDF] shadow-[2.5px_2.5px_0_rgba(21,18,14,0.9)]">
+              <Icon size={30} />
             </div>
             <div className="min-w-0">
               <div className="font-stamp text-[11.5px] uppercase tracking-[0.04em] leading-tight truncate">
