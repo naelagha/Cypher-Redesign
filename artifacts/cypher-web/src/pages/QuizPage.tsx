@@ -50,7 +50,7 @@ const TOTAL_STEPS = 6;
 
 const STEP_THEMES = [
   {
-    bg: 'bg-[#334FB4]',
+    bg: 'bg-[#3B2140]',
     text: 'text-white',
     subtext: 'text-white/85',
     border: 'border-white/25',
@@ -72,7 +72,7 @@ const STEP_THEMES = [
     darkKicker: false,
     ar: 'حبوب أم مطحونة',
     en: 'Step 02 · Format & grind',
-    activeCard: 'bg-[#334FB4] text-white border-2 border-black translate-x-[2px] translate-y-[2px]',
+    activeCard: 'bg-[#3B2140] text-white border-2 border-black translate-x-[2px] translate-y-[2px]',
     idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
     nextBtn: 'bg-black text-[#FBF5EA] border-black',
     backBtn: 'bg-transparent border-black text-black hover:-translate-y-[1px]',
@@ -106,7 +106,7 @@ const STEP_THEMES = [
     backBtn: 'bg-transparent border-[#FBF5EA] text-[#FBF5EA] hover:-translate-y-[1px]',
   },
   {
-    bg: 'bg-[#334FB4]',
+    bg: 'bg-[#3B2140]',
     text: 'text-white',
     subtext: 'text-white/85',
     border: 'border-white/25',
@@ -130,7 +130,7 @@ const STEP_THEMES = [
     en: 'Step 06 · How you want to buy',
     activeCard: 'bg-black text-white border-2 border-black translate-x-[2px] translate-y-[2px]',
     idleCard: 'bg-[#FBF5EA] text-black border-2 border-black shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]',
-    nextBtn: 'bg-[#334FB4] text-[#FBF5EA] border-black',
+    nextBtn: 'bg-[#3B2140] text-[#FBF5EA] border-black',
     backBtn: 'bg-transparent border-black text-black hover:-translate-y-[1px]',
   },
 ] as const;
@@ -220,7 +220,7 @@ function QuizResultCard({
     tier === 'best-match'
       ? 'bg-[#00B18F]'
       : tier === 'more-adventurous'
-        ? 'bg-[#334FB4]'
+        ? 'bg-[#3B2140]'
         : 'bg-[#F4EBDB]';
 
   const handleAdd = () => {
@@ -274,7 +274,7 @@ function QuizResultCard({
           <Link
             href={`/coffee/${coffee.id.replace(/^coffee-/, '')}`}
             data-testid="link-quiz-best-match-details"
-            className="inline-flex w-fit items-center font-stamp text-[12px] uppercase tracking-[.04em] text-[#334FB4] underline underline-offset-4 decoration-2 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] mb-3"
+            className="inline-flex w-fit items-center font-stamp text-[12px] uppercase tracking-[.04em] text-[#0A8A6F] underline underline-offset-4 decoration-2 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] mb-3"
           >
             Explore full coffee profile
           </Link>
@@ -289,8 +289,8 @@ function QuizResultCard({
         </div>
 
         {/* Plain-language match explanation */}
-        <div className="border-l-4 border-[#334FB4] bg-[#F4EBDB] px-3.5 py-3 mb-5">
-          <p className="font-stamp text-[10px] font-bold uppercase tracking-[0.08em] text-[#334FB4] mb-1">
+        <div className="border-l-4 border-[#0A8A6F] bg-[#F4EBDB] px-3.5 py-3 mb-5">
+          <p className="font-stamp text-[10px] font-bold uppercase tracking-[0.08em] text-[#0A8A6F] mb-1">
             WHY THIS MATCH
           </p>
           <p className="text-[13.5px] leading-[1.55] text-black">
@@ -319,7 +319,7 @@ function QuizResultCard({
               data-testid={`button-quiz-sub-${tier}`}
               className={`text-[12px] font-bold py-2 px-2 transition-colors ${
                 isSubscribe
-                  ? 'bg-[#334FB4] text-white'
+                  ? 'bg-[#3B2140] text-white'
                   : 'text-black hover:bg-black/5'
               }`}
             >
@@ -350,7 +350,7 @@ function QuizResultCard({
             type="button"
             onClick={handleAdd}
             data-testid={`button-quiz-add-${tier}`}
-            className="w-full min-h-[48px] bg-black text-white font-bold text-[14px] flex items-center justify-center gap-2 hover:bg-[#334FB4] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4]"
+            className="w-full min-h-[48px] bg-black text-white font-bold text-[14px] flex items-center justify-center gap-2 hover:bg-[#3B2140] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F]"
           >
             {justAdded ? (
               <>
@@ -676,7 +676,7 @@ export default function QuizPage() {
 
                 {answers.beanForm === 'ground' && (
                   <div className="mt-6 border-2 border-black bg-[#F4EBDB] p-5 text-black" data-testid="section-grind-picker">
-                    <p className="font-stamp text-[11px] font-bold uppercase tracking-[0.08em] text-[#334FB4] mb-3">
+                    <p className="font-stamp text-[11px] font-bold uppercase tracking-[0.08em] text-[#0A8A6F] mb-3">
                       PICK YOUR GRIND SIZE
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -927,7 +927,7 @@ export default function QuizPage() {
       ) : (
         <div className="flex-1" data-testid="quiz-results-screen">
           {/* Poster results header */}
-          <section className="bg-[#334FB4] text-white border-b-2 border-black px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+          <section className="bg-[#3B2140] text-white border-b-2 border-black px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
             <div className="mx-auto max-w-[1280px] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
                 <ArabicKicker ar="اختياراتك من سايفر" en="Your personal coffee lineup" onColorBlock />
@@ -1001,7 +1001,7 @@ export default function QuizPage() {
                     type="button"
                     onClick={handleRefineMatches}
                     data-testid="button-quiz-refine"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 bg-black text-white px-5 text-[13px] font-bold hover:bg-[#334FB4] transition-colors"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 bg-black text-white px-5 text-[13px] font-bold hover:bg-[#3B2140] transition-colors"
                   >
                     <RefreshCw size={15} /> Refine my matches
                   </button>
