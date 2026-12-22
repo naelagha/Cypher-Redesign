@@ -3,7 +3,7 @@ import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import DecodeText from '@/components/DecodeText';
 import { CipherWatermark } from '@/components/BrandArtwork';
-import { GraffitiWall } from '@/components/StreetPoster';
+import { GraffitiWall, TapeStrip } from '@/components/StreetPoster';
 import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import { flagFor } from '@/lib/originFlavour';
 import { CountryFlag } from '@/components/RoasterStamp';
@@ -72,18 +72,31 @@ export default function CypherCode() {
       <CipherWatermark color="#00B18F" opacity={0.06} size={165} />
 
       <div className="relative z-10 mx-auto max-w-[1400px]">
-        <div data-reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
+        <div data-reveal className="mb-12 grid items-center gap-8 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-7">
             <ArabicKicker ar="ما وراء الاسم" en="What the name means" dark />
             <h2 className="mt-1 font-display text-[36px] uppercase leading-[0.98] sm:text-[52px] md:text-[62px]">
               <DecodeText as="span" text="One name." trigger="view" className="block" />
               <DecodeText as="span" text="Three codes." trigger="view" duration={1100} className="block" />
             </h2>
+            <p className="mt-5 max-w-[440px] text-[15px] leading-[1.7] text-white/70">
+              Cypher isn&apos;t a word we picked to sound good. It carries three meanings — and every
+              one of them describes a roastery.
+            </p>
           </div>
-          <p className="max-w-[360px] text-[15px] leading-[1.7] text-white/70 md:text-right">
-            Cypher isn&apos;t a word we picked to sound good. It carries three meanings — and every
-            one of them describes a roastery.
-          </p>
+          {/* the brand's own 'decode' artwork, pinned up as evidence */}
+          <div className="relative flex justify-center md:col-span-5 md:justify-end">
+            <div className="relative">
+              <TapeStrip className="absolute -left-1 top-[-10px] z-20" w={92} rotate={-15} />
+              <TapeStrip className="absolute -right-1 top-[-6px] z-20" w={84} rotate={12} />
+              <img
+                src="/art/code-poster.jpg"
+                alt="Cypher 'The Code' artwork — the name decoded as a brew program"
+                loading="lazy"
+                className="max-h-[380px] w-auto max-w-full rounded-[3px] border-2 border-black object-contain shadow-[8px_10px_0_rgba(0,0,0,0.45)] [transform:rotate(-1.3deg)]"
+              />
+            </div>
+          </div>
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
