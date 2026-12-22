@@ -17,7 +17,7 @@ export default function WholesalePage() {
     <div className="cypher-print-home min-h-screen bg-white">
       <SiteHeader />
 
-      <section className="bg-[#334FB4] text-white">
+      <section className="bg-[#3B2140] text-white">
         <div className="mx-auto max-w-[900px] px-6 py-18 sm:px-10 sm:py-24 text-center">
           <ArabicKicker ar="الجملة" en="Wholesale & Partners" dark onColorBlock align="center" />
           <h1 className="mt-5 font-display text-[40px] uppercase leading-[0.96] tracking-[-0.01em] sm:text-[58px]">

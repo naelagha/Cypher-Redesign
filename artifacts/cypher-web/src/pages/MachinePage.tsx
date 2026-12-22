@@ -89,7 +89,7 @@ export default function MachinePage() {
         {/* Purchase area */}
         <section className="mx-auto grid max-w-[1360px] grid-cols-1 gap-0 lg:grid-cols-[1.03fr_.97fr] lg:gap-12 lg:px-7 lg:py-9">
           {/* Gallery */}
-          <div className="relative order-2 flex min-h-[360px] flex-col overflow-hidden bg-[#334FB4] sm:min-h-[520px] lg:order-1 lg:min-h-[640px]">
+          <div className="relative order-2 flex min-h-[360px] flex-col overflow-hidden bg-[#3B2140] sm:min-h-[520px] lg:order-1 lg:min-h-[640px]">
             <ProductStage accent="#F3C13C" tone="dark" />
             <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2 sm:left-6 sm:top-6">
               <StampTag tone="gold">{machine.badge}</StampTag>
@@ -221,7 +221,7 @@ export default function MachinePage() {
         </section>
 
         {/* Club financing beat */}
-        <section className="relative bg-[#334FB4] px-5 py-14 text-[#F4EBDB] sm:px-8 sm:py-20" data-testid="section-machine-club">
+        <section className="relative bg-[#3B2140] px-5 py-14 text-[#F4EBDB] sm:px-8 sm:py-20" data-testid="section-machine-club">
           <div className="mx-auto grid max-w-[1240px] gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div>
               <ArabicKicker ar="نادي سايفر" en="The smartest way to own it" onColorBlock />
@@ -299,7 +299,7 @@ export default function MachinePage() {
               <a href="/#machines" className="inline-flex min-h-10 items-center font-stamp text-xs uppercase tracking-[.04em] underline underline-offset-4 decoration-2 hover:text-[#334FB4]">All machines</a>
             </div>
             <Link href={`/machine/${other.slug}`} className="mt-5 grid grid-cols-[110px_1fr_auto] items-center gap-4 border-2 border-black bg-[#FBF5EA] p-4 shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform hover:-translate-y-[1px]" data-testid="link-other-machine">
-              <div className="relative flex h-[90px] items-center justify-center bg-[#334FB4]">
+              <div className="relative flex h-[90px] items-center justify-center bg-[#3B2140]">
                 <ProductStage accent="#F3C13C" tone="dark" />
                 <img src={other.gallery[0].src} alt={other.name} className="relative z-[1] h-full w-full object-contain p-2" loading="lazy" />
               </div>

@@ -137,7 +137,7 @@ export default function SubscriptionPage() {
       <AnnouncementBar />
       <SiteHeader />
 
-      <section className="relative overflow-hidden border-b border-black/20 bg-[#334FB4] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]">
+      <section className="relative overflow-hidden border-b border-black/20 bg-[#3B2140] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]">
         {/* Faint Cypher harvest print behind the cobalt */}
         <img
           src="https://www.bycypher.com/cdn/shop/files/SINGLE_ORIGINS_1.jpg?width=1900"
@@ -147,7 +147,7 @@ export default function SubscriptionPage() {
         />
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(51,79,180,0.82) 0%, rgba(51,79,180,0.72) 50%, rgba(51,79,180,0.88) 100%)' }}
+          style={{ background: 'linear-gradient(180deg, rgba(59,33,64,0.84) 0%, rgba(59,33,64,0.74) 50%, rgba(59,33,64,0.9) 100%)' }}
         />
         {/* Engraved coffee-branch watermark, like an inked bag-label corner */}
         <BotanicalCoffeeBranch variant="branch" className="pointer-events-none absolute -bottom-10 -left-8 h-52 w-52 -rotate-[18deg] text-black/[0.10]" />
@@ -248,7 +248,7 @@ export default function SubscriptionPage() {
               <div className="flex items-start gap-2.5">
                 <h2 className="max-w-[480px] font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">How The Cypher Club works.</h2>
                 <SparkleMark size={16} className="text-black mt-2 hidden sm:inline-block" />
-                <BotanicalCoffeeBranch className="w-8 h-9 text-[#334FB4]/80 mt-1 hidden sm:inline-block" />
+                <BotanicalCoffeeBranch className="w-8 h-9 text-[#0A8A6F]/80 mt-1 hidden sm:inline-block" />
               </div>
             </div>
             <p className="max-w-[530px] text-[16px] leading-[1.7] text-[#45494B] md:justify-self-end">
@@ -258,7 +258,7 @@ export default function SubscriptionPage() {
           <div className="mt-10 grid gap-px border border-black/20 bg-black/20 sm:grid-cols-2">
             <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
               <div className="flex items-center justify-between">
-                <span className="font-stamp text-[11px] font-bold text-[#334FB4]">01 / PICK YOUR MACHINE</span>
+                <span className="font-stamp text-[11px] font-bold text-[#0A8A6F]">01 / PICK YOUR MACHINE</span>
                 <CyCup size={19} />
               </div>
               <h3 className="mt-8 font-display text-[21px] uppercase">Choose your espresso machine.</h3>
@@ -266,23 +266,23 @@ export default function SubscriptionPage() {
             </article>
             <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
               <div className="flex items-center justify-between">
-                <span className="font-stamp text-[11px] font-bold text-[#334FB4]">02 / WE MATCH YOUR BEANS</span>
+                <span className="font-stamp text-[11px] font-bold text-[#0A8A6F]">02 / WE MATCH YOUR BEANS</span>
                 <CyBox size={19} />
               </div>
               <h3 className="mt-8 font-display text-[21px] uppercase">Find the coffees you love.</h3>
               <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">
-                Take the <Link href="/quiz" className="font-semibold text-[#334FB4] underline underline-offset-4" data-testid="link-coffee-quiz">Coffee Quiz</Link>. We rotate fresh origins around your palate.
+                Take the <Link href="/quiz" className="font-semibold text-[#0A8A6F] underline underline-offset-4" data-testid="link-coffee-quiz">Coffee Quiz</Link>. We rotate fresh origins around your palate.
               </p>
             </article>
             <article className="min-h-[210px] bg-[#FBF5EA] p-6 sm:p-8">
               <div className="flex items-center justify-between">
-                <span className="font-stamp text-[11px] font-bold text-[#334FB4]">03 / ROASTED FRESH & SHIPPED</span>
+                <span className="font-stamp text-[11px] font-bold text-[#0A8A6F]">03 / ROASTED FRESH & SHIPPED</span>
                 <CyLoop size={19} />
               </div>
               <h3 className="mt-8 font-display text-[21px] uppercase">Roasted to order. On your schedule.</h3>
               <p className="mt-2 max-w-[390px] text-[14px] leading-[1.65] text-[#45494B]">Your beans are roasted fresh and delivered when you need them.</p>
             </article>
-            <article className="relative min-h-[260px] overflow-hidden bg-[#334FB4] p-6 text-white sm:p-8">
+            <article className="relative min-h-[260px] overflow-hidden bg-[#3B2140] p-6 text-white sm:p-8">
               <div className="absolute right-5 top-5 font-display text-[110px] leading-none text-white/10 sm:text-[140px]">12</div>
               <div className="relative">
                 <span className="font-stamp text-[11px] font-bold text-[#F3C13C]">04 / THE CYPHER CLUB DIFFERENCE</span>
@@ -323,7 +323,7 @@ export default function SubscriptionPage() {
                       aria-pressed={active}
                       data-testid={`button-select-machine-${machine.id.toLowerCase()}`}
                       onClick={() => setMachineId(machine.id)}
-                      className={`rounded-[3px] p-[17px] text-left transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-2 border-black bg-[#00B18F] translate-x-[2px] translate-y-[2px]' : 'border-2 border-black bg-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
+                      className={`rounded-[3px] p-[17px] text-left transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${active ? 'border-2 border-black bg-[#00B18F] translate-x-[2px] translate-y-[2px]' : 'border-2 border-black bg-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
@@ -359,7 +359,7 @@ export default function SubscriptionPage() {
                       aria-pressed={active}
                       data-testid={`button-select-tier-${tier.grams}g`}
                       onClick={() => setCoffeeGrams(tier.grams)}
-                      className={`relative min-h-[160px] rounded-[3px] border-2 p-5 text-left transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#334FB4] ${active ? 'border-black bg-[#00B18F] text-black translate-x-[2px] translate-y-[2px]' : 'border-black bg-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
+                      className={`relative min-h-[160px] rounded-[3px] border-2 p-5 text-left transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${active ? 'border-black bg-[#00B18F] text-black translate-x-[2px] translate-y-[2px]' : 'border-black bg-[#F4EBDB] shadow-[3px_3px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'}`}
                     >
                       {tier.grams === 2000 && <span className="absolute right-0 top-0 border-b border-l border-black bg-[#F3C13C] px-2 py-1 font-stamp text-[9px] font-bold uppercase tracking-[.04em]">Club favourite</span>}
                       <span className="font-stamp text-[10px] uppercase tracking-[.08em]">{tier.cups}</span>
@@ -378,7 +378,7 @@ export default function SubscriptionPage() {
             </div>
 
             <aside className="border border-black/25 bg-[#F4EBDB] lg:sticky lg:top-[92px]">
-              <div className="flex items-center justify-between border-b border-black/20 bg-[#334FB4] px-5 py-4 text-white">
+              <div className="flex items-center justify-between border-b border-black/20 bg-[#3B2140] px-5 py-4 text-white">
                 <span className="font-stamp text-[10px] font-bold uppercase tracking-[.1em]">Your club setup</span>
                 <span className="font-stamp text-[10px]">YOUR PLAN</span>
               </div>
@@ -473,8 +473,8 @@ export default function SubscriptionPage() {
             <ArabicKicker ar="أسئلة شائعة" en="The details" />
             <h2 className="font-display text-[38px] uppercase leading-[1.02] sm:text-[50px]">Good to know.</h2>
             <p className="mt-4 max-w-[340px] text-[15px] leading-[1.7] text-[#45494B]">Everything about your machine, coffee, and membership—plain and simple.</p>
-            <div className="mt-7 flex items-start gap-3 border-l-2 border-[#334FB4] pl-4">
-              <CyShield size={18} className="mt-0.5 shrink-0 text-[#334FB4]" />
+            <div className="mt-7 flex items-start gap-3 border-l-2 border-[#0A8A6F] pl-4">
+              <CyShield size={18} className="mt-0.5 shrink-0 text-[#0A8A6F]" />
               <p className="text-[13px] leading-[1.6] text-[#45494B]">No surprises: machine, coffee, and maintenance are in your monthly total.</p>
             </div>
           </div>
@@ -484,7 +484,7 @@ export default function SubscriptionPage() {
         </div>
       </section>
 
-      <section className="border-t border-black/20 bg-[#334FB4] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12">
+      <section className="border-t border-black/20 bg-[#3B2140] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto grid max-w-[1240px] gap-9 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <ArabicKicker ar="نادي سايفر" en="A better coffee ritual starts here" onColorBlock />

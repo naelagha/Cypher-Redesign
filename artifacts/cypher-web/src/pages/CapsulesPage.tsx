@@ -73,7 +73,7 @@ export default function CapsulesPage() {
     <div className="flex min-h-screen flex-col bg-[#F4EBDB]">
       <SiteHeader />
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-[#334FB4] text-[#FBF5EA]">
+        <section className="relative overflow-hidden bg-[#3B2140] text-[#FBF5EA]">
           <div aria-hidden="true" className="h-[3px] w-full bg-[#F3C13C]" />
           <SunRayBurst color="#F3C13C" opacity={0.2} anchor={[0.18, 1]} />
           <CipherWatermark color="#FBF5EA" opacity={0.055} size={170} />
