@@ -47,7 +47,7 @@ const MEANINGS = [
     kicker: 'The circle',
     title: 'An urban cypher.',
     body: 'In hip-hop a cypher is a circle where ideas flow unscripted. That is how an urban roastery works too — craft and culture, traded in the open.',
-    accent: '#334FB4',
+    accent: '#D83A2C',
   },
 ];
 

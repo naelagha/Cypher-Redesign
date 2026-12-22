@@ -38,7 +38,7 @@ export default function MachinePage() {
       <div className="min-h-[100dvh] bg-[#F4EBDB] text-black">
         <SiteHeader />
         <main className="mx-auto max-w-4xl px-5 py-24 text-center">
-          <p className="font-stamp text-xs uppercase tracking-[.15em] text-[#334FB4]">Machine not found</p>
+          <p className="font-stamp text-xs uppercase tracking-[.15em] text-[#0A8A6F]">Machine not found</p>
           <h1 className="mt-4 text-4xl">THIS MACHINE IS OFF THE SHELF.</h1>
           <div className="mt-8 flex justify-center">
             <StampButton href="/#machines" tone="ink" size="md">Back to machines</StampButton>
@@ -78,9 +78,9 @@ export default function MachinePage() {
         {/* Breadcrumb */}
         <div className="border-b border-black/15 bg-[#FBF5EA] px-4 py-3 sm:px-7">
           <div className="mx-auto flex max-w-[1360px] items-center gap-2 font-stamp text-[10px] uppercase tracking-[.1em] text-[#45494B]">
-            <Link href="/" className="hover:text-[#334FB4]">Roastery</Link>
+            <Link href="/" className="hover:text-[#0A8A6F]">Roastery</Link>
             <span aria-hidden="true">/</span>
-            <a href="/#machines" className="hover:text-[#334FB4]">Machines</a>
+            <a href="/#machines" className="hover:text-[#0A8A6F]">Machines</a>
             <span aria-hidden="true">/</span>
             <span className="text-black">{machine.name}</span>
           </div>
@@ -190,7 +190,7 @@ export default function MachinePage() {
               <span>{machine.warranty}</span>
             </div>
 
-            <Link href="/subscription" data-testid="link-machine-club" className="mt-4 flex min-h-11 items-center justify-between gap-2 border-b-2 border-black pb-2 font-stamp text-xs uppercase tracking-[.04em] hover:text-[#334FB4]">
+            <Link href="/subscription" data-testid="link-machine-club" className="mt-4 flex min-h-11 items-center justify-between gap-2 border-b-2 border-black pb-2 font-stamp text-xs uppercase tracking-[.04em] hover:text-[#0A8A6F]">
               <span className="inline-flex items-center gap-2"><CyLoop size={14} /> Machine + coffee, one subscription</span>
               <span aria-hidden="true">→</span>
             </Link>
@@ -208,7 +208,7 @@ export default function MachinePage() {
             <dl className="grid grid-cols-2 border-l border-t border-black/20 sm:grid-cols-3 lg:grid-cols-4">
               {machine.specs.map(([label, value]) => (
                 <div key={label} className="min-h-[92px] border-b border-r border-black/20 p-3.5 sm:p-4" data-testid={`machine-spec-${label.toLowerCase().replace(/\s+/g, '-')}`}>
-                  <dt className="font-stamp text-[9px] uppercase tracking-[.12em] text-[#334FB4]">{label}</dt>
+                  <dt className="font-stamp text-[9px] uppercase tracking-[.12em] text-[#0A8A6F]">{label}</dt>
                   <dd className="mt-2 text-[14px] font-bold leading-snug">{value}</dd>
                 </div>
               ))}
@@ -296,7 +296,7 @@ export default function MachinePage() {
                 <ArabicKicker ar="قارن" en="Compare the range" />
                 <h2 className="text-[30px] sm:text-[42px]">NOT THIS ONE?</h2>
               </div>
-              <a href="/#machines" className="inline-flex min-h-10 items-center font-stamp text-xs uppercase tracking-[.04em] underline underline-offset-4 decoration-2 hover:text-[#334FB4]">All machines</a>
+              <a href="/#machines" className="inline-flex min-h-10 items-center font-stamp text-xs uppercase tracking-[.04em] underline underline-offset-4 decoration-2 hover:text-[#0A8A6F]">All machines</a>
             </div>
             <Link href={`/machine/${other.slug}`} className="mt-5 grid grid-cols-[110px_1fr_auto] items-center gap-4 border-2 border-black bg-[#FBF5EA] p-4 shadow-[3px_3px_0_rgba(0,0,0,0.9)] transition-transform hover:-translate-y-[1px]" data-testid="link-other-machine">
               <div className="relative flex h-[90px] items-center justify-center bg-[#3B2140]">
@@ -304,7 +304,7 @@ export default function MachinePage() {
                 <img src={other.gallery[0].src} alt={other.name} className="relative z-[1] h-full w-full object-contain p-2" loading="lazy" />
               </div>
               <div>
-                <p className="font-stamp text-[10px] uppercase tracking-[.1em] text-[#334FB4]">{other.kicker}</p>
+                <p className="font-stamp text-[10px] uppercase tracking-[.1em] text-[#0A8A6F]">{other.kicker}</p>
                 <h3 className="mt-1 font-display text-[18px] uppercase leading-tight">{other.name}</h3>
                 <p className="mt-1 text-sm text-[#45494B]">From {formatDhs(other.price)} · or {formatDhs(other.subMonthly)}/mo on the Club</p>
               </div>

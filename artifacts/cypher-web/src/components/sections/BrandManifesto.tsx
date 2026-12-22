@@ -5,7 +5,7 @@ const MARKS = ['Direct trade', 'Roasted fresh weekly', 'Specialty grade', 'Shipp
 
 export default function BrandManifesto() {
   return (
-    <section className="relative overflow-hidden border-b border-black/15 bg-[#334FB4] text-[#F4EBDB]">
+    <section className="relative overflow-hidden border-b border-black/15 bg-[#3B2140] text-[#F4EBDB]">
       {/* Faint halftone print texture */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.14]"

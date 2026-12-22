@@ -60,7 +60,7 @@ export default function AboutSection() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:pl-10 md:border-l border-black/12">
             {stats.map(({ num, label }) => (
               <div key={label} data-testid={`stat-${label.replace(/\s+/g, '-').toLowerCase()}`}>
-                <div className="font-display text-[40px] md:text-[48px] text-[#334FB4] mb-1 leading-none tabular-nums">
+                <div className="font-display text-[40px] md:text-[48px] text-[#0A8A6F] mb-1 leading-none tabular-nums">
                   {num}
                 </div>
                 <div className="text-[13px] text-[#45494B]">{label}</div>

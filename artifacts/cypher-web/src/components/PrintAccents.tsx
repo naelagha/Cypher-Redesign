@@ -43,7 +43,7 @@ interface BotanicalBranchProps {
  * Fine-stroke single-colour botanical coffee-branch & cherry engraving accent.
  */
 export function BotanicalCoffeeBranch({
-  className = 'w-9 h-10 text-[#334FB4]',
+  className = 'w-9 h-10 text-[#0A8A6F]',
   variant = 'branch',
 }: BotanicalBranchProps) {
   if (variant === 'sprig') {

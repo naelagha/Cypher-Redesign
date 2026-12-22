@@ -70,7 +70,7 @@ export default function WaysToBrew() {
           <Link
             href="/brew-gear"
             data-testid="link-brew-gear"
-            className="font-stamp text-[11.5px] uppercase tracking-[0.05em] font-bold text-[#334FB4] underline underline-offset-4 decoration-2 hover:text-[#00B18F]"
+            className="font-stamp text-[11.5px] uppercase tracking-[0.05em] font-bold text-[#0A8A6F] underline underline-offset-4 decoration-2 hover:text-[#00B18F]"
           >
             See our brew gear &amp; guides →
           </Link>

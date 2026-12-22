@@ -19,7 +19,7 @@ const collections = [
     sub: 'Oolongs · Yuzu Black · Uji Matcha',
     priceFrom: 72,
     href: '/#tea-matcha',
-    accent: '#334FB4',
+    accent: '#D83A2C',
     img: 'https://www.bycypher.com/cdn/shop/files/40G_KEWEL_MATCHA_FRONTVIEW_1.png?width=600',
   },
   {

@@ -115,14 +115,14 @@ export default function CartDrawer() {
           <div className="flex items-center gap-2 text-[13px] font-semibold text-black mb-2">
             {unlockedFreeShipping ? (
               <>
-                <CheckCircle2 size={16} strokeWidth={1.75} className="text-[#334FB4] shrink-0" />
+                <CheckCircle2 size={16} strokeWidth={1.75} className="text-[#0A8A6F] shrink-0" />
                 <span>You&apos;ve unlocked free shipping</span>
               </>
             ) : (
               <>
                 <Truck size={16} strokeWidth={1.75} className="text-black shrink-0" />
                 <span>
-                  You&apos;re <strong className="text-[#334FB4]">{formatDhs(amountToFreeShipping)}</strong> away from free shipping
+                  You&apos;re <strong className="text-[#0A8A6F]">{formatDhs(amountToFreeShipping)}</strong> away from free shipping
                 </span>
               </>
             )}

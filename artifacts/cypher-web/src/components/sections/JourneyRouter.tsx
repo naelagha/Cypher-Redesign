@@ -17,7 +17,7 @@ type Journey = {
 const PRIMARY: Journey[] = [
   { key: 'quiz', index: '01', title: 'New to specialty?', sub: 'Take the 60-second coffee quiz', href: '/quiz', route: true, color: '#E23A2E' },
   { key: 'beans', index: '02', title: 'Shop the beans', sub: 'Single origins, blends & roasts', href: '/#shop-coffee', color: '#00B18F' },
-  { key: 'club', index: '03', title: 'The Cypher Club', sub: 'A machine + fresh coffee, monthly', href: '/subscription', route: true, color: '#334FB4' },
+  { key: 'club', index: '03', title: 'The Cypher Club', sub: 'A machine + fresh coffee, monthly', href: '/subscription', route: true, color: '#3B2140' },
   { key: 'gear', index: '04', title: 'Brew at home', sub: 'Capsules, drip & machines', href: '/#capsules-drip', color: '#F3C13C', textDark: true },
 ];
 

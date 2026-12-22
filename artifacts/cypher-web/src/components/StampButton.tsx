@@ -19,7 +19,7 @@ type Size = 'sm' | 'md' | 'lg';
 const TONE: Record<Tone, string> = {
   ink: 'bg-black text-[#F4EBDB] shadow-[4px_4px_0_rgba(0,0,0,0.35)]',
   green: 'bg-[#00B18F] text-black shadow-[4px_4px_0_rgba(0,0,0,0.9)]',
-  cobalt: 'bg-[#334FB4] text-[#F4EBDB] shadow-[4px_4px_0_rgba(0,0,0,0.9)]',
+  cobalt: 'bg-[#3B2140] text-[#F4EBDB] shadow-[4px_4px_0_rgba(0,0,0,0.9)]',
   gold: 'bg-[#F3C13C] text-black shadow-[4px_4px_0_rgba(0,0,0,0.9)]',
   cream: 'bg-[#FBF5EA] text-black shadow-[4px_4px_0_rgba(0,0,0,0.9)]',
 };

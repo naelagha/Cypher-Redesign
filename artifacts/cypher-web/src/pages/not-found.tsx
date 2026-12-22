@@ -34,11 +34,11 @@ export default function NotFound() {
           </h1>
 
           <div className="mt-2 flex items-center justify-center gap-2">
-            <SparkleMark size={16} className="text-[#334FB4]" />
+            <SparkleMark size={16} className="text-[#0A8A6F]" />
             <h2 className="font-display text-[22px] uppercase tracking-tight text-black sm:text-[28px]">
               This page is encrypted.
             </h2>
-            <SparkleMark size={16} className="text-[#334FB4]" />
+            <SparkleMark size={16} className="text-[#0A8A6F]" />
           </div>
 
           <p className="mx-auto mt-4 max-w-[440px] text-[15px] leading-[1.65] text-[#45494B]">

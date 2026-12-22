@@ -84,7 +84,7 @@ export function StampTag({ children, tone = 'muted', dotColor }: StampTagProps) 
     muted: 'border-black/18 text-[#45494B] bg-[#F4EBDB]',
     ink: 'border-black text-white bg-black',
     green: 'border-black/20 text-black bg-[#00B18F]',
-    cobalt: 'border-[#334FB4] text-white bg-[#334FB4]',
+    cobalt: 'border-[#3B2140] text-white bg-[#3B2140]',
     cherry: 'border-[#E23A2E] text-white bg-[#E23A2E]',
     gold: 'border-black/20 text-black bg-[#F3C13C]',
     purple: 'border-[#9A5FC0] text-white bg-[#9A5FC0]',

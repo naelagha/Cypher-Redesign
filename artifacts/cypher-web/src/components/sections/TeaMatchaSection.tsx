@@ -164,7 +164,7 @@ export default function TeaMatchaSection() {
           </div>
           <a
             href="#tea-matcha"
-            className="inline-flex items-center font-stamp text-[12px] uppercase tracking-[0.04em] text-black hover:text-[#334FB4] shrink-0 underline underline-offset-4 decoration-2"
+            className="inline-flex items-center font-stamp text-[12px] uppercase tracking-[0.04em] text-black hover:text-[#0A8A6F] shrink-0 underline underline-offset-4 decoration-2"
           >
             Explore all teas
           </a>
