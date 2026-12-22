@@ -3,6 +3,10 @@
  * Recreates Cypher's engraved arch + radiating sun + halftone print motif
  * (the same language as the Headstart/Coffisticated/Nobility seals) so product
  * grids read as a wall of risograph posters instead of flat SaaS cards.
+ *
+ * The product is framed like an engraved poster: a stronger arch, a double
+ * keyline border and corner florets — all drawn in the product's own accent
+ * tint (never hard ink) so the frame stays soft and the product stays the hero.
  */
 
 const STAGE_ACCENTS = ['#00B18F', '#334FB4', '#F3C13C', '#E23A2E'];
@@ -26,23 +30,23 @@ export function ProductStage({
   const dark = tone === 'dark';
   // Radiating sun lines from the arch spring point.
   const cx = 100;
-  const cy = 94;
-  const rays = Array.from({ length: 13 }, (_, i) => {
-    const a = (Math.PI * (i / 12)); // 0..PI, upper half
-    const x = cx - Math.cos(a) * 120;
-    const y = cy - Math.sin(a) * 120;
+  const cy = 80;
+  const rays = Array.from({ length: 21 }, (_, i) => {
+    const a = (Math.PI * (i / 20)); // 0..PI, upper half
+    const x = cx - Math.cos(a) * 140;
+    const y = cy - Math.sin(a) * 140;
     return <line key={i} x1={cx} y1={cy} x2={x} y2={y} />;
   });
 
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
       {/* soft colour wash */}
-      <div className="absolute inset-0" style={{ backgroundColor: accent, opacity: dark ? 0.16 : 0.09 }} />
+      <div className="absolute inset-0" style={{ backgroundColor: accent, opacity: dark ? 0.17 : 0.1 }} />
       {/* halftone dots */}
       <div
         className="absolute inset-0"
         style={{
-          opacity: dark ? 0.5 : 0.55,
+          opacity: dark ? 0.45 : 0.5,
           backgroundImage: `radial-gradient(${dark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.11)'} 1px, transparent 1.4px)`,
           backgroundSize: '7px 7px',
         }}
@@ -54,12 +58,38 @@ export function ProductStage({
         className="absolute inset-0 h-full w-full"
         style={{ color: accent }}
       >
-        <g stroke="currentColor" fill="none" opacity={dark ? 0.4 : 0.22}>
-          <g strokeWidth="0.6">{rays}</g>
-          <path strokeWidth="1.1" d="M30 170 L30 90 A70 70 0 0 1 170 90 L170 170" />
-          <path strokeWidth="0.8" d="M42 170 L42 92 A58 58 0 0 1 158 92 L158 170" />
+        <g stroke="currentColor" fill="none">
+          <g strokeWidth="0.5" opacity={dark ? 0.26 : 0.17}>{rays}</g>
+          <g opacity={dark ? 0.5 : 0.34}>
+            <path strokeWidth="1.3" d="M26 170 L26 86 A74 74 0 0 1 174 86 L174 170" />
+            <path strokeWidth="0.8" d="M36 170 L36 90 A64 64 0 0 1 164 90 L164 170" />
+          </g>
         </g>
       </svg>
+      {/* framed-poster double keyline — aligned to the stage edges, accent tint */}
+      <div
+        className="absolute inset-[9px] rounded-[2px] border"
+        style={{ borderColor: accent, opacity: dark ? 0.5 : 0.4 }}
+      />
+      <div
+        className="absolute inset-[13px] rounded-[1px] border"
+        style={{ borderColor: accent, opacity: dark ? 0.38 : 0.28 }}
+      />
+      {/* top-corner florets */}
+      {[
+        { side: 'left-[15px]', flip: '' },
+        { side: 'right-[15px]', flip: ' -scale-x-100' },
+      ].map(({ side, flip }) => (
+        <svg
+          key={side}
+          viewBox="0 0 16 16"
+          className={`absolute top-[15px] h-[13px] w-[13px]${flip} ${side}`}
+          style={{ color: accent, opacity: dark ? 0.6 : 0.5 }}
+        >
+          <path d="M1 1 C8 1 15 6 15 14 C7 14 1 8 1 1 Z" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M1 1 C5 4 8 7 11 11" fill="none" stroke="currentColor" strokeWidth="0.7" opacity="0.7" />
+        </svg>
+      ))}
     </div>
   );
 }
