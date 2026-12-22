@@ -1,16 +1,15 @@
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
-import { CyBlossom, CySparkle } from '@/components/icons/cypher';
+import { CyBlobField, TapeStrip, GraffitiWall } from '@/components/StreetPoster';
 
 /**
- * "Fresh off the roaster" — the drop-culture beat.
+ * "Fresh off the roaster" — the drop-culture beat, as a STREET FLY-POSTER.
  *
- * Cypher runs on releases: a new coffee on the shelves most weeks, monthly drops,
- * a December advent calendar, Panama Geishas and Cup-of-Excellence lots. This beat
- * channels that cadence — a release-board ticker of real roster names plus the
- * latest featured lots — and injects the brand's urban/street energy on a bold
- * cobalt field. (Release names are Cypher's real catalogue; tasting notes here are
- * representative placeholders to swap for live copy.)
+ * Cypher runs on releases, and its event posters live on the street: bold type
+ * nested in liquid-blob colour fields, taped up on a shutter/graffiti wall. This
+ * is one of the deliberate "loud" moments — the urban/hip-hop half of the name —
+ * set against the refined craft sections. Place-neutral: the energy, not a city.
+ * (Release names are Cypher's real catalogue; tasting notes are representative.)
  */
 
 const TICKER = [
@@ -36,43 +35,17 @@ const DROPS: Drop[] = [
 
 export default function DropBoard() {
   return (
-    <section className="relative overflow-hidden bg-[#334FB4] py-20 md:py-24 text-[#F4EBDB]">
-      {/* faint registration grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.12]"
-        style={{ backgroundImage: 'radial-gradient(#FBF5EA 1px, transparent 1px)', backgroundSize: '18px 18px' }}
-      />
-
-      {/* tiled type-as-graphic watermark — Cypher's real slogan, their IG signature
-          move (bold type repeated as the graphic itself). Kept very faint behind. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
-        <div className="absolute -left-10 top-0 flex flex-col gap-0 opacity-[0.05]" style={{ transform: 'rotate(-5deg)' }}>
-          {Array.from({ length: 7 }).map((_, i) => (
-            <div
-              key={i}
-              className="whitespace-nowrap font-display uppercase leading-[0.86] text-[#FBF5EA]"
-              style={{ fontSize: 'clamp(40px, 9vw, 110px)', marginLeft: i % 2 ? '-6vw' : 0 }}
-            >
-              SIP · REFLECT · CONNECT · SIP · REFLECT · CONNECT ·
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* blossom + sparkle scatter — their event/drop decorative motif */}
-      <CyBlossom size={56} color="#D94C9A" center="#F3C13C" className="pointer-events-none absolute left-[3%] top-[20%] hidden rotate-[-12deg] opacity-80 md:block" />
-      <CyBlossom size={40} color="#F3C13C" center="#00B18F" className="pointer-events-none absolute right-[5%] top-[12%] hidden rotate-[14deg] opacity-80 md:block" />
-      <CySparkle size={30} color="#F3C13C" className="pointer-events-none absolute right-[12%] bottom-[16%] hidden opacity-90 md:block" />
-      <CySparkle size={20} color="#FBF5EA" className="pointer-events-none absolute left-[8%] bottom-[22%] hidden opacity-70 md:block" />
+    <section className="relative overflow-hidden bg-[#1a1714] py-20 md:py-24 text-[#F4EBDB]">
+      {/* shutter + faint graffiti-tag wall */}
+      <GraffitiWall className="pointer-events-none absolute inset-0" />
 
       {/* release-board ticker */}
-      <div className="relative mb-12 overflow-hidden border-y-2 border-[#FBF5EA]/25 py-3">
+      <div className="relative mb-12 overflow-hidden border-y-2 border-[#F4EBDB]/20 py-3">
         <div className="flex w-max" style={{ animation: 'marquee 34s linear infinite' }}>
           {[0, 1].map(dup => (
             <div key={dup} className="flex shrink-0 items-center gap-6 pr-6" aria-hidden={dup === 1}>
               {TICKER.map(n => (
-                <span key={n} className="flex items-center gap-6 font-display text-[18px] uppercase tracking-tight text-[#FBF5EA]/90">
+                <span key={n} className="flex items-center gap-6 font-display text-[18px] uppercase tracking-tight text-[#F4EBDB]/85">
                   {n}
                   <span className="text-[#F3C13C]">✳</span>
                 </span>
@@ -83,17 +56,33 @@ export default function DropBoard() {
       </div>
 
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
-        <div data-reveal className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <ArabicKicker ar="إصدارات جديدة" en="Fresh this month" dark />
-            <h2 className="mt-1 font-display text-[36px] uppercase leading-[0.96] sm:text-[52px] md:text-[62px]">
-              Fresh off<br />the roaster.
-            </h2>
+        {/* the taped-up fly-poster header */}
+        <div data-reveal className="relative mb-14 md:mb-16">
+          <TapeStrip className="absolute -left-2 -top-5 z-20 md:-left-4" w={92} rotate={-19} />
+          <TapeStrip className="absolute -right-3 -top-4 z-20" w={84} rotate={13} />
+          <TapeStrip className="absolute -bottom-4 left-1/3 z-20 hidden md:block" w={80} rotate={6} />
+          <div className="relative overflow-hidden rounded-[6px] border-[3px] border-black shadow-[7px_7px_0_rgba(0,0,0,0.85)] [transform:rotate(-0.7deg)]">
+            <CyBlobField className="absolute inset-0 h-full w-full" />
+            <div className="relative px-6 py-10 md:px-14 md:py-14">
+              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div className="max-w-[640px]">
+                  <ArabicKicker ar="إصدارات جديدة" en="Fresh this month" dark />
+                  <h2
+                    className="mt-2 font-display text-[40px] uppercase leading-[0.9] text-[#F4EBDB] sm:text-[58px] md:text-[70px]"
+                    style={{ textShadow: '3px 3px 0 rgba(20,18,16,0.9)' }}
+                  >
+                    Fresh off<br />the roaster.
+                  </h2>
+                </div>
+                <p
+                  className="max-w-[360px] rounded-[3px] bg-[#141210]/55 p-3 text-[14px] leading-[1.65] text-[#F4EBDB] backdrop-blur-[1px] md:text-right"
+                >
+                  A new coffee on the shelves most weeks — monthly drops, nano-lots, auction wins and a
+                  December advent calendar. Blink and you&apos;ll miss a cup.
+                </p>
+              </div>
+            </div>
           </div>
-          <p className="max-w-[380px] text-[15px] leading-[1.7] text-[#FBF5EA]/75 md:text-right">
-            A new coffee on the shelves most weeks — monthly drops, nano-lots, auction wins and a
-            December advent calendar. Blink and you&apos;ll miss a cup.
-          </p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -129,8 +118,8 @@ export default function DropBoard() {
           ))}
         </div>
 
-        <div data-reveal className="mt-11 flex flex-col items-start gap-5 border-t border-[#FBF5EA]/25 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-stamp text-[11px] uppercase tracking-[0.08em] text-[#FBF5EA]/70">
+        <div data-reveal className="mt-11 flex flex-col items-start gap-5 border-t border-[#F4EBDB]/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-stamp text-[11px] uppercase tracking-[0.08em] text-[#F4EBDB]/70">
             Roasted to order · shipped the week it&apos;s roasted
           </p>
           <StampButton href="/#shop-coffee" tone="cream" size="md">
