@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { StampButton } from '@/components/StampButton';
 import DecodeText from '@/components/DecodeText';
+import { TapeStrip } from '@/components/StreetPoster';
 import { PALATES } from '@/lib/palate';
 import { CySparkle, CyStarburst, CyChecker, CyScallop, CyMedal } from '@/components/icons/cypher';
 
@@ -24,6 +25,7 @@ interface Slide {
   variant: 'decode' | 'drop' | 'awards' | 'palate';
   bag?: string;
   bagAlt?: string;
+  poster?: string;
   dropTag?: string;
   codes?: { n: string; label: string }[];
   awards?: Chip[];
@@ -39,6 +41,7 @@ const slides: Slide[] = [
     head: [[{ t: 'Decode' }], [{ t: 'your ' }, { t: 'cup.', accent: true }]],
     sub: 'Specialty coffee as something to crack — terroir, fermentation, roast.',
     variant: 'decode', bag: '/bags/guji2026.png', bagAlt: 'Guji single origin coffee bag by Cypher',
+    poster: '/art/hero-poster-decode.jpg',
     codes: [{ n: '1', label: 'Cipher' }, { n: '٠', label: 'Ṣifr · zero' }, { n: '3', label: 'Cypher · urban' }],
     cta: { label: 'Shop the roastery', href: '/#shop-coffee' },
     cta2: { label: 'Take the quiz', href: '/quiz', route: true },
@@ -50,6 +53,7 @@ const slides: Slide[] = [
     head: [[{ t: 'Not your' }], [{ t: 'everyday' }], [{ t: 'coffee.', accent: true }]],
     sub: 'This week: Guji — Ethiopia, natural process, with blueberry, jasmine and dark chocolate. Roasted to order in Al Quoz.',
     variant: 'drop', bag: '/bags/guji2026.png', bagAlt: 'Guji fresh drop coffee bag by Cypher',
+    poster: '/art/hero-poster-drop.jpg',
     dropTag: '● FRESH DROP · GUJI',
     cta: { label: 'Shop the drop', href: '/#shop-coffee' },
     cta2: { label: 'See all new releases', href: '/#shop-coffee' },
@@ -413,9 +417,22 @@ export default function HeroSlider() {
           </div>
         </div>
 
-        {/* art — the Cypher poster panel, now on the full-bleed colour field */}
-        <div key={`art-${current}`} className="cy-hero-img relative min-h-[340px] overflow-hidden sm:min-h-[420px] lg:col-span-6 lg:min-h-[620px]">
-          <SlideArt slide={slide} />
+        {/* art — a generated Cypher poster taped up, or the motif panel */}
+        <div key={`art-${current}`} className="cy-hero-img relative min-h-[360px] overflow-visible sm:min-h-[440px] lg:col-span-6 lg:min-h-[620px]">
+          {slide.poster ? (
+            <div className="relative flex h-full items-center justify-center py-2">
+              <TapeStrip className="absolute left-[14%] top-[1%] z-20" w={110} rotate={-16} />
+              <TapeStrip className="absolute right-[15%] top-[2%] z-20" w={98} rotate={13} />
+              <img
+                src={slide.poster}
+                alt="Cypher poster artwork"
+                loading="eager"
+                className="max-h-[560px] w-auto max-w-[94%] rounded-[3px] border-2 border-black object-contain shadow-[8px_10px_0_rgba(0,0,0,0.35)] [transform:rotate(-1.2deg)]"
+              />
+            </div>
+          ) : (
+            <SlideArt slide={slide} />
+          )}
         </div>
       </div>
     </section>
