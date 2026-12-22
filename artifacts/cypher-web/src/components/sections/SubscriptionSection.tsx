@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StampButton } from '@/components/StampButton';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { ScallopEdge, SparkleMark } from '@/components/PrintAccents';
+import { TapeStrip } from '@/components/StreetPoster';
 
 export default function SubscriptionSection() {
   const [email, setEmail] = useState('');
@@ -23,7 +24,10 @@ export default function SubscriptionSection() {
         style={{ background: 'linear-gradient(180deg, rgba(23,24,25,0.86) 0%, rgba(23,24,25,0.74) 45%, rgba(23,24,25,0.9) 100%)' }}
       />
       <ScallopEdge fill="#F4EBDB" position="top" />
-      <div className="relative z-10 max-w-[820px] mx-auto text-center">
+      <div className="relative z-10 mx-auto max-w-[760px]">
+        <TapeStrip className="absolute -left-2 -top-5 z-20" w={96} rotate={-17} />
+        <TapeStrip className="absolute -right-3 -top-4 z-20" w={88} rotate={12} />
+        <div className="relative rounded-[6px] border-[3px] border-[#F4EBDB]/85 bg-[#141210]/55 px-6 py-11 text-center shadow-[6px_6px_0_rgba(0,0,0,0.55)] backdrop-blur-[2px] [transform:rotate(-0.5deg)] md:px-12 md:py-12">
         <ArabicKicker ar="الاشتراك الشهري" en="Roastery subscription" dark align="center" />
         <div className="flex items-center justify-center gap-3 mb-4">
           <SparkleMark size={16} className="text-[#FBF5EA]/70 hidden sm:inline-block" />
@@ -62,6 +66,7 @@ export default function SubscriptionSection() {
         <p className="text-[13px] text-[#FBF5EA]/65">
           Freshly roasted to order · Direct trade, origin-direct · Shipped worldwide · Cancel anytime.
         </p>
+        </div>
       </div>
     </section>
   );

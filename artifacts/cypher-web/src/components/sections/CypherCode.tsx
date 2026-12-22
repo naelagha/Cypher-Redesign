@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { ArabicKicker } from '@/components/RoasterStamp';
 import DecodeText from '@/components/DecodeText';
 import { CipherWatermark } from '@/components/BrandArtwork';
+import { GraffitiWall } from '@/components/StreetPoster';
 import { COFFEE_PRODUCTS } from '@/lib/catalog';
 import { flagFor } from '@/lib/originFlavour';
 import { CountryFlag } from '@/components/RoasterStamp';
@@ -57,7 +58,9 @@ export default function CypherCode() {
   const line = `${cur.name} · ${cur.origin} · ${cur.note}`;
 
   return (
-    <section id="the-code" className="relative overflow-hidden bg-[#202223] px-6 py-20 md:px-12 md:py-24 text-[#F4EBDB] scroll-mt-20">
+    <section id="the-code" className="relative overflow-hidden bg-[#1a1714] px-6 py-20 md:px-12 md:py-24 text-[#F4EBDB] scroll-mt-20">
+      {/* street shutter + faint CYPHER tag — the urban/hip-hop register */}
+      <GraffitiWall className="pointer-events-none absolute inset-0" />
       {/* faint cipher strip — monospaced glyphs, like a background code */}
       <div
         aria-hidden="true"
