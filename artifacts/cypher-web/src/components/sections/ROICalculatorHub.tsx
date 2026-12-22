@@ -164,8 +164,8 @@ function StatCard({ label, value, sub, accent = 'none', large }: StatCardProps) 
     accent === 'gold' ? 'border-[#F3C13C]/60' :
     'border-black/12';
   const valueColor =
-    accent === 'teal' ? 'text-[#334FB4]' :
-    accent === 'gold' ? 'text-[#334FB4]' :
+    accent === 'teal' ? 'text-[#0A8A6F]' :
+    accent === 'gold' ? 'text-[#0A8A6F]' :
     'text-black';
   return (
     <div className={`bg-[#FBF5EA] border ${borderColor} rounded-[4px] p-6 flex flex-col gap-2`}>
@@ -202,7 +202,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       {/* Top row: emoji picker + name input + cups count + remove */}
       <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <Coffee size={15} strokeWidth={1.75} className="text-[#334FB4] shrink-0" />
+            <Coffee size={15} strokeWidth={1.75} className="text-[#0A8A6F] shrink-0" />
             <input
               value={drink.name}
               onChange={e => onUpdate(drink.id, { name: e.target.value })}
@@ -238,7 +238,7 @@ function DrinkRow({ drink, onUpdate, onRemove, canRemove }: DrinkRowProps) {
       />
       <div className="flex justify-between mb-0.5">
         {[0,1,2,3,4,5,6,7,8].map(i => (
-          <span key={i} className={`font-stamp text-[12px] ${i === drink.cupsPerDay ? 'text-[#334FB4] font-bold' : 'text-[#5f615f]'}`}>{i}</span>
+          <span key={i} className={`font-stamp text-[12px] ${i === drink.cupsPerDay ? 'text-[#0A8A6F] font-bold' : 'text-[#5f615f]'}`}>{i}</span>
         ))}
       </div>
 
@@ -1062,10 +1062,10 @@ function Year1ValueTab({
             {crossoverMonth !== null && crossoverMonth <= viewMonths && (
               <ReferenceLine
                 x={crossoverMonth}
-              stroke="#334FB4"
+              stroke="#0A8A6F"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
-              label={{ value: `↑ M${crossoverMonth}`, position: 'top', fill: '#334FB4', fontSize: 12, fontFamily: 'Assistant' }}
+              label={{ value: `↑ M${crossoverMonth}`, position: 'top', fill: '#0A8A6F', fontSize: 12, fontFamily: 'Assistant' }}
               />
             )}
             <Line

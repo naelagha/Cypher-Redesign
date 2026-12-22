@@ -28,7 +28,7 @@ export default function SiteHeader() {
           <div className="group relative">
             <a
               href="/#shop-coffee"
-              className="text-[14px] font-semibold text-black px-4 py-2 transition-colors hover:text-[#334FB4] inline-block"
+              className="text-[14px] font-semibold text-black px-4 py-2 transition-colors hover:text-[#0A8A6F] inline-block"
             >
               Shop
             </a>
@@ -140,13 +140,13 @@ export default function SiteHeader() {
                 <div className="mt-4 pt-3.5 border-t border-black/10 flex gap-5">
                   <a
                     href="/#shop-coffee"
-                    className="text-[13px] font-semibold text-black hover:text-[#334FB4] underline underline-offset-4"
+                    className="text-[13px] font-semibold text-black hover:text-[#0A8A6F] underline underline-offset-4"
                   >
                     View all coffees
                   </a>
                   <Link
                     href="/subscription"
-                    className="text-[13px] font-semibold text-black hover:text-[#334FB4] underline underline-offset-4"
+                    className="text-[13px] font-semibold text-black hover:text-[#0A8A6F] underline underline-offset-4"
                   >
                     Join the Club
                   </Link>
@@ -157,26 +157,26 @@ export default function SiteHeader() {
 
           <Link
             href="/subscription"
-            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
+            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#0A8A6F]"
           >
             The Cypher Club
           </Link>
           <Link
             href="/quiz"
             data-testid="link-nav-coffee-quiz"
-            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
+            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#0A8A6F]"
           >
             Coffee Quiz
           </Link>
           <a
             href="/#academy"
-            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
+            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#0A8A6F]"
           >
             Academy
           </a>
           <a
             href="/#nabtih-world"
-            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#334FB4]"
+            className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#0A8A6F]"
           >
             Nabtih
           </a>
