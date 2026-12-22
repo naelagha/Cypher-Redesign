@@ -57,11 +57,13 @@ export const CyTrophy = makeGlyph(
   'CyTrophy',
 );
 export const CySprout = makeGlyph(
-  'M12 10C12 6 9 3 3 3c0 5 2.5 8 7 8v2.2A6 6 0 0 0 5 11c0 1 0 6 7 6s7-5 7-6a6 6 0 0 0-5 2.2V11c4.5 0 7-3 7-8-6 0-9 3-9 7z',
+  /* coffee bean — the raw lot; bold single-bean silhouette with centre crease */
+  'M12 2.5c-3.6 0-6.5 4.3-6.5 9.5s2.9 9.5 6.5 9.5 6.5-4.3 6.5-9.5S15.6 2.5 12 2.5zm0 2.6c.6 0 1.4.7 2 2.1-1.9.8-3 2.7-3 5 0 1.6.6 3.1 1.6 4.1-1.4-.4-2.6-3-2.6-6.3 0-2.9 1-5 2-5zm1.4 1.3c.8 1.3 1.1 3 1.1 4.7 0 2.9-1 5-2 5-.6 0-1.4-.7-2-2.1 1.9-.8 3-2.7 3-5 0-1-.4-1.9-1.1-2.6z',
   'CySprout',
 );
 export const CyMedal = makeGlyph(
-  'M8 2 6 7l3 1.2L12 3zm8 0-4 1 3 5.2L18 7zm-4 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 3.3 1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z',
+  /* award medal — starred disc up top with a ribbon banner hanging below */
+  'M12 2a6 6 0 1 0 0 12A6 6 0 0 0 12 2zm0 2.4 1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 10.8l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4zM8.4 14.7 6.6 22 12 19.4 17.4 22l-1.8-7.3a7.9 7.9 0 0 1-7.2 0z',
   'CyMedal',
 );
 export const CyShield = makeGlyph(
