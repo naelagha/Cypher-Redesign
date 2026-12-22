@@ -5,6 +5,8 @@ import { SparkleMark } from '@/components/PrintAccents';
 import { CipherWatermark } from '@/components/BrandArtwork';
 import { flagFor, flavourColor } from '@/lib/originFlavour';
 import { NOBILITY_LOTS, AWARDS, NOBILITY_SUMMARY, NobilityLot } from '@/lib/nobility';
+import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 /**
  * "The Nobility Collection — Award-Winning Coffees" — the honours wall.
@@ -34,6 +36,19 @@ function LotCard({ lot, i }: { lot: NobilityLot; i: number }) {
       >
         <span className="truncate">{ribbon.label}</span>
         <SparkleMark size={11} color={ribbon.text} className="shrink-0 opacity-80" />
+      </div>
+
+      {/* the real award-winning bag, framed as an engraved poster */}
+      <div className="relative flex h-[172px] items-center justify-center overflow-hidden border-b-2 border-black bg-[#E8DFCE] p-3">
+        <ProductStage accent={stageAccentFor(lot.slug)} />
+        <img
+          src={cdnImg(lot.img, 420)}
+          srcSet={cdnSrcSet(lot.img, [240, 360, 480])}
+          sizes="(max-width: 640px) 45vw, 300px"
+          alt={`${lot.name} — ${lot.credential}`}
+          className="relative z-10 h-full w-auto object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.18)] transition-transform duration-200 group-hover:scale-[1.03]"
+          loading="lazy"
+        />
       </div>
 
       <div className="flex flex-1 flex-col p-4">

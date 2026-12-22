@@ -193,7 +193,7 @@ export default function ROICalculatorSection({
                       onClick={() => setMethod(m.id)}
                       className={`py-2.5 px-2 rounded-[3px] border-2 border-black font-stamp text-[12.5px] uppercase tracking-[0.02em] transition-all duration-100 ${
                         active
-                          ? 'bg-[#334FB4] text-[#F4EBDB] translate-x-[2px] translate-y-[2px] shadow-none'
+                          ? 'bg-black text-[#F4EBDB] translate-x-[2px] translate-y-[2px] shadow-none'
                           : 'bg-[#FBF5EA] text-black shadow-[2px_2px_0_rgba(0,0,0,0.9)] hover:-translate-y-[1px]'
                       }`}
                     >
@@ -250,7 +250,7 @@ export default function ROICalculatorSection({
                   <p className="font-stamp text-[11px] uppercase tracking-[.05em] text-[#5f615f]">Your selected plan</p>
                   <p className="font-display text-[16px] uppercase text-black">{planName ?? resolvedPlanName}</p>
                 </div>
-                <p className="font-display text-[19px] text-[#334FB4] tabular-nums">
+                <p className="font-display text-[19px] text-black tabular-nums">
                   Dhs. {planPrice.toLocaleString('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo
                 </p>
               </div>
@@ -259,22 +259,43 @@ export default function ROICalculatorSection({
 
           {/* Right — Output */}
           <div className="flex flex-col gap-4">
-            {/* Hero savings — bold cobalt poster panel */}
-            <div className="rounded-[4px] p-7 bg-[#334FB4] border-2 border-black shadow-[4px_4px_0_rgba(0,0,0,0.9)]">
-              <p className="font-stamp text-[12px] uppercase tracking-[.06em] font-semibold text-white/80 mb-2">
-                {isPositive ? '12-month savings' : '12-month difference'}
-              </p>
-              <p
-                className={`font-display leading-none text-[48px] sm:text-[58px] tabular-nums ${isPositive ? 'text-[#F3C13C]' : 'text-[#F4EBDB]'}`}
-                style={{ textShadow: '2px 2px 0 rgba(0,0,0,0.3)' }}
-              >
-                {signedFmt(animatedAnnual)}
-              </p>
-              <p className="text-[14px] text-white/90 mt-3 leading-[1.5]">
-                {isPositive
-                  ? `That's ${fmt(animatedMonthly)} back in your pocket every single month.`
-                  : `Switch from ${METHODS.find(m => m.id === method)?.label.toLowerCase()} to café pricing to see larger savings.`}
-              </p>
+            {/* Hero savings — a printed "savings ticket": engraved gold sunburst + halftone
+                on ink, dashed perforation edge, gold payoff. (Cypher print language, no flat cobalt.) */}
+            <div className="relative overflow-hidden rounded-[4px] p-7 bg-[#1C1A17] border-2 border-black shadow-[4px_4px_0_rgba(0,0,0,0.9)]">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                <div
+                  className="absolute inset-0 opacity-50"
+                  style={{ backgroundImage: 'radial-gradient(rgba(243,193,60,0.14) 1px, transparent 1.4px)', backgroundSize: '7px 7px' }}
+                />
+                <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full" style={{ color: '#F3C13C' }}>
+                  <g stroke="currentColor" fill="none" opacity="0.14" strokeWidth="0.8">
+                    {Array.from({ length: 19 }, (_, i) => {
+                      const a = Math.PI * (i / 18);
+                      return <line key={i} x1="160" y1="4" x2={(160 - Math.cos(a) * 250).toFixed(1)} y2={(4 + Math.sin(a) * 250).toFixed(1)} />;
+                    })}
+                  </g>
+                </svg>
+                <svg viewBox="0 0 24 24" className="absolute right-5 top-5 h-5 w-5" style={{ color: '#F3C13C' }}>
+                  <path d="M12 2 q1.3 6.6 10 10 q-8.7 3.4 -10 10 q-1.3 -6.6 -10 -10 q8.7 -3.4 10 -10 z" fill="currentColor" opacity="0.85" />
+                </svg>
+              </div>
+              <div className="pointer-events-none absolute inset-[7px] rounded-[2px] border border-dashed" style={{ borderColor: 'rgba(243,193,60,0.32)' }} />
+              <div className="relative z-10">
+                <p className="font-stamp text-[12px] uppercase tracking-[.06em] font-semibold text-[#F3C13C]/85 mb-2">
+                  {isPositive ? '12-month savings' : '12-month difference'}
+                </p>
+                <p
+                  className={`font-display leading-none text-[48px] sm:text-[58px] tabular-nums ${isPositive ? 'text-[#F3C13C]' : 'text-[#F4EBDB]'}`}
+                  style={{ textShadow: '2px 2px 0 rgba(0,0,0,0.4)' }}
+                >
+                  {signedFmt(animatedAnnual)}
+                </p>
+                <p className="text-[14px] text-white/85 mt-3 leading-[1.5]">
+                  {isPositive
+                    ? `That's ${fmt(animatedMonthly)} back in your pocket every single month.`
+                    : `Switch from ${METHODS.find(m => m.id === method)?.label.toLowerCase()} to café pricing to see larger savings.`}
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
