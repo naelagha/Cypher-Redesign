@@ -23,6 +23,7 @@ const CapsulesPage = lazy(() => import("@/pages/CapsulesPage"));
 const StoryPage = lazy(() => import("@/pages/StoryPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const WholesalePage = lazy(() => import("@/pages/WholesalePage"));
+const NabtihPage = lazy(() => import("@/pages/NabtihPage"));
 
 const queryClient = new QueryClient();
 
@@ -88,6 +89,7 @@ function Router() {
         <Route path="/our-story" component={StoryPage} />
         <Route path="/contact" component={ContactPage} />
         <Route path="/wholesale" component={WholesalePage} />
+        <Route path="/nabtih" component={NabtihPage} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

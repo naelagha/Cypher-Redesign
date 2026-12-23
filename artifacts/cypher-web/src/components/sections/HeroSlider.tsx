@@ -361,9 +361,21 @@ export default function HeroSlider() {
                   ? ln.map((tok, ti) => (
                       <DecodeText key={`${current}-${ti}`} as="span" text={tok.t} trigger="view" duration={740} />
                     ))
-                  : ln.map((tok, ti) => (
-                      <span key={ti} style={tok.accent ? { color: slide.accentColor } : undefined}>{tok.t}</span>
-                    ))}
+                  : ln.map((tok, ti) =>
+                      tok.accent ? (
+                        <span key={ti} className="relative inline-block" style={{ color: slide.accentColor }}>
+                          {tok.t}
+                          {/* struck marker underline — the key word is highlighted, not just coloured */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-x-[0.02em] bottom-[0.12em] block h-[0.07em] -rotate-[1.2deg] rounded-full"
+                            style={{ backgroundColor: slide.accentColor, opacity: 0.55 }}
+                          />
+                        </span>
+                      ) : (
+                        <span key={ti}>{tok.t}</span>
+                      )
+                    )}
               </span>
             ))}
           </h1>

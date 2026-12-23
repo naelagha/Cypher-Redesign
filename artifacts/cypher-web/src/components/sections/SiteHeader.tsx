@@ -174,12 +174,12 @@ export default function SiteHeader() {
           >
             Academy
           </a>
-          <a
-            href="/#nabtih-world"
+          <Link
+            href="/nabtih"
             className="text-[14px] font-semibold text-black px-3.5 py-2 transition-colors hover:text-[#0A8A6F]"
           >
             Nabtih
-          </a>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">
@@ -250,7 +250,7 @@ export default function SiteHeader() {
             { label: 'The Cypher Club', href: '/subscription', isRoute: true },
             { label: 'Coffee Quiz', href: '/quiz', isRoute: true },
             { label: 'Academy', href: '/#academy', isRoute: false },
-            { label: 'Nabtih', href: '/#nabtih-world', isRoute: false },
+            { label: 'Nabtih', href: '/nabtih', isRoute: true },
           ].map(item =>
             item.isRoute ? (
               <Link

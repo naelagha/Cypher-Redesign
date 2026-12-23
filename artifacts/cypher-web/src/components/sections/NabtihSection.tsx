@@ -4,7 +4,7 @@ import { NABTIH_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
-import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { NabtihStage, nabtihStageAccentFor } from '@/components/NabtihStage';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 const NABTIH_FILTERS = [
@@ -34,7 +34,7 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
   return (
     <article
       data-testid={`card-nabtih-${product.id}`}
-      className={`bg-[#FBF5EA] border border-black/14 rounded-[4px] overflow-hidden relative flex transition-colors hover:border-black/40 ${
+      className={`group bg-[#FBF5EA] border border-black/14 rounded-[4px] overflow-hidden relative flex transition-colors hover:border-black/40 ${
         wide ? 'flex-col md:flex-row' : 'flex-col'
       }`}
     >
@@ -53,18 +53,18 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
           wide ? 'md:border-b-0 md:border-r' : ''
         } border-black/12 relative flex items-center justify-center p-4`}
       >
-        <ProductStage accent={stageAccentFor(product.id)} />
+        <NabtihStage accent={nabtihStageAccentFor(product.id)} />
         <img
           src={cdnImg(product.img, 560)}
           srcSet={cdnSrcSet(product.img, [280, 420, 560])}
           sizes="(max-width: 640px) 90vw, 320px"
           alt={product.name}
-          className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]"
+          className="w-full h-full object-contain relative z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)] transition-transform duration-500 ease-out group-hover:scale-[1.045] motion-reduce:transition-none"
           loading="lazy"
         />
       </div>
 
-      <div className="p-4 sm:p-5 flex flex-col flex-1">
+      <div className={`p-4 sm:p-5 flex flex-col flex-1 ${wide ? 'md:justify-center' : ''}`}>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <StampTag tone="muted">{product.subCategory.split('·')[0].trim()}</StampTag>
         </div>
@@ -86,7 +86,7 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
           </div>
         )}
 
-        <div className="mt-auto">
+        <div className={wide ? 'mt-6' : 'mt-auto'}>
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[18px] font-bold text-black tabular-nums">
               {formatDhs(product.price)}
@@ -105,7 +105,7 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
   );
 }
 
-export default function NabtihSection() {
+export default function NabtihSection({ embedded = false }: { embedded?: boolean }) {
   const [activeCat, setActiveCat] = useState('all');
 
   const filtered =
@@ -116,8 +116,9 @@ export default function NabtihSection() {
   const [leadItem, ...restItems] = filtered;
 
   return (
-    <section id="nabtih-world" className="bg-[#EFE4CF] border-t-4 border-black">
+    <section id="nabtih-world" className={`bg-[#EFE4CF] ${embedded ? '' : 'border-t-4 border-black'}`}>
       {/* Distinct Sister-World Poster Divider */}
+      {!embedded && <>
       <div className="bg-[#202223] text-[#FBF5EA] py-3 px-6 md:px-12">
         <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3 text-[12px] font-stamp uppercase tracking-[.06em]">
           <span className="inline-flex items-center gap-2">
@@ -141,10 +142,19 @@ export default function NabtihSection() {
           loading="lazy"
         />
       </div>
+      </>}
 
-      <div className="py-20 px-6 md:px-12">
+      <div className={embedded ? 'px-6 md:px-12 pb-20' : 'py-20 px-6 md:px-12'}>
         <div className="max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">
+          {embedded && (
+            <div className="mb-9 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <ArabicKicker ar="تسوّق الكل" en="The full pantry" />
+                <h2 className="mt-1 font-display text-[30px] uppercase leading-none text-black md:text-[38px]">Shop all Nabtih</h2>
+              </div>
+            </div>
+          )}
+          {!embedded && <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-10">
             <div className="lg:col-span-5 rounded-[4px] overflow-hidden border-2 border-black bg-[#E3D8C0] shadow-[4px_4px_0_rgba(0,0,0,0.9)]">
               <img
                 src={cdnImg('https://www.bycypher.com/cdn/shop/files/NEW_NABTIH_WEBSITE_BANNER_1.png', 900)}
@@ -165,7 +175,7 @@ export default function NabtihSection() {
                 Cypher&apos;s sister house. Direct from Palestinian olive groves, spice co-ops and artisan makers — oil, pantry, ceramics and home.
               </p>
             </div>
-          </div>
+          </div>}
 
           {/* Quiet underline filter bar — zero pills */}
           <div
