@@ -178,8 +178,9 @@ export default function NabtihSection({ embedded = false }: { embedded?: boolean
           </div>}
 
           {/* Quiet underline filter bar — zero pills */}
+          <div className="relative mb-9">
           <div
-            className="flex items-center gap-6 overflow-x-auto border-b border-black/15 mb-9"
+            className="flex items-center gap-6 overflow-x-auto border-b border-black/15 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="tablist"
             aria-label="Filter Nabtih pantry goods"
           >
@@ -202,6 +203,13 @@ export default function NabtihSection({ embedded = false }: { embedded?: boolean
                 </button>
               );
             })}
+          </div>
+          {/* right-edge fade — hints the tab row scrolls to more categories (mobile only) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 md:hidden"
+            style={{ background: 'linear-gradient(to right, rgba(239,228,207,0), #EFE4CF 72%)' }}
+          />
           </div>
 
           {activeCat === 'all' && leadItem ? (
