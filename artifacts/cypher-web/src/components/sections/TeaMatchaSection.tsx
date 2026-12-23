@@ -4,11 +4,26 @@ import { CyShield } from '@/components/icons/cypher';
 import { TEA_MATCHA_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
-import { ProductStage, stageAccentFor } from '@/components/ProductStage';
 import { MatchaStage } from '@/components/MatchaStage';
+
+/** A tight matcha-green palette so every tea card carries its own scene while the
+ *  section stays cohesive. Chosen by a stable hash of the product id. */
+const TEA_SCENES = [
+  { bg: '#0F9E7E', sun: '#D83A2C', mountain: '#0A6E59', blossom: '#F2A9BC' },
+  { bg: '#0A8A6F', sun: '#F3C13C', mountain: '#086B57', blossom: '#F7EFDF' },
+  { bg: '#1DA98A', sun: '#D83A2C', mountain: '#0C7A63', blossom: '#F2A9BC' },
+  { bg: '#13907A', sun: '#F3C13C', mountain: '#0A6E59', blossom: '#F2A9BC' },
+];
+
+function teaScene(id: string) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return TEA_SCENES[h % TEA_SCENES.length];
+}
 
 function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boolean }) {
   const { addItem } = useCart();
+  const scene = teaScene(product.id);
   const [selectedOption, setSelectedOption] = useState(product.options?.[0] ?? '');
 
   const optionMultiplier =
@@ -53,14 +68,15 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
 
       <div
         className={`${
-          wide ? 'md:w-[44%] h-[240px] md:h-auto bg-[#00B18F] p-5' : 'h-[195px] bg-[#F4EBDB] p-4'
+          wide ? 'md:w-[44%] h-[240px] md:h-auto bg-[#00B18F] p-5' : 'h-[195px] p-4'
         } overflow-hidden shrink-0 border-b ${
           wide ? 'md:border-b-0 md:border-r' : ''
         } border-black/12 relative overflow-hidden flex items-center justify-center`}
+        style={wide ? undefined : { backgroundColor: scene.bg }}
       >
         {wide
           ? <MatchaStage />
-          : <ProductStage accent={stageAccentFor(product.id)} />}
+          : <MatchaStage compact sun={scene.sun} mountain={scene.mountain} blossom={scene.blossom} />}
         <img
           src={cdnImg(product.img, 480)}
           srcSet={cdnSrcSet(product.img, [240, 360, 480])}
