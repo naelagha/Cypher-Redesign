@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { COFFEE_PRODUCTS, CoffeeProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
+import { flavourColor } from '@/lib/originFlavour';
 import { RoasterStamp, StampTag, ArabicKicker } from '@/components/RoasterStamp';
 
 const panels = COFFEE_PRODUCTS.slice(0, 4);
@@ -89,7 +90,7 @@ function FlavourPanel({ panel }: { panel: CoffeeProduct }) {
         <div className="text-[14px] text-[#FBF5EA]/75 mb-3.5">{panel.process}</div>
         <div className="flex flex-wrap gap-1.5 mb-5">
           {panel.notes.map(note => (
-            <StampTag key={note} tone="dark">
+            <StampTag key={note} tone="dark" dotColor={flavourColor(note)}>
               {note}
             </StampTag>
           ))}
