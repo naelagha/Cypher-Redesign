@@ -592,3 +592,8 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .cy-advent-today { animation: none; }
 }
+
+@keyframes cipher-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

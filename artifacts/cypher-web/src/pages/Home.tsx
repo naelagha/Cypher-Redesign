@@ -12,6 +12,7 @@ import PantryGearSection from '@/components/sections/PantryGearSection';
 import FlavourSection from '@/components/sections/FlavourSection';
 import CollectionsSection from '@/components/sections/CollectionsSection';
 import CypherCode from '@/components/sections/CypherCode';
+import { CipherMarquee } from '@/components/sections/CipherMarquee';
 import WorldDispatch from '@/components/sections/WorldDispatch';
 import HonoursWall from '@/components/sections/HonoursWall';
 import DropBoard from '@/components/sections/DropBoard';
@@ -71,6 +72,7 @@ export default function Home() {
       <PantryGearSection />
 
       {/* ── Brand soul: the name is a code → the story ──────────────── */}
+      <CipherMarquee />
       <CypherCode />
       <AboutSection />
       <SourcingStory />
