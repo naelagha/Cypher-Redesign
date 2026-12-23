@@ -5,6 +5,7 @@ import { TEA_MATCHA_PRODUCTS, SimpleProduct, formatDhs } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 import { StampTag, ArabicKicker } from '@/components/RoasterStamp';
 import { ProductStage, stageAccentFor } from '@/components/ProductStage';
+import { MatchaStage } from '@/components/MatchaStage';
 
 function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boolean }) {
   const { addItem } = useCart();
@@ -58,7 +59,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
         } border-black/12 relative overflow-hidden flex items-center justify-center`}
       >
         {wide
-          ? <ProductStage accent="#F3C13C" tone="dark" />
+          ? <MatchaStage />
           : <ProductStage accent={stageAccentFor(product.id)} />}
         <img
           src={cdnImg(product.img, 480)}
@@ -149,9 +150,9 @@ export default function TeaMatchaSection() {
   return (
     <section
       id="tea-matcha"
-      className="bg-[#F4EBDB] py-20 px-6 md:px-12 border-b border-black/12"
+      className="relative overflow-hidden bg-[#F4EBDB] py-20 px-6 md:px-12 border-b border-black/12"
     >
-      <div className="max-w-[1400px] mx-auto">
+      <div className="relative z-10 max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <ArabicKicker ar="شاي وماتشا" en="Direct-harvest loose leaf & stone-milled Uji" />

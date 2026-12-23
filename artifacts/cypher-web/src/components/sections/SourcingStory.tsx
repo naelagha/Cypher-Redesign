@@ -1,6 +1,7 @@
 import { ArabicKicker } from '@/components/RoasterStamp';
 import { StampButton } from '@/components/StampButton';
 import { CoffeeCherrySprig } from '@/components/PrintAccents';
+import { PlayfulBlobs } from '@/components/PlayfulBlobs';
 
 /**
  * "A coffee company first" — the direct-trade sourcing beat.
@@ -27,7 +28,8 @@ export default function SourcingStory() {
         className="pointer-events-none absolute inset-0 opacity-[0.5]"
         style={{ backgroundImage: 'radial-gradient(#00000018 1px, transparent 1px)', backgroundSize: '16px 16px' }}
       />
-      <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
+      <PlayfulBlobs variant="cool" opacity={0.17} />
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6 md:px-10">
         <div data-reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <ArabicKicker ar="من المصدر" en="Straight from the source" />

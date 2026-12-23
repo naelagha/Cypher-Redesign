@@ -3,6 +3,7 @@ import { Coffee, CupSoda, Info } from 'lucide-react';
 import { CyMedal } from '@/components/icons/cypher';
 import { useCountUp } from '@/hooks/useCountUp';
 import { ArabicKicker } from '@/components/RoasterStamp';
+import { PlayfulBlobs } from '@/components/PlayfulBlobs';
 
 const CAFE_ESPRESSO = 18;
 const CAFE_CAPPUCCINO = 25;
@@ -154,8 +155,9 @@ export default function ROICalculatorSection({
   const signedFmt = (n: number) => `${n < 0 ? '−' : n > 0 ? '+' : ''}${fmt(n)}`;
 
   return (
-    <section id="roi-calculator" className="py-20 md:py-24 px-6 md:px-12 bg-[#F4EBDB]">
-      <div className="max-w-[1200px] mx-auto">
+    <section id="roi-calculator" className="relative overflow-hidden py-20 md:py-24 px-6 md:px-12 bg-[#F4EBDB]">
+      <PlayfulBlobs variant="warm" opacity={0.14} />
+      <div className="relative z-10 max-w-[1200px] mx-auto">
         {/* Header */}
         <div className="mb-12 max-w-[600px]">
           <ArabicKicker ar="حاسبة التوفير" en="Your coffee, your savings" />
