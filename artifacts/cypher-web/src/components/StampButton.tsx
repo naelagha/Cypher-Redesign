@@ -65,6 +65,7 @@ export function StampButton({
     'font-stamp uppercase tracking-[0.05em] rounded-[3px] border-2 border-black',
     'transition-transform duration-100 ease-out hover:-translate-y-[1px]',
     'active:translate-x-[3px] active:translate-y-[3px] active:shadow-none',
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F]',
     TONE[tone],
     SIZE[size],
     block ? 'w-full' : 'w-fit',

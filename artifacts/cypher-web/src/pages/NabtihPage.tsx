@@ -88,12 +88,12 @@ export default function NabtihPage() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#nabtih-world"
-                className="inline-flex min-h-11 items-center rounded-[3px] border-2 border-black px-7 py-3 font-stamp text-[13px] font-bold uppercase tracking-[0.06em] text-black shadow-[4px_4px_0_rgba(0,0,0,0.9)] transition-transform hover:-translate-y-[2px]"
+                className="inline-flex min-h-11 items-center rounded-[3px] border-2 border-black px-7 py-3 font-stamp text-[13px] font-bold uppercase tracking-[0.06em] text-black shadow-[4px_4px_0_rgba(0,0,0,0.9)] transition-transform hover:-translate-y-[2px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4EBDB]"
                 style={{ backgroundColor: GOLD }}
               >
                 Shop the pantry
               </a>
-              <a href="#nabtih-story" className="font-stamp text-[12px] uppercase tracking-[0.06em] underline underline-offset-4 decoration-2" style={{ color: CREAM }}>
+              <a href="#nabtih-story" className="rounded-[2px] font-stamp text-[12px] uppercase tracking-[0.06em] underline underline-offset-4 decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4EBDB]" style={{ color: CREAM }}>
                 The olive story
               </a>
             </div>
@@ -128,7 +128,7 @@ export default function NabtihPage() {
                 href="#nabtih-world"
                 data-reveal=""
                 data-reveal-delay={i * 70}
-                className={`group flex flex-col rounded-[4px] border-2 border-black bg-[#FBF5EA] p-5 shadow-[3px_3px_0_rgba(0,0,0,0.85)] transition-transform hover:-translate-y-[3px] ${
+                className={`group flex flex-col rounded-[4px] border-2 border-black bg-[#FBF5EA] p-5 shadow-[3px_3px_0_rgba(0,0,0,0.85)] transition-transform hover:-translate-y-[3px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
                   // last card of an odd count orphans at 2-up on mobile → let it span the row
                   i === CATEGORIES.length - 1 && CATEGORIES.length % 2 === 1 ? 'col-span-2 md:col-span-1' : ''
                 }`}

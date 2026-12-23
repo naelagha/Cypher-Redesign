@@ -193,7 +193,7 @@ export default function NabtihSection({ embedded = false }: { embedded?: boolean
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCat(f.match)}
-                  className={`text-[14px] font-semibold pb-3 -mb-px border-b-2 transition-colors whitespace-nowrap ${
+                  className={`rounded-[2px] text-[14px] font-semibold pb-3 -mb-px border-b-2 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
                     active
                       ? 'border-[#E23A2E] text-black'
                       : 'border-transparent text-[#45494B] hover:text-black'
