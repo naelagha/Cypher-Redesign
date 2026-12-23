@@ -64,7 +64,12 @@ function catCount(match: string) {
 }
 
 export default function NabtihPage() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prev = document.title;
+    document.title = "Nabtih — Palestinian Olive Oil, Za'atar & Ceramics | Cypher Urban Roastery";
+    return () => { document.title = prev; };
+  }, []);
 
   return (
     <div className="cypher-print-home min-h-screen bg-white">
