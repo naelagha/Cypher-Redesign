@@ -305,7 +305,7 @@ function QuizResultCard({
               type="button"
               onClick={() => setIsSubscribe(false)}
               data-testid={`button-quiz-once-${tier}`}
-              className={`text-[12px] font-bold py-2 px-2 transition-colors ${
+              className={`text-[12px] font-bold py-2 px-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
                 !isSubscribe
                   ? 'bg-black text-white'
                   : 'text-black hover:bg-black/5'
@@ -317,7 +317,7 @@ function QuizResultCard({
               type="button"
               onClick={() => setIsSubscribe(true)}
               data-testid={`button-quiz-sub-${tier}`}
-              className={`text-[12px] font-bold py-2 px-2 transition-colors ${
+              className={`text-[12px] font-bold py-2 px-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
                 isSubscribe
                   ? 'bg-[#3B2140] text-white'
                   : 'text-black hover:bg-black/5'
@@ -379,7 +379,7 @@ function QuizResultCard({
                 aria-pressed={rating === 'up'}
                 data-testid={`button-rate-up-${tier}`}
                 onClick={() => onRate('up')}
-                className={`h-8 w-8 border flex items-center justify-center transition-colors ${
+                className={`h-8 w-8 border flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
                   rating === 'up'
                     ? 'bg-[#00B18F] border-black text-black'
                     : 'bg-[#F4EBDB] border-black/25 text-black hover:border-black'
@@ -393,7 +393,7 @@ function QuizResultCard({
                 aria-pressed={rating === 'down'}
                 data-testid={`button-rate-down-${tier}`}
                 onClick={() => onRate('down')}
-                className={`h-8 w-8 border flex items-center justify-center transition-colors ${
+                className={`h-8 w-8 border flex items-center justify-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
                   rating === 'down'
                     ? 'bg-[#E23A2E] border-black text-white'
                     : 'bg-[#F4EBDB] border-black/25 text-black hover:border-black'
@@ -453,6 +453,13 @@ export default function QuizPage() {
     () => computeQuizRecommendations(answers, excludedIds),
     [answers, excludedIds]
   );
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prev = document.title;
+    document.title = 'Coffee Quiz — Find Your Cypher Match | Cypher Urban Roastery';
+    return () => { document.title = prev; };
+  }, []);
 
   useEffect(() => {
     if (showResults) track('quiz_complete', {});
@@ -597,7 +604,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-brew-${option.id}`}
                         onClick={() => handleSelectBrew(option.id)}
-                        className={`p-5 text-left rounded-[3px] transition-transform duration-100 min-h-[124px] flex flex-col justify-between ${
+                        className={`p-5 text-left rounded-[3px] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] min-h-[124px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -652,7 +659,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-form-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, beanForm: option.id }))}
-                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[144px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] min-h-[144px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -689,7 +696,7 @@ export default function QuizPage() {
                             aria-pressed={active}
                             data-testid={`option-grind-${g.id}`}
                             onClick={() => setAnswers(prev => ({ ...prev, groundType: g.id }))}
-                            className={`p-4 text-left border transition-colors ${
+                            className={`p-4 text-left border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
                               active
                                 ? 'bg-black text-white border-black'
                                 : 'bg-[#FBF5EA] text-black border-black/25 hover:border-black'
@@ -728,7 +735,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-flavour-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, flavour: option.id }))}
-                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[144px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] min-h-[144px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -775,7 +782,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-drink-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, drinkStyle: option.id }))}
-                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[156px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] min-h-[156px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -819,7 +826,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-adventure-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, adventure: option.id }))}
-                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[172px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] min-h-[172px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
@@ -869,7 +876,7 @@ export default function QuizPage() {
                         aria-pressed={selected}
                         data-testid={`option-intent-${option.id}`}
                         onClick={() => setAnswers(prev => ({ ...prev, intent: option.id }))}
-                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 min-h-[168px] flex flex-col justify-between ${
+                        className={`p-6 text-left rounded-[3px] transition-transform duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] min-h-[168px] flex flex-col justify-between ${
                           selected ? theme.activeCard : theme.idleCard
                         }`}
                       >
