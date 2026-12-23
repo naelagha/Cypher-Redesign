@@ -105,7 +105,17 @@ export default function DropBoard() {
                 >
                   {d.tag}
                 </span>
-                <span className="h-7 w-7 rounded-full border-2" style={{ borderColor: d.accent }} aria-hidden="true" />
+                {/* release seal — a struck coffee bean in the drop's accent */}
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2"
+                  style={{ borderColor: d.accent }}
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 16 16" className="h-[17px] w-[17px]" fill="none">
+                    <ellipse cx="8" cy="8" rx="4.1" ry="5.6" stroke={d.accent} strokeWidth="1.3" transform="rotate(20 8 8)" />
+                    <path d="M8.9 2.9C7 5 9 11 7.1 13.1" stroke={d.accent} strokeWidth="1.3" strokeLinecap="round" />
+                  </svg>
+                </span>
               </div>
               <div>
                 <h3 className="font-display text-[26px] uppercase leading-[0.98]">{d.name}</h3>

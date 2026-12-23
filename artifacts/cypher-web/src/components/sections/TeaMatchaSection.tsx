@@ -70,7 +70,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-1">
+      <div className={`p-5 flex flex-col flex-1 ${wide ? 'md:justify-center' : ''}`}>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <StampTag tone="muted">{product.subCategory}</StampTag>
         </div>
@@ -113,7 +113,7 @@ function TeaCard({ product, wide = false }: { product: SimpleProduct; wide?: boo
           </div>
         )}
 
-        <div className="mt-auto">
+        <div className={wide ? 'mt-6' : 'mt-auto'}>
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[18px] font-bold text-black tabular-nums">
               {formatDhs(price)}
