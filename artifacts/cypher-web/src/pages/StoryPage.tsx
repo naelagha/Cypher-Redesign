@@ -20,7 +20,12 @@ const CODES: { ar: string; en: string; body: string }[] = [
 ];
 
 export default function StoryPage() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prev = document.title;
+    document.title = 'Our Story — The Name Is a Code | Cypher Urban Roastery';
+    return () => { document.title = prev; };
+  }, []);
   return (
     <div className="cypher-print-home min-h-screen bg-white">
       <SiteHeader />

@@ -215,3 +215,25 @@ export function roastDepth(process: string): number {
   const lvl = parts.length > 1 ? parts[parts.length - 1] : '';
   return ROAST_DEPTH[lvl] ?? 0;
 }
+
+/**
+ * A cup profile (acidity / body / sweetness / bitterness, each 1–5) derived
+ * from the coffee's real roast level — not invented cupping scores. Light roasts
+ * read brighter and lighter-bodied with little bitterness; darker roasts gain
+ * body and bitterness and lose acidity; sweetness peaks around the middle as
+ * sugars caramelise. An unlabelled roast falls back to a balanced medium.
+ */
+export type RoastProfile = { acidity: number; body: number; sweetness: number; bitterness: number };
+
+const ROAST_PROFILE_BY_DEPTH: Record<number, RoastProfile> = {
+  1: { acidity: 5, body: 2, sweetness: 3, bitterness: 1 }, // Light
+  2: { acidity: 4, body: 3, sweetness: 4, bitterness: 2 }, // Light-Medium
+  3: { acidity: 3, body: 3, sweetness: 4, bitterness: 2 }, // Medium
+  4: { acidity: 2, body: 4, sweetness: 3, bitterness: 3 }, // Medium-Dark
+  5: { acidity: 2, body: 5, sweetness: 2, bitterness: 4 }, // Dark
+};
+
+export function roastProfile(process: string): RoastProfile {
+  const depth = roastDepth(process);
+  return ROAST_PROFILE_BY_DEPTH[depth] ?? { acidity: 3, body: 3, sweetness: 3, bitterness: 3 };
+}

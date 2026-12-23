@@ -27,6 +27,7 @@ export default function MachinePage() {
   }, [machine?.id]);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     if (!machine) return;
     const prev = document.title;
     document.title = `${machine.name} | Cypher Urban Roastery`;

@@ -12,7 +12,12 @@ const OFFERS: { ar: string; en: string; body: string }[] = [
 ];
 
 export default function WholesalePage() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prev = document.title;
+    document.title = 'Wholesale & Cafés — Partner with Cypher | Cypher Urban Roastery';
+    return () => { document.title = prev; };
+  }, []);
   return (
     <div className="cypher-print-home min-h-screen bg-white">
       <SiteHeader />

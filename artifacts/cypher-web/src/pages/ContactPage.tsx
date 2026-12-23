@@ -11,7 +11,12 @@ const CHANNELS: { ar: string; en: string; lines: string[]; href?: string; cta?: 
 ];
 
 export default function ContactPage() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prev = document.title;
+    document.title = 'Contact & Visit — Al Quoz Roastery, Dubai | Cypher Urban Roastery';
+    return () => { document.title = prev; };
+  }, []);
   return (
     <div className="cypher-print-home min-h-screen bg-white">
       <SiteHeader />

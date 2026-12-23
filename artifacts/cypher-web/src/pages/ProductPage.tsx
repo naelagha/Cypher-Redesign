@@ -33,7 +33,7 @@ import {
   type WeightOption,
 } from '@/lib/catalog';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
-import { flavourColor, flagFor, roastLevel, flavourMeta } from '@/lib/originFlavour';
+import { flavourColor, flagFor, roastLevel, flavourMeta, roastProfile } from '@/lib/originFlavour';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 type BrewKey = 'espresso' | 'v60' | 'french-press';
@@ -673,16 +673,16 @@ export default function ProductPage() {
           </div>
           <div className="mt-8 border-t border-black/15 pt-6" data-testid="section-intensity-profile">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-              <h3 className="font-display text-[15px] uppercase">Cup intensity</h3>
-              <span className="font-stamp text-[9px] uppercase tracking-[.1em] text-[#45494B]">Roastery cupping · 1 low / 5 high</span>
+              <h3 className="font-display text-[15px] uppercase">Roast profile</h3>
+              <span className="font-stamp text-[9px] uppercase tracking-[.1em] text-[#45494B]">Shaped by the roast · 1 low / 5 high</span>
             </div>
             <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-              {[
-                ['Acidity', isGuji ? 4 : 3],
-                ['Body', isGuji ? 3 : 3],
-                ['Sweetness', isGuji ? 4 : 3],
-                ['Bitterness', isGuji ? 2 : 3],
-              ].map(([label, value]) => (
+              {(() => { const rp = roastProfile(coffee.process); return [
+                ['Acidity', rp.acidity],
+                ['Body', rp.body],
+                ['Sweetness', rp.sweetness],
+                ['Bitterness', rp.bitterness],
+              ]; })().map(([label, value]) => (
                 <div key={label} role="img" aria-label={`${label}: ${value} of 5`}>
                   <div className="mb-1.5 flex justify-between font-stamp text-[10px] uppercase tracking-[.08em]">
                     <span>{label}</span><span>{value}/5</span>
