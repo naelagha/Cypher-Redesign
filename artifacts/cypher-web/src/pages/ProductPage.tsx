@@ -33,7 +33,7 @@ import {
   type WeightOption,
 } from '@/lib/catalog';
 import { QUIZ_COFFEES } from '@/lib/coffeeQuiz';
-import { flavourColor, flagFor, roastLevel } from '@/lib/originFlavour';
+import { flavourColor, flagFor, roastLevel, flavourMeta } from '@/lib/originFlavour';
 import { cdnImg, cdnSrcSet } from '@/lib/img';
 
 type BrewKey = 'espresso' | 'v60' | 'french-press';
@@ -645,7 +645,7 @@ export default function ProductPage() {
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {coffee.notes.slice(0, 3).map(note => {
-                const meta = notesMeta[note] ?? { tone: 'green' as const, detail: 'A defining cup note', intensity: 3 };
+                const meta = notesMeta[note] ?? { tone: 'green' as const, ...flavourMeta(note) };
                 return (
                   <article key={note} className="min-h-[178px] border border-black/20 bg-[#FBF5EA] p-4" data-testid={`tasting-note-${slugify(note)}`}>
                     <div className="flex items-start justify-between gap-2">

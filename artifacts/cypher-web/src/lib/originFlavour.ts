@@ -119,6 +119,60 @@ function flavourFallback(note: string): string {
   return '#8A7A5A';
 }
 
+/**
+ * A short, factual tasting descriptor + an editorial intensity (1–5) for a
+ * flavour note, grouped by the same families flavourFallback uses. This replaces
+ * the old uniform "A defining cup note" placeholder so each note's card reads
+ * distinctly — honest sensory shorthand, never an invented farm story.
+ */
+export type FlavourMeta = { detail: string; intensity: number };
+
+const FLAVOUR_DETAIL_EXACT: Record<string, FlavourMeta> = {
+  'black tea': { detail: 'Tannic, tea-like structure', intensity: 2 },
+  'malty black tea': { detail: 'Malty, tannic depth', intensity: 3 },
+  bergamot: { detail: 'Floral citrus lift', intensity: 3 },
+  'bergamot tea': { detail: 'Floral citrus, tea-like', intensity: 3 },
+  lemon: { detail: 'Bright, zesty finish', intensity: 4 },
+  'honeyed lemon': { detail: 'Soft, sweet citrus', intensity: 3 },
+  honey: { detail: 'Soft, syrupy sweetness', intensity: 3 },
+  caramel: { detail: 'Round caramel sweetness', intensity: 3 },
+  toffee: { detail: 'Deep, buttery sweetness', intensity: 3 },
+  'brown sugar': { detail: 'Warm, molasses sweetness', intensity: 3 },
+  vanilla: { detail: 'Smooth, creamy sweetness', intensity: 2 },
+  strawberry: { detail: 'Juicy red-fruit note', intensity: 4 },
+  blackberry: { detail: 'Dark, jammy berry', intensity: 4 },
+  blueberry: { detail: 'Juicy, ripe fruit', intensity: 4 },
+  'milk chocolate': { detail: 'Smooth cocoa body', intensity: 3 },
+  'dark chocolate': { detail: 'Long, cocoa finish', intensity: 3 },
+  cinnamon: { detail: 'Warm baking-spice edge', intensity: 3 },
+  pomegranate: { detail: 'Tart, bright fruit', intensity: 3 },
+  mango: { detail: 'Ripe tropical fruit', intensity: 4 },
+  'passion fruit': { detail: 'Vivid tropical tang', intensity: 4 },
+  lychee: { detail: 'Perfumed, delicate fruit', intensity: 3 },
+  jasmine: { detail: 'Lifted floral aroma', intensity: 3 },
+  'wild thyme': { detail: 'Herbal, savoury lift', intensity: 2 },
+  umami: { detail: 'Savoury, rounded depth', intensity: 2 },
+};
+
+export function flavourMeta(note: string): FlavourMeta {
+  const exact = FLAVOUR_DETAIL_EXACT[note.trim().toLowerCase()];
+  if (exact) return exact;
+  const n = note.toLowerCase();
+  if (/choc|cocoa|mocha/.test(n)) return { detail: 'Rich cocoa depth', intensity: 4 };
+  if (/caramel|toffee|sugar|honey|butterscotch|molasses|toffee/.test(n)) return { detail: 'Sweet, syrupy edge', intensity: 3 };
+  if (/lemon|citrus|lime|grapefruit|yuzu/.test(n)) return { detail: 'Bright, zesty lift', intensity: 4 };
+  if (/orange|tangerine|mandarin|marmalade|blood/.test(n)) return { detail: 'Round citrus sweetness', intensity: 3 };
+  if (/berry|blueberr|blackcurrant|currant|raspberr|cranberr/.test(n)) return { detail: 'Juicy berry note', intensity: 4 };
+  if (/cherry|apple|plum|grape|peach|apricot|nectarine|fig|mango|pineapple|lychee|passion|guava|fruit/.test(n)) return { detail: 'Ripe fruit character', intensity: 3 };
+  if (/floral|jasmine|rose|lavender|blossom|orchid|hibiscus|chamomile|flower/.test(n)) return { detail: 'Delicate floral lift', intensity: 2 };
+  if (/nut|almond|hazel|pecan|walnut|marzipan|sesame/.test(n)) return { detail: 'Toasted, nutty body', intensity: 3 };
+  if (/tea/.test(n)) return { detail: 'Tannic, tea-like', intensity: 2 };
+  if (/spice|cinnamon|clove|pepper|thyme|sumac|ginger/.test(n)) return { detail: 'Warm spice accent', intensity: 3 };
+  if (/vanilla|cream|milk|butter|cheesecake/.test(n)) return { detail: 'Smooth, creamy sweetness', intensity: 2 };
+  if (/malt|toast|bread|cereal|grain|biscuit|cookie/.test(n)) return { detail: 'Toasty, malty depth', intensity: 3 };
+  return { detail: 'A clear, defining cup note', intensity: 3 };
+}
+
 export function flavourColor(note: string): string {
   return FLAVOUR_EXACT[note.trim().toLowerCase()] ?? flavourFallback(note);
 }
