@@ -128,7 +128,10 @@ export default function NabtihPage() {
                 href="#nabtih-world"
                 data-reveal=""
                 data-reveal-delay={i * 70}
-                className="group flex flex-col rounded-[4px] border-2 border-black bg-[#FBF5EA] p-5 shadow-[3px_3px_0_rgba(0,0,0,0.85)] transition-transform hover:-translate-y-[3px]"
+                className={`group flex flex-col rounded-[4px] border-2 border-black bg-[#FBF5EA] p-5 shadow-[3px_3px_0_rgba(0,0,0,0.85)] transition-transform hover:-translate-y-[3px] ${
+                  // last card of an odd count orphans at 2-up on mobile → let it span the row
+                  i === CATEGORIES.length - 1 && CATEGORIES.length % 2 === 1 ? 'col-span-2 md:col-span-1' : ''
+                }`}
               >
                 <svg viewBox="0 0 48 48" className="h-10 w-10" fill="none" stroke={NAVY} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {c.icon}
