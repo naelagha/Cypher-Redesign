@@ -10,7 +10,10 @@ import { useEffect, useRef, useState } from 'react';
  * legible and accessible.
  */
 
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789٠١٢٣٤٥·◦#%&/—صفر'.split('');
+// Cipher-appropriate glyphs only — Latin letters, Latin + Arabic-Indic digits and
+// صفر ("zero"/sifr, the brand's own meaning). No stray punctuation, so the effect
+// reads as decoding rather than glitching.
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789٠١٢٣٤٥٦٧٨٩صفر'.split('');
 const rand = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
 
 type Props = {
