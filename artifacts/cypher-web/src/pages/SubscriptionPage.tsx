@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { ChevronDown } from 'lucide-react';
 import { CyCheck, CyCup, CyBox, CyLoop, CyShield, CyWrench, CySprout } from '@/components/icons/cypher';
@@ -100,7 +100,7 @@ function FaqItem({ question, answer, index }: { question: string; answer: string
         aria-controls={answerId}
         data-testid={`button-faq-${index}`}
         onClick={() => setOpen(current => !current)}
-        className="flex w-full items-center justify-between gap-6 py-5 text-left"
+        className="flex w-full items-center justify-between gap-6 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F]"
       >
         <span className="font-display text-[17px] uppercase leading-snug sm:text-[19px]">{question}</span>
         <ChevronDown
@@ -119,6 +119,12 @@ function FaqItem({ question, answer, index }: { question: string; answer: string
 }
 
 export default function SubscriptionPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const prev = document.title;
+    document.title = 'The Cypher Club — Coffee & Espresso Machine Subscription | Cypher Urban Roastery';
+    return () => { document.title = prev; };
+  }, []);
   const [machineId, setMachineId] = useState<'JL05' | 'JL10'>('JL05');
   const [coffeeGrams, setCoffeeGrams] = useState<(typeof QUANTITIES)[number]['grams']>(1000);
   const selectedMachine = MACHINES.find(machine => machine.id === machineId)!;
