@@ -105,8 +105,20 @@ function NabtihCard({ product, wide = false }: { product: SimpleProduct; wide?: 
   );
 }
 
-export default function NabtihSection({ embedded = false }: { embedded?: boolean }) {
-  const [activeCat, setActiveCat] = useState('all');
+export default function NabtihSection({
+  embedded = false,
+  activeCat: controlledCat,
+  onCatChange,
+}: {
+  embedded?: boolean;
+  /** When provided, the filter is controlled by the parent (e.g. the landing page's
+   *  category cards); otherwise the section manages its own filter state. */
+  activeCat?: string;
+  onCatChange?: (match: string) => void;
+}) {
+  const [internalCat, setInternalCat] = useState('all');
+  const activeCat = controlledCat !== undefined ? controlledCat : internalCat;
+  const setActiveCat = onCatChange ?? setInternalCat;
 
   const filtered =
     activeCat === 'all'

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import SiteHeader from '@/components/sections/SiteHeader';
 import SiteFooter from '@/components/sections/SiteFooter';
 import NabtihSection from '@/components/sections/NabtihSection';
@@ -64,6 +64,7 @@ function catCount(match: string) {
 }
 
 export default function NabtihPage() {
+  const [shopCat, setShopCat] = useState('all');
   useEffect(() => {
     window.scrollTo(0, 0);
     const prev = document.title;
@@ -131,6 +132,7 @@ export default function NabtihPage() {
               <a
                 key={c.match}
                 href="#nabtih-world"
+                onClick={() => setShopCat(c.match)}
                 data-reveal=""
                 data-reveal-delay={i * 70}
                 className={`group flex flex-col rounded-[4px] border-2 border-black bg-[#FBF5EA] p-5 shadow-[3px_3px_0_rgba(0,0,0,0.85)] transition-transform hover:-translate-y-[3px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8A6F] ${
@@ -194,7 +196,7 @@ export default function NabtihPage() {
       </section>
 
       {/* ── Shop (reuses the Nabtih product browser) ──────────────── */}
-      <NabtihSection embedded />
+      <NabtihSection embedded activeCat={shopCat} onCatChange={setShopCat} />
 
       <SiteFooter />
     </div>
