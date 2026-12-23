@@ -127,7 +127,15 @@ export default function GearPage() {
                   <h2 className="font-display text-[26px] uppercase leading-none text-black md:text-[30px]">{tier.label}</h2>
                   <p className="text-[13px] text-[#45494B]">{tier.blurb}</p>
                 </div>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div
+                  className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${
+                    items.length <= 2
+                      ? 'lg:max-w-[880px] lg:grid-cols-2'
+                      : items.length === 3
+                        ? 'lg:grid-cols-3'
+                        : 'lg:grid-cols-4'
+                  }`}
+                >
                   {items.map(m => (
                     <MachineCard key={m.name} m={m} />
                   ))}
