@@ -365,11 +365,12 @@ export default function HeroSlider() {
                       tok.accent ? (
                         <span key={ti} className="relative inline-block" style={{ color: slide.accentColor }}>
                           {tok.t}
-                          {/* struck marker underline — the key word is highlighted, not just coloured */}
+                          {/* struck marker underline — the key word is highlighted, not just coloured.
+                              A touch heavier on light backgrounds so the accent reads there too. */}
                           <span
                             aria-hidden="true"
-                            className="absolute inset-x-[0.02em] bottom-[0.12em] block h-[0.07em] -rotate-[1.2deg] rounded-full"
-                            style={{ backgroundColor: slide.accentColor, opacity: 0.55 }}
+                            className={`absolute inset-x-[0.02em] bottom-[0.12em] block -rotate-[1.2deg] rounded-full ${onDark ? 'h-[0.07em]' : 'h-[0.09em]'}`}
+                            style={{ backgroundColor: slide.accentColor, opacity: onDark ? 0.55 : 0.85 }}
                           />
                         </span>
                       ) : (
