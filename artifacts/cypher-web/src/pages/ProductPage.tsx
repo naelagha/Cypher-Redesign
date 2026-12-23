@@ -520,6 +520,10 @@ export default function ProductPage() {
               </div>
             </div>
 
+            {/* The bag / grind / subscription configurator is only actionable for
+                products sold online. In-store-only lots can't be bought here, so we
+                hide it and show the reference price + "Find at the roastery" instead. */}
+            {!coffee.inStoreOnly && (<>
             <div className="mt-5">
               <div className="mb-2 flex items-center justify-between">
                 <label className="font-display text-[13px] uppercase" id="weight-label">Choose your bag</label>
@@ -582,13 +586,14 @@ export default function ProductPage() {
               </div>
               <p className="mt-2 text-center text-[11px] text-[#45494B]">Both prices shown for {weight}; subscription option can be changed in cart.</p>
             </div>
+            </>)}
 
             <div className="mt-4 flex items-end justify-between gap-3">
               <div>
                 <p className="font-stamp text-[10px] uppercase tracking-[.1em] text-[#45494B]">{subscription ? 'Club price · 10% saved' : `${weight} bag`}</p>
                 <p className="mt-0.5 font-display text-[27px] tabular-nums" data-testid="text-current-price">{formatDhs(activePrice)}</p>
                 <p className="text-xs text-[#45494B]" data-testid="text-price-per-kg">{formatDhs(pricePerKg)} per kg</p>
-                <BnplNote amount={activePrice} className="mt-1.5" />
+                {!coffee.inStoreOnly && <BnplNote amount={activePrice} className="mt-1.5" />}
               </div>
               {coffee.inStoreOnly ? (
                 <StampButton href="/contact" data-testid="link-product-in-store" tone="green" size="lg" className="min-h-[52px] flex-1 sm:flex-none sm:min-w-[220px]">
