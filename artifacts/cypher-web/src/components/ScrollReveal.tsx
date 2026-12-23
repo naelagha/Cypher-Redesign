@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocation } from 'wouter';
 
 /**
  * Site-wide scroll-reveal. Mount once near the app root.
@@ -12,6 +13,10 @@ import { useEffect } from 'react';
  * or attribute data-reveal-delay="120".
  */
 export default function ScrollReveal() {
+  // Re-arm on every route change: sub-pages are lazy-mounted after the first
+  // scan window, so without this their [data-reveal] content never animates
+  // when reached via in-app navigation (only on a direct page load).
+  const [location] = useLocation();
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -54,7 +59,7 @@ export default function ScrollReveal() {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };
-  }, []);
+  }, [location]);
 
   return null;
 }
